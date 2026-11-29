@@ -13,7 +13,7 @@
 A job carries a `state`, and only the queue's own state machine moves it. This page says what that state can be,
 when it moves, and which fields beside it behave like a state without being one.
 
-The states are `JOB_STATES` in `src/job-states.ts`; the transitions are `TRANSITIONS` in `src/queue/steps.ts`.
+The states are `JOB_STATES` in `src/job-states.ts`; the transitions are the XState machine in `src/queue/job-rules/job-machine.ts`, which `QueueStore.transition` asks before it writes a state.
 Every write goes through `QueueStore.transition()` in `src/queue/store/index.ts`.
 
 Three pages sit beside this one:

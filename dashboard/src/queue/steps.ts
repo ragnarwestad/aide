@@ -204,67 +204,9 @@ export type TransitionEvent =
   | "restart" // failed|cancelled -> queued: Start pressed on a failed or cancelled Merge
   | "restart-unbegun"; // running -> queued: the server restarted before a Merge was let into the repository
 
-/** The one table every state change is checked against. Each
- *  entry is `(from, event) -> to`; anything absent is refused. This is
- *  the machine `dashboard/docs/job-states.md`'s diagram draws by hand —
- *  `test/queue/transitions.test.ts` fails if the two ever disagree. */
-export const TRANSITIONS: Readonly<Partial<Record<JobState, Partial<Record<TransitionEvent, JobState>>>>> = {
-  queued: {
-    start: "running",
-    "no-step-left": "done",
-    cancel: "cancelled",
-    "replace-schedule-wait": "failed",
-  },
-  running: {
-    "step-succeeded": "queued",
-    "step-succeeded-last": "done",
-    "step-failed": "failed",
-    "run-stopped": "failed",
-    "limit-reached": "waiting",
-    "process-gone": "failed",
-    retry: "queued",
-    "restart-unbegun": "queued",
-    cancel: "cancelled",
-  },
-  done: {
-    "retry-late": "queued",
-    // A landing that failed is not a spec that is done. The
-    // STEP succeeded, so `complete()` has already written `done`; only
-    // from THAT state, because `complete()` may have queued the job's
-    // next step before the landing settles, and a late landing failure
-    // must not overwrite a job that has moved on — it is refused
-    // instead, exactly as any other transition the table lacks an
-    // entry for.
-    "landing-failed": "failed",
-    // The project's own suite went red on the merged result, so nothing
-    // was pushed.
-    "landing-held": "failed",
-    // Cancel pressed while the finished step's work was being merged and
-    // tested: nothing was pushed, and the job says a person ended it.
-    "landing-cancelled": "cancelled",
-  },
-  // A stop a post-run check may still send on: an analyze stopped on
-  // shared files once its dependencies are in, a landing retried.
-  failed: {
-    "retry-late": "queued",
-    restart: "queued",
-  },
-  // A provider wait can restart after reset, end as cancelled on Cancel or
-  // when a newer job for its spec has the step, or fail when its schedule's
-  // next run is due first.
-  waiting: {
-    cancel: "cancelled",
-    "wait-taken-over": "cancelled",
-    "cancel-schedule-wait": "cancelled",
-    "replace-schedule-wait": "failed",
-    "retry-late": "queued",
-    "limit-reset": "queued",
-  },
-  // Start on a cancelled Merge or scheduled job runs it again as the same job.
-  cancelled: {
-    restart: "queued",
-  },
-};
+/** Every `(from, event) -> to` the job machine allows (`job-rules/job-machine.ts`),
+ *  read off it for the documentation's diagram and its tests. */
+export { TRANSITIONS } from "./job-rules/job-machine.ts";
 
 /** The one step an archived spec may be asked for. A literal
  *  step name and never a denylist of the others: a list to be kept in

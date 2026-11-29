@@ -8,11 +8,11 @@ import type { WaitingQueue } from "../waiting/index.ts";
 import { stepButton } from "../../format/step-label.ts";
 import {
   PHASE_STEPS,
-  TRANSITIONS,
   UNFINISHED,
   type TransitionEvent,
   type WorkflowStep,
 } from "../steps.ts";
+import { nextJobState } from "../job-rules/job-machine.ts";
 import type { CreateProjectAllower, Job, JobAction, ProjectResolver, QueueDefaults } from "../types.ts";
 import { forProject } from "../providers/project-defaults.ts";
 import type { Sentence } from "../../messages/types.ts";
@@ -448,7 +448,7 @@ export class QueueStore {
   }
 
   /** The one way a job's state changes. Looks up
-   *  `TRANSITIONS[current][event]`; a hit applies `patch` and the new
+   *  the job machine (`job-rules/job-machine.ts`); a hit applies `patch` and the new
    *  state in the same write `update()` already makes atomically, a
    *  miss leaves the job untouched and reports what was refused
    *  `patch` must not itself set `state` — the event is the
@@ -456,7 +456,7 @@ export class QueueStore {
   transition(id: string, event: TransitionEvent, patch: JobPatch = {}): TransitionResult {
     const job = this.jobs.get(id);
     if (!job) return { ok: false, state: "queued", event }; // unreachable in practice: every caller already holds the job
-    const to = TRANSITIONS[job.state]?.[event];
+    const to = nextJobState(job.state, event);
     if (!to) return { ok: false, state: job.state, event };
     const next = { ...job, ...patch, state: to };
     this.jobs.set(id, next);

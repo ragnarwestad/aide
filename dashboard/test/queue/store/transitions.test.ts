@@ -13,6 +13,7 @@ import { STEP_ENDINGS } from "../../../src/step-endings.ts";
 import { ERROR_REASONS } from "../../../src/job-states.ts";
 import { tsFilesUnder } from "../../design/source-files.ts";
 import { queueStateWrites } from "./state-writes.ts";
+import { nextJobState } from "../../../src/queue/job-rules/job-machine.ts";
 
 const DEFAULTS: QueueDefaults = {
   timeoutSec: { default: 1200 },
@@ -222,4 +223,13 @@ test("Cancel ends a waiting job, as the schedule wait's own event does", () => {
     expect(store.transition(made.job.id, event).ok).toBe(true);
     expect(store.get(made.job.id)?.state).toBe("cancelled");
   }
+});
+
+describe("the job machine", () => {
+  test("moves each state on the events the table read off it lists, and refuses every other event", () => {
+    const events = [...ALL_EVENTS, "no-such-event" as TransitionEvent];
+    for (const state of JOB_STATES) {
+      for (const event of events) expect(nextJobState(state, event)).toBe(TRANSITIONS[state]?.[event]);
+    }
+  });
 });
