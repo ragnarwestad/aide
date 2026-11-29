@@ -535,6 +535,35 @@ Where it stands (2026-10-31): parked until a feature is split into several specs
 Specs in a group already share one branch and merge once (`dashboard/docs/landing.md`). What is left of the idea
 is the shared description and the sections that read what the sections before them found.
 
+**The idea seen as structure rather than saving.** A spec is the only level Aide has. Work that is planned in
+JIRA has more: an epic, stories under it, and sub-tasks under those, and an issue key in a spec's title only names
+the spec. Nothing in Aide says which specs belong under one story, what the story's goal and decisions are, or
+which of its criteria the specs together cover. Skjera has these levels in its acceptance documents
+(`docs/acceptance/` in the Skjera repository, kept as a table in Notion too):
+
+| Level     | In Skjera                                          | Count |
+| --------- | -------------------------------------------------- | ----- |
+| Area      | ACC, STU, SITE, SIGN, MAIL, EXT, OPS               | 7     |
+| Feature   | one file each, such as SIGN-06 "Max attendees"     | 87    |
+| Criterion | numbered under its feature, such as SIGN-06 AC-3   | 581   |
+
+The page "Fra Skjer til Skjera" adds a grouping across these: 36 items, each naming the features or criteria it
+covers (for example "STU-13 AC-4–7"). Skjera's names are already unambiguous, so a spec could name the criteria it
+covers by them. When work on Skjera starts again, it is the place to try this, since its criteria are already
+grouped and numbered.
+
+Open questions:
+
+- **How many levels Aide needs:** one above the spec (a feature), or two (area and feature), with the 36-item list
+  as a third grouping across them.
+- **What the parent is:** a description and criteria only, with no steps of its own and its criteria ticked at the
+  end, or an ordinary spec with steps that overlaps the work of the specs under it.
+- **Where the criteria live as the source:** in the spec's description, in markdown files in the project as in
+  Skjera, or in an external tracker.
+- **How the specs under a parent run:** as a group on one branch, or one by one like sub-tasks.
+- **Whether JIRA is read at all:** issue keys in titles as today, or fetching issues and sub-tasks, which needs an
+  integration Aide does not have.
+
 ### 25. A plain way to run agents Aide has no support of its own for
 
 From looking at [T3 Code](https://github.com/pingdotgg/t3code) (2026-10-29), which adds agents such as Devin, Cline
