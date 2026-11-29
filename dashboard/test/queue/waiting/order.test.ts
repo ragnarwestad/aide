@@ -120,7 +120,7 @@ test("a saved Deploy position controls actual starts after restart (AC-1, AC-4)"
     store.waiting.save(owner, [`job:${first.id}:0`, `job:${deploy.id}:0`, `job:${second.id}:0`]);
     store = make();
     const starts: string[] = [];
-    makeRunner({ store, maxConcurrent: 2, spawn: job => ({ providers: {}, start: () => { starts.push(job.id); return { pid: 100, pgid: 100 }; } }) }).tick();
+    makeRunner({ store, maxConcurrent: 2, newSessionId: () => `sess-${starts.length + 1}`, spawn: job => ({ providers: {}, start: () => { starts.push(job.id); return { pid: 100, pgid: 100 }; } }) }).tick();
     expect(starts).toEqual([first.id, deploy.id, second.id]);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

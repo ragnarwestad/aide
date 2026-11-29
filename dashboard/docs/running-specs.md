@@ -644,6 +644,11 @@ In a project, Merge jobs and archives merge into main one at a time, in the queu
 - A merge waiting for its turn says which merge it waits for, on its row and in the queue editor: the Merge job or
   archive ahead of it in the queue, or the one merging now.
 
+Where a job stands in the queue and where a claim on the merge lock stands are two XState machines,
+`src/queue/waiting/machine.ts`. A queued job is listed, a group's Archive is listed once its acceptance criteria are
+checked, and a started job keeps its place until it ends. A claim is pending until it is admitted, or rejected when its
+work is cancelled.
+
 `concurrency`, two by default. **1 to 8 is accepted and anything else — missing, non-numeric, out of range — falls back
 to two**; it does not clamp.
 

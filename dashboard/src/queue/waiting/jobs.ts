@@ -8,6 +8,7 @@ import { formatSentence } from "../../messages/format.ts";
 import { seedOrder } from "./order.ts";
 import type { MarkState } from "../parse-stream/step-marks.ts";
 import { usageLimitStopSuperseded } from "../runner/usage-limit.ts";
+import { entryState, keepsPlace, type EntryState } from "./machine.ts";
 
 export function waitingKey(job: Job): string {
   return job.executionGroupId && job.steps[job.stepIndex] === "archive" ? `group:${job.executionGroupId}:archive` : job.executionGroupId
@@ -37,15 +38,16 @@ export function validateWaitingArchives(store: QueueStore): void {
 
 export function createWaiting(store: QueueStore, mirrorPath?: string): WaitingQueue {
   const checked = new Set<string>();
-  const unresolved = new Set<string>();
-  const running = new Set<string>();
+  // The places kept by entries not in the snapshot: a started job's, and an
+  // Archive's still to be checked (`machine.ts`).
+  const kept = new Map<string, EntryState>();
   archiveChecks.set(store, checked);
   const waiting: WaitingQueue = new WaitingQueue({
     path: mirrorPath ? join(dirname(mirrorPath), "waiting-order.json") : undefined,
     admit: (entry, entries, admitted) => mayAdmit(entry, entries, store.list(), admitted),
     reasonOf: (entry, entries, admitted) =>
       entry.id.startsWith("merge:") ? mergeTurnReason(entry, entries, store.list(), admitted) : undefined,
-    retainAbsent: id => running.has(id) || unresolved.has(id) || (!id.startsWith("job:") && !id.startsWith("group:")),
+    retainAbsent: id => keepsPlace(kept.get(id)) || (!id.startsWith("job:") && !id.startsWith("group:")),
     placeOf: entry => {
       const job = entry.id.startsWith("merge:") && entry.operation === "land" && entry.jobId ? store.get(entry.jobId) : undefined;
       return job ? waitingKey(job) : undefined;
@@ -53,23 +55,25 @@ export function createWaiting(store: QueueStore, mirrorPath?: string): WaitingQu
     refresh: () => {
       const jobs = store.list();
       for (const id of waiting.admitted) if (!jobs.some(job => job.id === id && job.landing)) waiting.admitted.delete(id);
-      running.clear();
-      for (const job of jobs) if (job.state === "running" && !job.landing) running.add(waitingKey(job));
       const archives = new Set(jobs.filter(j => j.state === "queued" && !j.landing && j.steps[j.stepIndex] === "archive").map(waitingKey));
       for (const id of checked) if (!archives.has(id)) checked.delete(id);
-      unresolved.clear();
-      for (const id of archives) if (!checked.has(id)) unresolved.add(id);
-      const pending = (waiting.established ? [...jobs].reverse() : seedOrder([...jobs].reverse())).filter(j =>
-        (j.state === "queued" && !j.landing && !unresolved.has(waitingKey(j))) ||
-        mergeJobBeforeItsMerge(j, waiting) ||
-        (j.state === "waiting" && !!j.usageLimitWait && !usageLimitStopSuperseded(jobs, j)) ||
-        ((j.state === "done" || j.state === "failed") && j.results.at(-1)?.terminalReason === "approach-choice" &&
-          !jobs.some(other => other.id !== j.id && other.project === j.project && other.specFolder === j.specFolder && Date.parse(other.createdAt) >= Date.parse(j.createdAt))));
+      const states = new Map(jobs.map(j => [j, entryState(j, checked.has(waitingKey(j)), heldAside(j, jobs, waiting))]));
+      kept.clear();
+      for (const [job, state] of states) if (keepsPlace(state) && !keepsPlace(kept.get(waitingKey(job)))) kept.set(waitingKey(job), state);
+      const pending = (waiting.established ? [...jobs].reverse() : seedOrder([...jobs].reverse())).filter(j => states.get(j) === "listed");
       return pending.map((job) => groupNamed(jobEntry(job), store));
     },
   });
   waiting.snapshot();
   return waiting;
+}
+
+/** A job that holds a place in the queue while it is not queued. */
+function heldAside(j: Job, jobs: readonly Job[], waiting: WaitingQueue): boolean {
+  return mergeJobBeforeItsMerge(j, waiting) ||
+    (j.state === "waiting" && !!j.usageLimitWait && !usageLimitStopSuperseded(jobs, j)) ||
+    ((j.state === "done" || j.state === "failed") && j.results.at(-1)?.terminalReason === "approach-choice" &&
+      !jobs.some(other => other.id !== j.id && other.project === j.project && other.specFolder === j.specFolder && Date.parse(other.createdAt) >= Date.parse(j.createdAt)));
 }
 
 /** A started Merge job keeps its place in the queue until its merge,
