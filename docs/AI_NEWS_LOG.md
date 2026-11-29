@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-11-29](#2026-11-29)
   - [2026-11-28](#2026-11-28)
   - [2026-11-27](#2026-11-27)
   - [2026-11-26](#2026-11-26)
@@ -48,7 +49,6 @@
   - [2026-10-05](#2026-10-05)
   - [2026-10-04](#2026-10-04)
   - [2026-09-30](#2026-09-30)
-  - [2026-09-28](#2026-09-28)
 
 ---
 
@@ -168,6 +168,58 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-11-29
+
+Review period: 2026-11-28 to 2026-11-29. All configured sources and channels were fetched; five watched pages changed.
+
+**Claude Code (review period):**
+
+| Date                | Version | News                                                                                                                                                   | Source                                                                                                                        |
+|---------------------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| Nov 28–29           | —       | No new CLI release. Watched guidance clarifies that automatic worktree removal requires clean git status and no new commits; named sessions ask first. | [Source](https://code.claude.com/docs/en/best-practices)                                                                      |
+| Nov 28–29 (checked) | —       | Blog/resources latest Nov 24; Anthropic newest dated news Nov 20. The Nov 29 header is not an article date.                                            | [Source](https://claude.com/blog/); [Source](https://claude.com/resources/articles); [Source](https://www.anthropic.com/news) |
+
+**GitHub Copilot CLI (review period):**
+
+| Date                | Version                 | News                                                                                             | Source                                                                                                          |
+|---------------------|-------------------------|--------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| Nov 28              | 1.0.118-2 (pre-release) | Prompt-history navigation fix after Ctrl+R; pre-release only, assessed when stable.              | [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.118-2)                                         |
+| Nov 28–29 (checked) | —                       | No new stable release or dated article; changelog and newest featured blog article dated Nov 25. | [Source](https://github.blog/changelog/label/copilot/); [Source](https://github.blog/ai-and-ml/github-copilot/) |
+
+**OpenAI Codex CLI (review period):**
+
+| Date                | Version | News                                                            | Source                                                                                                                                               |
+|---------------------|---------|-----------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Nov 28–29 (checked) | —       | No new CLI release. Changelog and developer blog latest Nov 24. | [Source](https://github.com/openai/codex/releases); [Source](https://learn.chatgpt.com/docs/changelog); [Source](https://developers.openai.com/blog) |
+
+**OpenCode (review period):**
+
+| Date                 | Version      | News                                                                                                                                                                                       | Source                                                                                            |
+|----------------------|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| Nov 28–29 (observed) | watched docs | Skills and agent discovery now explicitly search ancestors to the filesystem root, not just the project root. Skill precedence follows the farthest ancestor toward the current directory. | [Source](https://opencode.ai/docs/skills); [Source](https://opencode.ai/docs/agents)              |
+| Nov 28–29 (checked)  | —            | No new GitHub release. Website changelog has no new dated item established in this period.                                                                                                 | [Source](https://github.com/anomalyco/opencode/releases); [Source](https://opencode.ai/changelog) |
+
+**Across tools (review period):**
+
+| Date                | Version | News                                                                                                                                                                                       | Source                                                                                                                                                                                                                                                       |
+|---------------------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Nov 28–29 (checked) | —       | Cookbooks latest commit Nov 20; Fowler latest dated article Nov 12. Artificial Analysis still exposes harness comparisons, but numeric chart values are unavailable in fetched text.       | [Source](https://github.com/anthropics/claude-cookbooks/commits/main/); [Source](https://github.com/anthropics/claude-cookbooks); [Source](https://martinfowler.com/tags/generative%20AI.html); [Source](https://artificialanalysis.ai/agents/coding-agents) |
+| Nov 28              | video   | Your LLM Judge Is Hallucinating Too: evaluate decisions against tool results with small evidence-based questions; run a second evaluator without affecting production decisions.           | [Source](https://www.youtube.com/watch?v=DQwcuXgAIA0)                                                                                                                                                                                                        |
+| Nov 28              | video   | Everyone Is Porting Their Apps To Rust (Here’s How): record existing behavior and compare each rewritten part against it; the repository corroborates the method, not a universal speedup. | [Source](https://www.youtube.com/shorts/rvSaUQXTsrE); [Source](https://github.com/erkamyaman/rust-anything)                                                                                                                                                  |
+
+**Relevance for aide:**
+
+- ⭐ OpenCode skills and agent discovery: document ancestor search through the filesystem root and skill precedence in docs/AI_SUPPORT_MATRIX.md and the OpenCode notes in .claude/skills/ai-tools-reference/SKILL.md. Check against the installed CLI before treating the documentation correction as a new runtime change. Do not extend this claim to AGENTS.md discovery. [Skills](https://opencode.ai/docs/skills); [Agents](https://opencode.ai/docs/agents).
+- ✅ Claude Code worktree guidance: record the clean-status/no-new-commits condition and named-session confirmation in the reference. Unattended -p --worktree cleanup remains the caller’s responsibility; no runner change is established. [Source](https://code.claude.com/docs/en/best-practices).
+- ⭐ Your LLM Judge Is Hallucinating Too: strengthen review instructions with small questions answered from tool results and the actual diff, and measure disagreements before changing acceptance decisions. Relevant to core/scripts/lib/steps/ and reviewer prompts; no automatic adoption of Jev or its thresholds. [Video](https://www.youtube.com/watch?v=DQwcuXgAIA0).
+- ✅ Everyone Is Porting Their Apps To Rust (Here’s How): add differential/characterization testing as an option for behavior-preserving rewrites in core/skills/tdd-coach/SKILL.md and core/rules/testing.md. It complements requirement-based tests; it does not justify a Rust rewrite or promise a 19x gain for Aide. [Video](https://www.youtube.com/shorts/rvSaUQXTsrE); [Repository](https://github.com/erkamyaman/rust-anything).
+- ✅ Fresh X advice on enforcing critical rules in code, property tests, focused follow-up questions, evidence-based refactors, slow commands and independent evaluation is consistent with existing rules; no further change established. Original post links and individual assessments are in the run report.
+- ℹ Other captioned videos: Workday’s Autocomplete for Actions describes experimental HR/finance decision models (not production); Convex’s short stresses engineering judgment about complexity; Code with Beto’s five-tool short describes a mobile app toolchain. Low relevance, no change required. [Workday](https://www.youtube.com/watch?v=5hhlNHRVxB4); [Convex](https://www.youtube.com/shorts/OLD_pzYT8w0); [Code with Beto](https://www.youtube.com/shorts/uFVQy_xIBYA).
+- ℹ Five watched pages changed: best-practices and both OpenCode pages contain substantive clarifications; hooks-guide only changes an HTTP example, and agents.md only changes a repository count. The other 23 pages, including nine linked model guides, were unchanged.
+- ℹ All 16 Sources addresses, 19 watched table pages plus nine linked guides, and 14 YouTube channels were fetched successfully. Seven videos listed, five selected and all five captioned; no unavailable source, failed channel or selected video without captions. Two unrelated mobile-app shorts were not selected.
+- ℹ MyAI complete=true: 206 posts collected and read; six retained as relevant advice. Exact X interval: 2026-11-28T04:30:40+00:00 to 2026-11-29T04:30:40+00:00, not the entire review period. Quoted-post bodies and article data were not supplied; linked rumors, truncated reposts and unsupported release/performance claims were not treated as verified news.
+- ℹ No new dated vendor article on coding-agent working methods was found in the period. Watched-document clarifications and captioned videos are assessed above.
 
 ### 2026-11-28
 
@@ -2655,38 +2707,3 @@ follows. Copilot CLI v1.0.89 made the `.claude/rules` support stable.
   version stamp picks it up at the next `scripts/stamp-versions`.
 - ℹ Claude Code v2.1.285's `claude -p` subagent and permission-prompt fixes, Codex's `instant_interrupt` and removed
   `plugin-creator` skill, and Copilot's v1.0.90 pre-releases — no Aide action.
-
-### 2026-09-28
-
-Sep 26 – Sep 28. No new Claude Code or stable Codex CLI release. The one finding that matters for Aide: **Copilot CLI
-v1.0.89-5 adds `.claude/rules` support**, confirming the row `docs/AI_SUPPORT_MATRIX.md` has carried as unverified.
-
-**Claude Code (Sep 26 – Sep 28):**
-
-| Date | Version | News                                                   | Source                                                                |
-|------|---------|--------------------------------------------------------|-----------------------------------------------------------------------|
-| —    | —       | No new release since v2.1.283 (Sep 25, already logged) | [GitHub Releases](https://github.com/anthropics/claude-code/releases) |
-
-**GitHub Copilot CLI (Sep 27, v1.0.89-4 → v1.0.89-5):**
-
-| Date   | Version   | News                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Source                                                            |
-|--------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------|
-| Sep 27 | v1.0.89-5 | Add support for Claude Code rule files in `.claude/rules` as custom instructions; ask_user/elicitation form inputs focus on left-click; sessions sidebar shows a blue dot for an unopened finished turn; extensions no longer fail to load while managed MCP policy is still applying; fixed Git failures in apps launched from CLI shells with empty environment variables dropped (Git 2.36+); sessions sidebar saves opened/closed tabs as they change; sandboxed agent shell commands can access session files and logs | [GitHub Releases](https://github.com/github/copilot-cli/releases) |
-
-**OpenAI Codex CLI (Sep 26 – Sep 28):**
-
-| Date | Version | News                                                                                                                   | Source                                                      |
-|------|---------|------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------|
-| —    | —       | No new stable release since v0.157.1 (Sep 26, already logged); only 0.158.0/0.159.0 alpha builds with no release notes | [GitHub Releases](https://github.com/openai/codex/releases) |
-
-**OpenCode (Sep 28, v1.18.32 → v1.18.33):**
-
-| Date   | Version  | News                                                                                                                                                                                                                                                                                                                                | Source                                                            |
-|--------|----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------|
-| Sep 28 | v1.18.33 | Cloudflare AI Gateway models now honor provider response and stream timeouts; MCP browser launch failures reported when the launcher exits immediately; debug configuration output redacts credentials and sensitive headers; Gemini thinking defaults and effort options now match the supported controls across model generations | [GitHub Releases](https://github.com/anomalyco/opencode/releases) |
-
-**Relevance for Aide:**
-
-- ⭐ **Copilot CLI v1.0.89-5 adds `.claude/rules` support** — confirms the row `docs/AI_SUPPORT_MATRIX.md` carried as
-  unverified; see the separate spec proposing the matrix update.
-- ℹ Codex 0.158.0/0.159.0 alphas, OpenCode v1.18.33, and Copilot's other v1.0.89-5 items — no Aide action.
