@@ -13,7 +13,6 @@
   - [15. Measure what makes a spec hard for the AI](#15-measure-what-makes-a-spec-hard-for-the-ai)
   - [16. Create and archive with as little AI as possible](#16-create-and-archive-with-as-little-ai-as-possible)
   - [18. A run that reaches only its own repository](#18-a-run-that-reaches-only-its-own-repository)
-  - [20. A spec's states, separate from its run's](#20-a-specs-states-separate-from-its-runs)
   - [21. Named profiles for the AI and the step settings](#21-named-profiles-for-the-ai-and-the-step-settings)
   - [22. An analysis and a plan that are easier to read](#22-an-analysis-and-a-plan-that-are-easier-to-read)
   - [23. An agent that tries the criteria in a browser before a person ticks them](#23-an-agent-that-tries-the-criteria-in-a-browser-before-a-person-ticks-them)
@@ -223,33 +222,6 @@ own git run no hooks, and the runner's own git in a worktree uses the git direct
 - The network, which is still open to Claude steps.
 - The runner's own test run, which executes what the step wrote outside the sandbox, with the denied paths
   reachable. Only b closes this.
-
-### 20. A spec's states, separate from its run's
-
-A tidy-up rather than a feature. The states a row shows have grown one at a time and overlap: Ready and Idle mean
-the same thing, "Stopped" names both a job the user stopped and a step that ended without finishing, and a
-cancelled step wears Stopped's amber badge while the state filter counts it as Failed. Now that how a run is going
-is shown mainly on the Running page, the Specs page needs only the spec's own state.
-
-The proposed model:
-
-- **Open**, the spec is being worked on, and is either:
-  - **Idle:** nothing runs, and the next phase waits for the user to press it (today's Ready).
-  - **Active:** something is happening to it, and it is Waiting (queued, or waiting on a spec it depends on),
-    Running, Stopped (the board stopped it on purpose and says what must be settled: red tests, another spec
-    changing the same files, unticked acceptance criteria) or Failed (something went wrong).
-- **Archived**
-- **Closed**
-
-The Specs page shows the top level alone: Open (Idle or Active), Archived and Closed. Waiting, Running, Stopped and
-Failed are shown on the Running page.
-
-Open question: where a step the user cancelled belongs.
-
-- **a. Stopped.** It shows that someone stopped it on purpose, at the cost of Stopped no longer meaning only that
-  the board stopped it.
-- **b. Idle.** Nothing needs fixing and the spec stands where it stood before the step, at the cost of a cancelled
-  spec looking the same as one never started.
 
 ### 21. Named profiles for the AI and the step settings
 
