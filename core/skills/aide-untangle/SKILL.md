@@ -3,8 +3,9 @@ name: aide-untangle
 description: >-
   Map where a codebase is tangled — pieces that must change together but do
   not show it, pieces tied together that change for different reasons, code
-  with no reason of its own to exist, special cases — and where it breaks the
-  project's size limits (lines per file, files per folder). Changes nothing:
+  with no reason of its own to exist, special cases, tests that check
+  nothing — and where it breaks the project's size limits (lines per file,
+  files per folder). Changes nothing:
   every fix comes out as spec text, one spec per fix.
   Use when: "untangle", "kartlegg koden", "hvor er koden floket",
   "finn duplisert logikk", "sjekk filstørrelser", before a refactor, when
@@ -72,8 +73,9 @@ name the part that has its own name — never an arbitrary half.
 
 Still change nothing. Read the area asking one question of each piece:
 should it change together with the pieces it is tied to? Write down every
-place the answer is wrong, in the three kinds and the special cases
-[references/method.md](references/method.md) lists. Its "Reading a large
+place the answer is wrong, in the three kinds, the special cases and the
+tests that check nothing [references/method.md](references/method.md)
+lists. Its "Reading a large
 codebase" has the ways in (a skeleton, an import graph, what git shows
 changing together):
 
@@ -82,9 +84,12 @@ changing together):
 - **Surplus** — no reason of its own to change.
 - **Special cases** — code that exists for one situation instead of
   following from how the system works.
+- **Tests that check nothing** — tests that would not fail if the
+  behaviour they are named for broke, or that break when only the
+  internals change.
 
 One line per finding: the `file:line`, what is there, and why it is one
-of the four. Keep the list in a decision log
+of the five. Keep the list in a decision log
 ([references/method.md](references/method.md), "Decision log") so a long
 session survives compaction.
 

@@ -12,6 +12,7 @@ which makes the fixes itself; `aide-untangle` stops at the spec text.
 - [Needless links](#needless-links)
 - [Surplus](#surplus)
 - [Special cases](#special-cases)
+- [Tests that check nothing](#tests-that-check-nothing)
 - [Counting](#counting)
 - [Reading a large codebase](#reading-a-large-codebase)
 - [Decision log](#decision-log)
@@ -25,7 +26,9 @@ Ask of every piece: **should it change together with the pieces it is
 tied to?** There are three ways the code gets the answer wrong, and each
 section below lists what they look like. Special cases are the fourth
 thing to write down: they are not a wrong answer, they are the evidence
-of a requirement the design never took in.
+of a requirement the design never took in. Tests that check nothing are
+the fifth, asked a question of their own: would this test fail if the
+behaviour it is named for broke?
 
 ## Hidden links
 
@@ -80,6 +83,28 @@ read them together to work out what the system needs to be.
 
 Several special cases with one cause are one finding, and its fix is the
 concept that is missing.
+
+## Tests that check nothing
+
+A test should fail when the behaviour it checks breaks, and only then.
+Three kinds miss that:
+
+- **A test that repeats the implementation.** It works out its expected
+  value the way the code does, so it checks the code against itself and
+  passes whether the code is right or not.
+- **A test tied to internals.** It breaks when the code changes and the
+  behaviour does not: a private function called directly, a mock that
+  pins the order of internal calls. It changes for the wrong reason.
+- **A test that cannot fail.** No assertion, an assertion on a value the
+  test set itself, a mock checked against its own return value, a
+  condition that is always true. It passes whatever the code does.
+
+Read the test and the code it checks, and say in the finding why no
+regression would turn it red, or why a change with the same behaviour
+does. The fix removes the first and third kinds and rewrites the second
+against behaviour. Its spec names the behaviour each removed test was
+meant to check, so the analyze step can decide whether it needs a real
+test.
 
 ## Counting
 
@@ -147,6 +172,7 @@ so it survives compaction. First the findings, one line each:
 - `ui/SettingsDialog.tsx:61` sets a global `skipRefocus` flag so the logout dialog does not move focus. (hidden link)
 - `refunds/refund.ts:22` wraps every Stripe call in `if (order.provider === "paypal")`. (special case)
 - `ui/CommandPalette.tsx:55` keeps its own list of actions, and it is missing the newer ones. (hidden link)
+- `ui/Menu.test.tsx:12` asserts on the mock it set up two lines earlier, so no change to `Menu` can turn it red. (test that checks nothing)
 ```
 
 Then each fix above the findings it solves. Each fix becomes one spec:
@@ -169,7 +195,8 @@ A subagent that reads part of the codebase gets:
 
 - the folder or module it reads, and nothing outside it except to follow
   an import;
-- the one question and the four kinds above, with their bullet lists;
+- the one question, the four kinds and the tests that check nothing
+  above, with their bullet lists;
 - the instruction to change nothing and to return each finding as one
   line with a `file:line`, the kind, and what is there;
 - the instruction to read both ends of every link it reports.
