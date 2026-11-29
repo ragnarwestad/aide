@@ -522,7 +522,7 @@ check. The command does not push; without a configured check it does not require
 branches and commits. No spec directory is required.
 
 **Relevant to Aide.** The strongest ideas to examine are explicit user-action state, actions that cease to be
-available once resolved, and the event log already considered in [the roadmap](ROADMAP.md#4-an-append-only-event-log-for-runs).
+available once resolved, and an append-only event log for runs, which Aide does not have.
 Its experimental `looseEnds` check looks for work left behind even after an agent reports that nothing remains,
 including worktree changes, unpushed commits and unfinished child work
 ([implementation](https://github.com/mikecann/threadbear/blob/main/runner/src/runner/loose-ends.ts)). That is a useful

@@ -4,17 +4,14 @@
 
 - [How an idea is kept here](#how-an-idea-is-kept-here)
 - [To consider](#to-consider)
-  - [4. An append-only event log for runs](#4-an-append-only-event-log-for-runs)
   - [5. Spec writing that follows the sources](#5-spec-writing-that-follows-the-sources)
   - [8. Aide as a plugin in each AI tool](#8-aide-as-a-plugin-in-each-ai-tool)
-  - [10. Keep an archived spec's tests from disappearing unnoticed](#10-keep-an-archived-specs-tests-from-disappearing-unnoticed)
   - [11. A review that also holds the code to the repo's own rules](#11-a-review-that-also-holds-the-code-to-the-repos-own-rules)
   - [12. One project, several code repositories](#12-one-project-several-code-repositories)
   - [13. A flow suited to the kind of task](#13-a-flow-suited-to-the-kind-of-task)
   - [14. More than one way to run a step](#14-more-than-one-way-to-run-a-step)
   - [15. Measure what makes a spec hard for the AI](#15-measure-what-makes-a-spec-hard-for-the-ai)
   - [16. Create and archive with as little AI as possible](#16-create-and-archive-with-as-little-ai-as-possible)
-  - [17. Aide as a Mac app](#17-aide-as-a-mac-app)
   - [18. A run that reaches only its own repository](#18-a-run-that-reaches-only-its-own-repository)
   - [20. A spec's states, separate from its run's](#20-a-specs-states-separate-from-its-runs)
   - [21. Named profiles for the AI and the step settings](#21-named-profiles-for-the-ai-and-the-step-settings)
@@ -22,13 +19,10 @@
   - [23. An agent that tries the criteria in a browser before a person ticks them](#23-an-agent-that-tries-the-criteria-in-a-browser-before-a-person-ticks-them)
   - [24. One spec in sections, each analysed and implemented in turn on one branch](#24-one-spec-in-sections-each-analysed-and-implemented-in-turn-on-one-branch)
   - [25. A plain way to run agents Aide has no support of its own for](#25-a-plain-way-to-run-agents-aide-has-no-support-of-its-own-for)
-  - [27. Asking for work where the conversation already is](#27-asking-for-work-where-the-conversation-already-is)
   - [28. A rule or skill is kept only while it helps](#28-a-rule-or-skill-is-kept-only-while-it-helps)
   - [29. A defect the review finds leaves a check behind](#29-a-defect-the-review-finds-leaves-a-check-behind)
   - [30. Claude steps through Managed Agents](#30-claude-steps-through-managed-agents)
-  - [31. Try Modern Web Guidance on a web task](#31-try-modern-web-guidance-on-a-web-task)
   - [32. Switching provider before a usage limit is reached](#32-switching-provider-before-a-usage-limit-is-reached)
-  - [33. Domain Specific / Standard Agents](#33-domain-specific--standard-agents)
   - [35. Claude Ship on a project that lands through pull requests](#35-claude-ship-on-a-project-that-lands-through-pull-requests)
   - [36. A pull request that shows the criteria it touches and the tests that prove them](#36-a-pull-request-that-shows-the-criteria-it-touches-and-the-tests-that-prove-them)
   - [37. Cancel reaches work an agent started outside the machine](#37-cancel-reaches-work-an-agent-started-outside-the-machine)
@@ -50,13 +44,6 @@ the number of an idea taken off the page is never used again, so a number can be
 same idea later. The next number is 38.
 
 ## To consider
-
-### 4. An append-only event log for runs
-
-From OpenGeni: every event of a run is kept in order, so any view, a reload or an audit can replay what happened.
-Aide keeps each job's latest state, so a run's history cannot be replayed. [T3 Code](https://t3.codes/) works this
-way: every thread is kept as its events, with a checkpoint after each turn that can restore the files and the
-conversation ([architecture notes](https://github.com/pingdotgg/t3code/blob/main/AGENTS.md)).
 
 ### 5. Spec writing that follows the sources
 
@@ -84,16 +71,13 @@ place that calls a skill would have to follow. The board, the runner and the scr
 today either way. Taken up again when Claude Code and Codex plugins can ship always-on instructions;
 `ai-tools-reference`, "Plugins as a way to install Aide", has the details.
 
-### 10. Keep an archived spec's tests from disappearing unnoticed
-
-From weighing how OpenSpec keeps its specs true: an archived spec's criteria stay proven over time, so a later change
-cannot remove or weaken the test behind one without anyone being told.
-
 ### 11. A review that also holds the code to the repo's own rules
 
 From Matt Pocock's [`code-review`](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review)
 skill: the review after an implement checks the code against the repo's own written rules as well as against the
-spec, and says what is missing, what nobody asked for, and where each finding comes from.
+spec, and says what is missing, what nobody asked for, and where each finding comes from. Today the review reads the
+project's `CLAUDE.md` or `AGENTS.md` and its design rules for a change to the interface
+(`core/scripts/lib/run-spec/turn/review-prompts.sh`); the rest is not built.
 
 From Vercel's [ui-sdk](https://github.com/vercel-labs/ui) repository, a related check: a last pass over the diff
 that removes what reads as generated, without changing behaviour. Comments that restate the next line or tell
@@ -181,22 +165,9 @@ red tests fills the window, so a session that struggles grows full. Under 100,00
 that stopped early. Telling cause from effect needs the context measured before the first test round, kept with
 each step's result, before any limit is set on it.
 
-What a limit could then do: the runner reads the stream as it arrives, so it can follow how full the window is after
-every call to the model. At a limit it could end the session and start a new one that picks up from the plan, the work
-committed so far and the test results, instead of letting the session grow or compact.
-
-A limit is a share of the window, not a number of tokens, since the windows differ by model:
-
-| AI     | Model                                      | Context window | Where the tool says it                                                 |
-|--------|--------------------------------------------|----------------|------------------------------------------------------------------------|
-| Claude | Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.1 | 1,000,000      | `contextWindow` under `modelUsage` in the result that ends the session |
-| Codex  | gpt-6.1-sol                                | 475,000        | `model_context_window` on every `token_count` in Codex's session file  |
-| Codex  | gpt-6-astra                                | 258,400        | the same                                                               |
-
-The same 300,000 tokens is 30 % of Claude's window and 116 % of gpt-6-astra's, where the session would already have
-been compacted. Codex states the window with every count; Claude only in its closing result, so the runner would take
-it from the model's previous run. OpenCode relays its provider's model, and the board has no OpenCode run to read
-it from yet.
+What a limit does today: while red tests are being fixed, an implement session that has used 85 % of its context
+window (`AIDE_TEST_FIX_FRESH_PERCENT`) is replaced by a fresh session of the same tool and model. The limit is a share
+of the window, not a number of tokens, since the windows differ by model.
 
 Every source the research read:
 
@@ -211,44 +182,6 @@ From the same weighing: create and archive are the least complex steps, and much
 runs without AI when the acceptance criteria are not to be formulated, and archive when the spec cannot be archived
 yet. The goal is that AI is used only for what needs judgment: formulating criteria, resolving a merge conflict,
 and that everything else is done by scripts.
-
-### 17. Aide as a Mac app
-
-From looking at how [T3 Code](https://t3.codes/) is installed: on a Mac, Aide is installed like any other app, with
-`brew install --cask aide` or a `.dmg` from GitHub Releases. Today it takes a git clone, `install-all.sh` and
-`dashboard/install.sh`. On its first start the app does what those scripts do. It installs the scripts, the skills
-and the rules, shows which AI tools are installed and logged in, and adds the first project. Then it updates itself.
-
-How T3 Code does it ([source](https://github.com/pingdotgg/t3code)):
-
-- **The app:** Electron, built with `electron-builder` into a `.dmg` and a `.zip`. The server is inside the app and
-  runs on Electron's own Node, so the user needs no Node installed.
-- **Signing:** GitHub Actions signs with a Developer ID certificate and notarises with an Apple API key. Without
-  those secrets the app is built unsigned.
-- **Updates:** `electron-updater`, from GitHub Releases, checked at start and on a timer.
-- **Homebrew:** the cask is in Homebrew's own collection (`Homebrew/homebrew-cask`), marked `auto_updates`. T3 Code
-  itself only publishes the releases.
-- **A service at login:** not the app's job. Its command line installs it (`t3 service install`), as launchd on a
-  Mac and systemd on Linux. The app runs the server only while it is open.
-
-What it would mean for Aide:
-
-- **Electron, with Bun inside the app.** Electron because Aide also runs on Linux. The dashboard cannot run on Node
-  as it is: `Bun.serve`, `Bun.spawn` and `Bun.build` are used in the server, the runs and the merge. The app
-  therefore carries the `bun` program, about 60 MB, and starts the dashboard with it, as `dashboard/serve.sh` does.
-- **Releases with a version.** Today the board installs from main with Deploy. A Mac app is updated by releases
-  instead. The two can live side by side: a machine Aide is developed on deploys from main, and other machines use
-  the app.
-- **An Apple Developer account**, at 99 dollars a year, for macOS to open the app without a warning. Without it, the
-  app can be opened only with right-click and Open, which is enough for one's own machines.
-- **The board's host keeps its service.** A machine that runs the queue around the clock keeps the launchd service;
-  the app is for the person at the machine.
-
-It is too large for one spec. A split:
-
-1. The app, with Bun inside it, which starts the dashboard and opens it in a window.
-2. The first start: install the scripts, skills and rules, find the AI tools, add a project.
-3. Releases: a version number, a signed and notarised build on GitHub Releases, updates, and a Homebrew cask.
 
 ### 18. A run that reaches only its own repository
 
@@ -471,6 +404,10 @@ looks for any element whose right edge runs past the screen's. That is measured,
 and the answer is the same every time. It is not a layout test either: it is tied to no page or markup, it holds
 for every page, and it is run once on the change rather than kept in the suite.
 
+Today, in Aide's own repository only, an implement serves the worktree on throwaway data, photographs the pages it
+changed at desktop and phone width and looks at them itself (`core/scripts/lib/run-spec/turn/screenshots.sh`). The
+measured check below, which needs no model, is not built.
+
 A vision model, as Anton uses, could later look for what cannot be measured, such as overlapping or unreadable
 text, but only if the measured check alone lets too much through.
 
@@ -592,26 +529,6 @@ board showing less for it: no tokens per step, and a stop at a usage limit read 
 Worth taking up when someone wants to run an agent outside the four, or when the protocol reports tokens and usage
 limits.
 
-### 27. Asking for work where the conversation already is
-
-From looking at DeepSeek's [dsh-superagent](https://github.com/deepseek-ai/dsh-superagent-prototype) (2026-11-02),
-a research prototype of a coding agent for one GitHub repository. It listens on GitHub and, optionally, a team chat.
-When a person on an allowed list asks it for work, it opens a work item, runs it in its own agent session and
-folder, and answers in the conversation the request came from, for example with a pull request. A web panel shows
-only the items a person has to act on. Its stated aim is to take as little human attention as possible: it speaks
-only when someone has to act or can use the result.
-
-In Aide every spec starts on the board, and the board is where a person looks to see how a run went. The idea: a
-spec could also start from where the work is already being discussed, such as a GitHub issue or a Slack thread, and
-the run would answer there when it needs a person, when the spec is held back for its criteria to be ticked, and
-when it has merged.
-
-Open questions:
-
-- Who may start a spec this way, and how the board knows which project the request belongs to.
-- Whether the request becomes the spec's description as written, or a draft a person approves on the board first.
-- Which of a run's events are worth a message, so the conversation does not fill up with status.
-
 ### 28. A rule or skill is kept only while it helps
 
 From the paper on harness self-evolution ([arXiv 2610.34938](https://arxiv.org/abs/2610.34938)), passed on by
@@ -656,6 +573,9 @@ that catches it, such as a test, a lint rule or a code-health limit, and the che
 the fix makes it green. Over time the checks take over what the review keeps finding, and a review that finds
 nothing new costs less than one that keeps finding the same things.
 
+Today a defect can leave a rule behind for the review to read, in `core/scripts/lib/run-spec/turn/review-checks/`.
+Such a rule is read by the review, not run, and nothing shows it red before the fix.
+
 Open questions:
 
 - Which defects deserve a check of their own, and which are one-off mistakes a test for the fix already covers.
@@ -687,26 +607,6 @@ Open questions:
 A first trial should use one archived spec and compare its result, cost and operational work with the existing
 runner before any live spec uses it.
 
-### 31. Try Modern Web Guidance on a web task
-
-From Google's [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance), skills that fetch
-web platform guidance for the task at hand, including browser compatibility, accessibility and performance.
-
-The idea: try the guidance on one concrete web task before deciding whether to make it available more widely in
-Aide projects. Dialogs, menus, tooltips, keyboard focus and forms are useful candidates: native HTML and CSS may
-simplify an implementation while keeping it usable in the browsers the project supports.
-
-Compare the same task with and without the guidance, checking behaviour, accessibility, code complexity and the
-extra time and tokens. Guides can be searched and retrieved without installation, so the first trial need not
-change the shared setup. This is a specific candidate for the skill evaluation in idea 28.
-
-Open questions:
-
-- Which task exposes a real weakness in the current implementation rather than just an opportunity to use a newer API.
-- Which browsers and versions the project must support, and what fallbacks are needed.
-- Whether the guidance improves the result while respecting the project's design and testing rules.
-- Whether useful guidance should be consulted on request or installed as a shared skill.
-
 ### 32. Switching provider before a usage limit is reached
 
 From the user's use of the same Claude subscriptions in Cowork and elsewhere outside the board, and from steps that
@@ -736,32 +636,6 @@ Limits:
 - A reading can be up to a minute old.
 - A reading that fails leaves the provider in use, with the usage limit as the backstop.
 - A step started again on another provider starts from the beginning: its session belongs to the first login.
-
-### 33. Domain Specific / Standard Agents
-
-From Justin Schroeder's work at Standard Agents: explore assistants dedicated to a narrow task, each with its own
-model, instructions, tools, context and execution rules, which other assistants can call. The goal for Aide is to
-find where a reusable specialist improves reliability or cost compared with the existing skills and step sessions.
-Specialisation need not mean training a model; it can mean testing and improving the complete combination around it.
-
-Standard Agents publishes an open specification and a Builder product for this approach. Its examples include an
-assistant that categorises and prioritises GitHub issues, and a customer-service assistant that calls billing,
-returns and order specialists. These are implementation examples, not independent evidence of better results.
-GEPA is related research on improving prompts through measured trials; it does not establish that a team of
-specialists outperforms a general-purpose assistant.
-
-Before adopting the approach, compare the same bounded task with and without a specialist, measuring correctness,
-cost and failures. Keep the model, tools and task examples recorded so the comparison can be repeated.
-
-References:
-
-- [Why Domain-specific Agents Are the Future — Justin Schroeder](https://www.youtube.com/watch?v=wIPr9GmLRaQ)
-- [Interview: Bridging the Gap Between AI Builders and Domain Experts, with transcript](https://home.mlops.community/public/videos/bridging-the-gap-between-ai-builders-and-domain-experts)
-- [Standard Agents Builder — product and demonstrations](https://standardagents.ai/)
-- [Standard Agent Specification — open specification](https://standardagentspec.org/)
-- [Code examples, including GitHub issue triage and composition](https://standardagentspec.org/0.2.0/getting-started/examples/)
-- [Available runtimes](https://standardagentspec.org/runtimes/)
-- [GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning](https://arxiv.org/abs/2507.19457)
 
 ### 35. Claude Ship on a project that lands through pull requests
 
