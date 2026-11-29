@@ -272,6 +272,18 @@ function removeGroup(key: string): boolean {
  *  rows afterwards, so the DOM is no longer what the server sent. */
 let lastRows: RowSplit | null = null;
 
+/** The list element `lastRows` was kept for. A page change draws a new
+ *  `<main>`, and with it a new list, so rows kept for the old one say
+ *  nothing about this one: a job the other list did not hold would be taken
+ *  for a new row. Like a page load, the first redraw has nothing to compare
+ *  with. */
+let lastRowsFor: Element | null = null;
+function forgetRowsOfAnotherList(body: Element): void {
+  if (lastRowsFor === body) return;
+  lastRows = null;
+  lastRowsFor = body;
+}
+
 /** What every redraw owes the rows it drew: the limits, the reader's
  *  own picks put back, the files they had open under a criterion opened
  *  again, each AI's own models offered, and a refusal the page is holding
@@ -299,6 +311,7 @@ function redrawn(body: Element, open: ReadonlySet<string>): void {
 export function placeSpecRows(html: string, holdOpen: boolean): boolean {
   const body = document.getElementById("jobrows");
   if (!body) return false;
+  forgetRowsOfAnotherList(body);
   const one = splitGroups(html, !holdOpen);
   const group = one?.groups.length === 1 ? one.groups[0]! : null;
   const open = openTestFiles(body);
@@ -382,6 +395,7 @@ function placeRows(body: HTMLElement, html: string, params: URLSearchParams): vo
   // `applyGroupDiff` declines whenever anything outside the rows
   // differs — a chip's count changing when a job starts or finishes
   // is exactly that.
+  forgetRowsOfAnotherList(body);
   const restoreAnchor = holdListAnchor(body);
   const scrolled = (body.querySelector(".tablewrap") as HTMLElement | null)?.scrollTop ?? 0;
   const open = openTestFiles(body);
