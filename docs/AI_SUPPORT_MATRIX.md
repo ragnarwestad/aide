@@ -154,6 +154,10 @@ Which files each tool reads automatically:
 > Aide's Codex installer sets `project_doc_fallback_filenames = ["CLAUDE.md"]` in
 > `~/.codex/config.toml`. Without it Codex reads no `CLAUDE.md` (both verified
 > 0.171.0 with `codex exec` in a folder holding only a `CLAUDE.md`).
+>
+> Codex reads at most 32768 bytes of a project's `AGENTS.md` files together and
+> drops the rest without saying so. Aide's Codex installer raises that to 65536
+> with `project_doc_max_bytes` (verified 0.172.0).
 
 ---
 

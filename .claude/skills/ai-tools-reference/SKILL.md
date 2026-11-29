@@ -532,7 +532,8 @@ managed settings.
 
 Plain Markdown. Codex walks from the git root down to cwd and concatenates
 all AGENTS.md files. `AGENTS.override.md` takes precedence at each level.
-Max 32 KiB total (`project_doc_max_bytes`).
+Max 32 KiB total by default (`project_doc_max_bytes`); past it the rest is
+dropped without a word. Aide's installer sets 65536 (verified 0.172.0).
 
 ### config.toml
 

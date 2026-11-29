@@ -44,6 +44,7 @@ On top of [what every installer puts in place](../../../docs/INSTALLATION.md#wha
 | ------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | Aide's rules (`core/AGENTS.md`)                               | `~/.codex/AGENTS.md`, in a marked block                                |
 | `project_doc_fallback_filenames = ["CLAUDE.md"]`              | The top of `~/.codex/config.toml`                                      |
+| `project_doc_max_bytes = 65536`                               | The top of `~/.codex/config.toml`                                      |
 | The hooks                                                     | `~/.codex/hooks.json`, beside your own, and `~/.codex/hooks/aide-*.sh` |
 | Every skill in `core/skills/`                                 | `~/.agents/skills/`, shared with Copilot                               |
 | On request, the MCP servers in `mcp/*.toml`                   | Appended to `~/.codex/config.toml`                                     |
@@ -73,9 +74,15 @@ set there is left as it is. `uninstall.sh` removes the two lines only while they
 
 ### The size of AGENTS.md
 
-Codex reads at most `project_doc_max_bytes` of an `AGENTS.md`, 32768 by default, and drops the rest without saying
-so. `core/AGENTS.md` therefore holds only the rules that apply to every turn; the task-specific guidance is in the
-skills, which Codex reads when they are relevant.
+Codex reads at most `project_doc_max_bytes` of a project's `AGENTS.md` files together, 32768 by default, and drops
+the rest without saying so. A project's root `AGENTS.md` and one in the subfolder Codex starts in can pass that, so
+the installer writes `project_doc_max_bytes = 65536` at the top of `~/.codex/config.toml`, under the same comment as
+the fallback. A value already set there is left as it is, and `uninstall.sh` removes the line only while it stands
+under that comment (verified 0.172.0: with the default, a sentence past the limit was not read; with 65536 it was).
+
+`core/AGENTS.md` still fits inside the default, so it is read whole on a machine that keeps its own lower value. It
+holds only the rules that apply to every turn; the task-specific guidance is in the skills, which Codex reads when
+they are relevant.
 
 ### Hooks
 

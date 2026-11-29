@@ -12,7 +12,7 @@ echo ""
 # Codex is global — no project path needed
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-source "$SCRIPT_DIR/lib/doc-fallback.sh"
+source "$SCRIPT_DIR/lib/project-docs.sh"
 source "$SCRIPT_DIR/../../scripts/_install-hooks.sh"
 source "$SCRIPT_DIR/../../scripts/_install-instructions.sh"
 source "$SCRIPT_DIR/../../scripts/_uninstall-confirm.sh"
@@ -20,7 +20,7 @@ source "$SCRIPT_DIR/../../scripts/_uninstall-confirm.sh"
 # Confirm uninstallation
 echo "⚠️  This will remove:"
 echo "   - aide's rules from ~/.codex/AGENTS.md (your own text there is kept)"
-echo "   - project_doc_fallback_filenames in ~/.codex/config.toml (if the installer wrote it)"
+echo "   - project_doc_fallback_filenames and project_doc_max_bytes in ~/.codex/config.toml (where the installer wrote them)"
 echo "   - aide's hooks from ~/.codex/hooks.json (your own hooks are kept) + ~/.codex/hooks/aide-*.sh"
 aide_confirm_or_abort
 
@@ -34,7 +34,7 @@ echo ""
 echo "2️⃣  Removing global Codex instructions..."
 
 uninstall_instructions "$HOME/.codex/AGENTS.md"
-uninstall_codex_doc_fallback "$HOME/.codex/config.toml"
+uninstall_codex_project_docs "$HOME/.codex/config.toml"
 
 echo ""
 
