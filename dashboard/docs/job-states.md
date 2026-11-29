@@ -273,6 +273,12 @@ deploy found `running` without `deploy.restartedAt` was cut before its restart a
 in flight a queued deploy is held back, and a running one carries the same `held-back` reason (the one case of
 `running` with an `errorReason`) until the wait ends.
 
+Where the run stands is `deploy.stage` on the job — fetching, waiting, installing, restarting, fired, fired again,
+checking or ended — and every change goes through one XState machine, `src/queue/deploy/machine.ts`. The process
+that starts after the restart finishes a deploy whose stage is fired; a run an older version fired, with
+`restartedAt` but no stage, reads as fired. A Cancel while the deploy waits for the merge lock ends it cancelled,
+with no failure written for it.
+
 ## What the page makes of it
 
 The row's badge is short by design, and what it does not say is on the notice line under it. A running job reads

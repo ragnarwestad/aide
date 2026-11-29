@@ -398,3 +398,17 @@ test("Deploy fetches without waiting for a queued Land", async () => {
     await running;
   }
 });
+
+test("Cancel while the deploy waits for the merge lock ends the run without a failure of its own", async () => {
+  let release = () => {};
+  const lock = { ...createRootLock(), roots: () => [], tryRun: () => undefined, onRelease: (fn: () => void) => { release = fn; return () => {}; } };
+  const s = setup({ mergeLock: lock as never });
+  s.deps.queue = { ...s.deps.queue, waiting: store.waiting };
+  const running = runDeploy(s.deps, s.id, join(dir, `${s.id}.json`));
+  await wait(20);
+  store.transition(s.id, "cancel", { finishedAt: new Date().toISOString() });
+  release();
+  await running;
+  expect(s.result()).toBeUndefined();
+  expect(s.failures.filter(Boolean)).toEqual([]);
+});

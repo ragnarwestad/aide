@@ -8,6 +8,7 @@ import type { Provider } from "./providers/index.ts";
 import type { ResultTool, RunnableTool } from "./providers/tools.ts";
 import type { SideRun } from "./runner/side-run.ts";
 import type { ProviderLimit } from "./providers/limit.ts";
+import type { DeployRecord } from "./deploy/machine.ts";
 import type { JobAction } from "./store/job-action.ts";
 import type { ErrorReason } from "../job-states.ts";
 import type { LandingState } from "./landing/machine.ts";
@@ -261,18 +262,8 @@ export interface Job {
    *  Absent, a reopen keeps the files. Only a job whose steps are
    *  exactly `["reopen"]` has it. */
   resetFiles?: boolean;
-  /** A deploy job's own record of the run (the board's `deploy` step): the
-   *  checkout, the commits before (`from`) and after its fetch, the restart and the
-   *  firing process's `STARTED_AT`, read by the next process to finish the job. */
-  deploy?: {
-    root: string;
-    from?: string;
-    commit?: string;
-    restartedAt?: string;
-    leaving?: string;
-    restartAttempts?: number;
-    pending?: { sha: string; subject: string; url?: string }[];
-  };
+  /** A deploy job's own record of the run (`deploy/machine.ts`). */
+  deploy?: DeployRecord;
   /** Set by `holdLanding` while a finished step's work is being landed on
    *  a default branch — a merge that runs AFTER the step reported success, in this
    *  process, against a shared main checkout no worktree isolates. The

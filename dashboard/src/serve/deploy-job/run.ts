@@ -21,6 +21,7 @@ import { servedOlder, type InstallResult } from "../deployment";
 import { DEPLOY_RESTART_WAIT_MS } from "../serve-helpers";
 import { DEPLOY_STEPS, type DeployMark, type DeployStep } from "./plan.ts";
 import { STEP_LABEL } from "../../render/pages/projects-page/deploy-dialog.ts";
+import { sendDeploy, type DeployEvent } from "../../queue/deploy/machine.ts";
 import type { DeployFailure } from "../state.ts";
 
 /** What a deploy run is given: the queue it is a job in, the checkout's git,
@@ -63,6 +64,8 @@ interface DeployRun {
   active: () => boolean;
   mark: (which: DeployStep, ending: DeployMark) => void;
   at: (which: DeployStep, ending: DeployMark) => void;
+  /** Moves the run's stage (`machine.ts`). */
+  send: (event: DeployEvent) => void;
   hold: (on: boolean) => void;
   fail: (sentence: Sentence, detail?: string) => void;
   succeed: () => void;
@@ -82,6 +85,7 @@ function startDeployRun(deps: DeployRunDeps, jobId: string, resultFile: string, 
     step = which;
     mark(which, ending);
   };
+  const send = (event: DeployEvent): void => { sendDeploy(deps.queue, jobId, root, event); };
 
   // The hold on the job's row, written when a wait starts and when it ends.
   let held = false;
@@ -96,14 +100,16 @@ function startDeployRun(deps: DeployRunDeps, jobId: string, resultFile: string, 
     const error = [formatSentence("en", sentence) ?? "", detail ?? ""].filter(Boolean).join("\n");
     output.failed("deploy-failed", error, sentence);
     mark(step, `stopped: ${error.split("\n")[0]}`);
+    send({ type: "END" });
     deps.setFailure(project, { step, sentence, ...(detail ? { detail } : {}) });
     hold(false);
   };
   const succeed = (): void => {
     hold(false);
     output.done();
+    send({ type: "END" });
   };
-  return { deps, jobId, resultFile, project, root, active, mark, at, hold, fail, succeed };
+  return { deps, jobId, resultFile, project, root, active, mark, at, send, hold, fail, succeed };
 }
 
 /** Runs `fn` holding the checkout's merge lock, through the waiting list when the queue has one. */
@@ -123,15 +129,17 @@ async function fetchAndInstall(run: DeployRun, installed: { commit?: string }): 
   const base = await deps.branchStatus.defaultBranch(root);
   if (!base) return run.fail({ key: "landing.deployNoDefaultBranch", values: { root } });
   const before = await deps.gitRun(root, ["rev-parse", "HEAD"]);
-  const from = deps.queue.get(jobId)?.deploy?.from ?? (before.code === 0 ? before.stdout.trim() : "");
+  const current = deps.queue.get(jobId)?.deploy;
+  const from = current?.from ?? (before.code === 0 ? before.stdout.trim() : "");
   const pulled = await fastForwardToOrigin(deps.gitRun, root, base);
   if (!pulled.ok) return run.fail(pulled.error ?? `cannot bring ${root} up to date`, pulled.detail);
   const head = await deps.gitRun(root, ["rev-parse", "HEAD"]);
   const commit = head.code === 0 ? head.stdout.trim() : undefined;
-  deps.queue.update(jobId, { deploy: { root, ...(from ? { from } : {}), ...(commit ? { commit } : {}) } });
+  deps.queue.update(jobId, { deploy: { ...(current?.stage ? { stage: current.stage } : {}), root, ...(from ? { from } : {}), ...(commit ? { commit } : {}) } });
   run.mark("fetch", "done");
   if (commit && commit === installed.commit) return true;
   run.at("install", "started");
+  run.send({ type: "INSTALL" });
   const result = await deps.installCheckout(root);
   await deps.branchStatus.commitsBehindOrigin(root, true);
   if (!result.ok) {
@@ -152,12 +160,15 @@ function deployPreparer(run: DeployRun): () => Promise<boolean> {
   return async (): Promise<boolean> => {
     while (run.active()) {
       run.at("fetch", "started");
+      run.send({ type: "FETCH" });
       deps.setFailure(project, null);
       const waiting = () => deps.mergeLock.roots().includes(root) || deployWaitsFor(deps.queue.list(), jobId).length > 0;
       if (waiting()) {
         run.hold(true);
+        run.send({ type: "WAIT" });
         while (waiting() && run.active()) await sleep(deps.lockPollMs ?? 250);
         run.hold(false);
+        run.send({ type: "FETCH" });
       }
       if (!run.active()) return false;
       const prepared = await claimLock(run, root, () => fetchAndInstall(run, installed));
@@ -172,9 +183,16 @@ function deployPreparer(run: DeployRun): () => Promise<boolean> {
 async function restartThroughLandings(run: DeployRun, prepare: () => Promise<boolean>): Promise<boolean> {
   const { deps, jobId, resultFile, root } = run;
   run.at("restart", "started");
+  run.send({ type: "RESTART_WAIT" });
   let timer: ReturnType<typeof setTimeout> | undefined;
   const fired = await deps.restartWhenSettled({
-    prepare,
+    // A merge landed while the restart waited: fetched and installed again,
+    // and the restart waits once more.
+    prepare: async () => {
+      const prepared = await prepare();
+      if (prepared) run.send({ type: "RESTART_WAIT" });
+      return prepared;
+    },
     landings: () => deployWaitsFor(deps.queue.list(), jobId).map((job) => `${job.project}:${job.specFolder}`),
     cancelled: () => !run.active() || existsSync(resultFile),
     onWait: (landings) => run.hold(landings.length > 0),
@@ -186,6 +204,7 @@ async function restartThroughLandings(run: DeployRun, prepare: () => Promise<boo
       });
       run.mark("restart", "done");
       run.at("wait", "started");
+      run.send({ type: "FIRED" });
       // A process still alive when this ends was never replaced.
       timer = setTimeout(() => {
         if (deps.queue.get(jobId)?.state !== "running" || existsSync(resultFile)) return;
@@ -204,6 +223,7 @@ async function checkServiceAsItStands(run: DeployRun): Promise<void> {
   run.mark("restart", "skipped");
   run.mark("wait", "skipped");
   run.at("check", "started");
+  run.send({ type: "CHECK" });
   const older = await servedOlder(run.deps, run.root);
   if (typeof older === "object") {
     const fault: Sentence = { key: "landing.deployNoRestart", values: older };
@@ -234,6 +254,9 @@ export async function runDeploy(deps: DeployRunDeps, jobId: string, resultFile: 
     if (await deps.restartRegistered() && await restartThroughLandings(run, prepare)) return;
     await checkServiceAsItStands(run);
   } catch (err) {
+    // A Cancel while the run waited for the merge lock withdraws its claim,
+    // and the claim's rejection lands here: the job is already cancelled.
+    if (!run.active()) return;
     run.fail({ key: "landing.deployBroke" }, err instanceof Error ? (err.stack ?? err.message) : String(err));
   }
 }

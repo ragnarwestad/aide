@@ -10,9 +10,10 @@ import { boardStep } from "../board-step.ts";
 import { DEPLOY_RESTART_WAIT_MS } from "../serve-helpers";
 import { DEPLOY_STEPS, type DeployMark, type DeployStep } from "./plan.ts";
 import { STEP_LABEL } from "../../render/pages/projects-page/deploy-dialog.ts";
+import { deployStageOf, sendDeploy } from "../../queue/deploy/machine.ts";
 
 export interface AfterRestartDeps {
-  queue: Pick<QueueStore, "list" | "update">;
+  queue: Pick<QueueStore, "list" | "update" | "get">;
   /** The checkout this process runs from. */
   dashboardRoot: string;
   /** Runs git in `root`, to completion. */
@@ -45,37 +46,40 @@ function finish(deps: AfterRestartDeps, job: Job & { resultFile: string }): void
   const output = boardStep({ resultFile: job.resultFile, streamFile: job.streamFile!, startedAt: job.stepStartedAt });
   const mark = (step: DeployStep, ending: DeployMark): void =>
     output.mark(`${DEPLOY_STEPS.indexOf(step) + 1} of ${DEPLOY_STEPS.length}`, t("en", STEP_LABEL[step]!), ending);
+  const root = job.deploy!.root;
   const fail = (step: DeployStep, sentence: Sentence): void => {
     const error = formatSentence("en", sentence) ?? "deploy failed";
     output.failed("deploy-failed", error, sentence);
     mark(step, `stopped: ${error}`);
+    sendDeploy(deps.queue, job.id, root, { type: "END" });
+  };
+  const done = (): void => {
+    mark("check", "done");
+    output.done();
+    sendDeploy(deps.queue, job.id, root, { type: "END" });
   };
   const waited = (deps.now ?? Date.now)() - Date.parse(job.deploy?.restartedAt ?? "");
   if (waited > (deps.restartWaitMs ?? DEPLOY_RESTART_WAIT_MS)) return fail("wait", { key: "landing.deployNoAnswer" });
   mark("wait", "done");
   mark("check", "started");
+  sendDeploy(deps.queue, job.id, root, { type: "CHECK" });
   const fetched = job.deploy?.commit;
-  if (!fetched) {
-    mark("check", "done");
-    return output.done();
-  }
+  if (!fetched) return done();
   const served = runningCommit(deps);
   if (!served) return fail("check", { key: "landing.deployNoAnswer" });
-  if (containsFetched(deps, served, fetched)) {
-    mark("check", "done");
-    return output.done();
-  }
+  if (containsFetched(deps, served, fetched)) return done();
   const older: Sentence = {
     key: "landing.deployServiceOlderAfterTwoRestarts",
     values: { served: served.slice(0, 7), head: fetched.slice(0, 7) },
   };
   if ((job.deploy?.restartAttempts ?? 1) < 2 && deps.restartWhenSettled) {
     const restartedAt = new Date((deps.now ?? Date.now)()).toISOString();
+    sendDeploy(deps.queue, job.id, root, { type: "REFIRED" });
     deps.queue.update(job.id, {
       pid: process.pid,
       pgid: 0,
       deploy: {
-        ...job.deploy!,
+        ...deps.queue.get(job.id)!.deploy!,
         restartAttempts: 2,
         restartedAt,
         leaving: deps.startedAt,
@@ -94,8 +98,9 @@ function finish(deps: AfterRestartDeps, job: Job & { resultFile: string }): void
 /** Finish every deploy job the last process left running after its restart. */
 export function finishDeployAfterRestart(deps: AfterRestartDeps): void {
   for (const job of deps.queue.list()) {
-    if (job.state !== "running" || jobKind(job) !== "deploy" || !job.deploy?.restartedAt || !job.resultFile) continue;
-    if (deps.startedAt && job.deploy.leaving === deps.startedAt) continue;
+    const stage = deployStageOf(job.deploy);
+    if (job.state !== "running" || jobKind(job) !== "deploy" || (stage !== "fired" && stage !== "fired-again") || !job.resultFile) continue;
+    if (deps.startedAt && job.deploy?.leaving === deps.startedAt) continue;
     finish(deps, job as Job & { resultFile: string });
   }
 }
