@@ -67,6 +67,18 @@
 #jobrows .tablewrap { scrollbar-gutter: stable; }
 #jobrows .listhead > table.list { border-bottom: 0; }
 #jobrows .tablewrap > table.list { border-top: 0; }
+/* A shade under the headings while rows are scrolled up out of sight,
+   so the list's first row in sight never reads as its first job. It
+   takes no room (the negative margin) and follows the box's own scroll
+   position, so a redraw that builds the box afresh keeps it right with
+   no script; a browser without scroll timelines draws none. */
+@supports (animation-timeline: scroll()) {
+  #jobrows .tablewrap::before { content: ""; display: block; position: sticky; top: 0; z-index: 2;
+    height: var(--sp-3); margin-bottom: calc(-1 * var(--sp-3)); pointer-events: none;
+    background: linear-gradient(color-mix(in oklab, var(--text) 16%, transparent), transparent);
+    animation-name: jobs-scrolled; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(nearest); animation-range: 0 var(--sp-5); }
+  @keyframes jobs-scrolled { from { opacity: 0; } to { opacity: 1; } }
+}
 
 table { border-collapse: collapse; width: 100%; }
 /* Only the specs list stops stretching to the frame.
