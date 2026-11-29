@@ -244,6 +244,17 @@ that bear on permissions. Verified on 2.1.309, 2026-10-23: with no flag,
 `auto` under user settings holding `"auto"`; `--permission-mode
 acceptEdits` and `bypassPermissions` report the mode passed either way.
 
+**Worktrees:** a `claude -p --worktree` run exits without removing its
+worktree; the caller removes it with `git worktree remove`, after
+`git worktree unlock` when it is locked. When a person exits an unnamed
+`--worktree` session, Claude Code may remove the worktree it created, but
+only when `git status` is clean and the worktree has no new commits.
+Otherwise, and in a session named with `-n` or `/rename`, it asks first.
+A subagent's or background session's worktree holding no work is removed
+once it is older than `cleanupPeriodDays`. `aide-run-spec` passes no
+`--worktree`: it creates its worktrees with git and removes them itself
+(best-practices page, 2026-11-29).
+
 Auto mode and v2.1.304 to v2.1.309, against a `-p` run:
 
 - Auto mode as the default for Claude web, desktop and mobile (October

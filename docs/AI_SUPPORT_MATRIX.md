@@ -387,6 +387,22 @@ in one of two ways:
 | `~/.agents/skills/` | Scanned for `**/SKILL.md`, shared with Codex and Copilot |
 | `~/.claude/skills/` | Scanned the same way, shared with Claude Code            |
 
+OpenCode 2 also reads a project's skills, from `.opencode/skills/`,
+`.claude/skills/` and `.agents/skills/`. It searches the working directory
+and every folder above it, up to the filesystem root, not only up to the
+project root. It finds project agents in `.opencode/agents/` the same way.
+Its documentation gives the order in which skills are read:
+
+- the global skills come first;
+- then the folders from the farthest one toward the working directory;
+- then the `skills` entries in the config.
+
+A later skill with the same ID replaces an earlier one, so the nearest
+folder wins. A git repository does not stop the search: a skill and an
+agent placed in a folder above the repository were both found from inside
+it (verified 2.4.2, 2026-11-29). This applies to skills and agents only.
+For `AGENTS.md`, see the table above.
+
 A skill is reached through a `skill` tool, by its ID, not as a slash
 command. A board step is not a skill: every tool is told to read the step's
 instructions file beside the runner, by its path.

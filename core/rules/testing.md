@@ -167,6 +167,17 @@ New functionality is written test first: a test that fails because the behaviour
 and checks. In a board-backed session Merge verifies the merged result. Without a board, follow the
 project's full-suite requirement.
 
+A rewrite that is meant to keep behaviour, such as a port to another language or a module replaced
+whole, starts by recording what the old code does:
+
+1. Run the old code on representative inputs and keep its outputs.
+2. Rewrite one part at a time, and compare each part with those recordings before starting the
+   next.
+
+The recordings prove only that the behaviour stayed the same. A behaviour the rewrite is meant to
+change gets an ordinary test, with its expected value worked out from the requirement, not from the
+old output.
+
 ---
 
 ## Single-run mode, never watch mode

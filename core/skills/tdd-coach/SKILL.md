@@ -123,6 +123,8 @@ All checks must pass. If anything fails, fix it in the GREEN phase before moving
 - Do not add documentation, comments, or type hints beyond what is needed
 - Do not suggest performance optimizations without evidence of a problem
 - Do not suggest "nice to have" improvements
+- A rewrite larger than a refactor is compared with recordings of the old
+  behaviour: see the testing rule's "Red, green, refactor"
 
 ---
 

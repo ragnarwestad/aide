@@ -992,11 +992,11 @@ A job row shows one button at a time; any other action it has is in the card's m
 scheduled job's, a deploy's and a Merge's row offers is one table the page and the server share
 (`queue/job-rules/job-actions.ts`):
 
-| Job | Queued, running | Cancelled | Failed |
-| --- | --- | --- | --- |
-| Scheduled job | Cancel, also while it waits on its usage limit | Start, with Remove in the menu | Remove |
-| Deploy | Cancel while queued or held back, nothing once its fetch has begun | Remove | Remove |
-| Merge | Cancel until its push begins | Start, with Remove in the menu; Remove alone once its branch has left origin | Start, with Remove in the menu; Remove alone once its branch has left origin |
+| Job           | Queued, running                                                    | Cancelled                                                                    | Failed                                                                       |
+| ------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Scheduled job | Cancel, also while it waits on its usage limit                     | Start, with Remove in the menu                                               | Remove                                                                       |
+| Deploy        | Cancel while queued or held back, nothing once its fetch has begun | Remove                                                                       | Remove                                                                       |
+| Merge         | Cancel until its push begins                                       | Start, with Remove in the menu; Remove alone once its branch has left origin | Start, with Remove in the menu; Remove alone once its branch has left origin |
 
 A failed scheduled job is run again with Run now on its project's Schedule tab, not from its row. Start on a cancelled
 scheduled job queues the same job again, with the AI and model it had. Start on a failed or cancelled Merge
