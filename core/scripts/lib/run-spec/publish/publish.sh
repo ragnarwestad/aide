@@ -117,17 +117,13 @@ PUSH_RETRY_WAITS=(1)
 # $push_retry_new_head when a rebase moved local HEAD —
 # the caller folds that into $head_after_per_root itself, since this
 # helper has no run-wide accumulator of its own to write into.
+# The helpers below take what they need as arguments and answer through
+# the same three variables only.
 push_with_retry() {
   local root="$1" wt="$2" amended_sha="$3" err="" probe=""
   push_retry_error=""; push_retry_said=""; push_retry_new_head=""
 
-  try_push() {
-    if err="$(git -C "$wt" push -q -u origin "$branch" 2>&1)"; then return 0; fi
-    [ -n "$amended_sha" ] || return 1
-    err="$(git -C "$wt" push -q --force-with-lease="$branch:$amended_sha" origin "$branch" 2>&1)"
-  }
-
-  try_push && return 0
+  err="$(push_once "$wt" "$branch" "$amended_sha")" && return 0
 
   local first_kind
   first_kind="$(git_error_json "$err" | jq -r '.kind')"
@@ -142,7 +138,7 @@ push_with_retry() {
   # An SSH key GitHub does not take fails this question too, so git's own
   # words, not the failed answer, say why (lib/git-error.sh).
   if ! probe="$(git -C "$wt" ls-remote origin 2>&1 >/dev/null)"; then
-    push_while_origin_silent "$root" "$probe"
+    push_while_origin_silent "$root" "$wt" "$branch" "$amended_sha" "$err" "$probe"
     return
   fi
 
@@ -150,32 +146,41 @@ push_with_retry() {
   # the one allowed second push. A non-fast-forward goes straight to rebase
   # instead, whose following push is that second attempt.
   if ! grep -qiE '\[rejected\]|non-fast-forward|\(fetch first\)' <<<"$err"; then
-    try_push && return 0
+    err="$(push_once "$wt" "$branch" "$amended_sha")" && return 0
     push_retry_said="$err"
     push_retry_error="origin refused the second push of $branch in $root: $(git_error_detail "$err")"
     return 1
   fi
 
-  push_after_rejection "$root" "$wt"
+  push_after_rejection "$root" "$wt" "$branch" "$amended_sha" "$err"
 }
 
-# Origin itself did not answer — retry the push, not a rebase. Reads
-# try_push, $err and $branch from push_with_retry, which calls it.
+# One push of $branch from $wt: the plain push, then, for a root this run
+# amended, the force-with-lease push against the commit it replaced.
+# Prints git's own words when it fails.
+push_once() {
+  local wt="$1" branch="$2" amended_sha="$3" said
+  if said="$(git -C "$wt" push -q -u origin "$branch" 2>&1)"; then return 0; fi
+  if [ -z "$amended_sha" ]; then printf '%s' "$said"; return 1; fi
+  git -C "$wt" push -q --force-with-lease="$branch:$amended_sha" origin "$branch" 2>&1
+}
+
+# Origin itself did not answer — retry the push, not a rebase. $err is
+# what the first push said.
 push_while_origin_silent() {
-  local root="$1" probe="$2" wait_s
+  local root="$1" wt="$2" branch="$3" amended_sha="$4" err="$5" probe="$6" wait_s
   for wait_s in "${PUSH_RETRY_WAITS[@]}"; do
     sleep "$wait_s"
-    try_push && return 0
+    err="$(push_once "$wt" "$branch" "$amended_sha")" && return 0
   done
   push_retry_said="${err:-$probe}"
   push_retry_error="cannot push $branch in $root, and origin did not answer: $(git_error_detail "$push_retry_said")"
   return 1
 }
 
-# Origin answered and rejected the push. Reads try_push, $err and $branch
-# from push_with_retry, which calls it.
+# Origin answered and rejected the push. $err is what the push said.
 push_after_rejection() {
-  local root="$1" wt="$2"
+  local root="$1" wt="$2" branch="$3" amended_sha="$4" err="$5"
   # Origin answered and holds no copy of this branch, so nothing moved
   # under us: origin refused the push itself (no write access, a hook, a
   # protected name). Its own words say why; a rebase would only fail and
@@ -191,7 +196,7 @@ push_after_rejection() {
   # worktree last looked (another run, or the landing's own cleanup).
   if git -C "$wt" pull -q --rebase origin "$branch" >/dev/null 2>&1; then
     push_retry_new_head="$(git -C "$wt" rev-parse HEAD 2>/dev/null || echo "")"
-    try_push && return 0
+    err="$(push_once "$wt" "$branch" "$amended_sha")" && return 0
     push_retry_said="$err"
     push_retry_error="cannot push $branch in $root after a rebase: $(git_error_detail "$err")"
     return 1
