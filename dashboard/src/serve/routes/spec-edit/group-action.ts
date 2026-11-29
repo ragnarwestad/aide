@@ -207,7 +207,7 @@ export async function groupsActionRoute(ctx: RoutesContext, req: Request, path: 
   if (!result.ok) return refusal(result, { spec: `${project}/${raw.specFolder}` });
   if (action === "start") ctx.queue.executionGroups.update(execution.id, { memberSteps: plan, sharedChoices: false,
     completedMembers: execution.completedMembers.filter((folder) => !plan[folder]?.length) });
-  ctx.queue.executionGroups.update(execution.id, { state: action === "start" ? "queued" : "archiving", currentMember: raw.specFolder, error: undefined });
+  ctx.queue.executionGroups.send(execution.id, { type: action === "start" ? "START_PRESSED" : "ARCHIVE_PRESSED" }, { currentMember: raw.specFolder, error: undefined });
   await ctx.tickRunner();
   return json({ ok: true, job: result.job });
 }

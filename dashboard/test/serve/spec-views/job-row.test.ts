@@ -194,7 +194,7 @@ test("a merge waiter has a position while its successor remains unattempted (AC-
 test("an admitted group Archive projects its stable identity to the job row (AC-4)", async () => {
   const queue = makeStore();
   const group = queue.executionGroups.create({ project: "aide", name: "Release", members: ["a", "b"], branch: "aide/release" });
-  queue.executionGroups.update(group.id, { state: "waiting-acceptance", completedMembers: ["a", "b"] });
+  queue.executionGroups.writeUnchecked(group.id, { state: "waiting-acceptance", completedMembers: ["a", "b"] });
   const made = queue.enqueue({ project: "aide", specFolder: "a", steps: ["archive"], executionGroupId: group.id });
   if (!made.ok) throw new Error(made.error);
   validateWaitingArchives(queue);

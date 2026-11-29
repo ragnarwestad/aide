@@ -191,6 +191,10 @@ alone. The group header follows this state through merging instead of inferring 
 The shared Archive line keeps the actual stopped or failed reason and the retry action allowed by the same job rules.
 The group's totals count the shared Archive attempt once.
 
+Every change of a group's state goes through one XState machine, `src/queue/execution-groups/machine.ts`: the runner,
+the group's card, a member's job changing and the Archive's merge each send it an event, and an event the current state
+does not handle leaves the state as it is. The store's `update` cannot write the state.
+
 ---
 
 ## Beside the state

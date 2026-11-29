@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { randomUUID } from "node:crypto";
 import { EXECUTION_GROUP_STATES, type ExecutionGroup, type PrepareExecutionGroup } from "./types.ts";
+import { nextGroupState, type GroupEvent } from "./machine.ts";
 import { clearStorageFault, isMissing, keepRejected, removeTemp, setStorageFault, storageReason, type StorageFault } from "../store/storage-faults.ts";
 
 interface LegacyJob {
@@ -29,6 +30,9 @@ function parse(value: unknown): ExecutionGroup | undefined {
   if (dates.some((date) => date !== undefined && typeof date !== "string")) return undefined;
   return structuredClone(raw) as unknown as ExecutionGroup;
 }
+
+/** What `update` and `send` write beside the state, which only `send` moves. */
+export type GroupPatch = Partial<Omit<ExecutionGroup, "id" | "project" | "state">> & { state?: never };
 
 export class ExecutionGroupStore {
   private groups = new Map<string, ExecutionGroup>();
@@ -114,37 +118,57 @@ export class ExecutionGroupStore {
     this.commit(group);
     return structuredClone(group);
   }
-  update(id: string, patch: Partial<Omit<ExecutionGroup, "id" | "project">>): ExecutionGroup {
+  /** Writes `patch`, never the state: a `state` key, even `undefined`, is dropped. */
+  update(id: string, patch: GroupPatch): ExecutionGroup {
+    const { state: _state, ...rest } = patch as Partial<ExecutionGroup>;
+    return this.write(id, rest);
+  }
+  /** The one way a group's state changes: `machine.ts` answers where `event`
+   *  takes it, and `patch` is written with it. A state other than stopped
+   *  forgets that a person stopped the group. An event that changes nothing
+   *  and carries no patch writes nothing. */
+  send(id: string, event: GroupEvent, patch: GroupPatch = {}): ExecutionGroup {
     const current = this.groups.get(id);
     if (!current) throw new Error(`no such execution group: ${id}`);
-    const next = { ...current, ...structuredClone(patch), ...(patch.state && patch.state !== "stopped" ? { stoppedByUser: undefined } : {}), id: current.id, project: current.project };
-    this.commit(next);
-    return structuredClone(next);
+    const state = nextGroupState(current.state, event);
+    if (state === current.state && Object.keys(patch).length === 0) return structuredClone(current);
+    return this.write(id, { ...patch, state, ...(state !== "stopped" ? { stoppedByUser: undefined } : {}) });
+  }
+  /** Writes `patch` as it is, state included, past the machine: for a test
+   *  that seeds a group in a state. Nothing outside the store calls it. */
+  writeUnchecked(id: string, patch: Partial<Omit<ExecutionGroup, "id" | "project">>): ExecutionGroup {
+    return this.write(id, patch);
   }
   start(id: string, at = this.now()): ExecutionGroup {
     const current = this.get(id);
     if (!current) throw new Error(`no such execution group: ${id}`);
-    return this.update(id, { state: "running", startedAt: current.startedAt ?? at, error: undefined });
+    return this.send(id, { type: "STEP_STARTED" }, { startedAt: current.startedAt ?? at, error: undefined });
   }
   /** The group's next member has a job queued for it. */
   queueMember(id: string, member: string): ExecutionGroup {
-    return this.update(id, { state: "queued", currentMember: member, error: undefined });
+    return this.send(id, { type: "MEMBER_QUEUED" }, { currentMember: member, error: undefined });
   }
-  stop(id: string, byUser = false): ExecutionGroup { return this.update(id, { state: "stopped", error: undefined, stoppedByUser: byUser || this.get(id)?.stoppedByUser || undefined }); }
+  stop(id: string, byUser = false): ExecutionGroup { return this.send(id, { type: "STOP" }, { error: undefined, stoppedByUser: byUser || this.get(id)?.stoppedByUser || undefined }); }
   remove(id: string, at = this.now()): ExecutionGroup { return this.update(id, { removedAt: at }); }
   complete(id: string, result: { completedAt?: string; prUrl?: string }): ExecutionGroup {
-    return this.update(id, { state: "completed", completedAt: result.completedAt ?? this.now(), prUrl: result.prUrl, error: undefined });
+    return this.send(id, { type: "ARCHIVE_LANDED" }, { completedAt: result.completedAt ?? this.now(), prUrl: result.prUrl, error: undefined });
   }
-  waitForAcceptance(id: string): ExecutionGroup { return this.update(id, { state: "waiting-acceptance" }); }
-  archiveFailed(id: string, error: string): ExecutionGroup { return this.update(id, { state: "archiving", error }); }
+  waitForAcceptance(id: string): ExecutionGroup { return this.send(id, { type: "MEMBERS_DONE" }); }
+  archiveFailed(id: string, error: string): ExecutionGroup { return this.send(id, { type: "ARCHIVE_FAILED" }, { error }); }
   /** Where a group stands once its archive step has ended: landed, failed
    *  to land, or held back by the runner's own check, which lands nothing
    *  and leaves the group waiting for Archive again. */
   archiveSettled(id: string, outcome: "held-back" | "failed" | { prUrl?: string }): ExecutionGroup {
     if (outcome === "failed") return this.archiveFailed(id, "Archive did not land");
     if (outcome !== "held-back") return this.complete(id, outcome);
-    const state = this.get(id)?.state;
-    return state === "running" || state === "archiving" ? this.waitForAcceptance(id) : this.get(id)!;
+    return this.send(id, { type: "ARCHIVE_HELD_BACK" });
+  }
+  private write(id: string, patch: Partial<Omit<ExecutionGroup, "id" | "project">>): ExecutionGroup {
+    const current = this.groups.get(id);
+    if (!current) throw new Error(`no such execution group: ${id}`);
+    const next = { ...current, ...structuredClone(patch), id: current.id, project: current.project };
+    this.commit(next);
+    return structuredClone(next);
   }
   private readFault(reason: string): void {
     this.current = { file: this.path!, store: "groups", action: "read", reason };

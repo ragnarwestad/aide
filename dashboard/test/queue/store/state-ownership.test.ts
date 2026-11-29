@@ -46,8 +46,8 @@ export function forbiddenJobStateWrites(queue: QueueStore, job: Job, next: JobSt
 // Type-checked only: another model's `state`, with the words a job's
 // state uses, is not a job write.
 export function permittedUnrelatedStateWrites(queue: QueueStore, mark: StepMark, board: BoardStore, job: Job): void {
-  queue.executionGroups.update("group-1", { state: "running" });
-  queue.executionGroups.update("group-1", { state: "queued" });
+  queue.executionGroups.writeUnchecked("group-1", { state: "running" });
+  queue.executionGroups.writeUnchecked("group-1", { state: "queued" });
   const entry: { status: "failed"; state: "running" } = { status: "failed", state: "running" };
   board.update("aide/150-x", entry);
   mark.state = "failed";

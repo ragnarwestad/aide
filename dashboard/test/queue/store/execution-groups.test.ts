@@ -30,7 +30,7 @@ describe("ExecutionGroupStore", () => {
   test("persists lifecycle dates progress and history across reloads (AC-3, AC-4, AC-8)", () => {
     const store = new ExecutionGroupStore(path, () => "2026-11-11T18:00:00.000Z", () => "group-1");
     const made = store.prepare({ project: "aide", name: "Release", members: ["1-first"], branch: "group/1-first" });
-    store.update(made.id, { state: "running", startedAt: "2026-11-11T18:01:00.000Z", currentMember: "1-first", completedMembers: [], jobs: [{ id: "job-1", specFolder: "1-first", logs: [{ step: "implement", sessionId: "s1", streamFile: "/logs/1" }] }] });
+    store.writeUnchecked(made.id, { state: "running", startedAt: "2026-11-11T18:01:00.000Z", currentMember: "1-first", completedMembers: [], jobs: [{ id: "job-1", specFolder: "1-first", logs: [{ step: "implement", sessionId: "s1", streamFile: "/logs/1" }] }] });
     expect(new ExecutionGroupStore(path).get(made.id)).toEqual(store.get(made.id));
   });
 
@@ -49,7 +49,7 @@ describe("ExecutionGroupStore", () => {
     const store = new ExecutionGroupStore(path, () => "2026-11-11T18:00:00.000Z", () => "group-1");
     const made = store.prepare({ project: "aide", name: "Release", members: ["1-first"], branch: "group/1-first" });
     store.start(made.id, "2026-11-11T18:01:00.000Z");
-    store.update(made.id, { state: "stopped" });
+    store.writeUnchecked(made.id, { state: "stopped" });
     expect(store.start(made.id, "2026-11-11T19:00:00.000Z").startedAt).toBe("2026-11-11T18:01:00.000Z");
     expect(store.findUnfinished("aide", "Release")?.id).toBe("group-1");
   });
@@ -65,7 +65,7 @@ describe("ExecutionGroupStore", () => {
   test("keeps Archive failures unfinished and completes only after landing and PR (AC-6, AC-7)", () => {
     const store = new ExecutionGroupStore(path, () => "2026-11-11T18:00:00.000Z", () => "group-1");
     const made = store.prepare({ project: "aide", name: "Release", members: ["1-first"], branch: "group/1-first" });
-    store.update(made.id, { state: "archiving", error: "merge failed" });
+    store.writeUnchecked(made.id, { state: "archiving", error: "merge failed" });
     expect(store.get(made.id)?.state).toBe("archiving");
     store.complete(made.id, { prUrl: "https://example.test/pr/1", completedAt: "2026-11-11T18:10:00.000Z" });
     expect(store.get(made.id)).toMatchObject({ state: "completed", prUrl: "https://example.test/pr/1" });
@@ -134,7 +134,7 @@ describe("loading a group's active job", () => {
       const made = queue.enqueue({ project: "aide", specFolder: "1-first", steps: ["analyze", "implement", "archive"], executionGroupId: group.id });
       if (!made.ok) throw new Error(made.error);
       queue.writeUnchecked(made.job.id, { state, stepIndex: 1 });
-      queue.executionGroups.update(group.id, { state: "archiving" });
+      queue.executionGroups.writeUnchecked(group.id, { state: "archiving" });
       let changes = 0;
       const restored = new QueueStore({ ...options, onChange: () => { changes++; } });
       expect(restored.executionGroups.get(group.id)?.state).toBe(state);
@@ -143,7 +143,7 @@ describe("loading a group's active job", () => {
       expect(changes).toBe(0);
 
       for (const settled of ["stopped", "completed", "waiting-acceptance"] as const) {
-        restored.executionGroups.update(group.id, { state: settled });
+        restored.executionGroups.writeUnchecked(group.id, { state: settled });
         expect(new QueueStore(options).executionGroups.get(group.id)?.state).toBe(settled);
       }
     });
@@ -261,7 +261,7 @@ describe("ExecutionGroupStore on a file it cannot use", () => {
     mkdirSync(path);
     let message = "";
     try {
-      store.update(made.id, { state: "running" });
+      store.update(made.id, { displayName: "Renamed" });
     } catch (error) {
       message = (error as Error).message;
     }
@@ -275,7 +275,7 @@ describe("ExecutionGroupStore on a file it cannot use", () => {
     const store = new ExecutionGroupStore(path, () => "2026-11-11T18:00:00.000Z", () => "group-1");
     const made = store.create(RELEASE);
     mkdirSync(`${path}.tmp`);
-    expect(() => store.update(made.id, { state: "running" })).toThrow(path);
+    expect(() => store.update(made.id, { displayName: "Renamed" })).toThrow(path);
     expect(store.fault).toMatchObject({ file: path, store: "groups", action: "write" });
     expect(store.get(made.id)).toEqual(made);
   });

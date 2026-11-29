@@ -148,7 +148,7 @@ test("a group archive that completes leaves the group archiving and queues no me
   member("1-first", 1);
   member("2-next", 2);
   const group = store.executionGroups.create({ project: "aide", name: "Release", members: ["1-first", "2-next"], branch: "aide/group-1-first" });
-  store.executionGroups.update(group.id, { state: "archiving", currentMember: "1-first" });
+  store.executionGroups.writeUnchecked(group.id, { state: "archiving", currentMember: "1-first" });
   const handle = handler({
     // The landing is still on its way: the group is read in the middle of it.
     landArchivedSpec: () => new Promise(() => {}),
@@ -170,7 +170,7 @@ test("an Analyze-only member with a legacy trailing Archive queues the next memb
 test("a cancelled Archive landing leaves the group stopped", async () => {
   member("1-first", 1);
   const group = store.executionGroups.create({ project: "aide", name: "Release", members: ["1-first", "2-next"], branch: "aide/group-1-first" });
-  store.executionGroups.update(group.id, { state: "archiving" });
+  store.executionGroups.writeUnchecked(group.id, { state: "archiving" });
   const queued = store.enqueue({ project: "aide", specFolder: "1-first", executionGroupId: group.id, steps: ["archive"] });
   if (!queued.ok) throw new Error(queued.error);
   store.writeUnchecked(queued.job.id, { state: "done" });
@@ -202,7 +202,7 @@ test("before the first specs sweep, the next member is queued only once the swee
   expect(store.list()).toHaveLength(0);
   expect(store.executionGroups.get(group.id)?.completedMembers).toEqual(["1-first"]);
   // The member's job has ended meanwhile, which leaves the group idle.
-  store.executionGroups.update(group.id, { state: "stopped" });
+  store.executionGroups.writeUnchecked(group.id, { state: "stopped" });
   finishSweep();
   expect(store.list().map((job) => [job.specFolder, job.executionGroupId])).toEqual([["2-next", group.id]]);
   expect(store.executionGroups.get(group.id)?.state).toBe("queued");
@@ -239,7 +239,7 @@ test("before the first specs sweep, a last member's Implement leaves the group w
   store.executionGroups.start(group.id);
   const { handle, finishSweep } = handlerAwaitingSweep(false);
   await handle({ project: "aide", specFolder: "1-first", executionGroupId: group.id } as Job, "implement", { ok: true, terminalReason: "completed" });
-  store.executionGroups.update(group.id, { state: "stopped" });
+  store.executionGroups.writeUnchecked(group.id, { state: "stopped" });
   finishSweep();
   expect(store.executionGroups.get(group.id)?.state).toBe("waiting-acceptance");
 });
@@ -248,7 +248,7 @@ test("manual Start's per-member plan decides the next member's phases", async ()
   member("1-first", 1);
   member("2-next", 2);
   const group = store.executionGroups.prepare({ project: "aide", name: "Release", members: ["1-first", "2-next"], branch: "aide/group-release" });
-  store.executionGroups.update(group.id, { state: "running", memberSteps: { "1-first": ["analyze"], "2-next": ["implement"] } });
+  store.executionGroups.writeUnchecked(group.id, { state: "running", memberSteps: { "1-first": ["analyze"], "2-next": ["implement"] } });
   const handle = handler({ landStepBranch: async () => {} });
   await handle({ project: "aide", specFolder: "1-first", steps: ["analyze"], executionGroupId: group.id } as Job,
     "analyze", { ok: true, terminalReason: "completed" });

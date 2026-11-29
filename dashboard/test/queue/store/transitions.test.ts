@@ -158,6 +158,9 @@ describe("no state write outside the store", () => {
   // may build.
   const srcDir = join(import.meta.dir, "..", "..", "..", "src");
   const STORE = "queue/store/";
+  // The execution-group store owns a group's state the same way, and
+  // defines its own `writeUnchecked` for tests that seed a group.
+  const GROUP_STORE = "queue/execution-groups/store.ts";
   const CREATION = "queue/parse-request.ts";
 
   function writesOutsideTheStore(): string[] {
@@ -165,7 +168,7 @@ describe("no state write outside the store", () => {
       .filter((f) => !f.endsWith(".test.ts"))
       .flatMap((f) => {
         const rel = f.slice(srcDir.length + 1);
-        if (rel.startsWith(STORE)) return [];
+        if (rel.startsWith(STORE) || rel === GROUP_STORE) return [];
         return queueStateWrites(readFileSync(f, "utf-8"))
           .filter((w) => !(w.kind === "job-literal" && rel === CREATION))
           .map((w) => `${rel}:${w.line} ${w.kind}`);

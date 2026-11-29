@@ -350,7 +350,7 @@ test("Stop cancels both a member's landing and the next member's queued job", as
     const next = queue.enqueue({ project: "aide", specFolder: "82-next", steps: ["analyze"], executionGroupId: group.id });
     if (!first.ok || !next.ok) throw new Error("fixture jobs refused");
     queue.writeUnchecked(first.job.id, { state: "done", landing: true });
-    queue.executionGroups.update(group.id, { state: "running", jobs: [{ id: first.job.id, specFolder: "81-first", logs: [] }, { id: next.job.id, specFolder: "82-next", logs: [] }] });
+    queue.executionGroups.writeUnchecked(group.id, { state: "running", jobs: [{ id: first.job.id, specFolder: "81-first", logs: [] }, { id: next.job.id, specFolder: "82-next", logs: [] }] });
     const path = `/api/queue/groups/${group.id}/action`;
     const response = await handleJobActionRoutes({ queue,
       targets: () => group.members.map((specFolder, i) => ({ project: "aide", specFolder, group: { name: "Release", position: i + 1 } })),
@@ -370,7 +370,7 @@ test("manual Start consumes changed member choices even when Implement was alrea
     resolve: () => ({ specFolders: ["81-first", "82-next"] }),
   });
   const group = queue.executionGroups.prepare({ project: "aide", name: "Release", members: ["81-first", "82-next"], branch: "aide/group-release" });
-  queue.executionGroups.update(group.id, { state: "stopped", stoppedByUser: true, completedMembers: ["81-first"] });
+  queue.executionGroups.writeUnchecked(group.id, { state: "stopped", stoppedByUser: true, completedMembers: ["81-first"] });
   const path = `/api/queue/groups/${group.id}/action`;
   const response = await handleJobActionRoutes({ queue,
     targets: () => group.members.map((specFolder, i) => ({ project: "aide", specFolder,
@@ -391,7 +391,7 @@ test("Start is refused once the group recorded every member's Implement, while t
     resolve: () => ({ specFolders: ["81-first", "82-next"] }),
   });
   const group = queue.executionGroups.prepare({ project: "aide", name: "Release", members: ["81-first", "82-next"], branch: "aide/group-release" });
-  queue.executionGroups.update(group.id, { state: "waiting-acceptance", completedMembers: ["81-first", "82-next"] });
+  queue.executionGroups.writeUnchecked(group.id, { state: "waiting-acceptance", completedMembers: ["81-first", "82-next"] });
   const path = `/api/queue/groups/${group.id}/action`;
   const response = await handleJobActionRoutes({ queue,
     targets: () => group.members.map((specFolder, i) => ({ project: "aide", specFolder,

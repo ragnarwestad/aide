@@ -71,7 +71,7 @@ describe("cancelling a job that never started", () => {
     const group = store.executionGroups.create({ project: "aide", name: "Release", members: ["1-first", "2-next"], branch: "aide/group-1-first" });
     const made = store.enqueue({ project: "aide", specFolder: "1-first", steps: ["archive"], executionGroupId: group.id });
     if (!made.ok) throw new Error(made.error);
-    store.executionGroups.update(group.id, { state: "archiving" });
+    store.executionGroups.writeUnchecked(group.id, { state: "archiving" });
     endStep(store, made.job.id, "cancel", { finishedAt: "2026-11-13T10:00:00.000Z" });
     expect(store.get(made.job.id)).toBeUndefined();
     expect(store.executionGroups.get(group.id)?.state).toBe("stopped");
