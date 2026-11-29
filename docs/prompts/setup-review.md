@@ -13,7 +13,8 @@ alone and look at scheduled runs from the last seven days.
 Write the list from Step 3 of `/setup-review` to `$AIDE_SCHEDULE_OUTPUT_DIR/index.html` — that directory is this run's
 own directory, and the file is what the entry's page shows as the run's report. Plain HTML, no styling, in plain
 everyday Norwegian (bokmål); file paths, quotes and searches stay as they are. Start with one line giving the commit read
-(`git rev-parse --short HEAD`) and the totals from kind 8, then the numbered list.
+(`git rev-parse --short HEAD`), the totals from kind 8 and the documentation pages checked for kind 12, then the
+numbered list.
 
 ## Step 3 of 3: Stop
 
