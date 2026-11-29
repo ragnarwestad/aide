@@ -60,3 +60,8 @@ describe("a merge read back after a restart", () => {
     expect(restored.get(made.job.id)).toMatchObject({ state: "cancelled", landing: undefined });
   });
 });
+
+test("a merge that is pushing takes no Cancel: its work is already on the default branch", () => {
+  expect(nextLandingState("pushing", { type: "CANCEL" })).toBe("pushing");
+  expect(nextLandingState("testing", { type: "CANCEL" })).toBe("cancel-requested");
+});

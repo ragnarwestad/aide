@@ -70,13 +70,13 @@ function continueExecutionGroup(ctx: RunnerSetupContext, job: Job, step: Workflo
 
 /** Once an archive's landing has settled: stops its group when the job
  *  was cancelled, and records how the archive ended otherwise. */
-function settleArchivedGroup(ctx: RunnerSetupContext, job: Job, landing: Landing): void {
+export function settleArchivedGroup(ctx: RunnerSetupContext, job: Job, landing: Landing): void {
   void Promise.resolve(landing).then(() => {
     const settled = ctx.store.get(job.id);
     if (settled && settled.state === "cancelled")
       ctx.store.executionGroups.stop(job.executionGroupId!);
     else ctx.store.executionGroups.archiveSettled(job.executionGroupId!, !landing ? "held-back" : settled && !settled.error && !settled.landingError ? { prUrl: settled.prUrl } : "failed");
-  });
+  }).catch((error) => logRefusal("group archive", `${job.project}/${job.specFolder}`, String(error)));
 }
 
 /** Whether another job for the spec already has an analyze that ended

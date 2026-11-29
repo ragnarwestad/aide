@@ -50,7 +50,8 @@ export const landingMachine = setup({ types: { events: {} as LandingEvent } }).c
     "lock-wait": { on: { ...IN_FLIGHT, LOCK_TAKEN: "merging" } },
     merging: { on: { ...IN_FLIGHT, TESTS: "testing", PUSH: "pushing", WAIT_FOR_LOCK: "lock-wait" } },
     testing: { on: { ...IN_FLIGHT, PUSH: "pushing", WAIT_FOR_LOCK: "lock-wait" } },
-    pushing: { on: { ...IN_FLIGHT, WAIT_FOR_LOCK: "lock-wait" } },
+    // Pushed work is on the default branch: a Cancel here would stop nothing.
+    pushing: { on: { SETTLED: "idle", CUT: "cut", WAIT_FOR_LOCK: "lock-wait" } },
     // Kept across a restart: boot ends the job cancelled instead of merging.
     "cancel-requested": { on: { SETTLED: "idle" } },
     cut: { on: { HANDED: "handed", CANCEL: "cancel-requested", SETTLED: "idle" } },
@@ -81,6 +82,10 @@ export function sendLanding(store: LandingStore, id: string, event: LandingEvent
   if (next !== job.landing) store.update(id, { landing: next });
   return next;
 }
+
+/** Whether a Cancel can still stop the merge: not once it is pushing. */
+export const landingCancelTaken = (state: LandingState | undefined): boolean =>
+  nextLandingState(state, { type: "CANCEL" }) === "cancel-requested";
 
 /** Whether a person has asked for this job's merge to stop. */
 export const landingCancelRequested = (job: { landing?: LandingState } | undefined): boolean =>

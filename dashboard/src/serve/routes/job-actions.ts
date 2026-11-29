@@ -19,6 +19,7 @@ import { groupBlocksIndividualRun } from "../../queue/execution-groups/actions.t
 import { createExecutionGroup } from "./spec-edit/group.ts";
 export { executionGroupForAction } from "./spec-edit/execution-group-action.ts";
 import { cancelJob, groupsActionRoute } from "./spec-edit/group-action.ts";
+import { landingCancelTaken } from "../../queue/landing/machine.ts";
 
 /** The steps a spec's phase moves through: the ones the run route checks
  *  against the transition table. */
@@ -276,6 +277,13 @@ async function cancelRoute(ctx: RoutesContext, req: Request, path: string): Prom
     }
     if (jobKind(job) === "land" && job.state === "running" && job.landPushStarted) {
       return json({ error: "Land cannot be stopped after push has begun", spec: `${job.project}/${job.specFolder}` }, 409);
+    }
+    // A finished step's merge that is pushing has put its work on the
+    // default branch; the merge machine takes no Cancel there.
+    if (job.state === "done" && job.landing && !landingCancelTaken(job.landing)) {
+      const reason = "the merge is pushing and cannot be stopped";
+      logRefusal("cancel", `${job.project}/${job.specFolder}`, reason);
+      return json({ error: reason, spec: `${job.project}/${job.specFolder}` }, 409);
     }
     // Only a job that still owns its work can be cancelled. A finished
     // job's state is history — done, failed, stopped — and writing

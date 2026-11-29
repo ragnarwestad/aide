@@ -6,7 +6,7 @@ import type { Job, QueueStore } from "../queue.ts";
 import { ACCEPTANCE_CRITERIA_UNTICKED } from "../../step-endings.ts";
 
 export function endUntickedArchive(store: QueueStore, job: Job, now: string): void {
-  store.transition(job.id, "no-step-left", {
+  const ended = store.transition(job.id, "no-step-left", {
     finishedAt: now,
     error: undefined,
     errorReason: undefined,
@@ -23,4 +23,7 @@ export function endUntickedArchive(store: QueueStore, job: Job, now: string): vo
       },
     ],
   });
+  // A group's shared Archive held back by its own check: the group waits for
+  // Archive again, as when the script refuses it.
+  if (ended.ok && job.executionGroupId && job.groupMembers?.length) store.executionGroups.archiveSettled(job.executionGroupId, "held-back");
 }

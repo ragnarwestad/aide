@@ -180,7 +180,8 @@ pushes nothing: `landing-held` moves the job to `failed` with `stopReason: "test
 run implement again.
 
 Cancel works while a finished step's work is being merged and tested, though the job already reads `done`: nothing is
-pushed, and `landing-cancelled` moves the job to `cancelled`. The Cancel is kept on the job, so a Deploy's restart in
+pushed, and `landing-cancelled` moves the job to `cancelled`. Once the merge is pushing, Cancel is refused: the work is
+already on the default branch. The Cancel is kept on the job, so a Deploy's restart in
 between ends the job cancelled at boot instead of merging. Cancel on a job whose next step is queued stops that step
 only: the finished step's work is still merged.
 
