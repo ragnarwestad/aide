@@ -138,6 +138,16 @@ machine that serves the board it reads the queue over ssh from
 `AIDE_BOARD_HOST`, set under `"env"` in that folder's
 `.claude/settings.local.json`.
 
+**A fix to Aide's own machinery is proposed for a session, not as a
+spec.** The runner and helper scripts (`core/scripts/`), the board
+(`dashboard/`), the step instructions and the scheduled prompts
+(`docs/prompts/`) run every spec: a spec that changes them runs on the
+code it changes, and two of them land in the same code and break each
+other. A session makes the change in a worktree of its own and sends it
+through Merge. The rule governs what is proposed: a spec on this
+machinery that already exists is the user's choice, and its steps run
+as for any other spec.
+
 **A spec's steps run only on the board, not as skills.** The instructions
 for create, analyze, implement, archive, close and reopen live in
 `core/scripts/lib/steps/` and are read by the runner; a person starts a step

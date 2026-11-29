@@ -117,6 +117,12 @@ after the fix, never how the code is laid out. Create none of them:
 creating a spec is the user's call, and the `spec-handover` skill says
 how it is done when the user asks.
 
+Mark each fix **Spec** or **Session**. A project's instruction files
+(`AGENTS.md`, `CLAUDE.md`) may say that some changes are made in a
+session rather than through a spec; a fix they name is marked Session,
+with the rule that decides it, and keeps its text, which describes the
+work for whoever makes it. Every other fix is marked Spec.
+
 End with a short summary: how many findings of each kind, how many
 specs, and which one you would start with and why.
 

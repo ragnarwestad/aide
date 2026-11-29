@@ -17,7 +17,8 @@ Write the result to `$AIDE_SCHEDULE_OUTPUT_DIR/index.html` — that directory is
 file is what the entry's page shows as the run's report. Plain HTML, no styling:
 
 - a first line with the commit read (`git rev-parse --short HEAD`) and how many findings of each kind,
-- one section per fix: what it is, the findings it solves with their `file:line`, and the spec text for it as
+- one section per fix: what it is, whether it is made in a session or as a spec (Step 6 of `/aide-untangle`, with the
+  rule in `AGENTS.md` that decides it), the findings it solves with their `file:line`, and the spec text for it as
   Step 6 of `/aide-untangle` hands it over (Tittel, Beskrivelse and Avhengigheter), each in a `<pre>`,
 - last, which fix you would start with and why.
 
