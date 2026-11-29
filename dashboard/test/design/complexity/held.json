@@ -1,11 +1,9 @@
 {
   "functions": {},
   "duplicates": {
-    "src/project/detect-commands.ts": 2,
     "test/e2e/project-page/config-cards.test.ts": 3,
     "test/e2e/project-page/hide-asks-first.test.ts": 3,
     "test/e2e/project-page/icon-choice.test.ts": 1,
-    "test/project/detect-commands.test.ts": 2,
     "test/project/overlapping-specs.test.ts": 2,
     "test/project/parse-phase-outcome.test.ts": 8,
     "test/project/parse-status/parse-status-boundaries.test.ts": 5,

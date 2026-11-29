@@ -6,7 +6,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { GitRunner } from "../../git/process/index.ts";
-import { detectCommandsIn } from "../detect-commands.ts";
+import { detectTestCommandIn } from "../detect-commands.ts";
 
 const PROBE_TIMEOUT_MS = 20_000;
 
@@ -40,7 +40,7 @@ export async function detectRemoteTestCommand(
     const listed = await run(join(scratch, "probe"), ["ls-tree", "--name-only", "HEAD"], PROBE_TIMEOUT_MS);
     if (listed.code !== 0) return null;
     const names = new Set(listed.stdout.split("\n").map((name) => name.trim()).filter(Boolean));
-    return detectCommandsIn((file) => names.has(file)).test?.cmd ?? null;
+    return detectTestCommandIn((file) => names.has(file))?.cmd ?? null;
   } catch {
     return null;
   } finally {

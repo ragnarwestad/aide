@@ -26,7 +26,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { configValue, resolveAcPrefix, resolveDescription, resolveIcon, resolveWorktreeLinks, resolveWorktreeSetup, resolveInstallCmd, resolvePreviewCmd, resolveTestCmd } from "./discover";
-import { detectProjectCommands, type CommandKind } from "./detect-commands.ts";
+import { detectTestCommand } from "./detect-commands.ts";
 import { t, type TranslationKey } from "../i18n";
 import type { BoardMessage } from "../messages/types.ts";
 import type { ProjectReadiness, ReadinessCheckName } from "./project-admin";
@@ -123,12 +123,8 @@ const PURPOSE: Record<string, string> = Object.fromEntries(
   SETTING_KEYS.map((key) => [key, t("en", `setting.purpose.${key}` as TranslationKey)]),
 );
 
-/** The keys a lockfile can answer, and which command each is: the test
- *  command alone. The page shows no lint or build row, since nothing a
- *  run does reads them. */
-export const DERIVABLE: Record<string, CommandKind> = {
-  AIDE_TEST_CMD: "test",
-};
+/** The keys a lockfile can answer: the test command alone. */
+export const DERIVABLE: ReadonlySet<string> = new Set(["AIDE_TEST_CMD"]);
 
 /** Which readiness check speaks for a key. Only the two path-like keys
  *  have one: the rest are values a run passes to a shell, and nothing
@@ -187,7 +183,7 @@ export function projectSettings(
    *  The specs path and the config-file flag stay on `projectDir`. */
   manifestDir: string = projectDir,
 ): ProjectSettingsView {
-  const detected = detectProjectCommands(manifestDir);
+  const detected = detectTestCommand(manifestDir);
   const rows = SETTING_KEYS.map((key): SettingRow => {
     const purpose = PURPOSE[key]!;
     const configured = configuredValue(projectDir, key, manifestDir);
@@ -206,8 +202,7 @@ export function projectSettings(
         ...(failed ? { problem: { text: failed.detail, blocking: failed.blocking, message: failed.message } } : {}),
       };
     }
-    const kind = DERIVABLE[key];
-    const found = kind ? detected[kind] : undefined;
+    const found = DERIVABLE.has(key) ? detected : null;
     if (found) {
       return {
         key,
