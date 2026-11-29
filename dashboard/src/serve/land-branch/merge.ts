@@ -28,7 +28,7 @@ import { rememberMergedUnderRoots, rememberUnderRoots } from "./handed-to-merge.
 import { isDashboardRoot } from "../deployment";
 import type { LandContext, Landing } from "./types.ts";
 import { landingPolicy } from "./policy/index.ts";
-import { landingCancelRequested } from "../../queue/landing/machine.ts";
+import { landingCancelRequested, sendLanding } from "../../queue/landing/machine.ts";
 import { emptyTally, landingPlan, type LandingRun } from "./merge-steps/run.ts";
 import { mergeRepo } from "./merge-steps/repo.ts";
 import { checkOrigin } from "./merge-steps/origin-check.ts";
@@ -111,6 +111,7 @@ async function mergeRepos(run: LandingRun): Promise<boolean> {
  *  the branch delete that may have failed after it. */
 async function repoLanded(run: LandingRun, repo: { root: string }, result: RepoMergeResult, specOnly: boolean): Promise<void> {
   const { ctx, job, what, branch } = run;
+  if (!result.discarded) sendLanding(ctx.queue, job.id, { type: "REPO_LANDED" });
   // The real folder name, reported by the finalize step
   // that just ran under this repo's own merge — never guessed
   // from `outcome`, which still carries the provisional key a

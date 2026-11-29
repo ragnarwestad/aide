@@ -13,7 +13,7 @@
 import { getNextSnapshot, setup } from "xstate";
 
 export const LANDING_STATES = [
-  "handed", "deploy-wait", "lock-wait", "merging", "testing", "pushing", "cancel-requested", "cut",
+  "handed", "deploy-wait", "lock-wait", "merging", "testing", "pushing", "pushed", "cancel-requested", "cut",
 ] as const;
 
 export type LandingState = typeof LANDING_STATES[number];
@@ -31,6 +31,8 @@ export type LandingEvent =
   | { type: "TESTS" }
   /** The merge is pushed and its branch deleted. */
   | { type: "PUSH" }
+  /** A repository's merge reached its default branch. */
+  | { type: "REPO_LANDED" }
   /** A person pressed Cancel. */
   | { type: "CANCEL" }
   /** The merge ended, whatever its outcome. */
@@ -50,8 +52,13 @@ export const landingMachine = setup({ types: { events: {} as LandingEvent } }).c
     "lock-wait": { on: { ...IN_FLIGHT, LOCK_TAKEN: "merging" } },
     merging: { on: { ...IN_FLIGHT, TESTS: "testing", PUSH: "pushing", WAIT_FOR_LOCK: "lock-wait" } },
     testing: { on: { ...IN_FLIGHT, PUSH: "pushing", WAIT_FOR_LOCK: "lock-wait" } },
-    // Pushed work is on the default branch: a Cancel here would stop nothing.
-    pushing: { on: { SETTLED: "idle", CUT: "cut", WAIT_FOR_LOCK: "lock-wait" } },
+    // Pushing: a Cancel here would stop nothing. A push refused because the
+    // default branch moved goes back to testing the merge on the new one.
+    pushing: { on: { SETTLED: "idle", CUT: "cut", WAIT_FOR_LOCK: "lock-wait", TESTS: "testing", REPO_LANDED: "pushed" } },
+    // A repository's merge is on its default branch, and the next one's
+    // follows: the job takes no Cancel, which would read cancelled with
+    // work already landed.
+    pushed: { on: { SETTLED: "idle", CUT: "cut" } },
     // Kept across a restart: boot ends the job cancelled instead of merging.
     "cancel-requested": { on: { SETTLED: "idle" } },
     cut: { on: { HANDED: "handed", CANCEL: "cancel-requested", SETTLED: "idle" } },

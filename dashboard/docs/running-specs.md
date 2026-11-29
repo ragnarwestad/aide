@@ -1016,7 +1016,7 @@ attempt keeps its row until it is removed.
 
 A failed scheduled run counts as waiting for the user until it is removed, a newer job for the same schedule entry
 exists, or the entry is deleted. A failed create is a separate message and has its own Dismiss. The queue keeps the
-newest 1000 jobs.
+newest 1000 jobs, and always each scheduled entry's latest one, which says whether the entry is due.
 
 The board's own deploy is a job under the tracking key `deploy`, a step the server runs itself, so it takes no slot
 (`takesSlot`, `queue/steps.ts`). The Deploy button on the board's own project queues it

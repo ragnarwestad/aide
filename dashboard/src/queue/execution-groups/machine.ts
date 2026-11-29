@@ -101,12 +101,15 @@ export const executionGroupMachine = setup({
         ARCHIVE_HELD_BACK: "waiting-acceptance",
       },
     },
-    completed: {},
+    // Landed: nothing moves a completed group.
+    completed: { type: "final" },
   },
 });
 
 /** The state a group in `state` moves to on `event`. */
 export function nextGroupState(state: ExecutionGroupState, event: GroupEvent): ExecutionGroupState {
+  // A final state takes no event, not even one the whole machine handles.
+  if (executionGroupMachine.states[state]?.type === "final") return state;
   const snapshot = executionGroupMachine.resolveState({ value: state, context: {} });
   return getNextSnapshot(executionGroupMachine, snapshot, event).value as ExecutionGroupState;
 }

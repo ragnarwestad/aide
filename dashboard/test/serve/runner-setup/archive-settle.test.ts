@@ -18,3 +18,14 @@ test("a failed group write after an Archive settles is caught", async () => {
   } finally { process.off("unhandledRejection", count); }
   expect(unhandled).toBe(0);
 });
+
+test("an Archive queued again for another try leaves the group on its Archive", async () => {
+  const calls: string[] = [];
+  const store = {
+    get: () => ({ state: "queued" }),
+    executionGroups: { archiveSettled: () => { calls.push("settled"); }, stop: () => { calls.push("stop"); } },
+  };
+  settleArchivedGroup({ store } as never, { id: "j", project: "aide", specFolder: "1-a", executionGroupId: "g" } as never, Promise.resolve());
+  await Bun.sleep(5);
+  expect(calls).toEqual([]);
+});

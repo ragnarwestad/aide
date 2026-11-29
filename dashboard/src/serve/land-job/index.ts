@@ -56,13 +56,22 @@ export function createLandJob(ctx: LandContext, land: Land = landBranch) {
   };
 }
 
-function taskMarks(ctx: LandContext, job: Job, output: StepOutput): TaskMarks {
+export function taskMarks(ctx: LandContext, job: Job, output: StepOutput): TaskMarks {
   let currentTask = 0;
   const mark = (status: string): void => output.mark(`${currentTask + 1} of 4`, TASKS[currentTask]!, status);
   const progress = (stage: "tests" | "push" | "delete"): void => {
     checkLandStop(job.id);
     if (stage === "push") {
       ctx.queue.update(job.id, { landPushStarted: true });
+    }
+    // The push was refused because main moved: the merge is tested again on
+    // the new main, and nothing is pushed yet, so Cancel works again.
+    if (stage === "tests" && currentTask > 1) {
+      ctx.queue.update(job.id, { landPushStarted: undefined });
+      mark("stopped: main moved; testing again");
+      currentTask = 1;
+      mark("started");
+      return;
     }
     const next = { tests: 1, push: 2, delete: 3 }[stage];
     if (next <= currentTask) return;

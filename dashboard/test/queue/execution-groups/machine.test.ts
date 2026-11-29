@@ -78,3 +78,10 @@ export function forbiddenGroupStateWrites(groups: ExecutionGroupStore, next: Exe
   // @ts-expect-error a state held in a variable
   groups.update("group-1", { state: next });
 }
+
+test("a completed group takes no further event, even one the whole machine handles", () => {
+  for (const type of ["STOP", "ARCHIVE_FAILED", "MEMBER_QUEUED", "STEP_STARTED"] as const) {
+    expect(nextGroupState("completed", { type })).toBe("completed");
+  }
+  expect(nextGroupState("completed", changed({ jobState: "failed", archive: true }))).toBe("completed");
+});

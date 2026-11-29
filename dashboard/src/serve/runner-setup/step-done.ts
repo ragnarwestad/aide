@@ -10,6 +10,7 @@ import { noChangeNeeded } from "../../queue/runner/types.ts";
 import { logRefusal } from "../serve-helpers";
 import { enqueueRequest, followOnRequest } from "../../queue/request/index.ts";
 import { moveGroupOn } from "../../queue/execution-groups/move-on.ts";
+import { jobActivity } from "../../queue/job-rules/activity.ts";
 import { specsLiveInside } from "../land-branch/handed-to-merge.ts";
 import { landingPolicy, STOPPED_ENDINGS_THAT_LAND, type LandingKind } from "../land-branch/policy/index.ts";
 import { forgetSpecCachesFor, rereadSpecCachesFor, type RunnerSetupContext } from "./context.ts";
@@ -75,6 +76,9 @@ export function settleArchivedGroup(ctx: RunnerSetupContext, job: Job, landing: 
     const settled = ctx.store.get(job.id);
     if (settled && settled.state === "cancelled")
       ctx.store.executionGroups.stop(job.executionGroupId!);
+    // Queued again for another try (a red suite or a merge that ran out of
+    // time): the group stays on its Archive until that one settles.
+    else if (settled && jobActivity({ state: settled.state }) !== "idle") return;
     else ctx.store.executionGroups.archiveSettled(job.executionGroupId!, !landing ? "held-back" : settled && !settled.error && !settled.landingError ? { prUrl: settled.prUrl } : "failed");
   }).catch((error) => logRefusal("group archive", `${job.project}/${job.specFolder}`, String(error)));
 }

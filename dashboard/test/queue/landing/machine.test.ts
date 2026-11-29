@@ -65,3 +65,16 @@ test("a merge that is pushing takes no Cancel: its work is already on the defaul
   expect(nextLandingState("pushing", { type: "CANCEL" })).toBe("pushing");
   expect(nextLandingState("testing", { type: "CANCEL" })).toBe("cancel-requested");
 });
+
+test("once a repository's merge has landed, the rest of the merge takes no Cancel", () => {
+  expect(nextLandingState("pushing", { type: "REPO_LANDED" })).toBe("pushed");
+  for (const type of ["CANCEL", "WAIT_FOR_LOCK", "LOCK_TAKEN", "TESTS", "PUSH"] as const) {
+    expect(nextLandingState("pushed", { type })).toBe("pushed");
+  }
+  expect(nextLandingState("pushed", { type: "SETTLED" })).toBeUndefined();
+});
+
+test("a push refused because the default branch moved goes back to testing, where Cancel works again", () => {
+  expect(nextLandingState("pushing", { type: "TESTS" })).toBe("testing");
+  expect(nextLandingState("testing", { type: "CANCEL" })).toBe("cancel-requested");
+});

@@ -37,6 +37,7 @@ import type { JobPatch, PendingModelResult, PendingStepsResult, QueueOptions, Tr
 import { ExecutionGroupStore } from "../execution-groups/index.ts";
 import { cancelLine, discardOnCancel } from "./cancelled-job.ts";
 import { syncExecutionGroup } from "./execution-group-sync.ts";
+import { evictOverCap } from "./evict.ts";
 export class QueueStore {
   readonly executionGroups: ExecutionGroupStore;
   readonly waiting: WaitingQueue;
@@ -89,7 +90,7 @@ export class QueueStore {
     // store finding out what it already was.
     this.storage.load(this.jobs);
     for (const [id, job] of this.jobs) if (job.state === "cancelled" && discardOnCancel(job)) this.jobs.delete(id);
-    while (this.jobs.size > this.cap) this.jobs.delete(this.jobs.keys().next().value as string);
+    evictOverCap(this.jobs, this.cap);
     // A running member decides the group's activity ahead of queued members.
     for (const state of ["queued", "running"]) for (const job of this.jobs.values()) {
       const group = job.executionGroupId ? this.executionGroups.get(job.executionGroupId) : undefined;
@@ -203,9 +204,7 @@ export class QueueStore {
       };
     }
     this.jobs.set(parsed.job.id, parsed.job);
-    while (this.jobs.size > this.cap) {
-      this.jobs.delete(this.jobs.keys().next().value as string);
-    }
+    evictOverCap(this.jobs, this.cap);
     this.mirror();
     this.syncExecutionGroup(parsed.job);
     this.changed();
