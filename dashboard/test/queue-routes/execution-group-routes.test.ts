@@ -8,7 +8,6 @@ import { specGroup } from "../../src/project/discover/group.ts";
 
 import { QueueStore } from "../../src/queue/queue.ts";
 import { handleJobActionRoutes } from "../../src/serve/routes/job-actions.ts";
-import { takeLandingCancel } from "../../src/serve/land-branch/cancel-landing.ts";
 
 const harness = queueHarness("aide-execution-group-routes-");
 afterEach(() => harness.cleanup());
@@ -349,7 +348,7 @@ test("Stop cancels both a member's landing and the next member's queued job", as
     const first = queue.enqueue({ project: "aide", specFolder: "81-first", steps: ["archive"], executionGroupId: group.id });
     const next = queue.enqueue({ project: "aide", specFolder: "82-next", steps: ["analyze"], executionGroupId: group.id });
     if (!first.ok || !next.ok) throw new Error("fixture jobs refused");
-    queue.writeUnchecked(first.job.id, { state: "done", landing: true });
+    queue.writeUnchecked(first.job.id, { state: "done", landing: "merging" });
     queue.executionGroups.writeUnchecked(group.id, { state: "running", jobs: [{ id: first.job.id, specFolder: "81-first", logs: [] }, { id: next.job.id, specFolder: "82-next", logs: [] }] });
     const path = `/api/queue/groups/${group.id}/action`;
     const response = await handleJobActionRoutes({ queue,
@@ -359,7 +358,7 @@ test("Stop cancels both a member's landing and the next member's queued job", as
       new Request(`http://localhost${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "stop" }) }), path);
     expect(response?.status).toBe(200);
     expect(queue.list().some((job) => job.id === next.job.id && job.state === "queued")).toBe(false);
-    expect(takeLandingCancel(first.job.id)).toBe(true);
+    expect(queue.get(first.job.id)?.landing).toBe("cancel-requested");
     expect(queue.executionGroups.get(group.id)).toMatchObject({ state: "stopped", stoppedByUser: true });
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

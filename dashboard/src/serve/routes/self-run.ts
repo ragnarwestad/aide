@@ -490,7 +490,7 @@ export function fixtureOrder(specs: RoundSpec[]): RoundSpec[] {
  *  and none is queued, running or landing its work. Every job counts, since
  *  the create's own job carries the folder too and settles first. */
 export function jobSettled(
-  jobs: readonly { specFolder?: string; state: string; landing?: boolean }[],
+  jobs: readonly { specFolder?: string; state: string; landing?: unknown }[],
   folder: string,
 ): boolean {
   const mine = jobs.filter((j) => j.specFolder === folder);

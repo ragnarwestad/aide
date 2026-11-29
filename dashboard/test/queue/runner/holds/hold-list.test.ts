@@ -56,10 +56,10 @@ test("Land waits only for an active landing and Archive waits for Land (AC-3, AC
   store.writeUnchecked(archive.id, { state: "running" });
   const land = enqueue({ specFolder: "land", steps: ["land"], branch: "topic" });
   expect(holdFor(land, context({}))).toBeUndefined();
-  store.writeUnchecked(archive.id, { state: "done", landing: true });
+  store.writeUnchecked(archive.id, { state: "done", landing: "merging" });
   expect(holdFor(land, context({}))?.name).toBe("project-landing");
-  store.update(archive.id, { landing: false });
-  store.writeUnchecked(land.id, { state: "running", landing: true });
+  store.update(archive.id, { landing: undefined });
+  store.writeUnchecked(land.id, { state: "running", landing: "merging" });
   const laterArchive = enqueue({ specFolder: "91-parallel-spec-runs", steps: ["archive"] });
   expect(holdFor(laterArchive, context({}))?.name).toBe("project-landing");
 });
@@ -74,7 +74,7 @@ test("a schedule is not held by another spec's running step", () => {
 
 test("queued Land branches run one at a time through the end of the landing", () => {
   const first = enqueue({ specFolder: "land", steps: ["land"], branch: "first" });
-  store.writeUnchecked(first.id, { state: "running", landing: true });
+  store.writeUnchecked(first.id, { state: "running", landing: "merging" });
   const second = enqueue({ specFolder: "land", steps: ["land"], branch: "second" });
   const runner = makeRunner({ maxConcurrent: 4 });
   runner.tick();
@@ -84,7 +84,7 @@ test("queued Land branches run one at a time through the end of the landing", ()
   runner.tick();
   expect(store.get(second.id)?.state).toBe("queued");
   expect(spawns).toHaveLength(0);
-  store.update(first.id, { landing: false });
+  store.update(first.id, { landing: undefined });
   runner.tick();
   expect(store.get(second.id)?.state).toBe("running");
   expect(spawns).toHaveLength(1);
@@ -106,7 +106,7 @@ test("a running Deploy holds new Archive and Land jobs but not Implement", () =>
 
 test("a Land behind another landing Land names the landing, not the same spec", () => {
   const first = enqueue({ specFolder: "land", steps: ["land"], branch: "one" });
-  store.writeUnchecked(first.id, { state: "running", landing: true });
+  store.writeUnchecked(first.id, { state: "running", landing: "merging" });
   const second = enqueue({ specFolder: "land", steps: ["land"], branch: "two" });
   const hold = holdFor(second, context({}));
   expect(hold?.name).toBe("project-landing");

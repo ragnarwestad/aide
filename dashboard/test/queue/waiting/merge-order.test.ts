@@ -28,14 +28,14 @@ test("a Merge job moved ahead of an archive's waiting merge merges before it", a
 
   // A Merge job is merging into main.
   const running = enqueue({ specFolder: "land", steps: ["land"], branch: "running" });
-  store.writeUnchecked(running.id, { state: "running", landing: true });
+  store.writeUnchecked(running.id, { state: "running", landing: "merging" });
   const first = held();
   const firstMerge = dispatch.run(mergeOf(running.id, "land"), roots, "code", () => { calls.push("running"); return first.promise; });
   await flush();
 
   // An archive reaches its merge and goes to the back of the queue.
   const archive = enqueue({ specFolder: "91-parallel-spec-runs", steps: ["archive"] });
-  store.writeUnchecked(archive.id, { state: "done", landing: true });
+  store.writeUnchecked(archive.id, { state: "done", landing: "merging" });
   const archiveDone = held();
   const archiveMerge = dispatch.run(mergeOf(archive.id, "archive"), roots, "code", () => { calls.push("archive"); return archiveDone.promise; });
   expect(reasonOf(`merge:${archive.id}:archive:code`)).toBe("Waiting for the Merge of running, which is merging now");
@@ -58,7 +58,7 @@ test("a Merge job moved ahead of an archive's waiting merge merges before it", a
   const runner = makeRunner({ maxConcurrent: 4 });
   runner.tick();
   expect(store.get(moved.id)?.state).toBe("running");
-  store.update(moved.id, { landing: true });
+  store.update(moved.id, { landing: "merging" });
   dispatch.drain();
   await flush();
   expect(calls).toEqual(["running"]);
@@ -86,7 +86,7 @@ test("a Merge job behind a queued Deploy does not hold back an archive's merge b
   const deploy = enqueue({ specFolder: "deploy", steps: ["deploy"] });
   const mergeJob = enqueue({ specFolder: "land", steps: ["land"], branch: "topic" });
   const archive = enqueue({ specFolder: "91-parallel-spec-runs", steps: ["archive"] });
-  store.writeUnchecked(archive.id, { state: "done", landing: true });
+  store.writeUnchecked(archive.id, { state: "done", landing: "merging" });
   const archiveMerge = dispatch.run({ id: `merge:${archive.id}:archive:code`, jobId: archive.id, project: "aide", label: "archive", operation: "archive", reason: "" },
     roots, "code", async () => { calls.push("archive"); });
 

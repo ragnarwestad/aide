@@ -25,7 +25,7 @@ export interface JobLike {
   steps: readonly string[];
   stepIndex: number;
   state: QueueRowView["state"];
-  landing?: boolean;
+  landing?: unknown;
   branch?: string;
   createdAt: string;
   startedAt?: string;

@@ -97,7 +97,7 @@ export function isDashboardRoot(ctx: { dashboardRoot?: string }, root: string): 
  *  merge lock yet counts too: the job reads done a moment before. */
 export function landingJobNames(
   queue:
-    | { list(): { id: string; landing?: boolean; project?: string; specFolder?: string }[] }
+    | { list(): { id: string; landing?: unknown; project?: string; specFolder?: string }[] }
     | undefined,
   exceptJobId?: string,
 ): string[] {
@@ -111,7 +111,7 @@ type RestartContext = {
   restart: RestartHook;
   restartPollMs?: number;
   restartDeferTimeoutMs?: number;
-  queue?: { list(): { id: string; landing?: boolean }[] };
+  queue?: { list(): { id: string; landing?: unknown }[] };
   exceptJobId?: string;
   /** Called with the current running-job list whenever it changes, and
    *  with `[]` once the wait is over one way or another — the

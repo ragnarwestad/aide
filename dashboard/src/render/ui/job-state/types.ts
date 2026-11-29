@@ -33,7 +33,7 @@ export interface QueueRowView {
   waitingPhases?: Record<string, NonNullable<QueueRowView["queuePosition"]>>;
   queuePosition?: { n: number; total: number; id?: string; reason?: string; operation?: string };
   state: JobState;
-  landing?: boolean;
+  landing?: unknown;
   branch?: string;
   mergeTarget?: string;
   mergeActivity?: "testing" | "merging" | "running";

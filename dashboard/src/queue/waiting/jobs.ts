@@ -31,7 +31,7 @@ const archiveChecks = new WeakMap<QueueStore, Set<string>>();
 export function validateWaitingArchives(store: QueueStore): void {
   const checked = archiveChecks.get(store)!;
   for (const job of store.list()) {
-    if (job.state === "queued" && !job.landing && !job.landingCut && job.steps[job.stepIndex] === "archive") checked.add(waitingKey(job));
+    if (job.state === "queued" && !job.landing && job.steps[job.stepIndex] === "archive") checked.add(waitingKey(job));
   }
 }
 
@@ -54,13 +54,13 @@ export function createWaiting(store: QueueStore, mirrorPath?: string): WaitingQu
       const jobs = store.list();
       for (const id of waiting.admitted) if (!jobs.some(job => job.id === id && job.landing)) waiting.admitted.delete(id);
       running.clear();
-      for (const job of jobs) if (job.state === "running" && !job.landing && !job.landingCut) running.add(waitingKey(job));
-      const archives = new Set(jobs.filter(j => j.state === "queued" && !j.landing && !j.landingCut && j.steps[j.stepIndex] === "archive").map(waitingKey));
+      for (const job of jobs) if (job.state === "running" && !job.landing) running.add(waitingKey(job));
+      const archives = new Set(jobs.filter(j => j.state === "queued" && !j.landing && j.steps[j.stepIndex] === "archive").map(waitingKey));
       for (const id of checked) if (!archives.has(id)) checked.delete(id);
       unresolved.clear();
       for (const id of archives) if (!checked.has(id)) unresolved.add(id);
       const pending = (waiting.established ? [...jobs].reverse() : seedOrder([...jobs].reverse())).filter(j =>
-        (j.state === "queued" && !j.landing && !j.landingCut && !unresolved.has(waitingKey(j))) ||
+        (j.state === "queued" && !j.landing && !unresolved.has(waitingKey(j))) ||
         mergeJobBeforeItsMerge(j, waiting) ||
         (j.state === "waiting" && !!j.usageLimitWait && !usageLimitStopSuperseded(jobs, j)) ||
         ((j.state === "done" || j.state === "failed") && j.results.at(-1)?.terminalReason === "approach-choice" &&

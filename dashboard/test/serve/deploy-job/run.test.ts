@@ -229,7 +229,7 @@ describe("a deploy waits for a landing before its fetch", () => {
     const s = setup();
     let release = (): void => {};
     const landing = enqueue({ specFolder: "81-queue-and-runner", steps: ["archive"] });
-    store.writeUnchecked(landing.id, { state: "done", landing: true });
+    store.writeUnchecked(landing.id, { state: "done", landing: "merging" });
     store.update(s.id, { deployWaitForLandings: [landing.id] });
     const held = s.lock.run(ROOT, () => new Promise<void>((r) => (release = r)));
     const running = runDeploy(s.deps, s.id, join(dir, `${s.id}.json`));
@@ -239,7 +239,7 @@ describe("a deploy waits for a landing before its fetch", () => {
     expect(store.get(s.id)?.errorReason).toBe("held-back");
     expect(s.writes()).toBe(1);
 
-    store.update(landing.id, { landing: false });
+    store.update(landing.id, { landing: undefined });
     release();
     await held;
     await running;
@@ -334,7 +334,7 @@ describe("a deploy whose service can be restarted", () => {
 test("Deploy waits for a landing even before it takes the checkout lock", async () => {
   const s = setup();
   const landing = enqueue({ specFolder: "81-queue-and-runner", steps: ["archive"] });
-  store.writeUnchecked(landing.id, { state: "done", landing: true });
+  store.writeUnchecked(landing.id, { state: "done", landing: "merging" });
     store.update(s.id, { deployWaitForLandings: [landing.id] });
   const running = runDeploy(s.deps, s.id, join(dir, `${s.id}.json`));
   try {
@@ -342,7 +342,7 @@ test("Deploy waits for a landing even before it takes the checkout lock", async 
     expect(s.calls.install).toBe(0);
     expect(s.git).toEqual([]);
   } finally {
-    store.update(landing.id, { landing: false });
+    store.update(landing.id, { landing: undefined });
     await running;
   }
   expect(s.calls.install).toBe(1);
@@ -351,13 +351,13 @@ test("Deploy waits for a landing even before it takes the checkout lock", async 
 test("Cancel during a landing wait prevents fetch, install and any later restart", async () => {
   const s = setup({ restartRegistered: async () => true });
   const landing = enqueue({ specFolder: "81-queue-and-runner", steps: ["archive"] });
-  store.writeUnchecked(landing.id, { state: "done", landing: true });
+  store.writeUnchecked(landing.id, { state: "done", landing: "merging" });
     store.update(s.id, { deployWaitForLandings: [landing.id] });
   const running = runDeploy(s.deps, s.id, join(dir, `${s.id}.json`));
   await wait(20);
   store.transition(s.id, "cancel", { finishedAt: new Date().toISOString() });
   const stopped = await Promise.race([running.then(() => true), wait(80).then(() => false)]);
-  store.update(landing.id, { landing: false });
+  store.update(landing.id, { landing: undefined });
   await running;
   expect(stopped).toBe(true);
   expect(s.git).toEqual([]);

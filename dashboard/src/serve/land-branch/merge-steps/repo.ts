@@ -8,7 +8,7 @@ import { deleteBranchOnly, LANDING_RETRIES, landingRepeats, mergeBranchIntoDefau
 import { landSpecFolderOnly } from "../../../git/spec-folder-landing.ts";
 import { isGoneHistoryRoot, logSkippedRoot } from "../gone-root.ts";
 import { handedToMerge } from "../handed-to-merge.ts";
-import { landingCancelled } from "../cancel-landing.ts";
+import { landingCancelRequested, sendLanding } from "../../../queue/landing/machine.ts";
 import type { LandingRun } from "./run.ts";
 
 /** Which refusal a row gets when the retries failed too: the FIRST one,
@@ -85,20 +85,25 @@ export async function mergeRepo(run: LandingRun, repo: BranchRef): Promise<RepoS
  *  root while asking it would serialize page loads too. */
 function mergeUnderLock(run: LandingRun, root: string, base: string, handed: Handed): () => Promise<RepoMergeResult> {
   const { ctx, job, what, branch, plan } = run;
-  return () =>
-    dispatchFor(ctx.queue.waiting).run(
+  return () => {
+    sendLanding(ctx.queue, job.id, { type: "WAIT_FOR_LOCK" });
+    return dispatchFor(ctx.queue.waiting).run(
       mergeWaitEntry(ctx.queue, job, what.step, root, branch),
       ctx.mergeLock, root,
       () => {
         ctx.queue.update(job.id, { landBegan: true });
+        sendLanding(ctx.queue, job.id, { type: "LOCK_TAKEN" });
         return handed.specOnly
           ? landSpecFolderOnly(ctx.gitRun, root, branch, base, handed.specOnly)
           : plan.discard(root)
             ? deleteBranchOnly(ctx.gitRun, root, branch)
             : mergeBranchIntoDefault(ctx.gitRun, root, branch, base, undefined, handed.gate, handed.finalizeCreate, handed.hooks);
       },
-      () => !!what.cancelled?.() || landingCancelled(job.id) || ctx.queue.get(job.id)?.state === "cancelled",
+      // Only a Cancel of the merge itself stops it: a job cancelled while
+      // its next step waited still has this step's work merged.
+      () => !!what.cancelled?.() || landingCancelRequested(ctx.queue.get(job.id)),
     );
+  };
 }
 
 /** The merge repeated after a refusal; a red suite is an answer, since

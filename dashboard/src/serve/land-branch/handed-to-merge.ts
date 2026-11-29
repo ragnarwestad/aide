@@ -20,6 +20,7 @@ import type { SpecFolderLanding } from "../../git/spec-folder-landing.ts";
 import type { Job } from "../../queue/queue.ts";
 import type { LandContext, Landing } from "./types.ts";
 import { checkLandingCancel } from "./cancel-landing.ts";
+import { sendLanding } from "../../queue/landing/machine.ts";
 import { keepLandingFailedTests } from "./stopped-reason.ts";
 import { stepButton } from "../../format/step-label.ts";
 import { landingPolicy, type LandingPolicy } from "./policy/index.ts";
@@ -135,6 +136,8 @@ function hooksFor(
   return {
     progress: (stage) => {
       if (stage !== "delete") checkLandingCancel(job.id);
+      if (stage === "tests") sendLanding(ctx.queue, job.id, { type: "TESTS" });
+      if (stage === "push") sendLanding(ctx.queue, job.id, { type: "PUSH" });
       what.progress?.(stage);
     },
     repairConflict: repairs && ctx.conflictRepair

@@ -11,6 +11,7 @@ import { isErrorReason, isJobState } from "../job-states.ts";
 import { mergeBranchRefs, type BranchRef, type Job, type ModelChoice, type QueueDefaults } from "./types.ts";
 import { FOLDER_RE, NAME_RE } from "./parse-request.ts";
 import { listedModelName } from "./model-name.ts";
+import { restoredLanding } from "./landing/machine.ts";
 import { parseProviders, type Provider } from "./providers/index.ts";
 import { PICK_PARTS } from "./providers/side-tools.ts";
 
@@ -64,13 +65,10 @@ export function parseStoredJob(raw: unknown): Job | null {
     branchUrls: Array.isArray(r.branchUrls) ? mergeBranchRefs([], r.branchUrls as BranchRef[]) : undefined,
     deployWaitForLandings: Array.isArray(r.deployWaitForLandings) && r.deployWaitForLandings.every((id) => typeof id === "string")
       ? r.deployWaitForLandings as string[] : undefined,
-    // Dropped on purpose. `landing` marks a merge in flight in THIS
-    // process; a mirror read back after a restart has no such call behind
-    // it, and the flag holds the whole queue shut for as long as it is
-    // set — so a restored one would wedge it with nothing left to clear.
-    landing: undefined,
-    // Its landing is run again at boot instead (`Runner.resumeCutLandings`).
-    landingCut: r.landing || r.landingCut ? true : undefined,
+    // A merge in flight in the last process has no call behind it now: it
+    // is read back `cut` and run again at boot (`resumeCutLandings`), and a
+    // Cancel asked for is kept, so boot ends that job cancelled instead.
+    landing: restoredLanding(r),
   };
 }
 

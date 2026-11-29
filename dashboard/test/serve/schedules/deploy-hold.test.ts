@@ -17,7 +17,7 @@ const ctx = (): ScheduleContext => ({ queue: store }) as unknown as ScheduleCont
 /** A job whose step has ended and whose branch is being merged. */
 function landing() {
   const job = enqueue({ specFolder: "91-parallel-spec-runs" });
-  store.writeUnchecked(job.id, { landing: true, state: "done" });
+  store.writeUnchecked(job.id, { landing: "merging", state: "done" });
   store.waiting.admitted.add(job.id);
   return job;
 }
@@ -64,7 +64,7 @@ test("a merge admitted after enqueue still finishes before Deploy starts (AC-6)"
   const runner = makeRunner();
   runner.tick({ deployWaitsForLanding: deployLandingHolds(ctx()) });
   expect(store.get(d.id)?.state).toBe("queued");
-  store.update(active.id, { landing: false });
+  store.update(active.id, { landing: undefined });
   runner.tick({ deployWaitsForLanding: deployLandingHolds(ctx()) });
   expect(store.get(d.id)?.state).toBe("running");
 });
@@ -77,7 +77,7 @@ test("enqueuing Deploy does not capture landing priority (AC-1)", () => {
 
 test("a Merge that has started but not reached its repository yet holds a queued Deploy", () => {
   const merge = enqueue({ specFolder: "land", steps: ["land"], branch: "topic" } as never);
-  store.writeUnchecked(merge.id, { state: "running", landing: true });
+  store.writeUnchecked(merge.id, { state: "running", landing: "merging" });
   const d = deploy();
   const runner = makeRunner();
   runner.tick({ deployWaitsForLanding: deployLandingHolds(ctx()) });

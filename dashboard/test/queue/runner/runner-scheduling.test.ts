@@ -119,7 +119,7 @@ describe("several jobs at once", () => {
   // the step should have resolved (the round's 02, one run in three).
   test("an archive step waits while another job in the project is landing", () => {
     const a = enqueue({ steps: ["archive"] });
-    store.writeUnchecked(a.id, { state: "done", landing: true });
+    store.writeUnchecked(a.id, { state: "done", landing: "merging" });
     const b = enqueue({ specFolder: "91-parallel-spec-runs", steps: ["archive"] });
     const runner = makeRunner({ maxConcurrent: 2 });
     runner.tick();
@@ -135,7 +135,7 @@ describe("several jobs at once", () => {
 
   test("an archive landing holds no step but archive", () => {
     const a = enqueue({ steps: ["archive"] });
-    store.writeUnchecked(a.id, { state: "done", landing: true });
+    store.writeUnchecked(a.id, { state: "done", landing: "merging" });
     const b = enqueue({ specFolder: "91-parallel-spec-runs", steps: ["implement"] });
     const runner = makeRunner({ maxConcurrent: 2 });
     runner.tick();
@@ -144,7 +144,7 @@ describe("several jobs at once", () => {
 
   test("an analyze landing moves the specs repository alone and holds no archive", () => {
     const a = enqueue({ steps: ["analyze"] });
-    store.writeUnchecked(a.id, { state: "done", landing: true });
+    store.writeUnchecked(a.id, { state: "done", landing: "merging" });
     const b = enqueue({ specFolder: "91-parallel-spec-runs", steps: ["archive"] });
     const runner = makeRunner({ maxConcurrent: 2 });
     runner.tick();
@@ -220,7 +220,7 @@ describe("several jobs at once", () => {
   test("a landing job is not restarted while its own merge runs", () => {
     const a = enqueue({ steps: ["analyze", "implement"] });
     const runner = makeRunner({ maxConcurrent: 2 });
-    store.writeUnchecked(a.id, { state: "queued", landing: true });
+    store.writeUnchecked(a.id, { state: "queued", landing: "merging" });
     runner.tick();
     expect(spawns.length).toBe(0);
   });

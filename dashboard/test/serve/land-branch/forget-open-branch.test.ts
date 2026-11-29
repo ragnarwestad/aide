@@ -1,4 +1,4 @@
-import { cancelLanding, landingCancelled } from "../../../src/serve/land-branch/cancel-landing.ts";
+import { cancelLanding } from "../../../src/serve/land-branch/cancel-landing.ts";
 import { createRootLock } from "../../../src/serve/serve-helpers/config.ts";
 import { WaitingQueue } from "../../../src/queue/waiting";
 import { waitForDeploy } from "../../../src/serve/deploy-job/landing-hold.ts";
@@ -136,11 +136,13 @@ test("cancelling Archive while it waits for the merge lock prevents the merge", 
   const mergeLock = createRootLock();
   const waiting = new WaitingQueue({});
   const transitions: string[] = [];
+  const stages = new Map<string, unknown>([[job.id, "handed"]]);
   const { ctx } = landCtx(git.run, {
     mergeLock,
     queue: {
       waiting,
-      get: () => undefined,
+      get: (id: string) => stages.has(id) ? { landing: stages.get(id) } : undefined,
+      update: (id: string, patch: { landing?: unknown }) => { if ("landing" in patch) stages.set(id, patch.landing); },
       transition: (_id: string, event: string) => { transitions.push(event); return { ok: true }; },
     },
   });
@@ -157,7 +159,7 @@ test("cancelling Archive while it waits for the merge lock prevents the merge", 
     await Bun.sleep(0);
     expect(waiting.snapshot().entries.map(entry => entry.jobId)).toEqual([job.id]);
     callsBeforeCancel = git.calls.length;
-    cancelLanding(job.id);
+    cancelLanding(ctx.queue as Parameters<typeof cancelLanding>[0], job.id);
   } finally {
     unlock();
     await lock;
@@ -166,5 +168,4 @@ test("cancelling Archive while it waits for the merge lock prevents the merge", 
   expect(git.calls).toHaveLength(callsBeforeCancel);
   expect(transitions).toEqual(["landing-cancelled"]);
   expect(waiting.snapshot().entries).toEqual([]);
-  expect(landingCancelled(job.id)).toBe(false);
 });

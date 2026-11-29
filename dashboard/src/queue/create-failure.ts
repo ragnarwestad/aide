@@ -12,7 +12,7 @@ const ENDED = new Set(["failed"]);
 /** A create that is over and left no spec folder: no merge under way, and either it ended badly or its own merge
  *  failed while the job went on. Cancelled is a person's own choice, not a failure. */
 export const createEndedWithoutSpec = (
-  job: { specFolder: string; state: string; landing?: boolean; landingError?: unknown },
+  job: { specFolder: string; state: string; landing?: unknown; landingError?: unknown },
 ): boolean =>
   isProvisionalKey(job.specFolder) && !job.landing && (ENDED.has(job.state) || job.landingError !== undefined);
 

@@ -30,14 +30,14 @@ const SPECS_NOT_READ = "The board is still reading the specs: press Start again 
 
 export function cancelJob(ctx: RoutesContext, job: Job): ReturnType<typeof endStep> {
   if (canCancelScheduleWait(job)) return cancelScheduleWait(ctx.queue, job);
-  if (job.state === "running" && jobKind(job) === "land") stopLand(job.id);
+  if (job.state === "running" && jobKind(job) === "land") stopLand(ctx.queue, job.id);
   const result = endStep(ctx.queue, job.id, "cancel", {
     ...(jobKind(job) === "schedule" ? scheduleCancellationFields : {}),
     // A usage-limit wait cancelled is not retried when the limit resets.
     ...(job.state === "waiting" ? { usageLimitWait: undefined, usageLimitProbe: undefined, stopReason: undefined } : {}),
     finishedAt: new Date().toISOString(), error: undefined, errorReason: undefined,
   });
-  if (!result.ok && job.state === "done" && job.landing) cancelLanding(job.id);
+  if (!result.ok && job.state === "done" && job.landing) cancelLanding(ctx.queue, job.id);
   if (result.ok) {
     if (jobKind(job) === "cleanup") cancelCleanupJob(job.id);
     signalGroup(job.pgid);

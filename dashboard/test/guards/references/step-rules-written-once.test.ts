@@ -21,7 +21,7 @@ test("no store write names a step-ending event of its own (AC-5)", () => {
 
 test("no store write sets or clears the landing flag outside its helper (AC-6)", () => {
   const landingWrite = /\.(update|transition)\([^;]*?[{,]\s*landing\s*[:,}]/;
-  expect(matching(landingWrite, ["src/queue/runner/landing.ts"])).toEqual([]);
+  expect(matching(landingWrite, ["src/queue/landing/machine.ts"])).toEqual([]);
 });
 
 test("the retry allowance is worked out in one function (AC-7)", () => {

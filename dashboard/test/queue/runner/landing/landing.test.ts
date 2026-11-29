@@ -48,7 +48,7 @@ describe("a landing the last process never finished", () => {
       },
     });
     expect(calls).toEqual([{ step: "analyze", ok: true }]);
-    expect(restored.get(job.id)!.landing).toBe(true);
+    expect(restored.get(job.id)!.landing).toBe("handed");
     runner.tick();
     expect(spawns.length).toBe(spawned);
     settle();
@@ -128,11 +128,11 @@ describe("a landing the last process never finished", () => {
 
 test("an interrupted individual Archive on a group member is cancelled rather than resumed", () => {
   const job = enqueue({ steps: ["analyze", "implement", "archive"] });
-  store.writeUnchecked(job.id, { executionGroupId: "group-1", state: "done", stepIndex: 2, landingCut: true,
+  store.writeUnchecked(job.id, { executionGroupId: "group-1", state: "done", stepIndex: 2, landing: "cut",
     results: [{ step: "archive", ok: true, costUsd: 0, costMeasured: true, terminalReason: "completed" }], resultFile: "old.json" });
   let called = false;
   resumeCutLandings({ store, readResult: () => okResult(0), onStepDone: () => { called = true; } });
   expect(called).toBe(false);
   expect(store.get(job.id)).toMatchObject({ state: "cancelled" });
-  expect(store.get(job.id)?.landingCut).toBeUndefined();
+  expect(store.get(job.id)?.landing).toBeUndefined();
 });

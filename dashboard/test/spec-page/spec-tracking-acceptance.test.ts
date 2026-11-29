@@ -217,7 +217,7 @@ describe("the acceptance switch on the spec page's tracking route", () => {
         ],
       }),
     );
-    await settle(base, job.id, (j) => j.state === "done" && j.landing === true);
+    await settle(base, job.id, (j) => j.state === "done" && !!j.landing);
 
     posting = true;
     const { status, body } = await answer(await track(base, { dependsOn: "" }));

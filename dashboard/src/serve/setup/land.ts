@@ -1,4 +1,5 @@
 import { waitForDeploy } from "../deploy-job/landing-hold.ts";
+import { readLandingCancelsFrom } from "../land-branch/cancel-landing.ts";
 // A job's row, and landing a step's branch when it finishes. Split out
 // of serve.ts (split serve.ts by theme, restructuring createServer into
 // staged setup functions to get it under 500 lines).
@@ -87,6 +88,7 @@ function createJobRow(inputs: LandSetupInputs) {
 // the same getter/invalidator shape the queue and SSE contexts use,
 // closing over the same `state.scan`.
 function landContext(state: ServerState, inputs: LandSetupInputs): LandContext {
+  readLandingCancelsFrom(inputs.queue);
   return {
     beforeLanding: (job) => waitForDeploy(inputs.queue, job.id),
     machineryProjectDir: inputs.machineryProjectDir,

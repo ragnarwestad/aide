@@ -33,7 +33,7 @@ export function activeGroupForSpec(groups: readonly ExecutionGroup[], project: s
 }
 
 type GroupQueue = {
-  list(): readonly { project: string; specFolder: string; state: string; landing?: boolean }[];
+  list(): readonly { project: string; specFolder: string; state: string; landing?: unknown }[];
   executionGroups?: { list(): ExecutionGroup[] };
 };
 

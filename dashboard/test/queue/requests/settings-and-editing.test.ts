@@ -305,7 +305,7 @@ describe("editing a running job's tail", () => {
 });
 // --- An enqueue is refused while the spec's last step lands ---------
 
-// `Runner.complete()` writes `state: "done"` and `landing: true` in the
+// `Runner.complete()` writes `state: "done"` and `landing: "merging"` in the
 // same update — the merge into the default branch has not happened yet.
 // Nothing before this refused a fresh job for that same spec: `clashing()`
 // only fires on an OVERLAPPING step name, and "done" is not in
@@ -318,7 +318,7 @@ describe("refusing an enqueue while the spec's last job is still landing", () =>
     const s = store();
     const create = s.enqueue({ ...REQ, steps: ["create"] });
     if (!create.ok) throw new Error(create.error);
-    s.writeUnchecked(create.job.id, { state: "done", landing: true });
+    s.writeUnchecked(create.job.id, { state: "done", landing: "merging" });
     const answer = s.enqueue({ ...REQ, steps: ["analyze"] });
     expect(answer.ok).toBe(false);
     if (!answer.ok) expect(sentence(answer.error)).toContain("aide:81");
@@ -328,7 +328,7 @@ describe("refusing an enqueue while the spec's last job is still landing", () =>
     const s = store();
     const create = s.enqueue({ ...REQ, steps: ["create"] });
     if (!create.ok) throw new Error(create.error);
-    s.writeUnchecked(create.job.id, { state: "done", landing: true });
+    s.writeUnchecked(create.job.id, { state: "done", landing: "merging" });
     const answer = s.enqueue({ project: "aide-dashboard", specFolder: "01-first", steps: ["analyze"] });
     expect(answer.ok).toBe(true);
   });
@@ -337,7 +337,7 @@ describe("refusing an enqueue while the spec's last job is still landing", () =>
     const s = store();
     const create = s.enqueue({ ...REQ, steps: ["create"] });
     if (!create.ok) throw new Error(create.error);
-    s.writeUnchecked(create.job.id, { state: "done", landing: false });
+    s.writeUnchecked(create.job.id, { state: "done", landing: undefined });
     const answer = s.enqueue({ ...REQ, steps: ["analyze"] });
     expect(answer.ok).toBe(true);
   });
@@ -351,7 +351,7 @@ describe("refusing an enqueue while the spec's last job is still landing", () =>
     const s = store();
     const first = s.enqueue({ ...REQ, steps: ["create", "analyze"] });
     if (!first.ok) throw new Error(first.error);
-    s.writeUnchecked(first.job.id, { state: "queued", stepIndex: 1, landing: true });
+    s.writeUnchecked(first.job.id, { state: "queued", stepIndex: 1, landing: "merging" });
     const answer = s.enqueue({ project: "aide-dashboard", specFolder: "01-first", steps: ["create"] });
     // sanity check only: a different spec is never held back by this
     expect(answer.ok).toBe(true);

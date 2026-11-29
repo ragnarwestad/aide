@@ -28,6 +28,7 @@ import { rememberMergedUnderRoots, rememberUnderRoots } from "./handed-to-merge.
 import { isDashboardRoot } from "../deployment";
 import type { LandContext, Landing } from "./types.ts";
 import { landingPolicy } from "./policy/index.ts";
+import { landingCancelRequested } from "../../queue/landing/machine.ts";
 import { emptyTally, landingPlan, type LandingRun } from "./merge-steps/run.ts";
 import { mergeRepo } from "./merge-steps/repo.ts";
 import { checkOrigin } from "./merge-steps/origin-check.ts";
@@ -66,7 +67,11 @@ export async function landBranch(
   outcome: Partial<StepOutcome>,
   what: Landing,
 ): Promise<void> {
-  if (ctx.beforeLanding && !(await ctx.beforeLanding(job))) return;
+  if (ctx.beforeLanding && !(await ctx.beforeLanding(job))) {
+    // Cancel pressed while the merge waited: nothing merged, and the job says so.
+    if (landingCancelRequested(ctx.queue.get(job.id))) ctx.queue.transition(job.id, "landing-cancelled", { finishedAt: new Date().toISOString() });
+    return;
+  }
   try {
     const branch = outcome.branch;
     const codeRoot = ctx.machineryProjectDir(job.project);

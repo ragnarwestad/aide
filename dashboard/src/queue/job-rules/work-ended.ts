@@ -2,7 +2,7 @@
  *  end. Kept free of server imports: the liveness check of a process
  *  group is passed in, the way the runner takes `isAlive`. */
 
-type WorkJob = { project: string; specFolder: string; state: string; landing?: boolean };
+type WorkJob = { project: string; specFolder: string; state: string; landing?: unknown };
 
 /** Each job of `project` that `busy` says is still going, by folder and
  *  activity (`81-queue-and-runner (landing)`), then each process group
@@ -12,7 +12,7 @@ export function unfinishedWork(
   project: string,
   groups: readonly number[],
   alive: (pgid: number) => boolean,
-  busy: (job: { state: string; landing?: boolean }) => boolean,
+  busy: (job: { state: string; landing?: unknown }) => boolean,
 ): string[] {
   const left = jobs
     .filter((j) => j.project === project && busy(j))

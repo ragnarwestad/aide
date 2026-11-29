@@ -318,7 +318,7 @@ test("live merge activity changes without folding the open row (AC-5, AC-6, AC-7
   // Its merge has its turn at the repository, as a running landing's does
   // once the queue admits it; before that the Merge job keeps its place in the queue.
   server.queue().waiting.admitted.add("live-merge");
-  server.queue().update("live-merge", { landing: true });
+  server.queue().update("live-merge", { landing: "merging" });
   const page = await browser.newPage();
   try {
     await page.goto(`${base}/?open=aide/land:land@live-merge`);

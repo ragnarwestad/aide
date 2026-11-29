@@ -112,7 +112,7 @@ describe("the completion hook and the landing window", () => {
     // landing flag the queue would fill it while the merge is still
     // writing to the shared main checkout.
     expect(store.get(landing.id)?.state).toBe("done");
-    expect(store.get(landing.id)?.landing).toBe(true);
+    expect(store.get(landing.id)?.landing).toBe("handed");
 
     const before = spawns.length;
     // An UNRELATED job for a different spec starts straight away: the
@@ -143,7 +143,7 @@ describe("the completion hook and the landing window", () => {
     const runner = makeRunner({ readResult: () => outcome(), onStepDone: () => work });
     runner.tick();
     runner.poll();
-    expect(store.get(job.id)?.landing).toBe(true);
+    expect(store.get(job.id)?.landing).toBe("handed");
     expect(store.get(job.id)?.results[0]?.at).toBeUndefined();
 
     finish();

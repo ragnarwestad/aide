@@ -21,7 +21,7 @@ test("counts running, queued, held back and waiting jobs, and jobs that wait for
     job("6-tests", { state: "failed", stopReason: "tests-red" }),
     job("7-foreign", { project: "other" }),
     job("8-acceptance", { state: "done", results: [{ terminalReason: "acceptance-criteria-unticked" }] as Job["results"] }),
-    job("9-landing", { state: "done", landing: true, steps: ["analyze", "implement", "archive"], stepIndex: 2 }),
+    job("9-landing", { state: "done", landing: "merging", steps: ["analyze", "implement", "archive"], stepIndex: 2 }),
   ])).toBe(8);
 });
 

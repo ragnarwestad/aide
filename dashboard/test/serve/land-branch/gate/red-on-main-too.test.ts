@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { runProjectSuiteBeforePush } from "../../../../src/serve/land-branch/test-gate.ts";
 import { namingRecorder } from "../../../helpers/naming-recorder.ts";
 
-import { cancelLanding, landingProcessGroups, takeLandingCancel } from "../../../../src/serve/land-branch/cancel-landing.ts";
+import { cancelLanding, landingProcessGroups, readLandingCancelsFrom } from "../../../../src/serve/land-branch/cancel-landing.ts";
 import { signalGroup } from "../../../../src/serve/serve-helpers/signal-group.ts";
 import { gateTemps, git, mergedRepo } from "./gate-fixtures.ts";
 
@@ -68,6 +68,9 @@ test("Cancel stops the tests running on main after a red merge", async () => {
     `if [ -f "$2/spec-change" ]; then echo "(fail) merge"; exit 1; fi; echo "$$" > "${marker}"; sleep 20; exit 1`
   ), { mode: 0o755 });
   const id = "cancel-main-test";
+  const stages = new Map<string, "merging" | "cancel-requested" | undefined>([[id, "merging"]]);
+  const store = { get: (jobId: string) => ({ landing: stages.get(jobId) }), update: (jobId: string, patch: { landing?: "merging" | "cancel-requested" }) => { stages.set(jobId, patch.landing); } };
+  readLandingCancelsFrom(store);
   let settled = false;
   const work = runProjectSuiteBeforePush(root, { ...job, id }, "aide/81-x", { button: "Archive" }).finally(() => { settled = true; });
   const outcome = work.then(() => undefined, (error: unknown) => error);
@@ -79,13 +82,13 @@ test("Cancel stops the tests running on main after a red merge", async () => {
     expect(existsSync(marker)).toBe(true);
     pid = Number(readFileSync(marker, "utf8").trim());
     tracked = landingProcessGroups().includes(pid);
-    cancelLanding(id);
+    cancelLanding(store, id);
     for (let i = 0; i < 100 && !settled; i++) await Bun.sleep(10);
     stopped = settled;
   } finally {
     if (pid > 1) signalGroup(pid, "SIGKILL");
     await outcome;
-    takeLandingCancel(id);
+    readLandingCancelsFrom({ get: () => undefined });
   }
   expect(tracked).toBe(true);
   expect(stopped).toBe(true);

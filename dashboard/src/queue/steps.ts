@@ -98,7 +98,7 @@ if (
 export function currentWorkRoundJobs<T extends {
   steps: readonly string[];
   state: string;
-  landing?: boolean;
+  landing?: unknown;
   resetFiles?: boolean;
   createdAt: string;
   startedAt?: string;

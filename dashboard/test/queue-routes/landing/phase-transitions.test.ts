@@ -134,7 +134,7 @@ describe("a chained job's row between its phases", () => {
     writeFileSync(join(results, `${id}.json`), JSON.stringify(result(paths.specs)));
 
     // 1. Analyze is being merged, and the job already names implement.
-    await settle(base, id, (j) => j.landing === true && j.state === "queued");
+    await settle(base, id, (j) => !!j.landing && j.state === "queued");
     const landing = await page();
     expect(rowOf(landing)).toContain('data-step="analyze"');
     expect(stateOf(landing, "analyze")).toContain("Running");

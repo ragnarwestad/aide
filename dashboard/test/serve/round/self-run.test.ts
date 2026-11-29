@@ -246,11 +246,11 @@ describe("POST /api/self-run", () => {
 // step for a spec whose create is still landing.
 describe("a create's folder counts once its landing is over", () => {
   test("a provisional key is not a folder", () => {
-    expect(settledCreateFolder({ specFolder: "new-0a1b2c3d", landing: true })).toBeUndefined();
+    expect(settledCreateFolder({ specFolder: "new-0a1b2c3d", landing: "merging" })).toBeUndefined();
     expect(settledCreateFolder({ specFolder: "new-0a1b2c3d" })).toBeUndefined();
   });
   test("the real folder, while the create still lands, is not one either", () => {
-    expect(settledCreateFolder({ specFolder: "07-a-fact", landing: true })).toBeUndefined();
+    expect(settledCreateFolder({ specFolder: "07-a-fact", landing: "merging" })).toBeUndefined();
   });
   test("the real folder with the landing over is", () => {
     expect(settledCreateFolder({ specFolder: "07-a-fact" })).toBe("07-a-fact");
@@ -336,7 +336,7 @@ const PROJECT = "aide-test";
 afterEach(clearStartedGroups);
 
 /** A store holding one job of the round's project, started with `patch`. */
-function storeWithRunningJob(patch: { pgid?: number; landing?: boolean } = {}): { store: QueueStore; id: string } {
+function storeWithRunningJob(patch: { pgid?: number; landing?: "merging" } = {}): { store: QueueStore; id: string } {
   const store = new QueueStore({
     defaults: DEFAULTS,
     resolve: (project) => (project === PROJECT ? { specFolders: ["01-add-the-first-fact"] } : null),
@@ -345,7 +345,7 @@ function storeWithRunningJob(patch: { pgid?: number; landing?: boolean } = {}): 
   if (!made.ok) throw new Error(made.error);
   const id = made.job.id;
   store.transition(id, "start", { startedAt: new Date().toISOString(), pgid: patch.pgid, pid: patch.pgid });
-  if (patch.landing) store.update(id, { landing: true });
+  if (patch.landing) store.update(id, { landing: "merging" });
   return { store, id };
 }
 
@@ -445,7 +445,7 @@ describe("cancelLiveJobs and followUntilDrained, with made-up groups", () => {
   });
 
   test("a landing still going when the cancel wait runs out rejects, naming the job, and keeps it (AC-2)", async () => {
-    const { store, id } = storeWithRunningJob({ landing: true });
+    const { store, id } = storeWithRunningJob({ landing: "merging" });
     await expect(cancelLiveJobs(store, PROJECT, { limitMs: 300, alive: () => false })).rejects.toThrow(
       /^the cancelled work had not ended after .* seconds: 01-add-the-first-fact \(landing\)$/,
     );

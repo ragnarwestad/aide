@@ -113,7 +113,7 @@ describe("the hold on an AI's queued steps", () => {
   test("a job whose own landing is in flight is never held", () => {
     stopped(job({ steps: ["implement"] }), "10:00", { until: "14:00", resetKnown: true });
     const landing = job({ steps: ["analyze"] });
-    store.update(landing.id, { landing: true });
+    store.update(landing.id, { landing: "merging" });
     expect(usageLimitHolds(store.list(), toolOf).has(landing.id)).toBe(false);
   });
 
@@ -164,7 +164,7 @@ describe("queuing a stopped step again", () => {
 
   test("a job whose own landing is in flight is left for the next tick", () => {
     const made = stopped(job({ steps: ["implement"] }), "10:00", { until: "14:00", resetKnown: true });
-    store.update(made.id, { landing: true });
+    store.update(made.id, { landing: "merging" });
     restartAfterUsageLimit(store, toolOf, at("14:00"));
     expect(store.get(made.id)?.state).toBe("waiting");
   });

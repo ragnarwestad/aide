@@ -37,7 +37,7 @@ test("ordinary stops, non-schedules and landing work cannot use wait cancellatio
     if (!made.ok) throw new Error(made.error);
     store.writeUnchecked(made.job.id, { state: "waiting", stopReason: "timeout" });
     expect(cancelScheduleWait(store, store.get(made.job.id)!).ok).toBe(false);
-    store.update(made.job.id, { stopReason: "provider-limit", usageLimitWait: { until: "2027-01-01T00:00:00Z", resetKnown: true }, landing: true });
+    store.update(made.job.id, { stopReason: "provider-limit", usageLimitWait: { until: "2027-01-01T00:00:00Z", resetKnown: true }, landing: "merging" });
     expect(cancelScheduleWait(store, store.get(made.job.id)!).ok).toBe(false);
     if (specFolder === "81-work") {
       store.update(made.job.id, { landing: undefined });

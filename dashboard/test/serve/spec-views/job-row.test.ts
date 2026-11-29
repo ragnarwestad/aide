@@ -178,7 +178,7 @@ test("a merge waiter has a position while its successor remains unattempted (AC-
   const queue = makeStore();
   const made = queue.enqueue({ project: "aide", specFolder: "a", steps: ["analyze", "implement"] });
   if (!made.ok) throw new Error(made.error);
-  const job = queue.writeUnchecked(made.job.id, { state: "queued", stepIndex: 1, landing: true,
+  const job = queue.writeUnchecked(made.job.id, { state: "queued", stepIndex: 1, landing: "merging",
     results: [{ step: "analyze", ok: true, costUsd: 0, costMeasured: false, terminalReason: "completed" }] })!;
   queue.waiting.pending.set("merge:test:analyze:repo", { id: "merge:test:analyze:repo", jobId: job.id, project: "aide", label: "a", operation: "analyze", reason: "Repository busy" });
   const view = await jobRow({ queue, store: new AideRunStore() }, job);
@@ -252,7 +252,7 @@ test("window selection keeps pending merges in the Queued filter (AC-3, AC-7)", 
   const queue = makeStore();
   const made = queue.enqueue({ project: "aide", specFolder: "land", steps: ["land"], branch: "topic" });
   if (!made.ok) throw new Error(made.error);
-  const own = queue.writeUnchecked(made.job.id, { state: "done", landing: true })!;
+  const own = queue.writeUnchecked(made.job.id, { state: "done", landing: "merging" })!;
   queue.waiting.pending.set("merge:waiting", { id: "merge:waiting", jobId: own.id, project: "aide", label: "Merge", operation: "land", reason: "Repository busy" });
   const summary = summaryJob(own, queue.waiting.snapshot().entries);
   const facts = jobFacts(summary, Date.now());

@@ -1,4 +1,5 @@
 import type { QueueStore, WorkflowStep } from "../queue.ts";
+import { nextLandingState, sendLanding, type LandingState } from "../landing/machine.ts";
 
 interface LandingStep {
   index: number;
@@ -20,18 +21,19 @@ export function stampStep(
   store.update(jobId, { results });
 }
 
-/** Return the flag for the caller's own write and clear it after the
- * landing settles, stamping that step at the same instant when named. */
+/** The merge's stage once its work is handed over, for the caller's own
+ *  write, and the merge settled when the work does, stamping that step at
+ *  the same instant when named. */
 export function holdLanding(
   store: Pick<QueueStore, "get" | "update">,
   jobId: string,
   work: unknown,
   landed?: LandingStep,
-): { patch: { landing: true }; settled: Promise<void> } {
+): { patch: { landing: LandingState | undefined }; settled: Promise<void> } {
   const settle = (): void => {
     if (landed) stampStep(store, jobId, landed);
-    store.update(jobId, { landing: undefined });
+    sendLanding(store, jobId, { type: "SETTLED" });
   };
   const settled = Promise.resolve(work).then(settle, settle);
-  return { patch: { landing: true }, settled };
+  return { patch: { landing: nextLandingState(store.get(jobId)?.landing, { type: "HANDED" }) }, settled };
 }

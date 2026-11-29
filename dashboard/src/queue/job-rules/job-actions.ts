@@ -19,7 +19,7 @@ export interface JobActionRow {
   state: string;
   steps: readonly string[];
   stepIndex: number;
-  landing?: boolean;
+  landing?: unknown;
   landPushStarted?: boolean;
   errorReason?: string;
   stopReason?: string;

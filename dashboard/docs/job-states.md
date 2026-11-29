@@ -178,7 +178,9 @@ pushes nothing: `landing-held` moves the job to `failed` with `stopReason: "test
 run implement again.
 
 Cancel works while a finished step's work is being merged and tested, though the job already reads `done`: nothing is
-pushed, and `landing-cancelled` moves the job to `cancelled`.
+pushed, and `landing-cancelled` moves the job to `cancelled`. The Cancel is kept on the job, so a Deploy's restart in
+between ends the job cancelled at boot instead of merging. Cancel on a job whose next step is queued stops that step
+only: the finished step's work is still merged.
 
 ## Execution group states
 
@@ -202,9 +204,11 @@ does not handle leaves the state as it is. The store's `update` cannot write the
 Three fields say something the state alone does not, and the page reads each as if it were one. `error` rides with
 the last of them.
 
-- **`landing`** is set on a job while its finished step's branch is merged. It holds back that job's own next step
-  and nothing else on the board. It is not restored on a restart: the job is read back with `landingCut`, and the
-  boot runs that merge again from the step's result file. Both an uninterrupted and a resumed merging stamp the
+- **`landing`** is set on a job while its finished step's branch is merged, and says where the merge stands:
+  handed over, waiting for a running Deploy, waiting for the merge lock, merging, testing, pushing, or Cancel asked
+  for. Every change goes through one XState machine, `src/queue/landing/machine.ts`, so a stage reported after a
+  Cancel cannot overwrite it. It holds back that job's own next step and nothing else on the board. A merge in flight
+  when the server stopped is read back `cut`, and the boot runs it again from the step's result file. Both an uninterrupted and a resumed merging stamp the
   step when the merge settles. The step's badge reads "Running", and its duration keeps counting until then. A
   chained job's next step reads "Queued", never "Running". A session writing an
   `onLanded` callback reads the caveat in [the merge rule](../.claude/rules/landing.md).

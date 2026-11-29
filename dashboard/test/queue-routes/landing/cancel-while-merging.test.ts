@@ -34,7 +34,7 @@ describe("Cancel while a finished step's work is merged and tested", () => {
     needsRealMerge.push(codeRoot);
     const job = await runStep(base, "archive");
     writeArchiveResult(results, job.id, { branchUrls: bothRoots(specsRoot, codeRoot) });
-    await settle(base, job.id, (j) => j.state === "done" && j.landing === true);
+    await settle(base, job.id, (j) => j.state === "done" && !!j.landing);
 
     const began = Date.now();
     const pressed = await fetch(`${base}/api/queue/${job.id}/cancel`, { method: "POST", headers: AUTH });

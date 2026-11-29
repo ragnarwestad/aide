@@ -67,7 +67,7 @@ test("a Merge under way passes a saved Deploy boundary, and Deploy waits for it 
   const store = new QueueStore({ defaults: DEFAULTS, resolve: () => ({ specFolders: ["a", "b"] }) });
   const add = (specFolder: string, steps: string[]) => { const r = store.enqueue({ project: "p", specFolder, steps }); if (!r.ok) throw Error(r.error); return r.job; };
   const landing = add("a", ["analyze"]);
-  store.writeUnchecked(landing.id, { state: "done", landing: true });
+  store.writeUnchecked(landing.id, { state: "done", landing: "merging" });
   const deploy = add("deploy", ["deploy"]);
   const roots = createRootLock();
   const dispatch = dispatchFor(store.waiting);
@@ -90,7 +90,7 @@ test("a Merge under way passes a saved Deploy boundary, and Deploy waits for it 
   await dispatch.run({ ...entry, id: "merge:second" }, roots, "two", async () => { calls.push("second"); });
   runner.tick();
   expect(store.get(nextDeploy.id)?.state).toBe("queued");
-  store.update(landing.id, { landing: false });
+  store.update(landing.id, { landing: undefined });
   runner.tick();
   expect(store.get(nextDeploy.id)?.state).toBe("running");
   expect(calls).toEqual(["first", "second"]);
@@ -101,7 +101,7 @@ test("an earlier merge is admitted before Deploy on the same tick (AC-1, AC-4, A
   const store = new QueueStore({ defaults: DEFAULTS, resolve: () => ({ specFolders: ["a"] }) });
   const landing = store.enqueue({ project: "p", specFolder: "a", steps: ["analyze"] });
   if (!landing.ok) throw Error(landing.error);
-  store.writeUnchecked(landing.job.id, { state: "done", landing: true });
+  store.writeUnchecked(landing.job.id, { state: "done", landing: "merging" });
   const roots = createRootLock(); const dispatch = dispatchFor(store.waiting);
   let releaseRoot!: () => void; let releaseMerge!: () => void;
   const busy = roots.run("repo", () => new Promise<void>(resolve => { releaseRoot = resolve; }));
@@ -114,6 +114,6 @@ test("an earlier merge is admitted before Deploy on the same tick (AC-1, AC-4, A
   releaseRoot(); await busy;
   runner.tick(); expect(store.get(d.job.id)?.state).toBe("queued");
   releaseMerge(); await work;
-  store.update(landing.job.id, { landing: false });
+  store.update(landing.job.id, { landing: undefined });
   runner.tick(); expect(store.get(d.job.id)?.state).toBe("running");
 });

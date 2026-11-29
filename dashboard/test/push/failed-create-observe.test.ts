@@ -103,9 +103,9 @@ describe("a create that ends without a spec", () => {
   test("a stopped create whose merge then gives it a real folder sends nothing", async () => {
     const b = await board();
     const job = b.create();
-    b.store.update(job.id, { landing: true });
+    b.store.update(job.id, { landing: "merging" });
     b.store.transition(job.id, "step-failed", { results: [result("create", "error", false)] });
-    b.store.update(job.id, { specFolder: "90-layout-of-the-new-dashboard", landing: false });
+    b.store.update(job.id, { specFolder: "90-layout-of-the-new-dashboard", landing: undefined });
     await b.push.idle();
     expect(b.push.failedCreates.list()).toEqual([]);
     expect(b.sent.calls).toHaveLength(0);

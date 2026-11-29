@@ -3,6 +3,7 @@ import type { BoardMessage } from "../../messages/types.ts";
 import { type Job, type QueueStore } from "../../queue/queue.ts";
 import { landingStepIndex } from "../../format/gerund.ts";
 import { specReference } from "../../project/spec-folder.ts";
+import { landingCancelRequested, sendLanding } from "../../queue/landing/machine.ts";
 
 /** The landings a deploy waits for. A queued deploy waits for every one
  *  in flight, admitted at its repository or not: the deploy restarts the
@@ -37,13 +38,14 @@ export async function waitForDeploy(
 ): Promise<boolean> {
   let held = false;
   while (deployBlockingLanding(queue.list(), jobId)) {
-    if (queue.get(jobId)?.state === "cancelled") return false;
+    if (landingCancelRequested(queue.get(jobId))) return false;
     if (!held) {
       queue.update(jobId, { error: { key: "runner.deployPriority" }, errorReason: "held-back" });
+      sendLanding(queue, jobId, { type: "WAIT_FOR_DEPLOY" });
       held = true;
     }
     await new Promise((resolve) => setTimeout(resolve, pollMs));
   }
   if (held && queue.get(jobId)?.errorReason === "held-back") queue.update(jobId, { error: undefined, errorReason: undefined });
-  return queue.get(jobId)?.state !== "cancelled";
+  return !landingCancelRequested(queue.get(jobId));
 }

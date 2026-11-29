@@ -17,7 +17,7 @@ type ScheduleJob = {
   specFolder?: string;
   steps?: string[];
   state?: string;
-  landing?: boolean;
+  landing?: unknown;
 };
 
 type QueueAnswer = { jobs?: ScheduleJob[] };

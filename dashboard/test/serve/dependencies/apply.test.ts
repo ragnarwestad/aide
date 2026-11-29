@@ -213,7 +213,7 @@ test("a dependency whose archive is landing counts as archived, though its open 
 
 test("the job is marked landing while the dependency line is saved, and no longer when its follow-on job is queued (AC-6)", async () => {
   const h = setup();
-  const seen: { during?: boolean; atEnqueue?: boolean } = {};
+  const seen: { during?: unknown; atEnqueue?: unknown } = {};
   const run = h.ctx.gitRun;
   h.ctx.gitRun = (cwd, args) => {
     if (args[0] === "push") seen.during = h.job.landing;
@@ -225,14 +225,14 @@ test("the job is marked landing while the dependency line is saved, and no longe
     return enqueue(request);
   }) as typeof enqueue;
   await applyOverlapDependencies(h.ctx, h.job, outcome);
-  expect(seen).toEqual({ during: true, atEnqueue: undefined });
+  expect(seen).toEqual({ during: "handed", atEnqueue: undefined });
   expect(h.queued).toHaveLength(1);
   expect(h.job.landing).toBeUndefined();
 });
 
 test("a refused save clears the landing mark and queues nothing (AC-6)", async () => {
   const h = setup();
-  let during: boolean | undefined;
+  let during: unknown;
   const run = h.ctx.gitRun;
   h.ctx.gitRun = (cwd, args) => {
     if (args[0] === "push") {
@@ -242,7 +242,7 @@ test("a refused save clears the landing mark and queues nothing (AC-6)", async (
     return run(cwd, args);
   };
   await applyOverlapDependencies(h.ctx, h.job, outcome);
-  expect(during).toBe(true);
+  expect(during).toBe("handed");
   expect(h.queued).toEqual([]);
   expect(h.job.landing).toBeUndefined();
 });
@@ -260,7 +260,7 @@ test("a stopped analyze goes on only when it stopped on shared files and nothing
   expect(goesOn({ stopReason: "acceptance-criteria" })).toBe(false);
   expect(goesOn({ state: "done" })).toBe(false);
   expect(goesOn({ dependencyNotice: { key: "runner.dependenciesAdded", values: { dependencies: [] } } })).toBe(false);
-  expect(goesOn({ landing: true })).toBe(false);
+  expect(goesOn({ landing: "merging" })).toBe(false);
   expect(goesOn({ landingError: { key: "x" }, landingErrorStep: "analyze" })).toBe(false);
   expect(goesOn({ landingError: { key: "x" }, landingErrorStep: "create" })).toBe(true);
   expect(goesOn({}, [{ state: "running" }])).toBe(false);

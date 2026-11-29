@@ -13,8 +13,8 @@ const job = (o: Partial<Job>): Job =>
 describe("deployHold", () => {
   test("names each landing spec as project:number with the step that is landing", () => {
     const hold = deployHold([
-      job({ id: "a", landing: true }),
-      job({ id: "b", project: "skjera", specFolder: "96-code-health", state: "queued", stepIndex: 2, landing: true }),
+      job({ id: "a", landing: "merging" }),
+      job({ id: "b", project: "skjera", specFolder: "96-code-health", state: "queued", stepIndex: 2, landing: "merging" }),
       job({ id: "c" }),
     ]);
     expect(hold.key).toBe("runner.landingPause");
@@ -25,12 +25,12 @@ describe("deployHold", () => {
   });
 
   test("names a Merge by its branch and project, not as a spec", () => {
-    const hold = deployHold([job({ id: "m", specFolder: "land", steps: ["land"], stepIndex: 0, branch: "fix/deploy-hold-wording", landing: true })]);
+    const hold = deployHold([job({ id: "m", specFolder: "land", steps: ["land"], stepIndex: 0, branch: "fix/deploy-hold-wording", landing: "merging" })]);
     expect(hold.inner).toEqual([{ key: "runner.mergeOfRunning", values: { branch: "fix/deploy-hold-wording", project: "aide" } }]);
   });
 
   test("leaves out the deploy job itself", () => {
-    const hold = deployHold([job({ id: "d", specFolder: "deploy", steps: ["deploy"], stepIndex: 0, landing: true })], "d");
+    const hold = deployHold([job({ id: "d", specFolder: "deploy", steps: ["deploy"], stepIndex: 0, landing: "merging" })], "d");
     expect(hold.inner).toEqual({ key: "runner.landingUnnamed" });
   });
 
@@ -50,17 +50,17 @@ describe("a {doing} value", () => {
 
 test("queued Deploy waits for every landing under way, admitted at its repository or not, and ignores historical capture (AC-6)", () => {
   const deploy = job({ id: "deploy", specFolder: "deploy", steps: ["deploy"], stepIndex: 0, state: "queued", deployWaitForLandings: ["first"] });
-  const jobs = [deploy, job({ id: "first", landing: true }), job({ id: "later", landing: true })];
+  const jobs = [deploy, job({ id: "first", landing: "merging" }), job({ id: "later", landing: "merging" })];
   expect(deployWaitsFor(jobs, deploy.id, new Set(["later"])).map((j) => j.id)).toEqual(["first", "later"]);
-  for (const landing of jobs.slice(1)) landing.landing = false;
+  for (const landing of jobs.slice(1)) landing.landing = undefined;
   expect(deployWaitsFor(jobs, deploy.id)).toEqual([]);
 });
 
 test("a later landing waits outside the merge lock until Deploy ends or is cancelled", async () => {
   for (const state of ["done", "cancelled", "failed"] as const) {
     const deploy = job({ id: "deploy", specFolder: "deploy", steps: ["deploy"], stepIndex: 0, state: "running", deployWaitForLandings: ["first"] });
-    const first = job({ id: "first", landing: true });
-    const later = job({ id: "later", landing: true });
+    const first = job({ id: "first", landing: "merging" });
+    const later = job({ id: "later", landing: "merging" });
     const jobs = [deploy, first, later];
     const queue = {
       list: () => jobs,
@@ -83,7 +83,7 @@ test("a later landing waits outside the merge lock until Deploy ends or is cance
 
 test("queued Deploy lets a landing register its pending merge (AC-1)", async () => {
   const deploy = job({ id: "deploy", steps: ["deploy"], stepIndex: 0, state: "queued" });
-  const landing = job({ id: "landing", landing: true });
+  const landing = job({ id: "landing", landing: "merging" });
   const jobs = [deploy, landing];
   expect(await waitForDeploy({ list: () => jobs, get: id => jobs.find(j => j.id === id), update: () => undefined }, landing.id)).toBe(true);
 });

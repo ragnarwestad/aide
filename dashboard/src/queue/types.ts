@@ -10,6 +10,7 @@ import type { SideRun } from "./runner/side-run.ts";
 import type { ProviderLimit } from "./providers/limit.ts";
 import type { JobAction } from "./store/job-action.ts";
 import type { ErrorReason } from "../job-states.ts";
+import type { LandingState } from "./landing/machine.ts";
 export type { ProviderLimit, ProviderLimitWindow } from "./providers/limit.ts";
 export type { JobAction } from "./store/job-action.ts";
 /** What one step actually metered, as `aide-run-spec` read it out of
@@ -275,17 +276,13 @@ export interface Job {
   /** Set by `holdLanding` while a finished step's work is being landed on
    *  a default branch — a merge that runs AFTER the step reported success, in this
    *  process, against a shared main checkout no worktree isolates. The
-   *  scheduler starts nothing at all while it is true; see
-   *  `Runner.tick()`. Never restored from the mirror: a flag belongs to
-   *  a call in flight, and one that survived a restart would hold the
-   *  whole queue shut with nothing left to clear it. */
-  landing?: boolean;
+   *  scheduler starts nothing at all while it is set; see
+   *  `Runner.tick()`. Its stage, and every change of it, is the landing
+   *  machine's (`src/queue/landing/machine.ts`); read back after a restart it is
+   *  `cut` or `cancel-requested`, which boot settles. */
+  landing?: LandingState;
   /** Landings already in flight when this Deploy was requested. */
   deployWaitForLandings?: string[];
-  /** Set when the job is read back with `landing` on: the last process
-   *  stopped with this job's landing in flight. Boot runs it again;
-   *  `holdLanding` clears it and stamps the step when the work settles. */
-  landingCut?: boolean;
   createdAt: string;
   /** The serving host's local date for a cleanup created by the nightly timer. */
   nightlyCleanupDate?: string;

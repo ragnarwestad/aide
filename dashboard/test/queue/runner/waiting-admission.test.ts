@@ -30,10 +30,10 @@ for (const landing of [false, true]) test(`successors join after arrivals withou
   expect(store.waiting.snapshot().entries).toEqual([]);
   const b = enqueue({ specFolder: "91-parallel-spec-runs" });
   const c = enqueue({ project: "other-project" });
-  store.writeUnchecked(a.id, { state: "queued", stepIndex: 1, landing });
+  store.writeUnchecked(a.id, { state: "queued", stepIndex: 1, landing: landing ? "merging" : undefined });
   if (landing) {
     expect(store.waiting.snapshot().entries.map(e => e.jobId)).toEqual([b.id, c.id]);
-    store.update(a.id, { landing: false });
+    store.update(a.id, { landing: undefined });
   }
   expect(store.waiting.snapshot().entries.map(e => e.jobId)).toEqual([b.id, c.id, a.id]);
   const runner = makeRunner({ maxConcurrent: 1 });

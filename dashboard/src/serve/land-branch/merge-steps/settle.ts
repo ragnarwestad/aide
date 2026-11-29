@@ -9,7 +9,7 @@ import { specFileText } from "../../../project/discover";
 import { isJobStop } from "../../../step-endings.ts";
 import type { LandContext, Landing } from "../types.ts";
 import { clearsLandingError, firstLandingError, keepsItsStopReason } from "../stopped-reason.ts";
-import { takeLandingCancel } from "../cancel-landing.ts";
+import { landingCancelRequested } from "../../../queue/landing/machine.ts";
 import { retryArchiveLanding } from "../retry";
 import type { LandingRun } from "./run.ts";
 
@@ -79,7 +79,7 @@ export function recordLandingFailure(run: LandingRun): void {
     ...record,
     ...(held ? { stopReason: landingTerminalReason } : {}),
   };
-  const cancelled = takeLandingCancel(job.id);
+  const cancelled = landingCancelRequested(ctx.queue.get(job.id));
   if (!cancelled && landingTerminalReason && retryArchiveLanding(ctx.queue, job.id, what.step, landingTerminalReason, [formatSentence("en", first), ...detail].filter(Boolean).join("\n"))) return;
   const result = cancelled ? ctx.queue.transition(job.id, "landing-cancelled", { finishedAt: new Date().toISOString() }) : ctx.queue.transition(job.id, held ? "landing-held" : "landing-failed", patch);
   keepRecordOnly(ctx, job, result.ok, record);
@@ -165,7 +165,7 @@ async function runOnLanded(job: Job, what: Landing): Promise<void> {
  *  promise settles — which it must do, however this went. */
 export function recordLandingThrew(ctx: LandContext, job: Job, what: Landing, err: unknown): void {
   if (what.cancelled?.()) return;
-  if (takeLandingCancel(job.id)) {
+  if (landingCancelRequested(ctx.queue.get(job.id))) {
     ctx.queue.transition(job.id, "landing-cancelled", { finishedAt: new Date().toISOString() });
     return;
   }

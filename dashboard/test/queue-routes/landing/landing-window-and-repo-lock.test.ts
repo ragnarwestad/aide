@@ -128,7 +128,7 @@ describe("a step reads busy for the whole landing window", () => {
     writeFileSync(join(results, `${job.id}.json`), JSON.stringify(ANALYZE_RESULT(paths.specs)));
 
     const midLanding = await settle(base, job.id, (j) => j.state === "done");
-    expect(midLanding.landing).toBe(true);
+    expect(midLanding.landing).toBeTruthy();
 
     const refused = await fetch(`${base}/api/queue`, {
       method: "POST",
@@ -191,7 +191,7 @@ describe("a step reads busy for the whole landing window", () => {
   async function holdAMerge(base: string, results: string, specs: string): Promise<{ id: string }> {
     const job = await runStep(base, SPEC, "analyze");
     writeFileSync(join(results, `${job.id}.json`), JSON.stringify(ANALYZE_RESULT(specs)));
-    await settle(base, job.id, (j) => j.state === "done" && j.landing === true);
+    await settle(base, job.id, (j) => j.state === "done" && !!j.landing);
     return job;
   }
 
@@ -252,7 +252,7 @@ describe("a step reads busy for the whole landing window", () => {
       branch: `aide/${OTHER}`,
     }));
     // The close's own step is done, and its merge waits behind the held one.
-    await settle(base, close.id, (j) => j.state === "done" && j.landing === true);
+    await settle(base, close.id, (j) => j.state === "done" && !!j.landing);
     await Bun.sleep(200);
     const merges = () => git.calls.filter((c) => c.args[0] === "merge" && c.dir.includes("aide-specs"));
     expect(merges()).toHaveLength(1);

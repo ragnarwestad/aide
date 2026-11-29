@@ -48,8 +48,7 @@ describe("a step whose landing was in flight when the board stopped", () => {
     mirrorWithLandingInFlight({ finishedAt: "2026-09-26T19:09:06.000Z" });
     const job = new QueueStore({ mirrorPath, defaults: DEFAULTS, resolve }).get("j1")!;
     expect(job.results.map((r) => r.at)).toEqual(["2026-09-26T18:41:45.000Z", undefined]);
-    expect(job.landingCut).toBe(true);
-    expect(job.landing).toBeUndefined();
+    expect(job.landing).toBe("cut");
   });
 });
 
