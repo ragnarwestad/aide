@@ -38,7 +38,9 @@ A job is an ordered list of steps with a `stepIndex`; its `state` says where the
 Only `queued` and `running` own their work (`UNFINISHED`), and the duplicate guard is built on that set alone. A
 second guard refuses a NEW job of any step for a spec whose own job reads `done` with a merge still in flight; once
 the merge settles, the same step may be queued again as a new job. A finished job is never resumed, except a step
-waiting on its provider's usage limit: the board queues it again as the same job (`limit-reset`).
+waiting on its provider's usage limit: the board queues it again as the same job (`limit-reset`). When it does is one
+XState machine with one instance per provider, `src/queue/usage-limit/machine.ts`: free, held with a known reset time,
+held without one, or a probe sent ahead. Nothing stores an instance; each tick reads it off the provider's jobs.
 
 Only `failed` waits for a person. A failed or cancelled Merge is started again from its row as the same job, with its branch as it is on origin then (`restart`). A cancelled scheduled job is started again the same way, with the AI and model it had.
 

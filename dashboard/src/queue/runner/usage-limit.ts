@@ -4,7 +4,9 @@
 // comes it queues the stopped step again by itself, on the same provider.
 //
 // Everything here is worked out from the jobs alone, each tick, so the
-// queue mirror is the one record and a restart of the board keeps it. The
+// queue mirror is the one record and a restart of the board keeps it. Which
+// state a provider is in and where a tick takes it is the machine in
+// `../usage-limit/machine.ts`, one instance per provider. The
 // provider a job runs on is handed in (`providerOf`): this module reads
 // neither the config nor the render layer.
 //
@@ -17,6 +19,7 @@ import type { BoardMessage } from "../../messages/types.ts";
 import { type Job, type QueueStore } from "../queue.ts";
 import { requireWorkflowStep } from "../../workflow-steps.ts";
 import { providerLimit } from "./types.ts";
+import { holdState, nextHoldState, type HoldState } from "../usage-limit/machine.ts";
 
 /** What the board waits when the AI named no reset time, and between two
  *  tries after a step started again has hit the limit once more. */
@@ -109,6 +112,10 @@ function heldAis(jobs: readonly Job[], providerOf: ProviderOf): Map<string, AiHo
   return holds;
 }
 
+/** A provider's state in the machine, read off its hold. */
+const stateOf = (hold: AiHold): HoldState =>
+  holdState({ probe: hold.probe, known: hold.probe ? false : decidingWait(hold.waiting).known });
+
 /** Every queued job a used-up usage limit holds, by id, with the sentence
  *  it is held with. Never held: the step sent ahead of the others, a job
  *  a person pressed after the hold began, a job whose own landing is in
@@ -128,12 +135,12 @@ export function usageLimitHolds(
     const hold = holds.get(key);
     if (!hold || hold.probe?.id === job.id) continue;
     if (job.pressed && ms(job.createdAt) > hold.since) continue;
-    if (hold.probe) {
-      held.set(job.id, { key: "runner.usageLimitHeldProbe", values: { provider: nameOf(key), at: hold.probe.usageLimitProbe!.at } });
+    const state = stateOf(hold);
+    if (state === "probing") {
+      held.set(job.id, { key: "runner.usageLimitHeldProbe", values: { provider: nameOf(key), at: hold.probe!.usageLimitProbe!.at } });
     } else {
-      const deciding = decidingWait(hold.waiting);
-      const message = deciding.known ? "runner.usageLimitHeld" : "runner.usageLimitHeldNoReset";
-      held.set(job.id, { key: message, values: { provider: nameOf(key), at: isoOf(deciding.until) } });
+      const message = state === "held-known" ? "runner.usageLimitHeld" : "runner.usageLimitHeldNoReset";
+      held.set(job.id, { key: message, values: { provider: nameOf(key), at: isoOf(decidingWait(hold.waiting).until) } });
     }
   }
   return held;
@@ -228,7 +235,8 @@ export function restartAfterUsageLimit(store: QueueStore, providerOf: ProviderOf
     if (w.state === "waiting" && !w.usageLimitWait && !w.landing && handled(w)) endTakenOver(store, w, nowIso);
   }
   for (const [key, hold] of heldAis(jobs, providerOf)) {
-    if (hold.probe) continue;
+    const state = stateOf(hold);
+    if (state === "probing") continue;
     const deciding = decidingWait(hold.waiting);
     const waiting = hold.waiting.filter((w) => !w.landing);
     if (waiting.length === 0) continue;
@@ -244,7 +252,7 @@ export function restartAfterUsageLimit(store: QueueStore, providerOf: ProviderOf
     const released = waiting.filter(
       (w) => ranSince > ms(w.finishedAt) || probes.some((p) => ms(p.usageLimitProbe!.at) > ms(w.finishedAt)),
     );
-    if (released.length > 0) {
+    if (released.length > 0 && nextHoldState(state, { type: "RELEASED" }) === "free") {
       for (const w of released) {
         if (handled(w)) endTakenOver(store, w, nowIso);
         else queueAgain(store, w);
@@ -262,20 +270,25 @@ export function restartAfterUsageLimit(store: QueueStore, providerOf: ProviderOf
       }
       continue;
     }
-    const starting = waiting.filter((w) => {
+    startAtReset(store, waiting.filter((w) => {
       if (!handled(w)) return true;
       endTakenOver(store, w, nowIso);
       return false;
-    });
-    if (starting.length === 0) continue;
-    if (deciding.known) {
-      for (const w of starting) queueAgain(store, w);
-      continue;
-    }
-    const [oldest, ...rest] = [...starting].sort((a, b) => ms(a.createdAt) - ms(b.createdAt));
-    queueAgain(store, oldest!, nowIso);
-    for (const w of rest) {
-      store.update(w.id, { usageLimitWait: { until: isoOf(now + USAGE_LIMIT_RETRY_MS), resetKnown: false } });
-    }
+    }), state, now);
+  }
+}
+
+/** The provider's time has come: a known reset time starts every stopped
+ *  step, and none starts the oldest as the probe while the rest wait an hour. */
+function startAtReset(store: QueueStore, starting: Job[], state: HoldState, now: number): void {
+  if (starting.length === 0) return;
+  if (nextHoldState(state, { type: "RESET_DUE" }) === "free") {
+    for (const w of starting) queueAgain(store, w);
+    return;
+  }
+  const [oldest, ...rest] = [...starting].sort((a, b) => ms(a.createdAt) - ms(b.createdAt));
+  queueAgain(store, oldest!, isoOf(now));
+  for (const w of rest) {
+    store.update(w.id, { usageLimitWait: { until: isoOf(now + USAGE_LIMIT_RETRY_MS), resetKnown: false } });
   }
 }
