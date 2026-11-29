@@ -649,6 +649,11 @@ Where a job stands in the queue and where a claim on the merge lock stands are t
 checked, and a started job keeps its place until it ends. A claim is pending until it is admitted, or rejected when its
 work is cancelled.
 
+The queue editor's lease is a machine too, `src/queue/waiting/lease-machine.ts`: opening takes it, renewing keeps it,
+and Save, Cancel or the time limit give it up. So are a step's automatic retry, `src/queue/retry/machine.ts` (one retry
+per press, at once or after a pause on a model at capacity, exhausted after the second attempt), and why a queued job
+does not start, `src/queue/holds/machine.ts` (held with a sentence on its row, held quietly, or free).
+
 `concurrency`, two by default. **1 to 8 is accepted and anything else — missing, non-numeric, out of range — falls back
 to two**; it does not clamp.
 
