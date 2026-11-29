@@ -2,6 +2,7 @@
 // when it changed, and taken off again by the first pass that does not
 // hold it.
 
+import { heldState, nextHoldState } from "../holds/machine.ts";
 import { pendingDeploy } from "../job-rules/deploy-priority.ts";
 import type { BoardMessage } from "../../messages/types.ts";
 import type { Job, QueueStore } from "../queue.ts";
@@ -141,7 +142,7 @@ export function holdJob(store: QueueStore, held: Set<string>, job: Job, reason: 
   const current = job.error;
   const same = !!current && typeof current === "object" && !Array.isArray(current) &&
     current.key === reason.key && JSON.stringify(current.values) === JSON.stringify(reason.values);
-  if (!same) store.update(job.id, { error: reason, errorReason: "held-back" });
+  if (!same && nextHoldState(heldState(job), { type: "HOLD" }) === "held") store.update(job.id, { error: reason, errorReason: "held-back" });
 }
 
 /** Take the hold-back sentence off every queued job this pass did not
@@ -151,7 +152,7 @@ export function holdJob(store: QueueStore, held: Set<string>, job: Job, reason: 
 export function clearStaleHolds(store: QueueStore, held: Set<string>): void {
   for (const job of store.list()) {
     if (job.state !== "queued" || held.has(job.id)) continue;
-    if (job.errorReason !== "held-back") continue;
-    store.update(job.id, { error: undefined, errorReason: undefined });
+    // A pass that held it only quietly, or not at all, takes its sentence off.
+    if (heldState(job) === "held" && nextHoldState("held", { type: "FREE" }) !== "held") store.update(job.id, { error: undefined, errorReason: undefined });
   }
 }

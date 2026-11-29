@@ -1,5 +1,6 @@
 import { legalMove } from "./movement.ts";
 import { loadOrder, writeOrder } from "./order.ts";
+import { nextLeaseState, type LeaseEvent } from "./lease-machine.ts";
 import type { Credential, Owner, WaitingEntry, WaitingOptions, WaitingSnapshot } from "./types.ts";
 export type { Credential, Owner, WaitingEntry, WaitingSnapshot } from "./types.ts";
 
@@ -61,10 +62,13 @@ export class WaitingQueue {
     this.reconcile(this.options.refresh?.() ?? [...this.entries.values()].filter(e => !this.pending.has(e.id)));
   }
   get paused(): boolean {
-    if (this.lease && this.lease.expiresAt <= this.now()) this.release();
+    if (this.lease && this.lease.expiresAt <= this.now()) this.release({ type: "EXPIRE" });
     return !!this.lease;
   }
-  private release(): void {
+  private get leaseState() { return this.lease ? "leased" as const : "free" as const; }
+  /** Gives the lease up when the lease machine says `event` frees it. */
+  private release(event: LeaseEvent = { type: "RELEASE" }): void {
+    if (nextLeaseState(this.leaseState, event) !== "free") return;
     clearTimeout(this.timer);
     this.lease = undefined;
     this.changed();
@@ -99,7 +103,7 @@ export class WaitingQueue {
     const target = snapshot.entries.find(entry => entry.id === targetId);
     if (!target || !target.jobId || target.id.startsWith("deploy:")) throw new Error("Only a waiting job can be edited");
     if (this.lease && this.lease.targetId !== targetId) throw new Error("The editing target cannot change");
-    if (!this.lease) {
+    if (nextLeaseState(this.leaseState, { type: "OPEN" }) === "leased" && !this.lease) {
       this.lease = { targetId, openingIds: snapshot.entries.map(entry => entry.id), request, token: crypto.randomUUID(), expiresAt: this.now() + TTL, issued: new Map() };
       this.arm();
     }

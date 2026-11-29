@@ -3,11 +3,11 @@ import { providerError, type RunnerOptions, type StepOutcome } from "./types.ts"
 import { requireWorkflowStep } from "../../workflow-steps.ts";
 import { endingMayRetry } from "../../step-endings.ts";
 import { endStep } from "./step-result.ts";
+import { MAX_ATTEMPTS, attemptState, nextRetryState } from "../retry/machine.ts";
 
 export const CAPACITY_RETRY_DELAY_MS = 3 * 60_000;
 
-/** How many attempts one press gets: the first and one automatic retry. */
-export const MAX_ATTEMPTS = 2;
+export { MAX_ATTEMPTS };
 
 /** Which attempt of `step` the job is on: the retry's count when the retry
  *  is for this step, else the first. */
@@ -16,9 +16,10 @@ export function attemptOf(job: Pick<Job, "retry">, step: string | undefined): nu
   return retry && retry.action === step ? retry.attempts : 1;
 }
 
-/** How many more attempts are allowed after attempt `attempt`. */
+/** How many more attempts are allowed after attempt `attempt`: none once
+ *  the retry machine says a failure there is exhausted. */
 export function attemptsLeft(attempt: number): number {
-  return Math.max(0, MAX_ATTEMPTS - attempt);
+  return nextRetryState(attemptState(attempt), { type: "FAILED" }) === "exhausted" ? 0 : MAX_ATTEMPTS - Math.max(1, attempt);
 }
 
 type RetryInput =
@@ -80,16 +81,12 @@ export function stepRetryRecord(
 }
 
 export function retryDecision(input: RetryInput): { retryAt: number } | undefined {
-  if (attemptsLeft(input.attempts) === 0) return undefined;
-  if (input.kind === "vanished") return { retryAt: input.now };
-  if (input.kind === "model-at-capacity")
-    return { retryAt: input.now + CAPACITY_RETRY_DELAY_MS };
-  if (
-    input.kind === "cli-error" &&
-    ["network", "provider", "other", "silent"].includes(input.providerKind ?? "")
-  )
-    return { retryAt: input.now };
-  return undefined;
+  const retryable = input.kind === "vanished" || input.kind === "model-at-capacity" ||
+    (input.kind === "cli-error" && ["network", "provider", "other", "silent"].includes(input.providerKind ?? ""));
+  if (!retryable) return undefined;
+  const next = nextRetryState(attemptState(input.attempts), { type: input.kind === "model-at-capacity" ? "FAILED_LATER" : "FAILED" });
+  if (next === "retry-due") return { retryAt: input.now + CAPACITY_RETRY_DELAY_MS };
+  return next === "retry-ready" ? { retryAt: input.now } : undefined;
 }
 
 export function outcomeRetryDecision(
