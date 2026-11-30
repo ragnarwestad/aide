@@ -1,12 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import {
-  CHECKABLE_TOOLS, OTHER_STEPS, providersAddressFor, renderSettingsPage, resolveSettingsTab, settingsRowChoice, SETTINGS_PANELS, SETTINGS_STEPS,
-  SPEC_STEPS, UNROWED_STEPS,
+  CHECKABLE_TOOLS, OTHER_STEPS, providersAddressFor, renderSettingsPage, resolveSettingsTab, settingsRowChoice, SETTINGS_PANELS,
+  SPEC_STEPS,
 } from "../../../src/render";
 import { PROVIDER_TABS, providerDetail, providerTab, providerTabPath } from "../../../src/render/pages/settings-page/provider-detail.ts";
 import { t } from "../../../src/i18n";
 import { tabLabel } from "../../../src/render/ui/tabs.ts";
-import { WORKFLOW_STEPS } from "../../../src/queue/steps.ts";
+import { CONFIGURABLE_STEPS } from "../../../src/queue/providers/configurable-steps.ts";
 import { mergeQueueDefaults } from "../../../src/queue/queue.ts";
 import { QUEUE_DEFAULTS } from "../../../src/serve/serve-helpers";
 import { settingsAnswer } from "../../../src/specs-client/forms.ts";
@@ -90,19 +90,6 @@ describe("Settings page", () => {
     expect(row).toMatch(/<option value="Claude-B"[^>]*selected/);
   });
 
-  // The rows still come FROM the canonical step list rather than a
-  // hand-picked copy of it — but now through two groups plus a named
-  // set of steps that deliberately get no row, so a step added to
-  // workflow-steps.json still cannot end up silently without one.
-  test("every workflow step is grouped or named unrowed", () => {
-    const covered: string[] = [...SPEC_STEPS, ...OTHER_STEPS, ...UNROWED_STEPS];
-    expect([...covered].sort()).toEqual([...WORKFLOW_STEPS].sort());
-  });
-
-  test("the two groups are exactly the rows, in order", () => {
-    expect(SETTINGS_STEPS).toEqual([...SPEC_STEPS, ...OTHER_STEPS]);
-  });
-
   test("explore gets no row: nothing on the board starts it", () => {
     const html = renderSettingsPage([], "2026-08-24T00:00:00Z", {
       modelChoices: MODELS, defaultModels: { default: "sonnet" }, timeoutSec: TIMEOUT_SEC,
@@ -115,7 +102,7 @@ describe("Settings page", () => {
       modelChoices: MODELS, defaultModels: { default: "sonnet" }, timeoutSec: TIMEOUT_SEC,
     });
     const rows = [...html.matchAll(/data-step="([^"]+)"/g)].map((m) => m[1]);
-    expect(rows).toEqual([...SETTINGS_STEPS]);
+    expect(rows).toEqual([...SPEC_STEPS, ...OTHER_STEPS]);
   });
 });
 
@@ -132,7 +119,7 @@ describe("what a Settings row shows", () => {
 
   test("a row nothing was saved for shows Claude Code and Opus", () => {
     const { model } = mergeQueueDefaults(QUEUE_DEFAULTS, { modelChoices: listed });
-    for (const step of SETTINGS_STEPS) {
+    for (const step of CONFIGURABLE_STEPS) {
       expect(settingsRowChoice(HOST_MODELS, model, step)).toEqual({ model: "Opus", tool: "claude" });
     }
   });

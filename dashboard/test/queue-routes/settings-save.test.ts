@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parse } from "jsonc-parser";
 import { mergeQueueDefaults, type QueueDefaults } from "../../src/queue/queue.ts";
-import { SETTINGS_STEPS } from "../../src/render";
+import { CONFIGURABLE_STEPS } from "../../src/queue/providers/configurable-steps.ts";
 import { QUEUE_DEFAULTS } from "../../src/serve/serve-helpers/config.ts";
 import { setupQueueRoutesHarness } from "./fixtures.ts";
 import {
@@ -69,8 +69,8 @@ describe("saved queue settings are applied through the startup rules", () => {
     writeFileSync(file, JSON.stringify({ modelChoices: { Opus: {} } }, null, 2));
     await openModelsTab(base, "Claude");
     expect((await post(base, "/api/queue/settings/models/add", { tool: "claude", model: "fable" })).status).toBe(200);
-    const model = Object.fromEntries(SETTINGS_STEPS.map((step) => [step, "Opus"]));
-    const timeoutSec = Object.fromEntries(SETTINGS_STEPS.map((step) => [step, 30]));
+    const model = Object.fromEntries(CONFIGURABLE_STEPS.map((step) => [step, "Opus"]));
+    const timeoutSec = Object.fromEntries(CONFIGURABLE_STEPS.map((step) => [step, 30]));
     expect((await post(base, "/api/queue/settings", {
       model: { ...model, review: "Fable" }, timeoutSec,
     })).status).toBe(200);
@@ -100,8 +100,8 @@ describe("saved queue settings are applied through the startup rules", () => {
       queueResultDir: join(own, "jobs"),
       queueConcurrency: 1,
     });
-    const model = Object.fromEntries(SETTINGS_STEPS.map((step) => [step, "Opus"]));
-    const timeoutSec = Object.fromEntries(SETTINGS_STEPS.map((step) => [step, 30]));
+    const model = Object.fromEntries(CONFIGURABLE_STEPS.map((step) => [step, "Opus"]));
+    const timeoutSec = Object.fromEntries(CONFIGURABLE_STEPS.map((step) => [step, 30]));
 
     const response = await post(base, "/api/queue/settings", {
       model: { ...model, review: "" },
@@ -192,8 +192,8 @@ describe("saved queue settings are applied through the startup rules", () => {
       providers: { Claude: { name: "Claude", tool: "claude" } },
     });
     const { base } = start({ queueConfigFile: file, queueDefaults: expected(file) });
-    const model = Object.fromEntries(SETTINGS_STEPS.map((step) => [step, "Opus"]));
-    const timeoutSec = Object.fromEntries(SETTINGS_STEPS.map((step) => [step, 30]));
+    const model = Object.fromEntries(CONFIGURABLE_STEPS.map((step) => [step, "Opus"]));
+    const timeoutSec = Object.fromEntries(CONFIGURABLE_STEPS.map((step) => [step, 30]));
     const savedModel = () => saved(file).model as Record<string, unknown>;
     const savedProvider = () => (saved(file).provider ?? {}) as Record<string, unknown>;
 
@@ -216,8 +216,8 @@ describe("saved queue settings are applied through the startup rules", () => {
       modelChoices: { Opus: {}, Spare: { model: "spare" } },
     });
     const { base } = start({ queueConfigFile: file, queueDefaults: expected(file) });
-    const model = Object.fromEntries(SETTINGS_STEPS.map((step) => [step, "Opus"]));
-    const timeoutSec = Object.fromEntries(SETTINGS_STEPS.map((step) => [step, 30]));
+    const model = Object.fromEntries(CONFIGURABLE_STEPS.map((step) => [step, "Opus"]));
+    const timeoutSec = Object.fromEntries(CONFIGURABLE_STEPS.map((step) => [step, 30]));
 
     expect((await post(base, "/api/queue/settings", { model: { ...model, "plan-review": "Opus" }, timeoutSec })).status).toBe(200);
     expect((saved(file).model as Record<string, unknown>)["plan-review"]).toBeUndefined();

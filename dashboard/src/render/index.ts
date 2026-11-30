@@ -39,8 +39,8 @@ export type { NavEntry } from "./ui/shell.ts";
 export { backLink, resolveBackHref } from "./ui/components";
 
 export {
-  OTHER_STEPS, providersAddressFor, renderSettingsPage, resolveSettingsTab, SETTINGS_PANELS, SETTINGS_ROUTE, SETTINGS_STEPS,
-  SETTINGS_TABS, settingsRowChoice, SPEC_STEPS, UNROWED_STEPS,
+  OTHER_STEPS, providersAddressFor, renderSettingsPage, resolveSettingsTab, SETTINGS_PANELS, SETTINGS_ROUTE,
+  SETTINGS_TABS, settingsRowChoice, SPEC_STEPS,
 } from "./pages/settings-page";
 export type { SettingsPageOptions, SettingsPanel } from "./pages/settings-page";
 export {

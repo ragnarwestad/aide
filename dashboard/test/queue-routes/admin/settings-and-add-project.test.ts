@@ -5,7 +5,7 @@ import { rmSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { type ServerOptions } from "../../../src/serve/serve.ts";
-import { SETTINGS_STEPS } from "../../../src/render";
+import { CONFIGURABLE_STEPS } from "../../../src/queue/providers/configurable-steps.ts";
 import { JOB, setupQueueRoutesHarness } from "../fixtures.ts";
 
 const { harness, start } = setupQueueRoutesHarness();
@@ -41,8 +41,8 @@ describe("Settings routes", () => {
     },
   };
   const AUTH = { "content-type": "application/json", accept: "application/json" };
-  const validModel = Object.fromEntries(SETTINGS_STEPS.map((step) => [step, "sonnet"]));
-  const validTimeoutSec = Object.fromEntries(SETTINGS_STEPS.map((step) => [step, 30]));
+  const validModel = Object.fromEntries(CONFIGURABLE_STEPS.map((step) => [step, "sonnet"]));
+  const validTimeoutSec = Object.fromEntries(CONFIGURABLE_STEPS.map((step) => [step, 30]));
   const validBody = { model: validModel, timeoutSec: validTimeoutSec };
 
   test("the old Phases link still serves the models form", async () => {
@@ -58,7 +58,7 @@ describe("Settings routes", () => {
       method: "POST", headers: AUTH, body: JSON.stringify(JOB),
     });
     const first = (await accepted.json()) as { job: { model: Record<string, string> } };
-    const model = Object.fromEntries(SETTINGS_STEPS.map((step) => [step, "codex-fast"]));
+    const model = Object.fromEntries(CONFIGURABLE_STEPS.map((step) => [step, "codex-fast"]));
     const saved = await fetch(`${base}/api/queue/settings`, {
       method: "POST", headers: AUTH, body: JSON.stringify({ model, timeoutSec: validTimeoutSec }),
     });
@@ -104,7 +104,7 @@ describe("Settings routes", () => {
     expect(await res.json()).toEqual({
       ok: true,
       model: { ...validModel, analyze: "codex-fast" },
-      timeoutSec: Object.fromEntries(SETTINGS_STEPS.map((step) => [step, 1800])),
+      timeoutSec: Object.fromEntries(CONFIGURABLE_STEPS.map((step) => [step, 1800])),
     });
     const saved = JSON.parse(readFileSync(file, "utf-8")) as { model: Record<string, string> };
     expect(saved.model.analyze).toBe("codex-fast");
@@ -155,8 +155,8 @@ describe("Settings routes", () => {
     const { base } = start({ queueDefaults: structuredClone(DEFAULTS), queueConfigFile: file });
     for (const model of [
       { analyze: "sonnet" },
-      { ...Object.fromEntries(SETTINGS_STEPS.map((step) => [step, "sonnet"])), extra: "sonnet" },
-      Object.fromEntries(SETTINGS_STEPS.map((step) => [step, step === "archive" ? "missing" : "sonnet"])),
+      { ...Object.fromEntries(CONFIGURABLE_STEPS.map((step) => [step, "sonnet"])), extra: "sonnet" },
+      Object.fromEntries(CONFIGURABLE_STEPS.map((step) => [step, step === "archive" ? "missing" : "sonnet"])),
     ]) {
       const res = await fetch(`${base}/api/queue/settings`, {
         method: "POST", headers: AUTH, body: JSON.stringify({ ...validBody, model }),

@@ -9,7 +9,7 @@ import type { RunnableTool } from "../../../queue/providers/tools.ts";
 import { t, type Language } from "../../../i18n";
 import { stepLabel } from "../../../format/step-label.ts";
 import { modelSelect, providerSelect, resolveChosenModel, resolveProvider, type ProviderOption } from "../../ui/ai-model";
-import { WORKFLOW_STEPS } from "../../../queue/steps.ts";
+import { CONFIGURABLE_STEPS } from "../../../queue/providers/configurable-steps.ts";
 import { PLAN_REVIEW, SIDE_PARTS_OF, type PickPart } from "../../../queue/providers/side-tools.ts";
 import { PROVIDERS_ROUTE } from "./providers.ts";
 
@@ -58,31 +58,19 @@ export const SPEC_STEPS = [
  *  first. */
 export const OTHER_STEPS = ["schedule"] as const;
 
-/** A step the queue can run that has nothing to set. `explore` has no
- *  button, no row action and no place in Schedule, so a model and a
- *  timeout for it set something that cannot be used; `deploy` is run by the
- *  server itself, with no model and no time limit. They are named here
- *  rather than simply left out, so that STEP_COVERAGE below still
- *  fails when a NEW step arrives with no group of its own. */
-export const UNROWED_STEPS = ["explore", "deploy", "land", "cleanup"] as const;
-
-// Every step the queue can run is accounted for: in one of the two
-// groups, or deliberately unrowed. Derived-and-checked rather than
-// hand-picked, so a step added to
-// workflow-steps.json cannot end up silently without a row.
-const STEP_COVERAGE = [...SPEC_STEPS, ...OTHER_STEPS, ...UNROWED_STEPS];
+// The two groups hold exactly the steps that can be configured, so a step
+// made configurable cannot end up without a row, nor a row without a step.
+const GROUPED = [...SPEC_STEPS, ...OTHER_STEPS] as readonly string[];
 if (
-  STEP_COVERAGE.length !== WORKFLOW_STEPS.length ||
-  !WORKFLOW_STEPS.every((step) => (STEP_COVERAGE as readonly string[]).includes(step))
+  GROUPED.length !== CONFIGURABLE_STEPS.length ||
+  !CONFIGURABLE_STEPS.every((step) => GROUPED.includes(step))
 ) {
   throw new Error(
-    `settings-page.ts groups every workflow step or names it unrowed: ` +
-      `steps are ${JSON.stringify(WORKFLOW_STEPS)}, ` +
-      `grouped are ${JSON.stringify(STEP_COVERAGE)}`,
+    `settings-page groups the configurable steps: ` +
+      `configurable are ${JSON.stringify(CONFIGURABLE_STEPS)}, ` +
+      `grouped are ${JSON.stringify(GROUPED)}`,
   );
 }
-
-export const SETTINGS_STEPS = [...SPEC_STEPS, ...OTHER_STEPS] as const;
 
 export interface SettingsPageOptions {
   modelChoices: { name: string; tool?: RunnableTool; ranAs?: string; named?: { id: string; name: string } }[];
@@ -150,7 +138,7 @@ function pageHelp(lang: Language): string {
 // timeoutSec is meaningful and already enforced (runner.ts) even on a
 // server with no modelChoices configured — only the AI/model columns
 // depend on a choice actually being offered.
-function settingsStepRow(opts: SettingsPageOptions, step: (typeof SETTINGS_STEPS)[number], lang: Language): string {
+function settingsStepRow(opts: SettingsPageOptions, step: (typeof CONFIGURABLE_STEPS)[number], lang: Language): string {
   const models = opts.modelChoices;
   const timeout = opts.timeoutSec[step] ?? opts.timeoutSec.default ?? 1200;
   const timeoutCell = `<td><input type="number" min="1" max="360" aria-label="${esc(t(lang, "settings.row.timeoutAria", { step: stepLabel(step, lang) }))}" ` +
@@ -191,7 +179,7 @@ function settingsPhasesPanel(opts: SettingsPageOptions, lang: Language): string 
   // rather than a styled blank row: a reader of the markup, and anything
   // that walks the table, sees two bodies rather than one run of rows.
   const columns = models.length ? 4 : 2;
-  const group = (label: string, steps: readonly (typeof SETTINGS_STEPS)[number][]): string =>
+  const group = (label: string, steps: readonly (typeof CONFIGURABLE_STEPS)[number][]): string =>
     `<tbody><tr class="settingsgroup"><th scope="rowgroup" colspan="${columns}">${esc(label)}</th></tr>` +
     steps.flatMap((step) => [settingsStepRow(opts, step, lang), ...(SIDE_PARTS_OF[step] ?? []).map((part) => settingsSideRow(opts, part, lang))]).join("") +
     `</tbody>`;

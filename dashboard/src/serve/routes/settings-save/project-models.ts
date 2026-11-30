@@ -7,7 +7,7 @@
 import { listedModelName } from "../../../queue/model-name.ts";
 import { providerKeyFrom, providerModelError } from "../../../queue/providers/parse.ts";
 import { PICK_PARTS } from "../../../queue/providers/side-tools.ts";
-import { SETTINGS_STEPS } from "../../../render";
+import { CONFIGURABLE_STEPS } from "../../../queue/providers/configurable-steps.ts";
 import { json, readObjectBody } from "../../serve-helpers";
 import type { RoutesContext } from "../index.ts";
 import { saveQueueSettings } from "./index.ts";
@@ -15,7 +15,7 @@ import { saveQueueSettings } from "./index.ts";
 const ROUTE = /^\/api\/queue\/projects\/([^/]+)\/models$/;
 
 /** Every row the card draws, the steps and the parts beside them. */
-const ROWS: readonly string[] = [...SETTINGS_STEPS, ...PICK_PARTS];
+const ROWS: readonly string[] = [...CONFIGURABLE_STEPS, ...PICK_PARTS];
 
 const table = (v: unknown): Record<string, unknown> | null =>
   v === undefined ? {} : v !== null && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : null;

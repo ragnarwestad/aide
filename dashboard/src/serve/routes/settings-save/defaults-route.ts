@@ -3,7 +3,7 @@
 
 import { listedModelName } from "../../../queue/model-name.ts";
 import { providerKeyFrom, providerModelError } from "../../../queue/providers/parse.ts";
-import { SETTINGS_STEPS } from "../../../render";
+import { CONFIGURABLE_STEPS } from "../../../queue/providers/configurable-steps.ts";
 import { PICK_PARTS, PLAN_REVIEW, planReviewToSave } from "../../../queue/providers/side-tools.ts";
 import { json, readObjectBody } from "../../serve-helpers";
 import type { RoutesContext } from "../";
@@ -11,12 +11,12 @@ import { saveQueueSettings } from "./index.ts";
 
 type Refused = { error: string };
 const refused = (x: unknown): x is Refused => typeof x === "object" && x !== null && "error" in x;
-const knownSettings = [...SETTINGS_STEPS, ...PICK_PARTS] as readonly string[];
+const knownSettings = [...CONFIGURABLE_STEPS, ...PICK_PARTS] as readonly string[];
 
 /** Each phase's model, by the name the queue's model choices list it under. */
 function phaseModels(ctx: RoutesContext, table: Record<string, unknown>): Record<string, string> | Refused {
   const next: Record<string, string> = {};
-  for (const step of SETTINGS_STEPS) {
+  for (const step of CONFIGURABLE_STEPS) {
     const value = table[step];
     if (Array.isArray(value)) return refusedWith(`duplicate model value for ${step}`);
     if (typeof value !== "string" || !value) return refusedWith(`missing model for ${step}`);
@@ -113,7 +113,7 @@ function timeoutsFrom(asked: Record<string, unknown>): Record<string, number> | 
   }
   const minutesTable = askedTimeout as Record<string, unknown>;
   const timeoutSec: Record<string, number> = {};
-  for (const step of SETTINGS_STEPS) {
+  for (const step of CONFIGURABLE_STEPS) {
     // Minutes on this route (matching the form and the existing
     // render/job-state.ts:145 display convention) — converted to
     // seconds, the unit every reader of `queue.defaults.timeoutSec`
