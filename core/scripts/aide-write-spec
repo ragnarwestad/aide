@@ -19,23 +19,29 @@
 set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+aide_write_spec_usage() {
+  printf '%s\n' 'Usage:' \
+    '  aide-write-spec --specs-root <path> --folder <NN-slug> --file <name>' \
+    '                   [--result-file <path>]   # content on stdin'
+}
+# The options this command takes: the ones that consume the next argument
+# as their value, whatever it looks like. The early pass below and the
+# ordinary parse both read this, so an option is defined once.
+aide_write_spec_takes_value() {
+  case "$1" in
+    --specs-root|--folder|--file|--result-file) ;;
+    *) return 1 ;;
+  esac
+}
 # Kept in each spec command, not sourced: it runs with nothing loaded, so
 # --help answers and a missing library is refused into --result-file.
 bootstrap_result_file=""
-bootstrap_value=""
+bootstrap_previous=""
 for arg in "$@"; do
-  if [ -n "$bootstrap_value" ]; then
-    [ "$bootstrap_value" = "result" ] && bootstrap_result_file="$arg"
-    bootstrap_value=""
-    continue
-  fi
-  case "$arg" in
-    -h|--help) printf '%s\n' 'Usage:' \
-      '  aide-write-spec --specs-root <path> --folder <NN-slug> --file <name>' \
-      '                   [--result-file <path>]   # content on stdin'; exit 0 ;;
-    --result-file) bootstrap_value="result" ;;
-    --specs-root|--folder|--file) bootstrap_value="value" ;;
-  esac
+  [ "$bootstrap_previous" = "--result-file" ] && bootstrap_result_file="$arg"
+  if aide_write_spec_takes_value "$bootstrap_previous"; then bootstrap_previous=""; continue; fi
+  case "$arg" in -h|--help) aide_write_spec_usage; exit 0 ;; esac
+  bootstrap_previous="$arg"
 done
 require_library() {
   [ -f "$SCRIPT_DIR/$1" ] && return 0
@@ -55,19 +61,18 @@ ALLOWED_FILES="0-README.md 1-description.md 2-analysis.md 3-solution.md 4-status
 specs_root=""; folder=""; file=""; result_file=""
 
 while [ $# -gt 0 ]; do
-  case "$1" in
-    -h|--help)
-      cat <<'USAGE'
-Usage:
-  aide-write-spec --specs-root <path> --folder <NN-slug> --file <name>
-                   [--result-file <path>]   # content on stdin
-USAGE
-      exit 0 ;;
-    --specs-root) specs_root="${2:-}"; shift 2 ;;
-    --folder) folder="${2:-}"; shift 2 ;;
-    --file) file="${2:-}"; shift 2 ;;
-    --result-file) result_file="${2:-}"; shift 2 ;;
-    *) aide_spec_refuse "unknown argument: $1" ;;
+  arg_name="$1"; arg_value=""
+  if aide_write_spec_takes_value "$arg_name"; then
+    arg_value="${2:-}"; shift; [ $# -eq 0 ] || shift
+  else
+    shift
+  fi
+  case "$arg_name" in
+    --specs-root) specs_root="$arg_value" ;;
+    --folder) folder="$arg_value" ;;
+    --file) file="$arg_value" ;;
+    --result-file) result_file="$arg_value" ;;
+    *) aide_spec_refuse "unknown argument: $arg_name" ;;
   esac
 done
 

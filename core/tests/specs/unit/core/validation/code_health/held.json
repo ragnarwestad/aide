@@ -1,9 +1,7 @@
 {
   "functions": {},
   "duplicates": {
-    "core/scripts/aide-archive-spec": 10,
-    "core/scripts/aide-close-spec": 10,
-    "core/scripts/aide-create-spec": 1,
-    "core/scripts/aide-write-spec": 4
+    "core/scripts/aide-archive-spec": 6,
+    "core/scripts/aide-close-spec": 6
   }
 }
