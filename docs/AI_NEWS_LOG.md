@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-11-30](#2026-11-30)
   - [2026-11-29](#2026-11-29)
   - [2026-11-28](#2026-11-28)
   - [2026-11-27](#2026-11-27)
@@ -48,7 +49,6 @@
   - [2026-10-12](#2026-10-12)
   - [2026-10-05](#2026-10-05)
   - [2026-10-04](#2026-10-04)
-  - [2026-09-30](#2026-09-30)
 
 ---
 
@@ -168,6 +168,57 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-11-30
+
+Review period: 2026-11-29 to 2026-11-30. All configured sources and channels were fetched; one watched page changed acknowledgements only.
+
+**Claude Code (review period):**
+
+| Date              | Version      | News                                                                                                                                    | Source                                                                                                                                                                                      |
+|-------------------|--------------|-----------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Nov 29–30         | —            | No new CLI release; blog/resources latest Nov 24 and dated Anthropic news latest Nov 20. The Nov 30 page header is not an article date. | [Source](https://github.com/anthropics/claude-code/releases); [Source](https://claude.com/blog/); [Source](https://claude.com/resources/articles); [Source](https://www.anthropic.com/news) |
+| Nov 30 (observed) | watched page | Writing tools for agents changed author acknowledgements only; no advice changed.                                                       | [Source](https://www.anthropic.com/engineering/writing-tools-for-agents)                                                                                                                    |
+
+**GitHub Copilot CLI (review period):**
+
+| Date      | Version | News                                                                                               | Source                                                                                                                                                                    |
+|-----------|---------|----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Nov 29–30 | —       | No new release; changelog latest Nov 25. Blog listing fetched; no newly identified period article. | [Source](https://github.com/github/copilot-cli/releases); [Source](https://github.blog/changelog/label/copilot/); [Source](https://github.blog/ai-and-ml/github-copilot/) |
+
+**OpenAI Codex CLI (review period):**
+
+| Date      | Version | News                                                            | Source                                                                                                                                               |
+|-----------|---------|-----------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Nov 29–30 | —       | No new CLI release; changelog and developer blog latest Nov 24. | [Source](https://github.com/openai/codex/releases); [Source](https://learn.chatgpt.com/docs/changelog); [Source](https://developers.openai.com/blog) |
+
+**OpenCode (review period):**
+
+| Date             | Version | News                                                                                                                                                                                                         | Source                                                                                                                          |
+|------------------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
+| Nov 29           | 2.4.3   | Markdown agent name frontmatter now sets agent ID; MCP skill version approvals; fixes for MCP OAuth/pooling, whole-line reads and opencode run using process.cwd() instead of PWD; Desktop Automations view. | [Source](https://github.com/anomalyco/opencode/releases/tag/v2.4.3); [Source](https://github.com/anomalyco/opencode/pull/67051) |
+| Nov 30 (checked) | —       | Website changelog fetched; its undated highlights lag the GitHub release.                                                                                                                                    | [Source](https://opencode.ai/changelog)                                                                                         |
+
+**Cross-tool sources (review period):**
+
+| Date                 | Version | News                                                                                                                                                                                                     | Source                                                                                                                                                                                                                                                       |
+|----------------------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Nov 29 (X discovery) | —       | Agent risk assessment article: explain verification, impact, recovery and error detection before merging. Verified against the author's create-pr skill and Warp documentation.                          | [Source](https://x.com/BHolmesDev/status/2127067108588618169); [Source](https://www.warp.dev/merge-risk); [Source](https://github.com/bholmesdev/hubble.md/blob/main/.agents/skills/create-pr/SKILL.md)                                                      |
+| Nov 29 (X discovery) | —       | EfficientSkill: compress a working skill while preserving measured accuracy, bound turns and move reusable code to utilities. Paper published Nov 15; encountered in this period, not a new release.     | [Source](https://x.com/sermakarevich/status/2127100350582648896); [Source](https://arxiv.org/abs/2611.19823)                                                                                                                                                 |
+| Nov 29–30 (checked)  | —       | Cookbooks latest commit Nov 20; no period recipe changes. Fowler tag latest dated article Nov 11. Artificial Analysis describes agent/model comparisons but numeric charts are absent from fetched text. | [Source](https://github.com/anthropics/claude-cookbooks/commits/main/); [Source](https://github.com/anthropics/claude-cookbooks); [Source](https://martinfowler.com/tags/generative%20AI.html); [Source](https://artificialanalysis.ai/agents/coding-agents) |
+
+**Relevance for aide:**
+
+- ⭐ OpenCode 2.4.3: document the optional agent name override in the support matrix and reference, distinguishing agents from skills. Existing agent files with name can change ID. [Source](https://github.com/anomalyco/opencode/pull/67051)
+- ⭐ Agent risk assessment: add explicit recovery steps and failure detection to change reviews; Aide already covers scope and tests, but these two concerns should be stated together before Merge. [Source](https://x.com/BHolmesDev/status/2127067108588618169); [Source](https://www.warp.dev/merge-risk)
+- ⭐ EfficientSkill: evaluate shortened skills against the original on the same cases before accepting reductions. Relevant to core/skills and replay evaluations; benchmark results are not evidence that it will improve Aide. [Source](https://x.com/sermakarevich/status/2127100350582648896); [Source](https://arxiv.org/abs/2611.19823)
+- ⭐ Video — Stop Agents From Leaking Your Secrets: deterministic hooks and secret scanning; a command-name block can be bypassed, and post-tool scanning does not erase a secret already in memory. Relevant to installed hooks and their adversarial tests. [Source](https://www.youtube.com/watch?v=HIVVDNNb_24)
+- ⭐ Video — Don't Merge That: turn incidents into reusable review rules, evaluate against incident-causing and harmless changes, and match review effort to risk. Relevant to review instructions and replay cases. [Source](https://www.youtube.com/watch?v=qgA9xm4GuS4)
+- ⭐ Video — Is Your Agent Any Good?: evaluate continuously, monitor changing connectors, and compare cheaper models on identical cases. Relevant to replay/model selection and scheduled-run monitoring. [Source](https://www.youtube.com/watch?v=y9dJET0EOvI)
+- ✅ Video — Ontologies as Guardrails for Agents: validate both tool input shape and allowed domain actions. Aide already has a glossary and executable transition checks; use this as a review of those boundaries, not a reason to adopt a knowledge graph. [Source](https://www.youtube.com/watch?v=438fSpJ-FjE)
+- ℹ Video — The True Cost of AI Coding: self-reported survey and personal experience about attention and parallel-agent overload; no specific software change established. [Source](https://www.youtube.com/watch?v=6zJIyE-Wy_8)
+- ℹ X claims about model sabotage, quota ratios, reverse proxies and speculative models are not treated as verified changes. A fresh post about infrastructure effects points to a Feb 5 study, not period news; existing refusal handling already checks stop_reason. [Source](https://x.com/somi_ai/status/2127168706455502964); [Source](https://x.com/somi_ai/status/2127078065448837197); [Source](https://www.anthropic.com/research/infrastructure-noise)
+- ℹ All 16 source addresses, 28 watched pages including discovered model pages, and 14 channels fetched successfully. One watched page changed acknowledgements only. No unavailable fetches or selected-caption gaps; Artificial Analysis numeric charts remain unavailable in fetched text. MyAI: 188 collected, 5 retained as source pointers, exact UTC interval 2026-11-29 04:30:52 to 2026-11-30 04:30:52.
 
 ### 2026-11-29
 
@@ -2657,53 +2708,3 @@ alpha builds after v0.159.3.
 - ℹ Claude Code v2.1.286's `--bare` change (the runner does not use `--bare`), v2.1.289's agent and mod fixes,
   "Build plugins for Claude", Copilot v1.0.91 and its v1.0.92 pre-releases, Codex v0.159.3 and its alphas, and
   OpenCode v1.18.34 — no Aide action.
-
-### 2026-09-30
-
-Sep 28 – Sep 30. **GPT-6.1 Sol is Codex's new default model** (v0.159.1), and it is not yet one of the board's model
-choices. Claude Sonnet 5.5 became the default Sonnet (Claude Code v2.1.284), which the board's "Sonnet" already
-follows. Copilot CLI v1.0.89 made the `.claude/rules` support stable.
-
-**Claude Code (Sep 28 – Sep 30, v2.1.283 → v2.1.286):**
-
-| Date   | Version  | News                                                                                                                                                                                                                                                                                                                                                                       | Source                                                                |
-|--------|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
-| Sep 28 | v2.1.284 | Claude Sonnet 5.5 (`claude-sonnet-5-5`) added and made the default Sonnet on the Anthropic API — 1M context, $2/$10 per Mtok, $0.20/Mtok cache reads; fixes for damaged response streams and errors after a thinking block now retried; a rule symlinked into `.claude/rules` from outside the project now asks for the external-imports approval instead of being skipped | [GitHub Releases](https://github.com/anthropics/claude-code/releases) |
-| Sep 29 | v2.1.285 | `CLAUDE_CODE_DISABLE_WEB_FETCH`; `claude --desktop`; `claude plugin configure`; `allowedProviders` managed setting; in `claude -p`, a forked subagent's Agent call runs in the foreground and a background subagent's permission request reaches `--permission-prompt-tool`                                                                                                | [GitHub Releases](https://github.com/anthropics/claude-code/releases) |
-| Sep 30 | v2.1.286 | When the API refuses the model an alias resolves to, Claude Code retries once on the previous model of the same tier; `--resume`/`--continue` no longer lose turns after a batch of parallel tool calls in a crashed session; several secret-redaction fixes in logs and transcripts                                                                                       | [GitHub Releases](https://github.com/anthropics/claude-code/releases) |
-
-**GitHub Copilot CLI (Sep 28 – Sep 30, v1.0.89-5 → v1.0.89, and v1.0.90 pre-releases):**
-
-| Date            | Version        | News                                                                                                                                                                                                                                                | Source                                                            |
-|-----------------|----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------|
-| Sep 28          | v1.0.89        | Stable release of the v1.0.89 line: `.claude/rules` support as custom instructions, GPT-6 Sol and Luna in the model picker, Claude Opus 5.5 support, PR creation follows repository pull request templates, Esc Esc takes back an unanswered prompt | [GitHub Releases](https://github.com/github/copilot-cli/releases) |
-| Sep 28 – Sep 30 | v1.0.90-0 … -7 | Pre-releases with no notes beyond "Fixes and changes"                                                                                                                                                                                               | [GitHub Releases](https://github.com/github/copilot-cli/releases) |
-| Sep 28 / 29     | —              | Claude Sonnet 5.5 and GPT-6.1 Sol available in GitHub Copilot                                                                                                                                                                                       | [GitHub Changelog](https://github.blog/changelog/label/copilot/)  |
-
-**OpenAI Codex CLI (Sep 28 – Sep 30, v0.157.1 → v0.159.2):**
-
-| Date   | Version  | News                                                                                                                                                                                                         | Source                                                                                                              |
-|--------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
-| Sep 28 | v0.158.0 | Copy-on-select in the fullscreen TUI; MCP servers with pre-registered OAuth client secrets; bearer tokens for exec-server WebSocket connections; terminal input approval on by default for elevated commands | [GitHub Releases](https://github.com/openai/codex/releases)                                                         |
-| Sep 29 | v0.159.0 | Opt-in `instant_interrupt`; compact welcome screen; `.aws` protected under writable roots; the `tui.prompt_suggestions` setting and the bundled `plugin-creator` skill removed                               | [GitHub Releases](https://github.com/openai/codex/releases)                                                         |
-| Sep 29 | v0.159.1 | **GPT-6.1 Sol is the default model** in the bundled catalog and the Amazon Bedrock catalogs — "near-Astra performance for complex work at a lower cost than Astra"                                           | [GitHub Releases](https://github.com/openai/codex/releases) · [Changelog](https://learn.chatgpt.com/docs/changelog) |
-| Sep 29 | v0.159.2 | Windows console windows no longer flash for background and sandboxed commands                                                                                                                                | [GitHub Releases](https://github.com/openai/codex/releases)                                                         |
-
-**OpenCode (Sep 28 – Sep 30):**
-
-| Date | Version | News                                                   | Source                                                            |
-|------|---------|--------------------------------------------------------|-------------------------------------------------------------------|
-| —    | —       | No new release since v1.18.33 (Sep 28, already logged) | [GitHub Releases](https://github.com/anomalyco/opencode/releases) |
-
-**Relevance for Aide:**
-
-- ⭐ **GPT-6.1 Sol is Codex's default model** — added to the board's `modelChoices` as `gpt-6.1-sol` (it answered
-  `codex exec -m` on 0.159.0, already on the serving host). A Codex step with no model named now runs on it.
-- ✅ **Claude Sonnet 5.5 is the default Sonnet** — no change: the board's "Sonnet" names the `sonnet` alias, and the
-  runs since Sep 28 already report `claude-sonnet-5-5`.
-- ✅ **Claude Code v2.1.286 retries once on the previous model of the same tier** when an alias's model is refused — an
-  unattended step no longer fails outright on such a refusal.
-- ✅ **Copilot CLI v1.0.89 is stable** with the `.claude/rules` support 556 recorded in the matrix; the matrix's
-  version stamp picks it up at the next `scripts/stamp-versions`.
-- ℹ Claude Code v2.1.285's `claude -p` subagent and permission-prompt fixes, Codex's `instant_interrupt` and removed
-  `plugin-creator` skill, and Copilot's v1.0.90 pre-releases — no Aide action.
