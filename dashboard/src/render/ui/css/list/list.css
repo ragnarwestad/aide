@@ -384,6 +384,26 @@ table.speclist[data-list="jobs"] tr:is(.specstate, .groupline) .createdpips:has(
   table.speclist[data-list="jobs"] tr.subrow .modelcell > .row > .phase[data-phase] { margin-left: 20px; }
   table.speclist[data-list="jobs"] tr.subrow[data-caption="1"] .modelcell > .row > [data-cap="box"] { margin-left: calc(var(--sp-2) + 20px); }
 }
+/* Below 46.5rem the phase column is too narrow for the AI and Model
+   selects and the Select box at their desktop widths, so the box and a
+   phase's stop button would stand on the State column. Here the selects
+   narrow, the box moves 8px closer, Time gives the phase column 4%, and
+   an open job's button stands just before the state, as a job row's
+   does: centred over the box it would reach into the badge. */
+@media (min-width: 40.0625rem) and (max-width: 46.5rem) {
+  table.speclist > colgroup > col[data-col="phase"] { width: 41.5%; }
+  table.speclist > colgroup > col[data-col="started"] { width: 14.0556%; }
+  table.list tr.subrow .modelcell > .row > [data-cap="ai"],
+  table.list tr.subrow .modelcell > .row select[data-ai] { min-width: 4rem; max-width: 4rem; }
+  table.list tr.subrow .modelcell > .row select[name^="model."],
+  table.list tr.subrow .modelcell > .row > [data-cap="model"] { min-width: 6.5rem; max-width: 6.5rem; }
+  table.speclist[data-list="jobs"] tr.subrow .modelcell > .row > .phase[data-phase] { margin-left: 12px; }
+  table.speclist[data-list="jobs"] tr.subrow[data-caption="1"] .modelcell > .row > [data-cap="box"] { margin-left: calc(var(--sp-2) + 12px); }
+  table.speclist[data-list="jobs"] tr:is(.specstate, .groupline) .createdpips > .actionslot,
+  table.speclist[data-list="jobs"] tr.groupline .createdpips > .actionslot,
+  table.speclist[data-list="jobs"] tbody[data-group-members] tr.specstate .createdpips > .actionslot {
+    position: static; transform: none; width: auto; flex: none; margin-left: auto; }
+}
 table.list thead a { color: var(--muted); }
 /* Every column is pinned to its own content, State included — `0`,
    not `1%`: a PERCENTAGE width is only honoured once the table
