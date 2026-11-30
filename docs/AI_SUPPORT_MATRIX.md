@@ -419,6 +419,11 @@ model at all. Aide's skills keep `name` equal to the folder and all carry a
 description, which `core/tests/specs/unit/core/validation/rules/test_core_skills.py`
 checks.
 
+An agent is named differently from a skill: from 2.4.3 a markdown agent's
+frontmatter `name`, when set, is the agent's ID, so adding or changing it
+renames the agent ([release notes](https://github.com/anomalyco/opencode/releases/tag/v2.4.3)).
+Without `name` the ID comes from the file name. Aide installs no OpenCode agents.
+
 OpenCode 1 (checked against 1.19.0) does not use metadata to control
 slash commands or automatic skill selection: an unknown frontmatter field
 is ignored. OpenCode 2 does: a metadata key, or `disable-model-invocation:
