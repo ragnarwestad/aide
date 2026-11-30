@@ -40,7 +40,7 @@ below says what its grade means for the analysis and for the documents.
 ### LOW complexity (Quick Fix)
 
 **Analysis scope:**
-- Read ONLY the mentioned file
+- Start with the mentioned file, its tests and direct usage sites; expand only when the change requires it
 
 **Documentation:** Short and concise (< 200 lines total)
 **Estimate:** Minutes to hours (< 2 hours)

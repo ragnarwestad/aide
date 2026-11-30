@@ -57,10 +57,9 @@ function keepRecordOnly(ctx: LandContext, job: Job, ok: boolean, record: Landing
  *  redirect: nobody's browser is attached to a landing, so the row has
  *  to be able to read the reason on any later request (`specs-list.ts`,
  *  `resolveForm`).
- *  A red suite is the one failure here that is not a fault: the step
- *  ran, the merge was built, and the project's own tests said the
- *  result is not green. That stops the job rather than failing it, the
- *  same way a cap-stop does: nothing was pushed. */
+ *  A red suite takes its own transition (`landing-held`), which ends
+ *  the job failed with `stopReason` naming the suite: the step ran, the
+ *  merge was built, and nothing was pushed. */
 export function recordLandingFailure(run: LandingRun): void {
   const { ctx, job, what, tally } = run;
   const { landingTerminalReason } = tally;

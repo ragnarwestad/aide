@@ -24,8 +24,9 @@ The CLI tools are kept up to date automatically:
 `claude update`. It is installed to `~/.local/bin/` by each AI installer (via
 `core/scripts/_install-bin.sh`).
 
-The script runs daily at 05:00, before the board's morning jobs (the X list
-at 06:30, Nyhetssjekk at 07:00), so they run on the new versions. Set it up
+Choose an upgrade time before the scheduled jobs on this host, so they run
+on the new versions; read their current times from Schedule. The X list is
+fetched inside Nyhetssjekk. Set it up
 once per machine, and pick the
 mechanism by whether the machine sleeps:
 

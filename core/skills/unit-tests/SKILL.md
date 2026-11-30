@@ -77,7 +77,9 @@ Følg prosjektets stil (Steg 0.3). Bruk eksisterende test som mal.
   de konfigurerte testene før main oppdateres. Uten board følger du prosjektets testregler.
 
 ### Steg 4 — Dekning
-- Har prosjektet en coverage-kommando, kjør den. Vis før/etter + antall nye tester.
+- Kjør dekning for testfilene som dekker endringen, når prosjektets coverage-kommando støtter det. Vis
+  før/etter + antall nye tester. Krever dekning hele suiten i et prosjekt med board, oppgi at dekningen ikke
+  er målt i økta.
 
 Testene kjøres så snart de er skrevet. Commit og push gjøres bare når brukeren har bedt om det.
 

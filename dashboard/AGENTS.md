@@ -92,7 +92,7 @@ before starting:
   `AIDE_TEST_FIX_FRESH_PERCENT` (85 unless set) of the implement session's
   context window, a fresh session of the same tool and model takes over;
   without a context figure, the implement session keeps them. Still red is `tests-red` on the STEP (Implement offered
-  again), unlike the merge's `tests-red`, which STOPS the job. An
+  again), unlike the merge's `tests-red`, which fails the job. An
   `archive` runs no suite of its own: its merge runs it once, on what
   main is about to become, and skips it when the runner already saw that
   same tree green (`testedGreen`, `aide_tree_hash`).

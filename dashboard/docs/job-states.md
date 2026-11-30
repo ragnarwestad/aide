@@ -143,7 +143,8 @@ A held-back job keeps its state; the reason is on the row and clears on a later 
   `errorReason: "conflict"`. A result whose `stop_reason` is `refusal` ends `model-refused`: the error names the step
   and says the model declined, and gives no advice about installing or logging in.
 - Success on the last step gives `done`. Success with steps left gives `queued` again, with `stepIndex` advanced.
-  There is no stop between steps: every step merges its own work.
+  The next selected step is queued automatically. A completed Implement keeps its work on the branch until Archive
+  merges it.
 
 **A job whose process died** is written `failed`, after its automatic second attempt, when it was `running`, its
 process is gone and its result file is empty, while the server runs ("the run vanished without leaving a result after

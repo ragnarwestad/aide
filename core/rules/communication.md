@@ -15,9 +15,7 @@ Rules for how the AI assistant presents text in the conversation with the user.
 
 ## Plain Norwegian — no invented or stilted words
 
-Write ordinary, everyday Norwegian. This is the single most repeated piece of feedback the user has
-given — across projects and across many sessions — and it keeps happening, so treat it as a hard rule
-and **re-read your own reply before sending it**.
+Write ordinary, everyday Norwegian. **Re-read the reply before sending it.**
 
 **The test:** would a Norwegian colleague say this out loud in a conversation? If not, rewrite it.
 

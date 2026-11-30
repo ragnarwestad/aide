@@ -160,9 +160,11 @@ tests/
 │   │   └── claude_code/                      # Claude Code integration
 │   │
 │   ├── e2e/                                  # End-to-end tests (excluded from the standard run)
-│   │   ├── test_claude_e2e.py                # Claude Code: Tests slash commands (/aide-create, /aide-analyze)
-│   │   ├── test_codex_e2e.py                 # Codex: Tests prompts via `codex exec --full-auto`
-│   │   └── test_copilot_e2e.py               # Copilot: Tests prompts via `copilot -p`
+│   │   ├── conftest.py                       # analyze_with: create a spec, run Analyze through the runner
+│   │   ├── test_claude_e2e.py                # Claude Code
+│   │   ├── test_codex_e2e.py                 # Codex
+│   │   ├── test_copilot_e2e.py               # Copilot
+│   │   └── test_opencode_e2e.py              # OpenCode
 │   │
 │   └── evaluation/                           # Prompt evaluation via API (excluded)
 │
@@ -196,19 +198,15 @@ def test_real_workspace(workspace_root):
 Creates an isolated workspace for E2E tests: a `tmp_path` with a copy of `core/` and an empty `specs/`. The skills
 come from what is installed on the machine (`./install-all.sh`), as for a person's own run.
 
-The three e2e tests (`core/tests/specs/e2e/`) share one workflow in that folder's `conftest.py`: the `e2e_env` fixture
-configures the specs root, and `run_workflow` runs `aide-create` then `aide-analyze` and checks the result. Each test
-file only says how its CLI runs a skill:
+The E2E tests (`core/tests/specs/e2e/`) create a spec with `aide-create-spec`, run Analyze through `aide-run-spec`
+with a real CLI, and check the files on the spec branch. They share `analyze_with` in that folder's `conftest.py`; each
+test file only names its tool and model:
 
 ```python
 @pytest.mark.e2e
-def test_aide_create_then_analyze(e2e_env):
-    workspace, specs, env = e2e_env
-
-    def invoke(skill, argument, timeout):
-        return subprocess.run(["claude", "-p", f"/{skill} {argument}"], ...)
-
-    run_workflow(invoke, specs)
+@pytest.mark.claude_code
+def test_runner_analyzes_a_spec_on_claude(runner, workspace, workspace_root, real_cli):
+    analyze_with("claude", MODEL, runner, workspace, workspace_root)
 ```
 
 They call the real CLIs and are billed, so `pytest.ini` leaves them out. Run one with
@@ -426,48 +424,6 @@ claude -p "Create file" && echo "Success" || echo "Failed"
 ```bash
 result=$(claude -p "Say hello" --output-format json)
 echo "$result" | jq '.result'
-```
-
-**3. Checking side effects (files created)**
-
-```python
-# Run the command
-subprocess.run(["claude", "-p", '/aide-create "Test" Description'])
-
-# Verify that the files were created
-assert (specs_dir / "01-test" / "1-description.md").exists()
-```
-
-**4. Complete example with all verifications**
-
-```python
-@pytest.mark.e2e
-def test_aide_workflow_creates_files(tmp_path, monkeypatch):
-    """Verify that the workflow creates the expected files."""
-    monkeypatch.setenv("AIDE_INSTALLATION_PATH", str(tmp_path))
-    (tmp_path / "specs").mkdir(parents=True)
-
-    # Run the command
-    result = subprocess.run(
-        ["claude", "-p", '/aide-create "Test task" Description',
-         "--output-format", "json"],
-        capture_output=True, text=True, timeout=120,
-        cwd=str(tmp_path)
-    )
-
-    # 1. Verify exit code
-    assert result.returncode == 0, f"Failed: {result.stderr}"
-
-    # 2. Verify output (not empty)
-    assert len(result.stdout) > 0, "No output"
-
-    # 3. Verify side effects (files created)
-    spec_dirs = list((tmp_path / "specs").glob("[0-9]*-test-task"))
-    assert len(spec_dirs) >= 1, "No spec folder created"
-
-    expected_files = ["1-description.md", "2-analysis.md", "3-solution.md", "4-status.md"]
-    for filename in expected_files:
-        assert (spec_dirs[0] / filename).exists(), f"Missing: {filename}"
 ```
 
 ### Important notes about E2E tests

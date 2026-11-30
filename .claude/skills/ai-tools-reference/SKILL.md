@@ -94,8 +94,8 @@ All tools have a project instruction file that is read automatically:
 | Codex       | `AGENTS.md`                        | `~/.codex/AGENTS.md`                 |
 | OpenCode    | `AGENTS.md`                        | `~/.config/opencode/AGENTS.md`       |
 
-**Copilot also reads the others' files** (only in Coding Agent):
-`AGENTS.md` and `CLAUDE.md` in the repo root.
+**Copilot also reads the others' files:** `AGENTS.md` in the repo
+root and cwd (the CLI included), and `CLAUDE.md` in the repo root.
 
 **Claude Code falls back to `AGENTS.md`** (v2.1.277): a project with no
 `CLAUDE.md` has its `AGENTS.md` read instead — not yet on Bedrock, Vertex or
@@ -219,8 +219,9 @@ answers `allow` (verified on 2.1.331, 2026-11-24: a Bash call in
 installs no `PermissionRequest` hook.
 `defaultMode: "bypassPermissions"` is ignored in a project's
 `.claude/settings.json` (v2.1.257), and the permission-modes page says
-the same of `"auto"` — set either in user or managed settings. Aide
-never edits `~/.claude/settings.json`: the template in
+the same of `"auto"` — set either in user or managed settings. The
+installer merges the command-rule hooks into `~/.claude/settings.json`,
+but does not set `permissions.defaultMode`: the template in
 `core/implementations/claude-code/settings.json` says `"default"`, but a
 machine may hold `"auto"`, and a bare `claude -p` there starts in auto
 mode (the dashboard's own `claude -p /usage` and `/model` do; they call
@@ -396,7 +397,7 @@ frontmatter allowlist in `test_core_skills.py` does not permit it.
 | Custom instructions | `.github/copilot-instructions.md`                                                 | Repo-wide instructions          |
 | Path-specific       | `.github/instructions/*.instructions.md`                                          | Path-specific rules             |
 | Global instructions | `~/.copilot/copilot-instructions.md`                                              | Personal instructions           |
-| Skills              | `~/.claude/skills/`, `~/.copilot/skills/`, `~/.agents/skills/`, `.github/skills/` | SKILL.md-based skills           |
+| Skills              | `~/.copilot/skills/`, `~/.agents/skills/`, `.github/skills/`                      | SKILL.md-based skills           |
 | Custom agents       | `.github/agents/*.md`                                                             | Agent definitions               |
 | CLI config          | `~/.copilot/config.json`                                                          | CLI configuration               |
 | Workspace MCP       | `.mcp.json`, `.github/mcp.json`                                                   | MCP servers (JSONC, v1.0.116+)  |
@@ -453,7 +454,7 @@ which is the only surface aide uses.
 From v1.0.11 Copilot CLI discovers skills, instructions, MCP servers
 and agents at every directory level from cwd up to the git root. This
 means projects can have project-specific skills in
-`.github/skills/` that supplement the global ones in `~/.claude/skills/`.
+`.github/skills/` that supplement the global ones in `~/.agents/skills/`.
 
 ### Workspace MCP servers and the `env` setting (v1.0.116+)
 
@@ -606,7 +607,7 @@ structured inter-agent messaging.
 |----------------------|:-------------------:|:----------------------------------:|:------------------:|
 | Project instructions |      CLAUDE.md      |      copilot-instructions.md       |     AGENTS.md      |
 | Path-specific rules  |  rules/ with paths  |   instructions/*.instructions.md   |         no         |
-| Directory walk       |         yes         |          no (single file)          |   yes (root→cwd)   |
+| Directory walk       |         yes         |       yes (cwd→git root)           |   yes (root→cwd)   |
 | Global instructions  | ~/.claude/CLAUDE.md | ~/.copilot/copilot-instructions.md | ~/.codex/AGENTS.md |
 | File import          |         no          |                 no                 |         no         |
 

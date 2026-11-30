@@ -25,9 +25,7 @@ Rules for how the AI assistant presents text in the conversation with the user.
 
 ## Plain Norwegian — no invented or stilted words
 
-Write ordinary, everyday Norwegian. This is the single most repeated piece of feedback the user has
-given — across projects and across many sessions — and it keeps happening, so treat it as a hard rule
-and **re-read your own reply before sending it**.
+Write ordinary, everyday Norwegian. **Re-read the reply before sending it.**
 
 **The test:** would a Norwegian colleague say this out loud in a conversation? If not, rewrite it.
 
@@ -342,25 +340,9 @@ the user asked for.
 
 ## Documentation describes now, not history
 
-**A README, a CLAUDE.md, or any other living doc says how the system
-works TODAY — never a chronicle of how it got there.**
-
-- Never write "spec N did X because Y" or "on DATE, Z happened" as the
-  justification for a rule inside a living doc. Git history, blame and
-  commit messages are where that belongs — a reader of the doc wants
-  the current behavior, not its excavation.
-- State the rule and, if a reason genuinely helps, the ONE-LINE
-  invariant it protects — not the story of the incident that found it.
-- This applies whenever a change happens to touch documentation, not
-  only to a spec whose job is documentation — an implement step that
-  updates a README is bound by this exactly as a dedicated doc spec is.
-- Code comments and test names follow the same rule: they say what the
-  code does and why, and never name the spec, requirement or acceptance
-  criterion that brought it. `git log` and `git blame` keep that link.
-- A doc that keeps growing because every change appends its own
-  paragraph of justification is the failure mode this guards against:
-  size should track what the system does, not how many changes it took
-  to get there.
+Living documentation, code comments and test names describe current
+behaviour and its reason. Keep change history, dates and spec references
+in git. State each rule once, with a one-line reason when it helps.
 
 ---
 
@@ -395,9 +377,7 @@ Related principles covered elsewhere, or stated here once:
 **Fix a bug or add functionality → write the test in the same job. Never as a suggestion
 afterwards, never as an item on a list of outstanding work.**
 
-The user has to ask for this far too often. The pattern to stop: deliver the code, then offer tests
-as a separate follow-up, or list "this has no test coverage" as an outstanding action. Tests are
-part of the delivery, like the code compiling.
+Tests for a bug fix or new behaviour are part of the same delivery, like the code compiling.
 
 ### What to test
 

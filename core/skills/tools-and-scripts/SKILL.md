@@ -118,7 +118,9 @@ beside the merge and never turns a completed merge back into a failed
 one. Without the key nothing is run, and the page says plainly that
 deploying is still a hand step. `aide`'s own value is
 `dashboard/deploy/install-after-merge.sh` — it reinstalls the shared
-scripts and refreshes/restarts the dashboard where one runs.
+scripts and refreshes/restarts the dashboard where one runs. For the
+dashboard itself, Merge installs nothing: Deploy runs `AIDE_INSTALL_CMD`
+and restarts the service together.
 
 `AIDE_INSTALL_CMD` is read from `.aide/config` alone, never from the
 manifest, since an install command can differ from one machine to the

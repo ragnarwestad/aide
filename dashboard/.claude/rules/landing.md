@@ -81,11 +81,10 @@ reads what a merge left.
   branch merged in every root that holds it is an archived row with
   Delete branch; and it adds its sentence only when the merge loop
   reported no failure of its own — one reason per row.
-- **A merge the project's suite refused STOPS the job, it does not fail
-  it.** `errorReason: tests-red` takes the `landing-held` transition to
-  `stopped` with `stopReason: tests-red`, and the row's mark is amber and
-  reads "tests red": the step ran and the merge was built, and what is
-  missing is a green suite. Every other merging failure stays red.
+- **A merge the project's suite refused ends the job `failed`.**
+  `errorReason: tests-red` takes the `landing-held` transition to
+  `failed` with `stopReason: tests-red`, and nothing is pushed.
+  `docs/job-states.md` explains the states.
 - **`codeLanding: pr` keeps the CODE root's branch open** on an `archive`
   merge (`codeRoot: "merge-unless-pr"` in its merge policy) and runs
   every step with `--push pr`; the two halves are never separated. The manifest is a DEFAULT for `--push`, never an override;

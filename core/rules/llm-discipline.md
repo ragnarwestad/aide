@@ -52,25 +52,9 @@ the user asked for.
 
 ## Documentation describes now, not history
 
-**A README, a CLAUDE.md, or any other living doc says how the system
-works TODAY — never a chronicle of how it got there.**
-
-- Never write "spec N did X because Y" or "on DATE, Z happened" as the
-  justification for a rule inside a living doc. Git history, blame and
-  commit messages are where that belongs — a reader of the doc wants
-  the current behavior, not its excavation.
-- State the rule and, if a reason genuinely helps, the ONE-LINE
-  invariant it protects — not the story of the incident that found it.
-- This applies whenever a change happens to touch documentation, not
-  only to a spec whose job is documentation — an implement step that
-  updates a README is bound by this exactly as a dedicated doc spec is.
-- Code comments and test names follow the same rule: they say what the
-  code does and why, and never name the spec, requirement or acceptance
-  criterion that brought it. `git log` and `git blame` keep that link.
-- A doc that keeps growing because every change appends its own
-  paragraph of justification is the failure mode this guards against:
-  size should track what the system does, not how many changes it took
-  to get there.
+Living documentation, code comments and test names describe current
+behaviour and its reason. Keep change history, dates and spec references
+in git. State each rule once, with a one-line reason when it helps.
 
 ---
 

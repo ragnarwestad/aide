@@ -82,7 +82,8 @@ No subagents and no review.
 #### The complexity grade
 
 The analyze session grades the spec LOW, MEDIUM or HIGH itself, once it has searched the code. No person sets the
-grade, and the runner does not check it.
+grade. For a short analysis the runner checks the recorded grade and the number of source files to change against the
+short-analysis limits, and fails the step with `short-analysis-over-limit` when either is over.
 
 - **What decides it:** the risk of the change, judged from the code. The criteria, with two worked examples, are in
   `core/scripts/lib/steps/aide-analyze/references/complexity-and-analysis.md`, and nowhere else.
@@ -90,7 +91,8 @@ grade, and the runner does not check it.
   - how deep the analysis goes, and how long `2-analysis.md` is;
   - whether the plan comes in phases, for HIGH.
 
-  It does not decide the plan review: that always has three reviewers, since the grade is the analyst's own.
+  It does not decide the plan review: a full analysis always has three plan reviewers, since the grade is the
+  analyst's own. A short analysis has no plan review.
 
 ### Implement
 

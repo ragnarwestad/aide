@@ -18,9 +18,7 @@
 **Fix a bug or add functionality → write the test in the same job. Never as a suggestion
 afterwards, never as an item on a list of outstanding work.**
 
-The user has to ask for this far too often. The pattern to stop: deliver the code, then offer tests
-as a separate follow-up, or list "this has no test coverage" as an outstanding action. Tests are
-part of the delivery, like the code compiling.
+Tests for a bug fix or new behaviour are part of the same delivery, like the code compiling.
 
 ### What to test
 

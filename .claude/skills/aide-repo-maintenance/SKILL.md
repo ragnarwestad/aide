@@ -28,7 +28,7 @@ changing the spec structure — not for ordinary spec work in this repo.
 1. Edit in `core/rules/` (shared source for all AI tools)
 2. Run `core/scripts/build-agents-md.sh` (regenerates `core/AGENTS.md`
    AND `core/skills/spec-structure/SKILL.md`)
-3. Run `core/implementations/claude-code/install.sh` (rules → `~/.claude/rules/`), `core/implementations/copilot/install.sh` and `core/implementations/codex/install.sh` (new AGENTS.md → `~/.copilot/` and `~/.codex/`)
+3. Run `./install-all.sh` to reinstall the generated rules for every tool in `core/scripts/lib/ai-tools/tools.txt`
 
 **`workflows`, `documentation`, `tools-and-scripts` and
 `markdown-linting` are skills, not rules,** in `core/skills/`, and `spec-structure` is a rule for Claude Code and a
@@ -76,7 +76,7 @@ quietly. Change all six, regenerate, reinstall.
 
 ## install.sh and uninstall.sh
 
-These MUST always mirror each other. When changing one, update the other.
+Keep install.sh and uninstall.sh in sync: when changing one, update the other.
 
 Shared scripts (`core/scripts/` → `~/.local/bin/`) are handled by
 `core/scripts/_install-bin.sh` — change the script list *there*, not in each installer.

@@ -49,7 +49,7 @@ innfør POM midt i en eksisterende plain-spec-suite uten å avklare det med eier
    prosjekt med board kjører Merge de konfigurerte testene på koden som skal inn på main.
    Uten board følger kjøringen prosjektets testregler. Ved data-avhengig ad-hoc-verifisering:
    bruk en temp dev-server på en ledig port, aldri den faste porten.
-5. **Stopp og be om bekreftelse** før commit.
+5. **Commit og push** gjøres når brukeren har bedt om det; en tillatelse som allerede gjelder arbeidet, innhentes ikke på nytt.
 
 ## Kommandoer (juster til prosjektet)
 
