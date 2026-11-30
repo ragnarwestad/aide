@@ -71,6 +71,18 @@ def runner_with_branch_prefixes(runner, tmp_path, spec_prefix, group_prefix):
     return scripts / pathlib.Path(runner).name
 
 
+def runner_with_step_properties(runner, tmp_path, step, **properties):
+    """The runner with every script beside it, copied whole, and the
+    workflow record for `step` carrying other properties."""
+    scripts = tmp_path / "scripts"
+    shutil.copytree(pathlib.Path(runner).parent, scripts, symlinks=True)
+    record = scripts / "lib" / "workflow-steps.json"
+    steps = json.loads(record.read_text())
+    next(row for row in steps["steps"] if row["name"] == step).update(properties)
+    record.write_text(json.dumps(steps))
+    return scripts / pathlib.Path(runner).name
+
+
 BRANCH = "aide/81-queue-and-runner"
 
 

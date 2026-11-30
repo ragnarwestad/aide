@@ -13,7 +13,7 @@ import re
 import pytest
 from ...conftest import git, run, stand_in
 from ..run_spec_fakes import creating_claude, specs_only_claude, writing_claude
-from ..run_spec_invoking import CREATE_KEY, create, runner_with_branch_prefixes
+from ..run_spec_invoking import CREATE_KEY, create, runner_with_branch_prefixes, runner_with_step_properties
 from ..run_spec_origins import leave_branch_on_origin, leave_unmerged_branch_on_origin
 from ..run_spec_results import RESULT_OK
 from ..run_spec_status_files import add_spec, set_depends_on, with_status
@@ -232,14 +232,31 @@ def test_bash_reader_accepts_a_new_complete_record_and_rejects_bad_records(works
     assert result.returncode != 0
     assert "broken" in result.stderr
 
-def test_runner_uses_record_properties_without_step_name_overrides(run_spec_source):
-    """Model and review behavior follow the selected record."""
-    assert '[ "$STEP_RUNS_MODEL" = "false" ]' in run_spec_source
-    condition = next(
-        line for line in run_spec_source.splitlines()
-        if "STEP_RUNS_REVIEW" in line and "terminal_reason" in line
+@pytest.mark.parametrize("runs_model", [True, False])
+def test_a_step_runs_the_model_only_when_its_record_says_so(
+    runner, workspace, fake_claude, tmp_path, runs_model
+):
+    with_status(workspace, claims=[])
+    under_test = runner_with_step_properties(runner, tmp_path, "analyze", runsModel=runs_model)
+    rc, out, _ = run(under_test, workspace, specs_only_claude(fake_claude, workspace), command="analyze")
+    assert rc == 0, out
+    assert fake_claude.calls.exists() == runs_model
+
+@pytest.mark.parametrize("runs_review", [True, False])
+def test_a_step_is_reviewed_only_when_its_record_says_so(
+    runner, workspace, fake_claude, tmp_path, runs_review
+):
+    with_status(workspace, claims=["create", "analyze"])
+    under_test = runner_with_step_properties(runner, tmp_path, "implement", runsReview=runs_review)
+    claude = fake_claude(
+        "cat > /dev/null\n"
+        "printf 'real work\\n' > implemented.txt && git add implemented.txt && git commit -q -m 'the step'\n"
+        f"echo '{json.dumps(RESULT_OK)}'"
     )
-    assert "command_name" not in condition
+    rc, out, _ = run(under_test, workspace, claude, command="implement", review_model="claude-sonnet-4")
+    assert out["terminalReason"] == "completed", out
+    implement, *review = fake_claude.calls.read_text().splitlines()
+    assert bool(review) == runs_review, review
 
 def test_runner_refuses_by_name_when_one_of_its_own_parts_is_missing(runner, workspace, fake_claude, tmp_path):
     """The run's phases are files beside the script (split 2026-09-04).

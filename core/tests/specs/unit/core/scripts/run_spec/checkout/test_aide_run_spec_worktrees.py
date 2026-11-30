@@ -209,14 +209,22 @@ def test_a_second_run_for_the_same_spec_starts_from_a_clean_slate(
     assert out2["terminalReason"] == "completed", out2
     assert "cannot create" not in stdout2
 
-def test_the_default_worktree_base_is_nested_under_aide_dashboard(run_spec_source):
-    """The board's own worktrees used to be a bare sibling of `$HOME`,
-    `aide-worktrees`, while everything else it owns already lived under
-    `~/.aide/dashboard/`. No test runs a spec with
-    `--worktree-base` unset — every workspace fixture passes it explicitly,
-    on purpose (see conftest.py's own comment on that default) — so this
-    pins the fallback by reading the source text instead."""
-    assert 'worktree_base="$HOME/.aide/dashboard/worktrees"' in run_spec_source
+def test_without_a_worktree_base_the_run_works_under_the_homes_aide_dashboard(
+    runner, workspace, fake_claude, monkeypatch, tmp_path
+):
+    """Every other fixture passes `--worktree-base` explicitly, so this is
+    the one test that lets the runner choose where its checkouts go: the
+    step's own working directory shows where that is."""
+    home = tmp_path / "home"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    rc, out, _ = run(
+        runner, workspace, writing_claude(fake_claude, workspace), worktree_base=None
+    )
+    assert rc == 0, out
+    cwd = pathlib.Path(fake_claude.cwd_log.read_text().strip()).resolve()
+    default_base = (home / ".aide" / "dashboard" / "worktrees").resolve()
+    assert default_base in cwd.parents, cwd
 
 
 def test_a_branch_carrying_work_survives_a_run_that_adds_nothing_to_it(
