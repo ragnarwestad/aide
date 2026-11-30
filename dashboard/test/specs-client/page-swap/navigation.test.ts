@@ -56,6 +56,30 @@ test("shows a remembered link before its fresh answer and then replaces it (AC-1
   expect(events.at(-1)).toBe("drawn");
 });
 
+test("a remembered page shows the Deploy mark of the page being left, not the one it was kept with", async () => {
+  install();
+  bindPageSwap(document);
+  const page = (mark: string, main: string) =>
+    `<html><head><title>${main}</title></head><body><header>Board${mark}</header><nav class="tabbar">${main}</nav><main>${main}</main></body></html>`;
+  const waiting = `<button class="deploymark" data-deploy-commits="1">(1)</button>`;
+  const upToDate = `<span class="deploymark uptodate" data-deploy-commits="0"></span>`;
+  const toJobs = heldAnswer(page(waiting, "Jobs"));
+  const jobs = swapPage("/jobs", { history: "push" });
+  toJobs();
+  await jobs;
+  const toSpecs = heldAnswer(page(upToDate, "Specs"));
+  const specs = swapPage("/specs", { history: "push" });
+  toSpecs();
+  await specs;
+  const freshJobs = heldAnswer(page(upToDate, "Jobs"));
+  const returning = swapPage("/jobs", { history: "push", remembered: true });
+  await turn();
+  expect(document.querySelector("main")?.textContent).toBe("Jobs");
+  expect(document.querySelector<HTMLElement>("header .deploymark")?.dataset.deployCommits).toBe("0");
+  freshJobs();
+  await returning;
+});
+
 test("mounts the copy without background work and the answer with it (AC-7)", async () => {
   install();
   const mounted: { referrer: string; background: boolean }[] = [];

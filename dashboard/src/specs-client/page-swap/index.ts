@@ -108,6 +108,11 @@ function drawRememberedCopy(requestedUrl: URL, options: SwapOptions, referrer: s
   const kept = options.remembered && elsewhere ? rememberedPage(requestedUrl.href) : null;
   const copy = kept && isBoardPage(kept, requestedUrl) ? kept : null;
   if (copy) {
+    // The copy's Deploy mark is as old as the copy; the page being left
+    // keeps its own up to date, so that one stands until the answer comes.
+    const liveMark = document.querySelector("header .deploymark");
+    const keptMark = copy.querySelector("header .deploymark");
+    if (liveMark && keptMark) keptMark.replaceWith(copy.importNode(liveMark, true));
     draw(copy, requestedUrl, {
       history: options.history,
       historyIndex: options.historyIndex,

@@ -33,7 +33,7 @@ the fresh page is on its way. The fresh answer then replaces the remembered page
 in the window or in a scrolled list.
 
 The remembered page is the page as it stood when the reader left it, including rows redrawn since it was first
-loaded. Its controls remain active, and the server checks a press against the current state as usual. Automatic
+loaded, except the header's Deploy mark, which stays as the page being left showed it. Its controls remain active, and the server checks a press against the current state as usual. Automatic
 updates wait until the fresh page has replaced it.
 
 A page with a form for reader-entered values is not remembered. Copies live only in the browser tab's memory and
