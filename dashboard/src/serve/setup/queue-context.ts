@@ -90,6 +90,9 @@ function passedOn(inputs: QueueContextInputs): QueueContextInputs {
     testServers: inputs.testServers,
     push: inputs.push,
     toolReadings: inputs.toolReadings,
+    boardInfo: inputs.boardInfo,
+    checkoutFaults: inputs.checkoutFaults,
+    roundProgress: inputs.roundProgress,
   };
 }
 

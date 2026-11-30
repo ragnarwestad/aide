@@ -7,6 +7,8 @@ import { DEFAULT_PDF_CACHE_DIR } from "../routes/spec-pdf.ts";
 import type { SpecViewsContext } from "../spec-views";
 import { answerProjectChange, persistAllowlist as persistAllowlistImpl, type ProjectActionsContext } from "../project-actions.ts";
 import type { setupSpecViews } from "../setup/spec-views.ts";
+import { boardInfoOf } from "../../render/ui/board-info.ts";
+import { createRoundProgress } from "../routes/self-run.ts";
 import { setupQueueContext } from "../setup/queue-context.ts";
 import { applyOverlapDependencies } from "../dependencies";
 import type { RunnerSetupContext, createQueueRunner } from "../runner-setup/index.ts";
@@ -148,5 +150,8 @@ export function buildRoutesCtx(w: Wiring, parts: RoutesParts): RoutesContext {
     testServers: parts.testServersCtx,
     push: w.push,
     toolReadings: w.toolReadings,
+    boardInfo: boardInfoOf(opts.testBoardSpec),
+    checkoutFaults: w.state.checkoutFaults,
+    roundProgress: createRoundProgress(),
   });
 }

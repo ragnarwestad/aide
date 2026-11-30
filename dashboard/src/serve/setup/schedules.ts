@@ -158,6 +158,7 @@ function scheduleContext(
     readRunner: () => state.runner,
     checkoutEnsurer: inputs.checkoutEnsurer,
     notifyQueueChanged: inputs.notifyQueueChanged,
+    checkoutsToRecheck: () => state.checkoutFaults.toRecheck(),
     recheckTools: inputs.recheckTools,
     codeLanding: (project) => resolveCodeLanding(machineryProjectDir(project)),
     ghRun: opts.ghRun ?? runGh,

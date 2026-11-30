@@ -8,7 +8,6 @@
 //
 // Not scoped to a project/specFolder, unlike `board-controls.ts`'s
 // start/stop routes: a test board serves exactly one thing, itself.
-import { getBoardInfo } from "../../render/ui/board-info.ts";
 import { stoppedPage } from "./spec-edit/test-server-waiting.ts";
 import type { RoutesContext } from "./";
 
@@ -19,7 +18,7 @@ export function selfStopRoute(ctx: RoutesContext, req: Request, path: string): R
   if (req.method !== "POST") return new Response("method not allowed", { status: 405 });
   // An ordinary (prod) server never draws the Stop button, but a
   // request can be sent by hand regardless of what the page draws.
-  if (!getBoardInfo()) return new Response("not a test board", { status: 404 });
+  if (!ctx.boardInfo) return new Response("not a test board", { status: 404 });
   // Deferred so the response below has left the socket first —
   // `process.exit()` called synchronously right after returning a
   // `Response` races Bun's own write (3-solution.md's Risk analysis;

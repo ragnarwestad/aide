@@ -36,7 +36,6 @@ import {
 } from "./blocked.ts";
 import { stepTool } from "../serve-helpers/runner-argv.ts";
 import type { ScheduleStore } from "../../queue/schedule-store.ts";
-import { checkoutsToRecheck } from "../../render/ui/checkout-faults.ts";
 import { forProject } from "../../queue/providers/project-defaults.ts";
 
 export {
@@ -108,6 +107,8 @@ export interface ScheduleContext {
    *  have answered right on the very next request, but nothing told the
    *  page already open to make one. */
   notifyQueueChanged: () => void;
+  /** The projects whose own checkout's last check did not finish. */
+  checkoutsToRecheck: () => string[];
   /** What asks GitHub whether an archived spec's pull request merged, how
    *  a project lands its code, and where the answers are kept. Absent,
    *  the sweep asks GitHub nothing. */
@@ -125,7 +126,7 @@ export async function refreshDrift(ctx: ScheduleContext): Promise<void> {
   // this poll, not left to the five-minute sweep. Started, not awaited:
   // neither the poll nor a page waits on it, and `ensureCheckout` runs
   // at most one check per project at a time and never rejects.
-  for (const project of checkoutsToRecheck()) {
+  for (const project of ctx.checkoutsToRecheck()) {
     if (ctx.allowed.has(project)) void ctx.ensureCheckout(project);
   }
   if (!ctx.projectRoot) return;

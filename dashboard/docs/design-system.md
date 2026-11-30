@@ -412,10 +412,10 @@ The board line reads:
 - "*machine* - Test - *spec number*" plus a Stop button — on a test server, with the spec's folder and branch in the
   line's `title`.
 
-`board-info.ts` holds which one this process is, set once at boot
-from the CLI flag it was started with (`--test-board`), and read directly by `pageHeader()` rather than
-threaded through every page renderer, the same way `lastInstallWarning()` already reads
-`AIDE_INSTALL_LOG` directly.
+`board-info.ts` holds which one a server is, fixed at boot from the CLI flag it was started with
+(`--test-board`). Each server keeps its own, so two servers in one process never answer for each other: the
+routes read it from their server's context, and `pageHeader()` reads the identity of the request it is drawn
+for rather than having it threaded through every page renderer.
 
 Usage, theme, language, units, the header's "…" menu and each group card's "…" menu use `headerMenu()`, a `<details>`/`<summary>` disclosure, the same pattern `.intro` uses — not a JS-driven popover.
 Closing it on an outside click or on

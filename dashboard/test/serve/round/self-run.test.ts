@@ -18,7 +18,6 @@ import {
   cancelLiveJobs,
   followUntilDrained,
   resetRepo,
-  resetRoundState,
   settledCreateFolder,
 } from "../../../src/serve/routes/self-run.ts";
 import { QueueStore, type QueueDefaults } from "../../../src/queue/queue.ts";
@@ -40,7 +39,6 @@ beforeEach(() => {
 afterEach(() => {
   harness.cleanup();
   rmSync(fixtures, { recursive: true, force: true });
-  resetRoundState();
 });
 
 const git = (dir: string, ...args: string[]): string =>

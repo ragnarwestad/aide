@@ -29,7 +29,6 @@ import { setupProjectResolution } from "./setup/project-resolution.ts";
 import { createProjectResolver } from "./setup/resolve-project.ts";
 import { setupSpecViews } from "./setup/spec-views.ts";
 import { createQueueRunner, resumeCutLandingsAtBoot, type RunnerSetupContext } from "./runner-setup/index.ts";
-import { setBoardInfo } from "../render/ui/board-info.ts";
 import { createToolReadings } from "./tool-check.ts";
 import { navEntries } from "../render";
 import {
@@ -95,11 +94,6 @@ function createWiring(opts: ServerOptions) {
   const store = new AideRunStore({ mirrorPath: opts.mirrorPath });
   const nav = () => opts.navEntries ?? navEntries();
   const state = createServerState();
-  // Always set, including `undefined` — `board-info.ts`'s own
-  // rule, since `bun test` runs many `createServer()` calls in one
-  // process and a merge/leave-if-set read would let an earlier test's
-  // board leak into a later, ordinary-server test.
-  setBoardInfo(opts.testBoardSpec);
   const allowed = new Set(opts.queueProjects ?? []);
   const pdfToolAvailable = pdfToolIsAvailable(opts);
 

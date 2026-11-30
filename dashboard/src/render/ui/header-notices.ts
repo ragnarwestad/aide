@@ -1,12 +1,13 @@
 // The lines under the header every page shares: the install warning
 // and a pressed Deploy whose restart waits for
-// landings in flight. Both read process-lifetime state directly
-// rather than being threaded through `pageShell()`'s call sites.
+// landings in flight, then the faults of the server answering the request.
+// All read state directly rather than having it threaded through
+// `pageShell()`'s call sites.
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { checkoutFaults, checkoutFaultPresentation } from "./checkout-faults.ts";
+import { currentCheckoutFaults, checkoutFaultPresentation } from "./checkout-faults.ts";
 import { UNANSWERED_MINUTES } from "./faults/unanswered.ts";
 import { rowMessage, btn } from "./components";
 import { esc } from "./html.ts";
@@ -130,7 +131,7 @@ function scheduleFaultNotices(lang: Language): string {
  *  to look at, and the line carries what git said, because that is the
  *  whole answer to "why is this project's list wrong". */
 function checkoutFaultNotices(lang: Language): string {
-  return checkoutFaults()
+  return (currentCheckoutFaults()?.list() ?? [])
     .map(({ project, said, recheck }) => {
       const presentation = checkoutFaultPresentation(recheck);
       return rowMessage(presentation.variant, t(lang, recheck ? "shell.checkoutNotChecked" : "shell.checkoutFault", { project, said, minutes: String(UNANSWERED_MINUTES) }), {

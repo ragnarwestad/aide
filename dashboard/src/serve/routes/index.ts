@@ -62,6 +62,9 @@ import { failedCreateRoutes } from "./failed-create-routes.ts";
 import { handlePushRoutes } from "./push-routes.ts";
 import type { Push } from "../../push";
 import type { ToolReadings } from "../../render/ui/tool-checks.ts";
+import type { BoardInfo } from "../../render/ui/board-info.ts";
+import type { CheckoutFaults } from "../../render/ui/checkout-faults.ts";
+import type { RoundProgress } from "./self-run.ts";
 import type { SpecProgress } from "../schedules/spec-progress.ts";
 import type { ScheduleStore } from "../../queue/schedule-store.ts";
 import { logAction } from "../action-log/index.ts";
@@ -183,6 +186,13 @@ export interface RoutesContext {
   /** This server's tool checks and model readings: what its provider tabs
    *  record and Add a model reads. */
   toolReadings: ToolReadings;
+  /** What this server is: `undefined` for an ordinary board, the spec a
+   *  test board serves otherwise. */
+  boardInfo: BoardInfo | undefined;
+  /** This server's checkout faults, which its header says. */
+  checkoutFaults: CheckoutFaults;
+  /** How far this test board's own round has come. */
+  roundProgress: RoundProgress;
 }
 
 export async function handleRoutes(ctx: RoutesContext, req: Request, url: URL, path: string): Promise<Response> {

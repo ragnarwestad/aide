@@ -14,7 +14,8 @@ import type { ServerState } from "../state.ts";
 import type { WatchSetup } from "../setup/watch.ts";
 import type { createQueueRunner } from "../runner-setup/index.ts";
 import { recoverTestServers, sweepDeadTestServers } from "../test-servers/recover.ts";
-import { clearCheckoutFaults } from "../../render/ui/checkout-faults.ts";
+import { withCheckoutFaults } from "../../render/ui/checkout-faults.ts";
+import { withBoardInfo } from "../../render/ui/board-info.ts";
 import { specsClientScript } from "../serve-helpers/static.ts";
 import { runnerScriptDir, type Schedules, type TestServers, type Wiring } from "./services.ts";
 
@@ -51,14 +52,17 @@ export function startHttpServer(opts: ServerOptions, routesCtx: RoutesContext, c
       const url = new URL(req.url);
       const path = url.pathname;
 
-      // Every page drawn while answering reads this server's tool
-      // readings in its header, never another server's in the process.
-      return withToolReadings(routesCtx.toolReadings, async () => {
+      // Every page drawn while answering reads this server's identity,
+      // checkout faults and tool readings in its header, never another
+      // server's in the process.
+      const answer = async () => {
         const response = isQueuePath(path)
           ? await handleRoutes(routesCtx, req, url, path)
           : await handleCore(coreCtx, req, url, path);
         return compressResponse(req, response);
-      });
+      };
+      return withToolReadings(routesCtx.toolReadings, () =>
+        withBoardInfo(routesCtx.boardInfo, () => withCheckoutFaults(routesCtx.checkoutFaults, answer)));
     },
   });
 }
@@ -186,9 +190,6 @@ export function serverHandle(parts: {
       for (const t of schedules.timers) if (t) clearInterval(t);
       clearInterval(parts.keepAlive);
       closeWatchers(watch);
-      // The checkout faults are this board's, so the next board in the
-      // process does not inherit them (`render/ui/checkout-faults.ts`).
-      clearCheckoutFaults();
       void server.stop(true);
     },
   };

@@ -130,10 +130,9 @@ function leaveAppDialog(lang: Language): string {
 }
 
 // Which board this page is served from, and — on a test board — the
-// Stop control beside it. `getBoardInfo()` is
-// process-lifetime state, read directly here rather than threaded
-// through `pageShell()`'s 17 call sites, the same shape
-// `lastInstallWarning()` (header-notices.ts) already uses for `AIDE_INSTALL_LOG`.
+// Stop control beside it. `getBoardInfo()` is the identity of the server
+// answering the request, read directly here rather than threaded
+// through `pageShell()`'s 17 call sites.
 //
 // The machine name reads `AIDE_DASH_HOST` before `hostname()` because a
 // test board (`test/round/run`) can run its process on one machine while
@@ -182,7 +181,7 @@ function boardText(lang: Language): string {
  *  a prod board. The page script posts it and loads the page again;
  *  `actionform` is what the phone layout hides the header's copy by. */
 function runForm(lang: Language): string {
-  if (!isRoundBoard()) return "";
+  if (!isRoundBoard(getBoardInfo())) return "";
   return buttonForm({
     action: "/api/self-run",
     hook: "actionform reloadform",

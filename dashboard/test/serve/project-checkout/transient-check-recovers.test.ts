@@ -10,7 +10,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setupProjectResolution } from "../../../src/serve/setup/project-resolution.ts";
 import { createServerState } from "../../../src/serve/state.ts";
-import { checkoutFaults, checkoutsToRecheck, clearCheckoutFaults } from "../../../src/render/ui/checkout-faults.ts";
 import { UNANSWERED_FOR_MS } from "../../../src/render/ui/faults/unanswered.ts";
 import { dashboardCheckoutRoot, ensureDashboardCheckout } from "../../../src/git/dashboard-checkout/index.ts";
 import { createGitRunner, type GitRunner } from "../../../src/git/process/index.ts";
@@ -19,7 +18,6 @@ import type { ScheduleStore } from "../../../src/queue/schedule-store.ts";
 const real = createGitRunner();
 const dirs: string[] = [];
 afterEach(() => {
-  clearCheckoutFaults();
   while (dirs.length) rmSync(dirs.pop()!, { recursive: true, force: true });
 });
 
@@ -72,11 +70,11 @@ test("a later check that succeeds clears the warning a timed-out one left (AC-3)
   const later = () => Date.now() + UNANSWERED_FOR_MS;
 
   await resolution.ensureCheckout("aide", { fresh: true });
-  expect(checkoutsToRecheck()).toEqual(["aide"]);
-  expect(checkoutFaults(later())).toEqual([expect.objectContaining({ project: "aide", recheck: true })]);
+  expect(state.checkoutFaults.toRecheck()).toEqual(["aide"]);
+  expect(state.checkoutFaults.list(later())).toEqual([expect.objectContaining({ project: "aide", recheck: true })]);
 
   loaded = false;
   await resolution.ensureCheckout("aide");
-  expect(checkoutsToRecheck()).toEqual([]);
-  expect(checkoutFaults(later())).toEqual([]);
+  expect(state.checkoutFaults.toRecheck()).toEqual([]);
+  expect(state.checkoutFaults.list(later())).toEqual([]);
 });

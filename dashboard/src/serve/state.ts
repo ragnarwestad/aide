@@ -11,6 +11,7 @@
 // functions, unchanged — this object is what those functions close
 // over now instead of a bare local.
 
+import { createCheckoutFaults, type CheckoutFaults } from "../render/ui/checkout-faults.ts";
 import type { Sentence } from "../messages/types.ts";
 import { setDeployFaultNotice } from "../render/ui/faults/deploy-fault.ts";
 import { setPendingRestartNotice } from "../render/ui/pending-restart.ts";
@@ -104,6 +105,9 @@ export interface ServerState {
    *  and must not put a checkout fault at the top of pages the process
    *  draws for another board. */
   stopped: boolean;
+  /** The faults found in this server's own checkouts, for its header and
+   *  its drift poll. */
+  checkoutFaults: CheckoutFaults;
   /** What a finished deploy left wrong at the top of every page — the
    *  running service is older than the dashboard's own checkout — or
    *  `null`. Lives as long as the process: a restart starts without it,
@@ -140,7 +144,7 @@ export function createServerState(): ServerState {
   setDeployFaultNotice(null);
   const state: ServerState = {
     scan: null, unlanded: [], prOpen: [], pullRequests: new Map(), branchPreviews: new Map(), notifySoon: null, server: null, runner: null,
-    servingSha: null, servingRepoRoot: null, pendingRestart: null, stopped: false, deployFault: null,
+    servingSha: null, servingRepoRoot: null, pendingRestart: null, stopped: false, deployFault: null, checkoutFaults: createCheckoutFaults(),
     deployFailures: new Map(),
   };
   noticeOwner = state;

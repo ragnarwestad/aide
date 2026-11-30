@@ -61,6 +61,7 @@ function context() {
       scansDropped += 1;
     },
     allowed: new Set(),
+    checkoutsToRecheck: () => [],
     ensureCheckout: async () => undefined,
     queue: {} as unknown as QueueStore,
     specRoots: () => [],

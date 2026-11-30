@@ -105,6 +105,7 @@ function sweepContext(run: GitRunner, overrides: Partial<ScheduleContext> = {}) 
     specRoots: () => [],
     readRunner: () => null,
     checkoutEnsurer: {} as unknown as CheckoutEnsurer,
+    checkoutsToRecheck: () => [],
     notifyQueueChanged: () => {
       notifyCount += 1;
     },

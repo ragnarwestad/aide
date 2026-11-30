@@ -51,6 +51,7 @@ function heldCtx() {
     readRunner: () => null,
     checkoutEnsurer: {} as unknown as CheckoutEnsurer,
     notifyQueueChanged: () => {},
+    checkoutsToRecheck: () => [],
   };
   return {
     ctx,

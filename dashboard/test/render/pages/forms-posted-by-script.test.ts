@@ -3,16 +3,15 @@
 // carries the hook the script finds it by and a line for its refusal, and
 // each page carries the marker the timer reads.
 
-import { afterEach, describe, expect, test } from "bun:test";
+import { describe, expect, test } from "bun:test";
 import { modelsBlock, renderProjectPage, type ProjectView } from "../../../src/render";
 import { pageShell } from "../../../src/render/ui/shell.ts";
-import { setBoardInfo } from "../../../src/render/ui/board-info.ts";
+import { boardInfoOf, withBoardInfo } from "../../../src/render/ui/board-info.ts";
 import { waitingForTestServerPage } from "../../../src/serve/routes/spec-edit/test-server-waiting.ts";
 import { AWAITING_DRIFT_REFRESH_SECONDS } from "../../../src/render/pages/projects-page/project-page.ts";
 import { page, view } from "./spec-page-fixtures.ts";
 import { NAV, documents } from "./fixtures.ts";
 
-afterEach(() => setBoardInfo(undefined));
 
 const parse = documents();
 
@@ -53,10 +52,8 @@ describe("each form the page script posts and loads again", () => {
     ["a document tab's Save", () => page(view(), "description"), `${SPEC}/save`],
     ["the Status tab's tick", () => page(view(CHECKS), "status"), `${SPEC}/tick`],
     ["Stop test server", () => page(view(TEST_SERVER), "description"), `${SPEC}/test-server/stop`],
-    ["a test board's Run test round", () => {
-      setBoardInfo("round");
-      return pageShell("x", NAV, "/", "", "2026-09-20T00:00:00Z", { lang: "en" });
-    }, "/api/self-run"],
+    ["a test board's Run test round", () => withBoardInfo(boardInfoOf("round"), () =>
+      pageShell("x", NAV, "/", "", "2026-09-20T00:00:00Z", { lang: "en" })), "/api/self-run"],
     ["an offered model's Add", () => modelsBlock("codex", {
       reading: { tool: "codex", at: "2026-10-03T13:30:00Z", offered: [{ model: "gpt-5.5" }] },
     }, "2026-10-03 13:30:00 UTC"), "/api/queue/settings/models/add"],

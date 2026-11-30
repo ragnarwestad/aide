@@ -50,7 +50,6 @@ import {
 } from "../spec-lookup/index.ts";
 import type { ServerState } from "../state.ts";
 import type { ScheduleStore } from "../../queue/schedule-store.ts";
-import { clearCheckoutFault } from "../../render/ui/checkout-faults.ts";
 
 export interface ProjectResolutionOptions {
   queueProjectRoot?: string;
@@ -139,6 +138,7 @@ function projectCheckoutContext(
      *  origin is unreachable would otherwise fill the log with one line
      *  every two seconds for as long as the server runs. */
     saidAbout: new Map<string, string>(),
+    faults: state.checkoutFaults,
     targets,
     readScan: () => state.scan,
   };
@@ -180,7 +180,7 @@ function dashboardCheckoutEnsurer(
       .then((result) => {
         if (result.ok) {
           ctx.saidAbout.delete(project);
-          clearCheckoutFault(project);
+          ctx.faults.clear(project);
         } else {
           complain(project, result.error ?? "it could not be made", !result.absent, {
             recheck: result.inconclusive === true,

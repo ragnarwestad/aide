@@ -7,7 +7,7 @@
 // and nothing anywhere said why. The board's own state belongs beside
 // the install warning and the tool faults, where every visit sees it.
 
-import { afterEach, beforeEach, describe, expect, spyOn, test } from "bun:test";
+import { beforeEach, describe, expect, spyOn, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -15,7 +15,7 @@ import { join } from "node:path";
 import { createGitRunner } from "../../../src/git/process/index.ts";
 import { ensureDashboardCheckout } from "../../../src/git/dashboard-checkout/index.ts";
 
-import { clearCheckoutFault, clearCheckoutFaults, setCheckoutFault, checkoutFaultPresentation } from "../../../src/render/ui/checkout-faults.ts";
+import { checkoutFaultPresentation, createCheckoutFaults, withCheckoutFaults } from "../../../src/render/ui/checkout-faults.ts";
 import { complain } from "../../../src/serve/project-checkout.ts";
 import { UNANSWERED_FOR_MS, UNANSWERED_MINUTES } from "../../../src/render/ui/faults/unanswered.ts";
 import { pageShell } from "../../../src/render/ui/shell.ts";
@@ -23,16 +23,13 @@ import { t } from "../../../src/i18n/index.ts";
 
 const ENTRIES = [{ label: "Projects", path: "/projects" }];
 const AT = "2026-09-21T09:03:03Z";
-const shell = () => pageShell("Projects", ENTRIES, "/projects", "<p>body</p>", AT);
+let faults = createCheckoutFaults();
+const shell = () => withCheckoutFaults(faults, () => pageShell("Projects", ENTRIES, "/projects", "<p>body</p>", AT));
+const context = () => ({ saidAbout: new Map<string, string>(), faults }) as Parameters<typeof complain>[0];
 
-// Process-lifetime state: a file that ran before this one in the same
-// worker may have left a fault behind, and one left here would reach the
-// next file's rendered pages.
+// Each test reads the store of its own server.
 beforeEach(() => {
-  clearCheckoutFaults();
-});
-afterEach(() => {
-  clearCheckoutFaults();
+  faults = createCheckoutFaults();
 });
 
 // The wiring, at the one place that reports a checkout refusal: the
@@ -40,17 +37,17 @@ afterEach(() => {
 // the page and the log disagree about what is wrong right now.
 describe("what complain() sets", () => {
   test("a refusal reaches the banner, and an answer afterwards clears it", () => {
-    const ctx = { saidAbout: new Map<string, string>() } as Parameters<typeof complain>[0];
+    const ctx = context();
 
     complain(ctx, "woodstack", "/checkouts/woodstack/code is not there");
     expect(shell()).toContain("/checkouts/woodstack/code is not there");
 
-    clearCheckoutFault("woodstack");
+    faults.clear("woodstack");
     expect(shell()).not.toContain("checkout-fault");
   });
 
   test("the same refusal twice is still one line", () => {
-    const ctx = { saidAbout: new Map<string, string>() } as Parameters<typeof complain>[0];
+    const ctx = context();
 
     complain(ctx, "woodstack", "the same thing");
     complain(ctx, "woodstack", "the same thing");
@@ -64,7 +61,7 @@ describe("what complain() sets", () => {
 // the failed check goes to the log, where somebody looking into it reads.
 describe("what complain() keeps for diagnosis", () => {
   test("the log line carries a detail its sentence does not already hold (AC-2)", () => {
-    const ctx = { saidAbout: new Map<string, string>() } as Parameters<typeof complain>[0];
+    const ctx = context();
     const logged = spyOn(console, "error").mockImplementation(() => {});
     try {
       complain(ctx, "woodstack", "the checkout is broken", true, { detail: "exit 128: fatal: not a git repository" });
@@ -78,7 +75,7 @@ describe("what complain() keeps for diagnosis", () => {
   });
 
   test("a check git did not finish says nothing until the checkout has gone unanswered long enough", () => {
-    const ctx = { saidAbout: new Map<string, string>() } as Parameters<typeof complain>[0];
+    const ctx = context();
     const logged = spyOn(console, "error").mockImplementation(() => {});
     try {
       complain(ctx, "woodstack", "not checked yet", true, { recheck: true });
@@ -87,16 +84,16 @@ describe("what complain() keeps for diagnosis", () => {
     }
     expect(shell()).not.toContain("checkout-fault");
 
-    clearCheckoutFaults();
-    setCheckoutFault("woodstack", "not checked yet", true, Date.now() - UNANSWERED_FOR_MS);
+    faults = createCheckoutFaults();
+    faults.set("woodstack", "not checked yet", true, Date.now() - UNANSWERED_FOR_MS);
     // The line starts with a capital letter, whatever the entry starts with.
     const values = { project: "woodstack", said: "not checked yet", minutes: String(UNANSWERED_MINUTES) };
     expect(shell().toLowerCase()).toContain(t("en", "shell.checkoutNotChecked", values).toLowerCase());
   });
 
   test("a check git did not finish does not replace an answer git gave", () => {
-    setCheckoutFault("woodstack", "the checkout is broken");
-    setCheckoutFault("woodstack", "not checked yet", true, Date.now() - UNANSWERED_FOR_MS);
+    faults.set("woodstack", "the checkout is broken");
+    faults.set("woodstack", "not checked yet", true, Date.now() - UNANSWERED_FOR_MS);
     const page = shell().toLowerCase();
     expect(page).toContain(t("en", "shell.checkoutFault", { project: "woodstack", said: "the checkout is broken" }).toLowerCase());
     expect(page).not.toContain("not checked yet");

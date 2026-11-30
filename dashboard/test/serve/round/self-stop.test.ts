@@ -3,12 +3,6 @@
 // `selfStopExit` is always INJECTED here, never the real
 // `() => process.exit(0)`: a test that let the route actually exit
 // would kill the `bun test` runner it is running inside.
-//
-// `testBoardSpec` goes through `extra`, into `createServer()` itself,
-// never a bare `setBoardInfo()` call before `harness.start()`:
-// `createServer()` always calls `setBoardInfo(opts.testBoardSpec)`
-// unconditionally (its anti-leakage rule), which would
-// overwrite a value set beforehand right back to `undefined`.
 import { afterEach, describe, expect, test } from "bun:test";
 import { queueHarness } from "../../helpers/queue-server.ts";
 
@@ -42,7 +36,7 @@ describe("POST /api/self-stop", () => {
   // checked as still unfired at that point, before the test waits for
   // it: the concrete proof that the body left the socket before the
   // process-ending call, not merely that both eventually happen.
-  test("with board info set, responds 200 and calls the exit hook only after the body is received", async () => {
+  test("with a test board, responds 200 and calls the exit hook only after the body is received", async () => {
     let exitCalled = false;
     const { base } = harness.start({
       extra: { testBoardSpec: TEST_BOARD, selfStopExit: () => { exitCalled = true; } },

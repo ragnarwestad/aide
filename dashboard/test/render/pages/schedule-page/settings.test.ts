@@ -1,12 +1,9 @@
 // A schedule entry's Settings tab: what the entry is set to, its Enabled
 // box, Edit and Delete, and the same fields as New when Edit is pressed.
-import { beforeEach, describe, expect, test } from "bun:test";
+import { describe, expect, test } from "bun:test";
 import { Window } from "happy-dom";
 import { renderScheduleDetailPage, renderScheduleNewPage, schedulePromptPath, scheduleSettingsPath } from "../../../../src/render";
 import type { ScheduleDetailPageOptions } from "../../../../src/render";
-import { clearCheckoutFaults } from "../../../../src/render/ui/checkout-faults.ts";
-
-beforeEach(() => clearCheckoutFaults());
 
 const NAV = [{ label: "Projects", path: "/projects" }];
 const MODELS = [{ name: "sonnet" }, { name: "codex-fast", tool: "codex" as const }];

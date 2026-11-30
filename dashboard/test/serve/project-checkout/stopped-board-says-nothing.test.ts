@@ -1,6 +1,5 @@
 // A git answer that lands after the board was stopped puts no checkout
-// fault at the top of pages: the faults live in the process, and another
-// board drawing pages in the same process would carry it.
+// fault at the top of its pages.
 
 import { afterEach, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
@@ -8,13 +7,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setupProjectResolution } from "../../../src/serve/setup/project-resolution.ts";
 import { createServerState } from "../../../src/serve/state.ts";
-import { checkoutFaults, clearCheckoutFaults } from "../../../src/render/ui/checkout-faults.ts";
 import type { GitRunner } from "../../../src/git/process/index.ts";
 import type { ScheduleStore } from "../../../src/queue/schedule-store.ts";
 
 const dirs: string[] = [];
 afterEach(() => {
-  clearCheckoutFaults();
   while (dirs.length) rmSync(dirs.pop()!, { recursive: true, force: true });
 });
 
@@ -33,14 +30,13 @@ async function ensureBroken(stopped: boolean) {
   );
   state.stopped = stopped;
   await resolution.ensureCheckout("aide", { fresh: true });
+  return state.checkoutFaults.list();
 }
 
 test("a running board reports a checkout git cannot answer for", async () => {
-  await ensureBroken(false);
-  expect(checkoutFaults().map((f) => f.project)).toEqual(["aide"]);
+  expect((await ensureBroken(false)).map((f) => f.project)).toEqual(["aide"]);
 });
 
 test("a stopped board does not", async () => {
-  await ensureBroken(true);
-  expect(checkoutFaults()).toEqual([]);
+  expect(await ensureBroken(true)).toEqual([]);
 });

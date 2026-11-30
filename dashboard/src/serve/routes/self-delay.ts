@@ -2,18 +2,17 @@
 // waits before each step (`round-delay.ts`). Like Stop and Run it
 // belongs to a test board alone, and to one `test/round/run` started,
 // since only that names the file the stand-in reads.
-import { getBoardInfo } from "../../render/ui/board-info.ts";
 import { delayFile, writeDelay } from "../../integrations/round-delay.ts";
 import { json, readObjectBody } from "../serve-helpers";
 import type { RoutesContext } from "./";
 
 /** `undefined` for a path that is not this route's own, so it joins the
  *  same `??`-chain `handleRoutes()`'s dispatcher already is. */
-export async function selfDelayRoute(_ctx: RoutesContext, req: Request, path: string): Promise<Response | null> {
+export async function selfDelayRoute(ctx: RoutesContext, req: Request, path: string): Promise<Response | null> {
   if (path !== "/api/self-run/delay") return null;
   if (req.method !== "POST") return new Response("method not allowed", { status: 405 });
   const file = delayFile();
-  if (!getBoardInfo() || !file) return new Response("not a test board", { status: 404 });
+  if (!ctx.boardInfo || !file) return new Response("not a test board", { status: 404 });
   const sent = await readObjectBody(req);
   if ("refusal" in sent) return sent.refusal;
   const seconds = Number(sent.body.seconds);

@@ -16,7 +16,7 @@ import { isScheduleKey, scheduleNameOf } from "../project/spec-names.ts";
 import type { Job } from "../queue/queue.ts";
 import type { ScheduleStore } from "../queue/schedule-store.ts";
 import type { SpecTarget } from "../render";
-import { clearCheckoutFault, setCheckoutFault } from "../render/ui/checkout-faults.ts";
+import type { CheckoutFaults } from "../render/ui/checkout-faults.ts";
 
 export interface ProjectCheckoutContext {
   queueProjectRoot: string | undefined;
@@ -24,6 +24,7 @@ export interface ProjectCheckoutContext {
   checkoutBase: string;
   resolvedCheckouts: Map<string, DashboardCheckout>;
   saidAbout: Map<string, string>;
+  faults: CheckoutFaults;
   targets: () => SpecTarget[];
   readScan: () => { specsRoots: Map<string, string> } | null;
 }
@@ -140,8 +141,8 @@ export function complain(
 ): void {
   // Set on every call, not only a changed one: it is the state as it is
   // now, and the log line is the one thing being kept quiet here.
-  if (banner) setCheckoutFault(project, said, more.recheck === true);
-  else clearCheckoutFault(project);
+  if (banner) ctx.faults.set(project, said, more.recheck === true);
+  else ctx.faults.clear(project);
   if (ctx.saidAbout.get(project) === said) return;
   ctx.saidAbout.set(project, said);
   const detail = more.detail && !said.includes(more.detail) ? ` (${more.detail})` : "";
