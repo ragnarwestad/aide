@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-01](#2026-12-01)
   - [2026-11-30](#2026-11-30)
   - [2026-11-29](#2026-11-29)
   - [2026-11-28](#2026-11-28)
@@ -168,6 +169,71 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-01
+
+Review period: November 30–December 1, 2026.
+
+**Claude Code (Nov 30–Dec 1):**
+
+| Date             | Version       | News                                                                                                                                                                                                                     | Source                                                                                                                                                                    |
+| ---------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nov 30           | 2.1.333       | Root REVIEW.md from the default branch for local code review; headless background lifecycle changes and keep_alive records; stricter multi-value --allowedTools/--tools; piped output, hook loops, MCP and memory fixes. | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.333)                                                                                                 |
+| Nov 30           | —             | Claude Security adds GitHub Actions PR scans, SARIF triage and attack surface analysis; Actions requires API/provider credentials, not subscription sign-in.                                                             | [Source](https://code.claude.com/docs/en/claude-security)                                                                                                                 |
+| Nov 30           | —             | Projects beta expands to Team and Enterprise; owner controls, parallel threads and plan-dependent rollout.                                                                                                               | [Source](https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise)                                                                               |
+| Dec 1 (observed) | watched pages | Hooks guide specifies supported if argument matching; prompting guide clarifies progress updates, thinking limits and budget_tokens migration. No advice change in model-specific pages.                                 | [Source](https://code.claude.com/docs/en/hooks-guide); [Source](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) |
+| Nov 30–Dec 1     | —             | Blog/resources also lists restricted GovCloud cyber access (low relevance). Dated Anthropic news latest Nov 20; page header Dec 1 is not a new article date.                                                             | [Source](https://claude.com/blog/); [Source](https://claude.com/resources/articles); [Source](https://www.anthropic.com/news)                                             |
+
+**GitHub Copilot CLI (Nov 30–Dec 1):**
+
+| Date   | Version                 | News                                                                                                                                                      | Source                                                                                                                                                          |
+| ------ | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dec 1  | 1.0.118-3 (pre-release) | Transcript folding, process-spawn control and fixes for headless output, hooks, settings, agents and MCP. Pre-release only; no action assessed.           | [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.118-3)                                                                                         |
+| Nov 30 | —                       | Independent complementary reviewers, deduplication and aggregation; quality, cost and latency trade-offs evaluated on ReviewBench and production traffic. | [Source](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)                                         |
+| Nov 30 | —                       | Opus 4.8 (fast) removed across Copilot experiences; latest Opus suggested. JetBrains automation also announced; no CLI installer change established.      | [Source](https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026/); [Source](https://github.blog/changelog/label/copilot/) |
+
+**OpenAI Codex CLI (Nov 30–Dec 1):**
+
+| Date                   | Version                           | News                                                                               | Source                                                                                           |
+| ---------------------- | --------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Nov 30–Dec 1           | 0.174.0-alpha.10–12 (pre-release) | Alpha releases without substantive release notes. No stable release in the period. | [Source](https://github.com/openai/codex/releases)                                               |
+| Nov 30–Dec 1 (checked) | —                                 | Changelog and developer blog latest Nov 24; no period item.                        | [Source](https://learn.chatgpt.com/docs/changelog); [Source](https://developers.openai.com/blog) |
+
+**OpenCode (Nov 30–Dec 1):**
+
+| Date                   | Version | News                                                                                                                            | Source                                                                                            |
+| ---------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Nov 30–Dec 1 (checked) | —       | No GitHub release since Nov 30; website highlights still cover existing Automations and related changes. No new period release. | [Source](https://github.com/anomalyco/opencode/releases); [Source](https://opencode.ai/changelog) |
+
+**Cross-tool sources and YouTube (Nov 30–Dec 1):**
+
+| Date                   | Version      | News                                                                                                                                                                                              | Source                                                                                                                                                                                                                                                                            |
+| ---------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nov 30 (X)             | —            | Warp author compares Pi, Warp and Claude Code on identical internal tasks/model/skills; anecdotal internal benchmark, not a general ranking.                                                      | [Source](https://x.com/zachlloydtweets/status/2127520361696608681)                                                                                                                                                                                                                |
+| Nov 30 (X discovery)   | —            | Project Vend follow-up (published Nov 27): delegation results change with evaluation duration; fixed script has privileged information. Compare duration, seeds and outcomes before generalizing. | [Source](https://aaif.io/blog/project-vend-ten-simulated-years-later)                                                                                                                                                                                                             |
+| Nov 30                 | video        | Connector ambiguity and regression cases across models; proactive agents and useful silence; motion design references/storyboards/checks; founder problem validation; agentic coding commentary.  | [Source](https://www.youtube.com/watch?v=CPFzXqnxIfk); [Source](https://www.youtube.com/watch?v=cjiIvQqN5eI); [Source](https://www.youtube.com/watch?v=uoRNXp77Vwc); [Source](https://www.youtube.com/watch?v=K2IxihMHFZ8); [Source](https://www.youtube.com/watch?v=_9QsorrjN9k) |
+| Dec 1 (observed)       | watched page | agents.md changed a repository count only; no instruction changed.                                                                                                                                | [Source](https://agents.md)                                                                                                                                                                                                                                                       |
+| Nov 30–Dec 1 (checked) | —            | Cookbooks latest commit Nov 20; Fowler latest dated article Nov 11. Artificial Analysis text describes methodology but supplies no chart values; no ranking inferred.                             | [Source](https://github.com/anthropics/claude-cookbooks/commits/main/); [Source](https://github.com/anthropics/claude-cookbooks); [Source](https://martinfowler.com/tags/generative%20AI.html); [Source](https://artificialanalysis.ai/agents/coding-agents)                      |
+
+**Relevance for aide:**
+
+- ⚠️ Claude Code 2.1.333: verify headless lifecycle and keep_alive handling against runner output parsing. Current invocation uses no --allowedTools or --tools, so the stricter argument parsing is not an established runner bug. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.333)
+- ⭐ Document local /code-review loading root REVIEW.md from the default branch in the matrix and reference; distinguish it from live working-tree instructions. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.333)
+- ⭐ Clarify hook if filters in the reference: commands versus file paths versus search patterns, separate Edit/Write handlers, and best-effort matching rather than hard enforcement. [Source](https://code.claude.com/docs/en/hooks-guide)
+- ⭐ Document optional Claude Security Actions integration and credential limits in the matrix/reference; evaluate it before adding any CI job or installer dependency. [Source](https://code.claude.com/docs/en/claude-security)
+- ⭐ GitHub review article: Aide already uses independent plan reviewers. Evaluate complementary models and evidence-based aggregation on known review cases before changing review cost or reviewer counts. [Source](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)
+- ⭐ Video — Scaling Enterprise AI: add connector-overlap and changed-model cases to evaluations of shared tools/skills; existing unit tests do not by themselves establish model routing quality. [Source](https://www.youtube.com/watch?v=CPFzXqnxIfk)
+- ⭐ Video — Proactive Agent Engineering: add outcome-based checks for useful silence and missed actionable findings to scheduled-report evaluation; keep personal preferences separate from shared rules. [Source](https://www.youtube.com/watch?v=cjiIvQqN5eI)
+- ✅ Video — Give Me 13 Minutes, I'll Make You Disgustingly Good at Motion Design: references, storyboard and staged visual checks fit existing planning; a reusable visual-work checklist may help specific visual tasks. No general Blender or GPU dependency is justified. [Source](https://www.youtube.com/watch?v=uoRNXp77Vwc)
+- ✅ Video — Starting a company with Claude: challenge the premise, validate one feature and state what the first version leaves out. This agrees with exploration and scope rules. [Source](https://www.youtube.com/watch?v=K2IxihMHFZ8)
+- ✅ Prompting guide: request an opening line and regular updates; effort is not a hard token ceiling; API max_tokens covers thinking plus response. Existing progress instructions agree. No direct API migration was identified in this review. [Source](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- ✅ X internal benchmark and Project Vend support existing replay practice: identical inputs, measured costs, task outcomes and representative duration. Results do not establish a preferred tool for Aide. [Source](https://x.com/zachlloydtweets/status/2127520361696608681); [Source](https://aaif.io/blog/project-vend-ten-simulated-years-later)
+- ℹ Projects availability and Copilot model retirement are period news; no currently configured retired model was identified. GovCloud, JetBrains and the Convex interview establish no change to Aide. [Source](https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise); [Source](https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026/); [Source](https://www.youtube.com/watch?v=_9QsorrjN9k)
+- ℹ X claims about sabotage, subscription ratios, speculative models and bans are not treated as verified tool changes. Quoted/reposted objects containing only IDs provide no unseen original text. [Source](https://x.com/RealAstropulse/status/2127502557136523599)
+
+Coverage: all 16 Sources addresses and all 14 YouTube channels fetched successfully; 10 videos listed, five selected and all five captions read. No chosen video lacks captions. All watched pages and followed model pages fetched; three changed (hooks, prompting and a count-only agents.md change). X: 304 collected posts, 11 retained as evidence/discovery, including one explicitly unverified claim; the exact interval is recorded in the run report. Unavailable news sources: none.
+
+---
 
 ### 2026-11-30
 
