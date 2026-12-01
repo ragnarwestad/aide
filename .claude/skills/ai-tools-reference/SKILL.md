@@ -144,6 +144,7 @@ plugins can ship always-on instructions (`docs/ROADMAP.md`, item 8).
 | Commands            | `~/.claude/commands/*.md`                                    | Unified with skills (both create `/` commands)                                                                                   |
 | MCP                 | `~/.claude/.mcp.json`, `.claude/.mcp.json`                   | MCP servers                                                                                                                      |
 | Memory              | `~/.claude/projects/<project>/memory/`                       | Auto-memory                                                                                                                      |
+| REVIEW.md           | `./REVIEW.md` on the default branch                          | What a local `/code-review` follows (v2.1.333); read from the default branch, not the working tree                               |
 
 ### Rules
 
@@ -164,7 +165,24 @@ Configured in settings.json. Events: `PreToolUse`, `PostToolUse`,
 Hook types: `command`, `http`, `mcp_tool`, `prompt`, `agent`. An
 `mcp_tool` hook calls a tool on a configured MCP server and treats its
 text output like a command hook's stdout.
-Hooks support an `if` field with permission rule syntax for conditional execution.
+Hooks support an `if` field with permission rule syntax, such as
+`"Bash(git *)"`, to run a hook only for some calls of a tool. What the
+pattern in parentheses is matched against depends on the tool:
+
+- `Bash`, `PowerShell`, `Monitor`: the command.
+- `Read`, `Edit`, `Write`, `NotebookEdit`: the file path. One `if` names
+  one tool, so covering Edit and Write takes two handlers
+  (`"Edit(*.ts)"` and `"Write(*.ts)"`).
+- `Grep`, `Glob`: the call's pattern argument.
+- Any other tool: its full name alone, with the input checked in the
+  hook's script.
+
+The match is best effort: a Bash command Claude Code cannot split into
+subcommands runs the hook whatever the pattern, so a hard allow or deny
+belongs in the permission rules, not in a hook. `if` works only on
+`PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `PermissionRequest`,
+`PermissionDenied` and `PreSkillShellCommand`; on any other event the
+hook does not run at all.
 
 What happens when a hook fails or times out:
 

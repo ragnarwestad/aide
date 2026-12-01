@@ -38,6 +38,8 @@ finished plan looking for holes. Useful moves:
    claim in `file:line`, not in what the code probably does.
 3. **Lay out 2-3 approaches** with real trade-offs — including "do
    nothing" when it is a serious contender. Name what each choice locks in.
+   Then make the strongest case against the idea itself, before any
+   approach is chosen.
 4. **Surface the unknowns**: what must be true for this to work? What
    would we need to find out first? What breaks it? Ask the ones only the
    user can decide in rounds (below)

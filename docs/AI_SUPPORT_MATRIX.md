@@ -173,6 +173,9 @@ Which files each tool reads automatically:
 | `~/.claude/CLAUDE.md` | Global instruction file (user level)               |
 | `.claude/rules/*.md`  | Rule files — **automatically included** in context |
 
+`/code-review` also follows a `REVIEW.md` in the repository root (v2.1.333). It reads the file from the
+default branch, not from the working tree, so a change to it takes effect only once it is merged.
+
 ### Configuration
 
 | File                        | Description                                       |
