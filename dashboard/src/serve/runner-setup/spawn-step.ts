@@ -1,5 +1,5 @@
 // Starting one step of a job: the providers it runs on, and the process
-// (`aide-run-spec`, or the deploy, land or cleanup job) that runs it.
+// (`aide-run-spec`, or the deploy or land job) that runs it.
 import { NORMAL_CODEX_HOME, expandDir, providerFolders, resolveStepProvider } from "../../queue/providers/index.ts";
 import { prepareShadowHome } from "../providers/shadow-home.ts";
 import { dirname, join } from "node:path";
@@ -16,12 +16,10 @@ import { analysisSessionToResume, archiveFailureContext, launchProviders, previo
 import { openRunLog } from "../../queue/runner/run-log-path.ts";
 import { noteStartedGroup } from "../../queue/job-rules/started-groups.ts";
 import { isSignallablePid } from "../serve-helpers/signal-group.ts";
-import type { createCleanupJob } from "../process-cleanup";
 import { PICK_PARTS } from "../../queue/providers/side-tools.ts";
 import { forProject } from "../../queue/providers/project-defaults.ts";
 import { acceptanceNotRequiredForAnalyze, type RunnerSetupContext } from "./context.ts";
 
-type CleanupJob = ReturnType<typeof createCleanupJob>;
 type Env = Record<string, string | undefined>;
 
 /** Everything one step's start is worked out from. */
@@ -41,7 +39,7 @@ interface StepLaunch {
 
 /** The runner's `spawn`: resolves the step's providers at once, and
  *  starts its process when the runner calls `start`. */
-export function stepSpawner(ctx: RunnerSetupContext, runnerBin: string, cleanupJob: CleanupJob): Spawner {
+export function stepSpawner(ctx: RunnerSetupContext, runnerBin: string): Spawner {
   return (job, step, resultFile, sessionId, streamFile) => {
     const defaults = forProject(ctx.store.defaults, job.project);
     const sidePicks = { ...ctx.store.pendingModels[`${job.project}/${job.specFolder}`], ...Object.fromEntries(PICK_PARTS.flatMap((part) => job.model[part] ? [[part, job.model[part]]] : [])) };
@@ -49,15 +47,14 @@ export function stepSpawner(ctx: RunnerSetupContext, runnerBin: string, cleanupJ
     const providers = launchProviders(job, step, { model: defaults.model, modelChoices: defaults.modelChoices, sidePicks, sideProviders, providers: defaults.providers, provider: defaults.provider });
     const launchJob = { ...job, provider: { ...job.provider, ...providers } };
     const launch: StepLaunch = { job, launchJob, step, resultFile, sessionId, streamFile, defaults, sidePicks, sideProviders, providers };
-    return { providers, start: () => startStep(ctx, runnerBin, cleanupJob, launch) };
+    return { providers, start: () => startStep(ctx, runnerBin, launch) };
   };
 }
 
-function startStep(ctx: RunnerSetupContext, runnerBin: string, cleanupJob: CleanupJob, l: StepLaunch): SpawnResult {
+function startStep(ctx: RunnerSetupContext, runnerBin: string, l: StepLaunch): SpawnResult {
   mkdirSync(dirname(l.resultFile), { recursive: true });
   if (l.step === "deploy") return ctx.startDeploy(l.launchJob, l.resultFile);
   if (l.step === "land") return ctx.startLand(l.launchJob, l.resultFile, l.streamFile);
-  if (l.step === "cleanup") return cleanupJob.start(l.launchJob, l.resultFile, l.streamFile);
   return spawnRunner(ctx, runnerBin, l);
 }
 

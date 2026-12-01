@@ -13,7 +13,6 @@ import { homedir } from "node:os";
 import { readFileSync, rmSync } from "node:fs";
 import { Runner } from "../../queue/runner";
 import { DEFAULT_QUEUE_CONCURRENCY } from "../serve-helpers";
-import { createCleanupJob, hostCleanupDependencies } from "../process-cleanup";
 import type { RunnerSetupContext } from "./context.ts";
 import { stepSpawner } from "./spawn-step.ts";
 import { stepDoneHandler } from "./step-done.ts";
@@ -35,7 +34,6 @@ export function resumeCutLandingsAtBoot(ctx: RunnerSetupContext): void {
 export function createQueueRunner(ctx: RunnerSetupContext): Runner | null {
   if (!ctx.queueRunnerBin) return null;
   const runnerBin = ctx.queueRunnerBin;
-  const cleanupJob = createCleanupJob(hostCleanupDependencies(() => ctx.store.list(), ctx.testServerStore));
   return new Runner({
     store: ctx.store,
     projectDir: ctx.machineryProjectDir,
@@ -45,7 +43,7 @@ export function createQueueRunner(ctx: RunnerSetupContext): Runner | null {
     maxConcurrent: ctx.queueConcurrency ?? DEFAULT_QUEUE_CONCURRENCY,
     now: () => new Date().toISOString(),
     today: () => new Date().toISOString().slice(0, 10),
-    spawn: stepSpawner(ctx, runnerBin, cleanupJob),
+    spawn: stepSpawner(ctx, runnerBin),
     isAlive: (pid) => {
       try {
         process.kill(pid, 0);

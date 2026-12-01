@@ -4,7 +4,6 @@ import type { QueueStore, Job, WorkflowStep } from "../../queue/queue.ts";
 import type { SpawnResult, StepOutcome } from "../../queue/runner";
 import type { Notifier } from "../../integrations/notify.ts";
 import { specAcceptanceNotRequired, type CodeLanding } from "../../project/discover";
-import type { TestServerStore } from "../test-servers/store.ts";
 
 export interface RunnerSetupContext {
   store: QueueStore;
@@ -45,7 +44,6 @@ export interface RunnerSetupContext {
   handleSharedFiles?: (job: Job, outcome: Partial<StepOutcome>) => Promise<void>;
   landScheduleRun: (job: Job, outcome: Partial<StepOutcome>) => Promise<void>;
   startDeploy: (job: Job, resultFile: string) => SpawnResult; startLand: (job: Job, resultFile: string, streamFile: string) => SpawnResult;
-  testServerStore: TestServerStore;
   /** The spec's own on-disk folder — the same `specDir` →
    *  `peekMachinerySpecDir` chain `spec-views/spec-page.ts` already uses
    *  to reach it, added here so `analyze`'s own spawn can read the

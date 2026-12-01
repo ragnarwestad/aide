@@ -135,9 +135,9 @@ and is drawn by the stylesheet from `data-icon`, so a caller never picks one. At
 alone, since the state column there is sized for the word.
 
 `kindIcon()` uses the shared drawings in `components/icons.ts`: a sheet of paper for a spec, an arrow leaving a tray
-for a deploy, a forked branch for a merge, a calendar for a scheduled job, a broom for cleanup and a stack for an execution group. These shapes are
+for a deploy, a forked branch for a merge, a calendar for a scheduled job and a stack for an execution group. These shapes are
 separate from the badge shapes. Each kind icon takes its kind's colour from `data-kind`: `--kind-spec`, `--kind-deploy`,
-`--kind-land`, `--kind-schedule`, `--kind-cleanup` and `--kind-group`, set for both themes and never a state colour. Only the icon
+`--kind-land`, `--kind-schedule` and `--kind-group`, set for both themes and never a state colour. Only the icon
 takes it; the row's name, badges and pips keep their own colours. On Jobs and the Specs list the kind icon stands after
 the colon, before the row's name, inside the name's link where the name is one (`rowLabel()`).
 

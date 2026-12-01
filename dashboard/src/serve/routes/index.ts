@@ -180,6 +180,9 @@ export interface RoutesContext {
    *  `serve.ts`. A test seam, like `testServers.spawn`: no test should
    *  actually end the process running it. */
   selfStopExit: () => void;
+  /** Runs the cleanup of left-behind test processes and folders, and
+   *  answers with what it did. */
+  runCleanup: () => Promise<string[]>;
   /** The push notifications: the subscribe and unsubscribe
    *  routes, and the public key the Settings panel hands a device. */
   push: Push;

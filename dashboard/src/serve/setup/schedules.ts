@@ -17,8 +17,7 @@ import {
   SpecFileCommitChecker,
 } from "../../git/description-freshness.ts";
 import { WorkflowHistoryChecker, BranchFileStepsChecker } from "../../git/workflow-history.ts";
-import { DEFAULT_DASHBOARD_CHECKOUT_ROOT, type DashboardCheckout } from "../../git/dashboard-checkout/index.ts";
-import { hiddenOf } from "../../project/project-admin/hidden.ts";
+import { type DashboardCheckout } from "../../git/dashboard-checkout/index.ts";
 import type { CheckoutEnsurer } from "../../git/checkout-ensurer.ts";
 import type { GhRunner } from "../../integrations/pull-requests.ts";
 import { resolveCodeLanding, resolvePreviewFrom } from "../../project/discover";
@@ -48,7 +47,6 @@ import { createRootLock, SPEC_CACHE_POLL_MS } from "../serve-helpers";
 import type { ServerState } from "../state.ts";
 import { firstSweepMark } from "../schedules/first-sweep.ts";
 import type { ScheduleStore } from "../../queue/schedule-store.ts";
-import { cleanupDue, enqueueNightlyCleanup } from "../process-cleanup/schedule.ts";
 
 export interface ScheduleSetupOptions {
   projectRoot?: string;
@@ -58,12 +56,9 @@ export interface ScheduleSetupOptions {
   specCachePollMs?: number;
   scheduleCheckMs?: number;
   branchPreviewPollMs?: number;
-  cleanupCheckMs?: number;
   usagePollMs?: number;
   usageProbe?: UsageRead;
   checkToolsOnStart?: boolean;
-  /** Where the board keeps its checkouts, and each project's `hidden` flag. */
-  dashboardCheckoutRoot?: string;
 }
 
 export interface ScheduleSetupInputs {
@@ -276,18 +271,9 @@ function startRefreshTimers(
   return [driftTimer, specCacheTimer, scheduleTimer, branchPreviewTimer];
 }
 
-/** The nightly clean-up check, and the providers' usage readings. */
-function startHousekeepingTimers(opts: ScheduleSetupOptions, state: ServerState, inputs: ScheduleSetupInputs, tickRunner: () => unknown) {
-  const { queue, allowed } = inputs;
-  const cleanupCheckMs = opts.cleanupCheckMs ?? 60_000;
-  const cleanupTimer = cleanupCheckMs > 0 ? setInterval(() => {
-    const now = new Date();
-    if (cleanupDue(now) && enqueueNightlyCleanup(queue, allowed, now, hiddenOf(opts.dashboardCheckoutRoot ?? DEFAULT_DASHBOARD_CHECKOUT_ROOT, allowed))) {
-      void tickRunner();
-    }
-  }, cleanupCheckMs) : null;
-  cleanupTimer?.unref?.();
-
+/** The providers' usage readings. */
+function startUsageTimer(opts: ScheduleSetupOptions, state: ServerState, inputs: ScheduleSetupInputs) {
+  const { queue } = inputs;
   // Every Claude Code and Codex provider's usage, read now and then on the
   // interval, so no page waits for a tool. Only a server with something to
   // read with reads, and only such a server's pages carry the readings.
@@ -299,7 +285,7 @@ function startHousekeepingTimers(opts: ScheduleSetupOptions, state: ServerState,
   // Set by every server, a server with nothing to read with included, so one
   // server's readings never stay in the header of the next.
   setUsageEntries(usageRead ? () => (state.stopped ? undefined : keptEntries(opts, queue.defaults.providers ?? {})) : undefined);
-  return [cleanupTimer, usageTimer];
+  return usageTimer;
 }
 
 export function setupSchedules(opts: ScheduleSetupOptions, state: ServerState, inputs: ScheduleSetupInputs) {
@@ -322,13 +308,13 @@ export function setupSchedules(opts: ScheduleSetupOptions, state: ServerState, i
   const fns = scheduleFunctions(scheduleCtx, branchPreviewCtx);
 
   const refreshTimers = startRefreshTimers(opts, specCachePollMs, refreshDrift, fns, branchPreviewCtx);
-  const housekeepingTimers = startHousekeepingTimers(opts, state, inputs, fns.tickRunner);
+  const usageTimer = startUsageTimer(opts, state, inputs);
 
   const { warmSpec, rereadSpec, rereadProject, forgetSpec, specProgress, refreshSpecCaches, settleSpecCaches, tickRunner } = fns;
   return {
     mergeLock, ...checkers,
     warmSpec, rereadSpec, rereadProject, forgetSpec, specProgress, refreshSpecCaches, settleSpecCaches, tickRunner,
     specsScanned: specsMark.scanned, whenSpecsScanned: specsMark.whenScanned,
-    timers: [...refreshTimers, ...housekeepingTimers],
+    timers: [...refreshTimers, usageTimer],
   };
 }

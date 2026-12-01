@@ -137,7 +137,7 @@ export function tabBar<T extends string>(
 }
 
 /** The kinds of job on the Jobs tab. */
-const JOB_KINDS: readonly RowKind[] = ["spec", "land", "schedule", "deploy", "cleanup", "group"];
+const JOB_KINDS: readonly RowKind[] = ["spec", "land", "schedule", "deploy", "group"];
 
 /** One tab in the tab bar's help. Jobs lists each kind of job beneath it,
  *  with the icon its rows carry; every other tab has one line. */

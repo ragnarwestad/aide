@@ -275,8 +275,6 @@ export interface Job {
   /** Landings already in flight when this Deploy was requested. */
   deployWaitForLandings?: string[];
   createdAt: string;
-  /** The serving host's local date for a cleanup created by the nightly timer. */
-  nightlyCleanupDate?: string;
   startedAt?: string;
   finishedAt?: string;
   /** The instant the step now in flight was actually spawned,

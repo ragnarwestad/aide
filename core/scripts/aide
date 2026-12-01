@@ -39,11 +39,13 @@ usage: aide create <project> "<title>" [--file <path>] [--depends-on <spec>]...
        aide close <spec> --reason "<why>" [--project <name>]
        aide merge <project> <branch>
        aide status <spec> [--project <name>]
+       aide cleanup
 
 create reads the description from --file, else from standard input, else from
 $VISUAL / $EDITOR. It writes the spec without starting a job; Run on the new
 row starts the work. A step runs on the phase's model unless --model names one.
-A spec is its number or its folder.
+A spec is its number or its folder. cleanup stops the test processes and
+removes the test folders the board finds left behind, and prints what it did.
 EOF
 }
 
@@ -401,7 +403,7 @@ parse_args() {
   case "$1" in
     -h|--help) usage; exit 0 ;;
     land) usage_error "aide land is now aide merge" ;;
-    create|merge|analyze|implement|archive|reopen|close|status) command="$1"; shift ;;
+    create|merge|cleanup|analyze|implement|archive|reopen|close|status) command="$1"; shift ;;
     *) usage_error "unknown command $1" ;;
   esac
   while [ $# -gt 0 ]; do
@@ -426,6 +428,8 @@ parse_args() {
     title="${positionals[1]}"
     [ -n "$title" ] || usage_error "the title is empty"
     case "$criteria" in ""|off|warn|stop) ;; *) usage_error "--criteria-checks is off, warn or stop" ;; esac
+  elif [ "$command" = "cleanup" ]; then
+    [ "${#positionals[@]}" -eq 0 ] || usage_error "cleanup takes no arguments"
   elif [ "$command" = "merge" ]; then
     [ "${#positionals[@]}" -eq 2 ] || usage_error "merge takes a project and a branch"
     project="${positionals[0]}"
@@ -455,6 +459,7 @@ main() {
 
   find_own_project
   read_board_url
+  [ "$command" != "cleanup" ] || { run_cleanup; return; }
   if [ "$command" != "create" ] && [ "$command" != "merge" ]; then
     project="${project_flag:-$own_project}"
   fi

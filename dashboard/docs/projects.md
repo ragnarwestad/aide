@@ -417,8 +417,6 @@ its place on a hidden project and puts it back at once, without asking.
   when the project is hidden runs to its end.
 - Its schedule entries do not fire while it is hidden. On the first check after Show, an entry whose fire time passed
   while it was hidden fires once, as after a board that was switched off; later fires keep their times.
-- The board's nightly cleanup is filed under the first shown project by name. With every project hidden, no cleanup
-  is queued.
 
 Hide is a setting of the board, not of the project: it is kept as a `hidden` file in the board's own folder for the
 project, beside its checkouts, and never committed to either repository. **Remove** is unchanged.

@@ -27,7 +27,6 @@ const KIND_LABELS = {
   deploy: "jobs.filterKindDeploy",
   land: "jobs.filterKindLand",
   schedule: "jobs.filterKindSchedule",
-  cleanup: "jobs.filterKindCleanup",
   group: "jobs.filterKindGroup",
 } as const;
 

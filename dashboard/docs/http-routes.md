@@ -139,7 +139,7 @@ Answered by `src/serve/routes/job-actions.ts`, `src/serve/routes/job-detail.ts`,
 | `POST /api/queue/waiting/cancel`              | action | owner token, generation and revision               | release without changing saved priority                                     | interface |
 | `GET /api/queue`                              | read   | nothing                                            | `{ generatedAt, jobs }`                                                     | interface |
 | `POST /api/queue`                             | action | JSON or form: project, spec folder, steps          | `{ ok, job }`; 400 `{ error, spec? }`                                       | interface |
-| `POST /api/queue/cleanup`                     | action | nothing                                            | `{ ok, job }`; 400 `{ error }`                                              | form      |
+| `POST /api/queue/cleanup`                     | action | nothing                                            | `{ ok, lines }` once the cleanup has ended; 409 `{ error }` while one runs  | interface |
 | `GET /api/queue/<id>`                         | read   | —                                                  | `{ generatedAt, job }`; 404 if unknown                                      | interface |
 | `GET /api/queue/events`                       | read   | optional `?phases=`, `?open=` and `?deploy=1`      | a held-open `text/event-stream` of queue changes                            | interface |
 | `POST /api/queue/<id>/cancel`                 | action | nothing                                            | `{ ok, job }`; 409 when cancellation is not allowed                         | form      |

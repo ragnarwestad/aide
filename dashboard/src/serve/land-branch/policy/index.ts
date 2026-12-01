@@ -102,7 +102,6 @@ export const LANDING_POLICIES: Readonly<Record<string, LandingPolicy>> = {
   explore: PLAIN,
   deploy: PLAIN,
   land: { ...PLAIN, repairsConflicts: true, repairsTests: true, sharesGreenResults: true },
-  cleanup: PLAIN,
 };
 
 const NOTHING: LandingPolicy = { ...PLAIN, landsWhenStopped: false };

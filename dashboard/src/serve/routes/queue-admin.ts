@@ -4,30 +4,29 @@
 // serve.ts step 2).
 import { MAIN_TEST_SERVER_KEY, restartMainTestServer, stopTestServer } from "../test-servers/lifecycle.ts";
 import { testServerFailedPage } from "./spec-edit/test-server-waiting.ts";
-import { CLEANUP_KEY, jobKind, inFlight } from "../../queue/queue.ts";
-import { cleanupProject } from "../process-cleanup/schedule.ts";
-import { hiddenProjects } from "./page-routes/project-hide.ts";
 import { detectRemoteTestCommand, projectNameError, removeProject } from "../../project/project-admin";
 import { MAX_CREATE_BODY, bodyToObject, json, readBounded, readObjectBody, refusal } from "../serve-helpers";
 import type { RoutesContext } from "./";
 import { saveQueueSettings } from "./settings-save/index.ts";
-import { enqueueRequest } from "../../queue/request/index.ts";
 import { parseCreateRequest } from "../../queue/parse-request.ts";
 import { createSpecDirectly } from "./direct-create/index.ts";
 import { queueDefaultsRoute } from "./settings-save/defaults-route.ts";
 import { addProjectRoute, projectSettingsRoute } from "./project-admin/index.ts";
 
+let cleanupRunning = false;
+
 async function cleanupRoute(ctx: RoutesContext, req: Request, path: string): Promise<Response | null> {
   if (path === "/api/queue/cleanup") {
     if (req.method !== "POST") return new Response("method not allowed", { status: 405 });
-    const existing = ctx.queue.list().find((job) => jobKind(job) === "cleanup" && inFlight(job));
-    if (existing) return json({ ok: true, job: existing });
-    const project = cleanupProject(ctx.allowed, hiddenProjects(ctx));
-    if (!project) return json({ ok: false, error: "this board has no project for the cleanup job" }, 400);
-    const result = enqueueRequest(ctx.queue, { project, specFolder: CLEANUP_KEY, steps: ["cleanup"] }, "manual");
-    if (!result.ok) return json({ ok: false, error: result.error }, 400);
-    await ctx.tickRunner();
-    return json({ ok: true, job: result.job });
+    if (cleanupRunning) return json({ ok: false, error: "a cleanup is already running" }, 409);
+    cleanupRunning = true;
+    try {
+      return json({ ok: true, lines: await ctx.runCleanup() });
+    } catch (error) {
+      return json({ ok: false, error: `the cleanup failed: ${String(error)}` }, 500);
+    } finally {
+      cleanupRunning = false;
+    }
   }
   return null;
 }

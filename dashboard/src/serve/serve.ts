@@ -60,7 +60,7 @@ export function createServer(opts: ServerOptions) {
   const { testServerStore, testServersCtx } = wireTestServers(w);
   const land = wireLand(w, schedules, testServersCtx);
 
-  const runnerSetupCtx = buildRunnerSetupCtx(w, { schedules, land, testServerStore, notifier, readRoutesCtx: () => routesCtx });
+  const runnerSetupCtx = buildRunnerSetupCtx(w, { schedules, land, notifier, readRoutesCtx: () => routesCtx });
   const runner = createQueueRunner(runnerSetupCtx);
   state.runner = runner;
 

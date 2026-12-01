@@ -145,6 +145,6 @@ export function listedSpecJobs<J extends JobLike>(ctx: Pick<RoutesContext, "allo
     }).map((job) => job.id),
   );
   return jobs.filter(
-    (job) => ctx.allowed.has(job.project) && !["schedule", "deploy", "cleanup"].includes(jobKind(job)) && !own.has(job.id),
+    (job) => ctx.allowed.has(job.project) && !["schedule", "deploy"].includes(jobKind(job)) && !own.has(job.id),
   );
 }

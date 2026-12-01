@@ -186,7 +186,6 @@ export function jobTitle(row: TitleRow, lang: Language = "en"): string {
     const title = t(lang, "jobs.mergeTo", { branch: row.mergeTarget ?? t(lang, "jobs.unknownDefaultBranch") });
     return row.branch ? `${title} · ${row.branch}` : title;
   }
-  if (kind === "cleanup") return stepLabel("cleanup", lang);
   const step = kind === "close" || kind === "reopen" ? kind : undefined;
   return step ? `${stepLabel(step, lang)} ${specReference(row.project, row.specFolder)}` : scheduleNameOf(row.specFolder);
 }

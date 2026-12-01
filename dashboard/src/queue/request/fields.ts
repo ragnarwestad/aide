@@ -5,7 +5,7 @@
 
 import { DESCRIPTION_MAX } from "../../project/description-bound.ts";
 import { listedModelName } from "../model-name.ts";
-import { ARCHIVE_ONLY_STEP, CLEANUP_KEY, DEPLOY_KEY, EFFORT_LEVELS, PHASE_STEPS, WORKFLOW_STEPS, type WorkflowStep } from "../steps.ts";
+import { ARCHIVE_ONLY_STEP, DEPLOY_KEY, EFFORT_LEVELS, PHASE_STEPS, WORKFLOW_STEPS, type WorkflowStep } from "../steps.ts";
 import type { ProjectResolver, QueueDefaults } from "../types.ts";
 import { resolveDependencyFolderName, specReference } from "../../project/spec-folder.ts";
 import { isGroupBranch, isScheduleKey } from "../../project/spec-names.ts";
@@ -92,7 +92,7 @@ export function text(raw: unknown, max: number, name: string, multiline = false)
 /** The kind of job a request is for, by its steps and tracking key, and
  *  whether its spec is archived; or why the key does not fit the kind. */
 export function jobTarget(r: Record<string, unknown> & { project: string; specFolder: string }, resolved: Resolved):
-  { isScheduleJob: boolean; isDeploy: boolean; isLand: boolean; isCleanup: boolean; archivedOnly: boolean } | Refusal {
+  { isScheduleJob: boolean; isDeploy: boolean; isLand: boolean; archivedOnly: boolean } | Refusal {
   // A `schedule` job never resolves under the specs root — a schedule
   // entry is not a spec, and its tracking key is a `schedule-<name>` key
   // instead, the same SHAPE `create`'s provisional `new-<8hex>` key has
@@ -114,17 +114,15 @@ export function jobTarget(r: Record<string, unknown> & { project: string; specFo
   const isLand = Array.isArray(r.steps) && r.steps.length === 1 && r.steps[0] === "land";
   if (isLand && r.specFolder !== "land") return { ok: false, ...invalidRequest("invalid specFolder: a Land job's tracking key must be land") };
   if (isLand && (typeof r.branch !== "string" || !/^(?!-)(?!.*(?:\.\.|@\{|[~^:?*\\\[]))[A-Za-z0-9][A-Za-z0-9._\/-]*$/.test(r.branch) || r.branch === "main" || r.branch === "master")) return { ok: false, ...invalidRequest("a Land job requires a safe non-default branch") };
-  const isCleanup = Array.isArray(r.steps) && r.steps.length === 1 && r.steps[0] === "cleanup";
-  if (isCleanup && r.specFolder !== CLEANUP_KEY) return { ok: false, ...invalidRequest(`invalid specFolder: a cleanup job's tracking key must be ${CLEANUP_KEY}`) };
   const archivedOnly = !resolved.specFolders.includes(r.specFolder) && (resolved.archivedFolders ?? []).includes(r.specFolder);
-  if (!isScheduleJob && !isDeploy && !isLand && !isCleanup && !resolved.specFolders.includes(r.specFolder) && !archivedOnly) return { ok: false, ...invalidRequest(`unknown specFolder: ${specReference(r.project, r.specFolder)}`) };
+  if (!isScheduleJob && !isDeploy && !isLand && !resolved.specFolders.includes(r.specFolder) && !archivedOnly) return { ok: false, ...invalidRequest(`unknown specFolder: ${specReference(r.project, r.specFolder)}`) };
 
-  return { isScheduleJob, isDeploy, isLand, isCleanup, archivedOnly };
+  return { isScheduleJob, isDeploy, isLand, archivedOnly };
 }
 
-/** The workflow steps a request names; a deploy, land or cleanup step only alone, under its key. */
-export function jobSteps(r: Record<string, unknown>, kind: { isDeploy: boolean; isLand: boolean; isCleanup: boolean }): WorkflowStep[] | Refusal {
-  const { isDeploy, isLand, isCleanup } = kind;
+/** The workflow steps a request names; a deploy or land step only alone, under its key. */
+export function jobSteps(r: Record<string, unknown>, kind: { isDeploy: boolean; isLand: boolean }): WorkflowStep[] | Refusal {
+  const { isDeploy, isLand } = kind;
   if (!Array.isArray(r.steps) || r.steps.length === 0 || r.steps.length > 8) {
     return { ok: false, ...invalidRequest("steps must be a list of 1-8 workflow steps") };
   }
@@ -140,9 +138,6 @@ export function jobSteps(r: Record<string, unknown>, kind: { isDeploy: boolean; 
   }
   if (!isLand && steps.includes("land")) {
     return { ok: false, ...invalidRequest("invalid entry in steps: land runs alone, under the land key") };
-  }
-  if (!isCleanup && steps.includes("cleanup")) {
-    return { ok: false, ...invalidRequest("invalid entry in steps: cleanup runs alone, under the cleanup key") };
   }
 
   return steps;

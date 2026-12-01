@@ -26,7 +26,6 @@ const KINDS: { step: string; folder: string }[] = [
   { step: "implement", folder: "12-sildefangst" },
   { step: "schedule", folder: "schedule:kvitsyl/tunfisk" },
   { step: "deploy", folder: "deploy" },
-  { step: "cleanup", folder: "cleanup" },
   { step: "close", folder: "13-torskefiske" },
   { step: "reopen", folder: "14-makrellstim" },
 ];

@@ -9,7 +9,6 @@ test("one function identifies every job kind (AC-1)", () => {
   expect(jobKind(job())).toBe("spec");
   expect(jobKind(job({ steps: ["schedule"], specFolder: "schedule-nightly" }))).toBe("schedule");
   expect(jobKind(job({ steps: ["deploy"], specFolder: "deploy" }))).toBe("deploy");
-  expect(jobKind(job({ steps: ["cleanup"], specFolder: "cleanup" }))).toBe("cleanup");
   expect(jobKind(job({ steps: ["close"] }))).toBe("close");
   expect(jobKind(job({ steps: ["reopen"] }))).toBe("reopen");
   expect(jobKind(job({ steps: ["reopen", "analyze"], stepIndex: 1 }))).toBe("spec");

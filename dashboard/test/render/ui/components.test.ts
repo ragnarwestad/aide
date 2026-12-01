@@ -220,7 +220,7 @@ describe("TOOL_ICONS is keyed by the provider tools", () => {
 });
 
 describe("kindIcon()", () => {
-  const kinds: RowKind[] = ["spec", "land", "deploy", "schedule", "cleanup", "group"];
+  const kinds: RowKind[] = ["spec", "land", "deploy", "schedule", "group"];
 
   test("uses the translated kind as both its accessible name and hover text (AC-4)", () => {
     const norwegian = first(kindIcon("schedule", "nb"), ".kindicon");
@@ -233,7 +233,7 @@ describe("kindIcon()", () => {
     expect(Object.keys(KIND_ICONS).sort()).toEqual([...kinds].sort());
     expect(new Set(Object.values(KIND_ICONS)).size).toBe(kinds.length);
     // @ts-expect-error group is missing
-    const missing = { spec: "x", deploy: "x", schedule: "x", cleanup: "x" } satisfies typeof KIND_ICONS;
+    const missing = { spec: "x", deploy: "x", schedule: "x", land: "x" } satisfies typeof KIND_ICONS;
     expect(Object.keys(missing)).toHaveLength(4);
   });
 });

@@ -151,17 +151,17 @@ carries no start link, and a start reached directly for an archived spec is refu
 
 ## Cleaning up leftovers
 
-The board runs one cleanup every night, filed under the first project name in sorted order that is not hidden. It stops processes on the six test-server ports that
-are not in the Test servers register, and old orphaned test processes from the board's temporary
-folders. Registered test servers and processes belonging to queued, running or merging jobs are
-left alone. It then removes the test suites' own temp folders (`aide-pytest-*`, `aide-bun-test-*`) that are older
-than six hours and that no running process works in: a suite removes its folder when it ends, so one left behind
-belongs to a run that was stopped.
+`aide cleanup` asks the board to clean up, and prints one line per step and one line per process stopped or folder
+removed. The board stops processes on the six test-server ports that are not in the Test servers register, and old
+orphaned test processes from the board's temporary folders. Registered test servers and processes belonging to queued,
+running or merging jobs are left alone. It then removes the test suites' own temp folders (`aide-pytest-*`,
+`aide-bun-test-*`) that are older than six hours and that no running process works in: a suite removes its folder when
+it ends, so one left behind belongs to a run that was stopped. A second `aide cleanup` while one runs is refused.
 
-The Test servers page also has a **Clean up** button that starts the same cleanup, once its question is answered
-OK. The cleanup is a
-job: it appears on the Jobs tab while it runs and remains in the job history; each operation's marks and details
-are in that job's Log. Pressing the button while a cleanup is already queued or running starts no second job.
+The board does not clean up by itself. To clean up on a schedule, add a scheduled job for Aide whose prompt is
+`docs/prompts/cleanup.md` ([Running a job on a schedule](running-specs.md#running-a-job-on-a-schedule)). The run only
+asks the board, which finds and stops the processes itself, so the run's sandbox can stay on. Its report lists every
+line `aide cleanup` printed.
 
 ## Running the sample specs again
 

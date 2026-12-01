@@ -164,14 +164,6 @@ test("successive successful Reopens make stable, dated spec rounds (AC-2, AC-7, 
   ]);
 });
 
-describe("a cleanup job has a row only while it runs or waits for a person", () => {
-  const cleanup = (o: Partial<J>): J => job({ specFolder: "cleanup", steps: ["cleanup"], ...o });
-
-  test("includes a running cleanup job (AC-1)", () => {
-    expect(ids([cleanup({ id: "running", state: "running" })])).toEqual(["running"]);
-  });
-});
-
 test("a step record decides whether a job owns a row (AC-1, AC-4)", () => {
   expect(ids([job({ id: "close", steps: ["close"], state: "running" })])).toEqual(["close"]);
   expect(ids([job({ id: "analyze", steps: ["analyze"], state: "running" })])).toEqual([]);
@@ -257,7 +249,6 @@ describe("the icon kind of a job row", () => {
   test("uses each job kind and treats ordinary spec work as a spec (AC-1)", () => {
     expect(jobRowKind(sched())).toBe("schedule");
     expect(jobRowKind(job({ steps: ["deploy"] }))).toBe("deploy");
-    expect(jobRowKind(job({ steps: ["cleanup"] }))).toBe("cleanup");
     expect(jobRowKind(job({ steps: ["implement"] }))).toBe("spec");
   });
 

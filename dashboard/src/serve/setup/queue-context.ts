@@ -7,6 +7,7 @@
 import type { ServerState } from "../state.ts";
 import { countedChangedEvent } from "../sse-watchers.ts";
 import { type RoutesContext } from "../routes";
+import { hostCleanupDependencies, runCleanup } from "../process-cleanup";
 
 /** Everything `RoutesContext` needs, minus the handful of fields
  *  this stage builds itself off `state` — the same "the getters live
@@ -15,7 +16,7 @@ import { type RoutesContext } from "../routes";
  *  `readScan`/`invalidateScan`. */
 export type QueueContextInputs = Omit<
   RoutesContext,
-  "readScan" | "invalidateScan" | "notifyQueueChanged" | "readServing" | "readPendingRestart" | "readDeployFailure" | "readBranchPreview" | "selfStopExit"
+  "readScan" | "invalidateScan" | "notifyQueueChanged" | "readServing" | "readPendingRestart" | "readDeployFailure" | "readBranchPreview" | "selfStopExit" | "runCleanup"
 >;
 
 /** The fields this stage builds itself, off `state` and the watchers. */
@@ -39,6 +40,7 @@ function stateReads(state: ServerState, inputs: QueueContextInputs): Omit<Routes
     // test posting to `/api/self-stop` must not end the `bun test`
     // runner it is running inside.
     selfStopExit: inputs.opts.selfStopExit ?? (() => process.exit(0)),
+    runCleanup: inputs.opts.runCleanup ?? (() => runCleanup(hostCleanupDependencies(() => inputs.queue.list(), inputs.testServers.store))),
   };
 }
 

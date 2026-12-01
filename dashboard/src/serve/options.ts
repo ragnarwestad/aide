@@ -235,6 +235,9 @@ export interface ServerOptions {
    *  like `testServersSpawn`: no test should actually end the process
    *  running it. */
   selfStopExit?: () => void;
+  /** What the cleanup route runs; absent, the cleanup of this host. A
+   *  test seam: no test should stop processes on the machine running it. */
+  runCleanup?: () => Promise<string[]>;
   /** Where the test board's Run control (self-run.ts) reads the round's
    *  fixture specs from; absent means `dashboard/test/round/specs`
    *  beside the code being served. A test seam. */

@@ -16,7 +16,7 @@ import type { Land, Schedules, TestServers, Wiring } from "./services.ts";
 
 export function buildRunnerSetupCtx(
   w: Wiring,
-  parts: { schedules: Schedules; land: Land; testServerStore: TestServers["testServerStore"]; notifier: Notifier; readRoutesCtx: () => RoutesContext },
+  parts: { schedules: Schedules; land: Land; notifier: Notifier; readRoutesCtx: () => RoutesContext },
 ): RunnerSetupContext {
   const { opts, state, resolution } = w;
   const { schedules, land } = parts;
@@ -42,7 +42,7 @@ export function buildRunnerSetupCtx(
     landStoppedStepBranch: land.landStoppedStepBranch,
     handleSharedFiles: (job, outcome) => applyOverlapDependencies(parts.readRoutesCtx(), job, outcome),
     landScheduleRun: land.landScheduleRun,
-    startDeploy: land.deployJob.start, startLand: land.landJob.start, testServerStore: parts.testServerStore,
+    startDeploy: land.deployJob.start, startLand: land.landJob.start,
     specDir: resolution.specDir,
     peekMachinerySpecDir: resolution.peekMachinerySpecDir,
     forgetSpecCaches: schedules.forgetSpec, whenSpecsScanned: schedules.whenSpecsScanned,

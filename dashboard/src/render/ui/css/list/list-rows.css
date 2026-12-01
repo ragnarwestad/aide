@@ -291,7 +291,6 @@ table.speclist > tbody > tr[data-kind="spec"] { --card-edge: color-mix(in oklab,
 table.speclist > tbody > tr[data-kind="land"] { --card-edge: color-mix(in oklab, var(--kind-land) 50%, var(--line)); }
 table.speclist > tbody > tr[data-kind="deploy"] { --card-edge: color-mix(in oklab, var(--kind-deploy) 50%, var(--line)); }
 table.speclist > tbody > tr[data-kind="schedule"] { --card-edge: color-mix(in oklab, var(--kind-schedule) 50%, var(--line)); }
-table.speclist > tbody > tr[data-kind="cleanup"] { --card-edge: color-mix(in oklab, var(--kind-cleanup) 50%, var(--line)); }
 @media (min-width: 40.0625rem) {
   table.speclist { border: 0; background: none; border-collapse: separate; border-spacing: 0; }
   /* The chevron stands as far below the row's top open as shut. Centred in

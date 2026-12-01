@@ -106,6 +106,16 @@ accepted() {
   [ "$http_status" = "200" ] && jq -e '.ok == true' "$answer_file" >/dev/null 2>&1
 }
 
+# Runs the board's cleanup and prints each line of what it did. The board
+# answers when the cleanup has ended, which can take minutes.
+run_cleanup() {
+  [ -n "$board_url" ] || no_board "AIDE_BOARD_URL is not set in ~/.aide/config, so there is no board to clean up on"
+  command -v curl >/dev/null 2>&1 || no_board "curl is not on this machine, so there is no way to reach the board"
+  http_or_die POST /api/queue/cleanup 600
+  accepted || refuse
+  jq -r '.lines[]' "$answer_file"
+}
+
 # The board must be set and must know the project before anything else.
 # $1 names what the user wanted.
 require_board() {

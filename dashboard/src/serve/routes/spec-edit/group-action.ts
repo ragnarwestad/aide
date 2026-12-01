@@ -12,7 +12,6 @@ import { signalGroup } from "../../serve-helpers/signal-group.ts";
 import { cancelLanding } from "../../land-branch/cancel-landing.ts";
 import { inFlight, jobKind, type Job } from "../../../queue/queue.ts";
 import { endStep } from "../../../queue/runner/step-result.ts";
-import { cancelCleanupJob } from "../../process-cleanup/job.ts";
 import { json, logRefusal, readObjectBody, refusal } from "../../serve-helpers";
 import type { RoutesContext } from "../";
 import type { SpecTarget } from "../../../render";
@@ -38,10 +37,7 @@ export function cancelJob(ctx: RoutesContext, job: Job): ReturnType<typeof endSt
     finishedAt: new Date().toISOString(), error: undefined, errorReason: undefined,
   });
   if (!result.ok && job.state === "done" && job.landing) cancelLanding(ctx.queue, job.id);
-  if (result.ok) {
-    if (jobKind(job) === "cleanup") cancelCleanupJob(job.id);
-    signalGroup(job.pgid);
-  }
+  if (result.ok) signalGroup(job.pgid);
   return result;
 }
 

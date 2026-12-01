@@ -7,8 +7,6 @@ import { fakeGit } from "../../helpers/fake-git.ts";
 import { MAIN_TEST_SERVER_KEY } from "../../../src/serve/test-servers/lifecycle.ts";
 import type { TestServer } from "../../../src/serve/test-servers/store.ts";
 import { setupQueueRoutesHarness } from "../fixtures.ts";
-import { join } from "node:path";
-import { setHidden } from "../../../src/project/project-admin/hidden.ts";
 
 const { harness, start } = setupQueueRoutesHarness("aide-test-board-routes-");
 afterEach(() => harness.cleanup());
@@ -16,24 +14,23 @@ afterEach(() => harness.cleanup());
 const AUTH = { "content-type": "application/json", accept: "application/json" };
 
 describe("POST /api/queue/cleanup", () => {
-  test("enqueues one cleanup job and returns it again while unfinished (AC-2, AC-3)", async () => {
-    const { base } = start();
-    const first = await fetch(`${base}/api/queue/cleanup`, { method: "POST", headers: AUTH });
-    const second = await fetch(`${base}/api/queue/cleanup`, { method: "POST", headers: AUTH });
-    expect(first.status).toBe(200);
-    expect(second.status).toBe(200);
-    const a = (await first.json()) as { job: { id: string; steps: string[] } };
-    const b = (await second.json()) as { job: { id: string } };
-    expect(a.job.steps).toEqual(["cleanup"]);
-    expect(b.job.id).toBe(a.job.id);
-  });
-
-  test("files the job under the first shown project when the first by name is hidden (AC-7)", async () => {
-    const { base, dir } = start({ queueProjects: ["aide", "beta"] }, ["beta"]);
-    setHidden(join(dir, "owned"), "aide", true);
+  test("runs the cleanup and answers with what it did", async () => {
+    const { base } = start({ runCleanup: async () => ["Stopped PID 42, age 7h, bun test"] });
     const res = await fetch(`${base}/api/queue/cleanup`, { method: "POST", headers: AUTH });
     expect(res.status).toBe(200);
-    expect(((await res.json()) as { job: { project: string } }).job.project).toBe("beta");
+    expect(await res.json()).toEqual({ ok: true, lines: ["Stopped PID 42, age 7h, bun test"] });
+  });
+
+  test("refuses a second cleanup while one is running", async () => {
+    let finish = (_: string[]) => {};
+    const { base } = start({ runCleanup: () => new Promise<string[]>((resolve) => { finish = resolve; }) });
+    const first = fetch(`${base}/api/queue/cleanup`, { method: "POST", headers: AUTH });
+    await Bun.sleep(50);
+    const second = await fetch(`${base}/api/queue/cleanup`, { method: "POST", headers: AUTH });
+    expect(second.status).toBe(409);
+    expect(((await second.json()) as { error: string }).error).toBe("a cleanup is already running");
+    finish([]);
+    expect((await first).status).toBe(200);
   });
 });
 

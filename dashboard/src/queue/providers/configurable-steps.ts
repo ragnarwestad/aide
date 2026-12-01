@@ -9,9 +9,9 @@ export const CONFIGURABLE_STEPS = [
 ] as const;
 
 /** Steps the queue can run that have nothing to set. `explore` has no button,
- *  no row action and no place in Schedule; `deploy`, `land` and `cleanup` are
+ *  no row action and no place in Schedule; `deploy` and `land` are
  *  run by the server itself, with no model and no time limit. */
-export const NOT_CONFIGURABLE_STEPS = ["explore", "deploy", "land", "cleanup"] as const;
+export const NOT_CONFIGURABLE_STEPS = ["explore", "deploy", "land"] as const;
 
 /** The names in `steps` that no decision covers, and the decided names that
  *  are not in `steps`: what has to be put in one of the two lists above. */

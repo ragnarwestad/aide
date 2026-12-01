@@ -1,12 +1,10 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, utimesSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, realpathSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "bun:test";
-import { cleanupProcesses, type CleanupProcess } from "../../src/serve/process-cleanup";
+import { cleanupProcesses, runCleanup, type CleanupProcess } from "../../src/serve/process-cleanup";
 import type { CleanupProgress } from "../../src/serve/process-cleanup/engine.ts";
 import { hostProcesses, parseHostProcessLine, parseLsofCwds, testTempDirs } from "../../src/serve/process-cleanup/host.ts";
-import { cancelCleanupJob, createCleanupJob } from "../../src/serve/process-cleanup/job.ts";
-import { runLogPath } from "../../src/queue/runner/run-log-path.ts";
 
 const now = Date.parse("2026-11-08T12:00:00Z");
 const process = (overrides: Partial<CleanupProcess> = {}): CleanupProcess => ({
@@ -71,24 +69,6 @@ describe("process cleanup", () => {
     expect(signals).toEqual([[210, "SIGTERM"], [214, "SIGTERM"]]);
   });
 
-  test("a cancelled cleanup stops before another candidate is signalled (AC-3)", async () => {
-    const candidates = [process({ pid: 230 }), process({ pid: 231 })];
-    const signals: number[] = [];
-    let releaseWait: (() => void) | undefined;
-    const job = createCleanupJob({
-      now: () => now, processes: async () => candidates, portOwner: async () => undefined,
-      registeredPids: () => new Set(), protectedPids: () => new Set(), protectedRoots: () => [],
-      signal: (pid) => { signals.push(pid); return true; }, alive: () => true,
-      wait: () => new Promise<void>((release) => { releaseWait = release; }), ports: [], graceMs: 1,
-    });
-    job.start({ id: "cleanup-1" } as never, "/tmp/cleanup-result-unused", "/tmp/cleanup-stream-unused");
-    while (!releaseWait) await Promise.resolve();
-    cancelCleanupJob("cleanup-1");
-    releaseWait();
-    await new Promise((resolve) => setTimeout(resolve, 10));
-    expect(signals).toEqual([230]);
-  });
-
   test("preserves registered and active process trees and queued worktrees (AC-7)", async () => {
     const signals: number[] = [];
     await cleanupProcesses({
@@ -145,22 +125,21 @@ describe("process cleanup", () => {
     expect(events).toContainEqual({ step: "stop", state: "stopped", text: "PID 202 is still running" });
   });
 
-  test("writes numbered cleanup marks to the run log, not the transcript (AC-4)", async () => {
-    const folder = mkdtempSync(join(tmpdir(), "cleanup-job-"));
-    const resultFile = join(folder, "result.json");
-    const streamFile = join(folder, "stream.jsonl");
-    writeFileSync(streamFile, "");
-    const cleanup = createCleanupJob({
-      now: () => now, processes: async () => [], portOwner: async () => undefined,
+  test("answers one line per ended step, with what it stopped under its step", async () => {
+    const lines = await runCleanup({
+      now: () => now, processes: async () => [process({ pid: 240, command: "bun dashboard/src/index.ts" })],
+      portOwner: async (port) => (port === 8801 ? 240 : undefined),
       registeredPids: () => new Set(), protectedPids: () => new Set(), protectedRoots: () => [],
-      signal: () => true, alive: () => false, wait: async () => {}, ports: [], graceMs: 1,
+      signal: () => true, alive: () => false, wait: async () => {}, ports: [8801], graceMs: 1,
     });
-    cleanup.start({ id: "cleanup-marks" } as never, resultFile, streamFile);
-    while (!existsSync(resultFile)) await Promise.resolve();
-    const runLog = readFileSync(runLogPath(streamFile), "utf8");
-    expect(runLog).toContain("--- Step 1 of 5: Read host processes and protect running jobs — started");
-    expect(runLog).toContain("--- Step 4 of 5: Stop leftover processes — skipped: nothing to stop");
-    expect(readFileSync(streamFile, "utf8")).toBe("");
+    expect(lines).toEqual([
+      "Step 1 of 5: Read host processes and protect running jobs — done",
+      "Step 2 of 5: Find unknown test servers on board ports — done",
+      "Step 3 of 5: Find parentless test processes older than 6 hours — done",
+      "Stopped PID 240, age 7h, bun dashboard/src/index.ts",
+      "Step 4 of 5: Stop leftover processes — done",
+      "Step 5 of 5: Remove test temp folders older than 6 hours — skipped: nothing to remove",
+    ]);
   });
 
   // A suite stopped before it could remove its own temp folder leaves it

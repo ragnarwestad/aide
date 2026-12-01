@@ -84,12 +84,11 @@ describe("kind choices narrow rows independently of state", () => {
   const close = jobEntry("close", { specFolder: "84-close", steps: ["close"], state: "failed", createdAt: T(4) });
   const reopen = jobEntry("reopen", { specFolder: "85-reopen", steps: ["reopen"], state: "queued", createdAt: T(3) });
   const deploy = jobEntry("deploy", { specFolder: "deploy", steps: ["deploy"], state: "failed", createdAt: T(2) });
-  const cleanup = jobEntry("cleanup", { specFolder: "cleanup", steps: ["cleanup"], state: "done", createdAt: T(1) });
   const group = spec("group", { specFolder: "Release", state: "running", itemCount: 2, createdAt: T(9) });
-  const kinds = [running, close, reopen, deploy, nightly, cleanup, group];
+  const kinds = [running, close, reopen, deploy, nightly, group];
 
   test("All is the default and several kinds keep every matching row (AC-1, AC-3)", () => {
-    expect(JOBS_KIND_FILTERS).toEqual(["all", "spec", "land", "deploy", "schedule", "cleanup", "group"]);
+    expect(JOBS_KIND_FILTERS).toEqual(["all", "spec", "land", "deploy", "schedule", "group"]);
     expect(jobsKindFilters(undefined).map((entry) => entry.key)).toEqual(["all"]);
     expect(view(kinds, { kind: "deploy,schedule" })).toEqual(["nightly", "deploy"]);
   });
@@ -126,7 +125,7 @@ describe("kind choices narrow rows independently of state", () => {
   test("kind counts use the rows left by search and mark every chosen kind (AC-6, AC-7)", () => {
     const options = jobsKindOptions(factsOf(kinds), { q: "aide", kind: "spec,group" });
     expect(options.map((option) => [option.key, option.count])).toEqual([
-      ["all", 7], ["spec", 3], ["land", 0], ["deploy", 1], ["schedule", 1], ["cleanup", 1], ["group", 1],
+      ["all", 6], ["spec", 3], ["land", 0], ["deploy", 1], ["schedule", 1], ["group", 1],
     ]);
     expect(options.filter((option) => option.on).map((option) => option.key)).toEqual(["spec", "group"]);
   });
@@ -292,7 +291,7 @@ describe("a group stands for its member specs, each by its own state", () => {
     expect(view([grouped], filter)).toEqual(["specs-jobs-improvements"]);
     expect(counts([grouped], filter)).toMatchObject({ all: 2, queued: 1, failed: 1 });
     expect(jobsKindOptions(factsOf([grouped]), filter).map((option) => [option.key, option.count])).toEqual([
-      ["all", 1], ["spec", 0], ["land", 0], ["deploy", 0], ["schedule", 0], ["cleanup", 0], ["group", 1],
+      ["all", 1], ["spec", 0], ["land", 0], ["deploy", 0], ["schedule", 0], ["group", 1],
     ]);
   });
 

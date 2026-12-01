@@ -174,6 +174,7 @@ buttons, from a terminal or an AI session, and answers in one sentence with no l
 | `aide analyze`, `implement`, `archive`, `reopen <spec>` | That step, as the button on the spec's row does                    |
 | `aide close <spec> --reason "<why>"`                    | Close, as the Close button does                                    |
 | `aide status <spec>`                                    | Nothing: it says the spec's phase and what its newest job is doing |
+| `aide cleanup`                                          | Cleans up left-behind test processes and folders, and lists them   |
 
 - **The description of a create** comes from `--file`, else from standard input, else from `$VISUAL` or `$EDITOR`.
   `--depends-on <spec>` (repeatable), `--criteria-checks off|warn|stop`, `--choose-approach` and
@@ -941,7 +942,7 @@ A Merge job has its own Types entry and an icon showing two branches joining. It
 such as `Merge to main · fix/example`. Cancel stops a queued Merge, or interrupts merge or testing and keeps the source branch;
 after push begins Cancel is unavailable.
 
-Every row starts with an icon for its kind: a spec, a Merge, a deploy, a scheduled job, the cleanup or an execution group.
+Every row starts with an icon for its kind: a spec, a Merge, a deploy, a scheduled job or an execution group.
 Close and Reopen jobs use the spec icon. The icon stays grey whatever the row's state, and hovering it shows the kind's name.
 
 When the board starts with nothing running, the first page a browser tab loads, if it is the Jobs tab with no row left
@@ -1052,7 +1053,7 @@ you, and last the rest. Within each part except the queue, the most recent chang
 
 The tab has the Specs list's search box, a Types dropdown, a States dropdown and, in brackets beside them, the number of rows the table shows. The States dropdown lists All, Running,
 Queued, Done, Waiting, Failed and Cancelled, and the Types dropdown lists All, Specs, Merge, Deploys,
-Scheduled, Cleanup and Groups. All is the default in both filters and checks every option. None clears the selection and shows an empty list. Ticking several entries in one filter shows every row that matches any of
+Scheduled and Groups. All is the default in both filters and checks every option. None clears the selection and shows an empty list. Ticking several entries in one filter shows every row that matches any of
 them; when both parts are narrowed, a row has to match both. Close and Reopen count as Specs. Done holds an archived or
 closed spec, and any other job that ended done. Queued holds everything the shared queue holds: a job with a place in
 it, whatever its row reads (one waiting for a usage limit to reset, or an Archive waiting for its criteria to be

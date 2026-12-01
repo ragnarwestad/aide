@@ -7,7 +7,7 @@
 
 import { isSpecFolder } from "../../project/spec-names.ts";
 import { pageShell, type NavEntry } from "../ui/shell.ts";
-import { askButton, backLink, buttonForm, messageSlot, progressDialog } from "../ui/components";
+import { backLink, buttonForm, messageSlot } from "../ui/components";
 import { esc } from "../ui/html.ts";
 import { t, type Language } from "../../i18n";
 
@@ -94,19 +94,6 @@ export function renderTestServersPage(
 ): string {
   const lang = opts.lang ?? "en";
   const back = backLink(opts.backHref ?? "/", t(lang, "shell.testServers"), "", { lang });
-  // Clean up asks first, as Deploy does, and its OK queues the cleanup job.
-  const cleanup = askButton({ label: t(lang, "testServers.cleanUp"), dialogId: "cleanupask" }) +
-    progressDialog(lang, {
-      id: "cleanupask",
-      title: t(lang, "testServers.cleanUpTitle"),
-      ask: {
-        title: t(lang, "testServers.cleanUpAskTitle"),
-        sentence: t(lang, "testServers.cleanUpAskSentence"),
-        ok: { variant: "primary", pending: t(lang, "testServers.cleanUpTitle") },
-        post: { action: "/api/queue/cleanup" },
-        queuesJob: true,
-      },
-    });
   // This codebase's own "nothing to show, show nothing" rule: most of
   // the time no board is running at all, and an empty table reads as
   // broken rather than as the ordinary case.
@@ -114,10 +101,10 @@ export function renderTestServersPage(
   // a second inside it took the frame's padding twice — the table then sat
   // 32 px inside the frame every other page's content lines up with.
   const body = !rows.length
-    ? `${back}${cleanup}<p class="muted">${esc(t(lang, "testServers.none"))}</p>`
+    ? `${back}<p class="muted">${esc(t(lang, "testServers.none"))}</p>`
     // The submit listener's delegation anchor (specs-client/index.ts) —
     // the same role `#jobrows` plays for the specs list.
-    : `${back}${cleanup}<div id="test-servers-rows" class="tablewrap"><table class="list testservers">` +
+    : `${back}<div id="test-servers-rows" class="tablewrap"><table class="list testservers">` +
       `<colgroup>${COLUMNS.map((c) => `<col data-col="${c}">`).join("")}</colgroup><thead><tr>` +
       th("ts-project", esc(t(lang, "testServers.colProject"))) + th("ts-spec", esc(t(lang, "testServers.colSpec"))) +
       th("ts-branch", esc(t(lang, "testServers.colBranch"))) + th("ts-status", esc(t(lang, "testServers.colStatus"))) +

@@ -11,14 +11,8 @@ import { stepKey } from "../../queue/parse-stream/step-marks.ts";
 import { inFlight, jobKind, writing, type Job } from "../../queue/queue.ts";
 import { tailFileAt } from "../serve-helpers";
 import { deployPlan } from "../deploy-job/plan.ts";
-import { CLEANUP_OPERATIONS } from "../process-cleanup/engine.ts";
 import { automaticProviderWait } from "../../queue/job-rules/activity.ts";
 import { readRunLog } from "./job-detail.ts";
-
-const cleanupPlan = (lang: Language, marks: StepMark[]): PlannedStep[] => {
-  const count = marks.some(mark => /^Step \d+ of 4$/.test(mark.key)) ? 4 : CLEANUP_OPERATIONS.length;
-  return CLEANUP_OPERATIONS.slice(0, count).map(({ label }, index) => ({ key: stepKey(`${index + 1} of ${count}`, ""), label: t(lang, label) }));
-};
 
 const LAND_LABELS = ["Merge branch", "Run tests", "Push default branch", "Delete source branch"];
 const landPlan = (): PlannedStep[] => LAND_LABELS.map((label, index) => ({ key: stepKey(`${index + 1} of 4`, ""), label }));
@@ -147,7 +141,7 @@ export function deploySteps(job: Job, lang: Language): CloseOrReopenStep[] {
 /** Every declared schedule step waits until the run marks it. */
 export function scheduleSteps(job: Job, lang: Language, prompt = ""): CloseOrReopenStep[] {
   const { marks, logs } = jobMarks(job, lang);
-  const plan = jobKind(job) === "cleanup" ? cleanupPlan(lang, marks) : schedulePlan(logs, prompt);
+  const plan = schedulePlan(logs, prompt);
   const planned = plan.length || marks.length || !stepIsWaiting(job)
     ? plan : [{ key: stepKey("Aide", AIDE_PARTS.before), label: t(lang, "job.logAideBefore") }];
   return markWaitingStep(job, stepLinesOf(marks, logs, planned, Date.parse(job.stepStartedAt ?? job.startedAt ?? ""), writing(job)));
@@ -157,7 +151,7 @@ export function jobStepLines(job: Job, lang: Language, prompt = ""): CloseOrReop
   const kind = jobKind(job);
   if (kind === "deploy") return deploySteps(job, lang);
   if (kind === "land") return jobSteps(job, landPlan(), lang);
-  if (kind === "cleanup" || kind === "schedule") return scheduleSteps(job, lang, prompt);
+  if (kind === "schedule") return scheduleSteps(job, lang, prompt);
   if (kind === "close" || kind === "reopen") return closeOrReopenSteps(job, kind, lang);
   return [];
 }

@@ -40,7 +40,6 @@ export interface CleanupDependencies {
   wait: (ms: number) => Promise<void>;
   ports: readonly number[];
   graceMs: number;
-  cancelled?: () => boolean;
   progress?: (event: CleanupProgress) => void;
   /** The test suites' temp folders, with when each last changed. */
   tempDirs?: () => Promise<{ path: string; modifiedAt: number }[]>;
@@ -131,12 +130,10 @@ async function stopCandidates(
   const stopped: CleanupProcess[] = [];
   const survivors: CleanupProcess[] = [];
   for (const candidate of selected) {
-    if (deps.cancelled?.()) break;
     const current = new Map((await deps.processes()).map((process) => [process.pid, process])).get(candidate.pid);
     if (!current || !sameIdentity(candidate, current)) continue;
     deps.signal(candidate.pid, "SIGTERM");
     await deps.wait(deps.graceMs);
-    if (deps.cancelled?.()) break;
     if (deps.alive(candidate.pid)) {
       deps.signal(candidate.pid, "SIGKILL");
       await deps.wait(deps.graceMs);
@@ -149,10 +146,8 @@ async function stopCandidates(
       survivors.push(candidate);
     }
   }
-  if (!deps.cancelled?.()) {
-    if (survivors.length) deps.progress?.({ step: "stop", state: STOPPED_PROGRESS, text: `PID ${survivors.map(({ pid }) => pid).join(", ")} is still running` });
-    else deps.progress?.({ step: "stop", state: stopped.length ? DONE_PROGRESS : "skipped" });
-  }
+  if (survivors.length) deps.progress?.({ step: "stop", state: STOPPED_PROGRESS, text: `PID ${survivors.map(({ pid }) => pid).join(", ")} is still running` });
+  else deps.progress?.({ step: "stop", state: stopped.length ? DONE_PROGRESS : "skipped" });
   return stopped;
 }
 
@@ -165,7 +160,7 @@ export async function cleanupProcesses(deps: CleanupDependencies): Promise<{ sto
   const portPids = await portOwnerPids(deps, registered);
   const selected = selectCandidates(deps, snapshot, protectedPids, portPids);
   const stopped = await stopCandidates(deps, selected, byPid);
-  const removed = deps.cancelled?.() ? [] : await removeStaleTempDirs(deps);
+  const removed = await removeStaleTempDirs(deps);
   return {
     stopped: stopped.map((process) => process.pid),
     log: (stopped.length
@@ -183,7 +178,6 @@ async function removeStaleTempDirs(deps: CleanupDependencies): Promise<string[]>
     const processes = await deps.processes();
     const inUse = (path: string) => processes.some((process) => under(process.cwd, path) || process.command.includes(path));
     for (const dir of await deps.tempDirs()) {
-      if (deps.cancelled?.()) return lines;
       const name = dir.path.split("/").pop() ?? "";
       if (!TEST_SUITE_TEMP_PREFIXES.some((prefix) => name.startsWith(prefix))) continue;
       if (deps.now() - dir.modifiedAt <= ORPHAN_AGE_MS || inUse(dir.path)) continue;
