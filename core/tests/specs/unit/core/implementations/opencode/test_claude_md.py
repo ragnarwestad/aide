@@ -22,7 +22,7 @@ def helper(workspace_root):
     return workspace_root / "core" / "implementations" / "opencode" / "_claude-md.sh"
 
 
-def _run(helper, tmp_path, function, existing=None):
+def _run(helper, tmp_path, function, existing=None, env=None, ok=True):
     config_dir = tmp_path / "opencode"
     config_dir.mkdir(exist_ok=True)
     cfg = config_dir / "opencode.json"
@@ -30,9 +30,10 @@ def _run(helper, tmp_path, function, existing=None):
         cfg.write_text(json.dumps(existing))
     result = subprocess.run(
         ["bash", "-c", f'set -e; source "$1"; {function} "$2"', "bash", str(helper), str(config_dir)],
-        capture_output=True, text=True, timeout=10,
+        capture_output=True, text=True, timeout=10, env=env,
     )
-    assert result.returncode == 0, result.stderr
+    if ok:
+        assert result.returncode == 0, result.stderr
     return cfg, result.stdout
 
 
@@ -82,3 +83,40 @@ def test_a_config_with_comments_is_left_alone(helper, tmp_path):
     assert not cfg.exists()
     assert jsonc.read_text() == '{\n  // mine\n  "model": "x"\n}\n'
     assert "CLAUDE.md" in out
+
+
+def _without_jq(tmp_path):
+    """A PATH holding only what the cleanup calls besides jq."""
+    bin_dir = tmp_path / "bin-without-jq"
+    bin_dir.mkdir()
+    for tool in ("bash", "cat", "rm"):
+        (bin_dir / tool).symlink_to(shutil.which(tool))
+    return {"PATH": str(bin_dir)}
+
+
+def test_a_cleanup_without_jq_fails_and_can_be_run_again(helper, tmp_path):
+    _run(helper, tmp_path, "install_opencode_claude_md", EXISTING)
+    cfg, out = _run(helper, tmp_path, "uninstall_opencode_claude_md", env=_without_jq(tmp_path), ok=False)
+    assert "jq" in out
+    assert "CLAUDE.md" in json.loads(cfg.read_text())["instructions"]
+    cfg, _ = _run(helper, tmp_path, "uninstall_opencode_claude_md")
+    assert json.loads(cfg.read_text()) == EXISTING
+
+
+def test_a_config_that_is_not_json_fails_and_can_be_run_again(helper, tmp_path):
+    _run(helper, tmp_path, "install_opencode_claude_md", EXISTING)
+    cfg = tmp_path / "opencode" / "opencode.json"
+    good = cfg.read_text()
+    cfg.write_text("{ not json")
+    _run(helper, tmp_path, "uninstall_opencode_claude_md", ok=False)
+    assert cfg.read_text() == "{ not json"
+    cfg.write_text(good)
+    _run(helper, tmp_path, "uninstall_opencode_claude_md")
+    assert json.loads(cfg.read_text()) == EXISTING
+
+
+def test_a_cleanup_whose_config_is_gone_lets_go_of_the_mark(helper, tmp_path):
+    _run(helper, tmp_path, "install_opencode_claude_md")
+    (tmp_path / "opencode" / "opencode.json").unlink()
+    _run(helper, tmp_path, "uninstall_opencode_claude_md")
+    assert not (tmp_path / "opencode" / ".aide-claude-md").exists()

@@ -246,7 +246,8 @@ class TestUninstallReadsTheManifest:
             env={"HOME": str(home), "PATH": "/usr/bin:/bin"},
         )
 
-        assert result.returncode == 0, result.stderr
+        # A no exits with the declined status uninstall-all.sh reads as "kept".
+        assert result.returncode == 3, result.stdout + result.stderr
         assert (skills / "owned").is_dir()
         assert (skills / ".aide-installed-manifest").is_file()
 

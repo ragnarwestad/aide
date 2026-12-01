@@ -6,6 +6,7 @@
 set -e  # Exit on error
 
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../../scripts/_install-instructions.sh"
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../../scripts/_uninstall-confirm.sh"
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/_claude-md.sh"
 
 echo "🗑️  OpenCode Uninstall"
@@ -21,16 +22,7 @@ echo ""
 echo "   It leaves the shared scripts in ~/.local/bin and the skills in"
 echo "   ~/.agents/skills alone: other tools and the cron job depend on"
 echo "   them, and only uninstall-all.sh removes those."
-echo ""
-read -r -p "Are you sure you want to continue? [y/N]: " CONFIRM
-
-if [[ ! "$CONFIRM" =~ ^[Yy]$ ]]; then
-  echo ""
-  echo "❌ Aborted"
-  exit 0
-fi
-
-echo ""
+aide_confirm_or_abort
 
 uninstall_instructions "$OPENCODE_CONFIG/AGENTS.md"
 uninstall_opencode_claude_md "$OPENCODE_CONFIG"

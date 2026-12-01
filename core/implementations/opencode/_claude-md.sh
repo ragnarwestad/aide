@@ -43,17 +43,23 @@ install_opencode_claude_md() {
 }
 
 # uninstall_opencode_claude_md <opencode config dir>
+# The mark stays until the entry is out, so a cleanup that failed can be run again.
 uninstall_opencode_claude_md() {
   local dir="$1" config="$1/opencode.json" mark="$1/$_AIDE_OPENCODE_CLAUDE_MD_MARK" how updated
   [ -f "$mark" ] || return 0
   how="$(cat "$mark")"
-  rm "$mark"
-  [ -f "$config" ] || return 0
-  if ! command -v jq &> /dev/null; then
-    echo "   ⚠️  Taking \"CLAUDE.md\" out of $config needs jq — left in place"
+  if [ ! -f "$config" ]; then
+    rm "$mark"
     return 0
   fi
-  updated="$(jq '.instructions |= ((. // []) - ["CLAUDE.md"]) | if .instructions == [] then del(.instructions) else . end' "$config")"
+  if ! command -v jq &> /dev/null; then
+    echo "   ⚠️  Taking \"CLAUDE.md\" out of $config needs jq — left in place (brew install jq, then uninstall again)"
+    return 1
+  fi
+  if ! updated="$(jq '.instructions |= ((. // []) - ["CLAUDE.md"]) | if .instructions == [] then del(.instructions) else . end' "$config")"; then
+    echo "   ⚠️  $config could not be read as JSON — \"CLAUDE.md\" left in place; fix the file, then uninstall again"
+    return 1
+  fi
   if [ "$how" = created ] && [ "$(jq '(keys - ["$schema"]) | length' <<< "$updated")" = 0 ]; then
     rm "$config"
     echo "   ✅ Removed: $config"
@@ -61,4 +67,5 @@ uninstall_opencode_claude_md() {
     printf '%s\n' "$updated" > "$config"
     echo "   ✅ Removed \"CLAUDE.md\" from \"instructions\" in $config"
   fi
+  rm "$mark"
 }

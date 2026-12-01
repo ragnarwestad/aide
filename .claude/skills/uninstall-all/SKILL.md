@@ -19,7 +19,9 @@ Run the orchestrator from the repo root:
 
 It runs each AI implementation's own `uninstall.sh`, which reverses what the
 respective `install.sh` did. Each installer **asks for its own confirmation** before
-deleting anything (so you get one yes/no question per AI).
+deleting anything (so you get one yes/no question per AI). The shared scripts,
+the PATH block and the skills in `~/.agents/skills/` go only when every AI was
+removed; a no, or a removal that failed, keeps them for the AI still installed.
 
 **Just one AI?** Run its script directly, e.g. `core/implementations/codex/uninstall.sh`.
 

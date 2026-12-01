@@ -168,7 +168,8 @@ An install replaces what it installed before and removes what Aide no longer shi
 when a session starts, so start a new session afterwards.
 
 `./uninstall-all.sh` (or `/uninstall-all` in Claude Code) reverses everything; each installer asks for its own
-confirmation. A tool's own `uninstall.sh` removes that tool's part and leaves the shared scripts in `~/.local/bin/`
+confirmation. The shared scripts, the PATH block and the shared skills go only when every tool was removed: a tool you
+said no to, or whose removal failed, still needs them. A tool's own `uninstall.sh` removes that tool's part and leaves the shared scripts in `~/.local/bin/`
 and the skills in `~/.agents/skills/`, which the other tools use.
 
 ---

@@ -6,6 +6,7 @@
 set -e  # Exit on error
 
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../../scripts/_install-instructions.sh"
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../../scripts/_uninstall-confirm.sh"
 
 echo "🗑️  GitHub Copilot Uninstall"
 echo "============================"
@@ -14,16 +15,7 @@ echo ""
 # Confirm uninstallation
 echo "⚠️  This will remove:"
 echo "   - aide's rules from ~/.copilot/copilot-instructions.md (your own text there is kept)"
-echo ""
-read -r -p "Are you sure you want to continue? [y/N]: " CONFIRM
-
-if [[ ! "$CONFIRM" =~ ^[Yy]$ ]]; then
-  echo ""
-  echo "❌ Aborted"
-  exit 0
-fi
-
-echo ""
+aide_confirm_or_abort
 
 # 1. Shared scripts in ~/.local/bin are kept (other AI tools use them).
 #    Skills in ~/.agents/skills are kept too (Codex reads them).

@@ -220,7 +220,9 @@ and `aide-run-spec` are opt-in and inert until something invokes them.
   skills in `~/.agents/skills/` — other tools and the cron job depend on
   them. Skill manifests record exactly what each install wrote; uninstall
   removes only those names. Only `uninstall-all.sh` removes the shared scripts
-  and the skills under `~/.agents/skills/`.
+  and the skills under `~/.agents/skills/`, and only when every tool's own
+  uninstaller removed it: a no exits with `AIDE_UNINSTALL_DECLINED`
+  (`core/scripts/_uninstall-confirm.sh`), and a kept or failed tool keeps them.
 - **The PATH block in `~/.zshenv` and `~/.bashrc`** (`install_shell_path`
   in `core/scripts/_install-bin.sh`) follows the same contract, and exists
   because `ssh host 'command'` is a non-interactive shell that reads
