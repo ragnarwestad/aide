@@ -17,7 +17,8 @@ import { scheduleNewPath, schedulePagePath, scheduleSettingsPath } from "../sche
 import { modelFlag } from "../schedule-page/model-flag.ts";
 import { SORT_DEFAULT_DIR, sortRows } from "../schedule-page/list.ts";
 import { queryHref, resolveSort, sortHeading, type SortColumns } from "../schedule-page/sort-head.ts";
-import { deployAskDialog, STEP_LABEL } from "./deploy-dialog.ts";
+import { deployAskDialog } from "./deploy-dialog.ts";
+import { DEPLOY_STEP_LABEL, type DeployStep } from "../../../queue/deploy/steps.ts";
 import { projectDescription } from "./overview-list.ts";
 import { projectPageHead } from "./page-head.ts";
 import { projectPagePath } from "./routes.ts";
@@ -94,7 +95,7 @@ function deployErrorLine(failure: ProjectPageOptions["deployFailure"], lang: Lan
   return failure
     ? rowMessage(
         "failed",
-        formatMessage(lang, { key: "deploy.stepFailed", values: { step: t(lang, STEP_LABEL[failure.step]!) }, inner: failure.sentence }),
+        formatMessage(lang, { key: "deploy.stepFailed", values: { step: t(lang, DEPLOY_STEP_LABEL[failure.step as DeployStep]) }, inner: failure.sentence }),
         {
           hook: "refusal deploy-error",
           tag: "p",

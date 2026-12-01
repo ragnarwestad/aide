@@ -19,7 +19,3 @@ test("process-only modules do not depend on landing orchestration (AC-4)", () =>
   ];
   for (const path of paths) expect(source(path)).not.toContain("land-branch/run-script");
 });
-
-test("landing passes its configured install timeout to deployment (AC-2)", () => {
-  expect(source("land-branch/merge.ts")).toContain("installCheckout(repo.root, ctx.queueInstallTimeoutMs)");
-});

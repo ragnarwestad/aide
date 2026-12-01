@@ -1,6 +1,6 @@
 import type { runScript } from "../process";
 import { CHECK_TIMEOUT_MS, stripAnsi } from "../tool-readers/run.ts";
-import type { OfferedModel, ToolModels } from "../../render";
+import type { OfferedModel, ToolModels } from "../../queue/providers/model-identity.ts";
 
 export async function readOpencodeModels(
   run: typeof runScript,

@@ -7,7 +7,7 @@
 import type { runScript } from "../process";
 import { events } from "../../queue/parse-stream/shared.ts";
 import { CHECK_TIMEOUT_MS, stripAnsi } from "../tool-readers/run.ts";
-import type { OfferedModel, ToolModels } from "../../render";
+import type { OfferedModel, ToolModels } from "../../queue/providers/model-identity.ts";
 
 /** The four families offered. Every other name Claude Code takes
  *  (`best`, `default`, `opusplan`, the `[1m]` names) is not a model of its

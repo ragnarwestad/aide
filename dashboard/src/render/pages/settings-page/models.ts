@@ -1,42 +1,20 @@
-// Which models each AI offers, as a provider's page shows them: the shape of one
-// reading, the rule that sets it against the model choices, and the block
-// the tab draws. Declared here rather than beside the code that reads it,
-// for the same reason `ToolCheck` is: `src/render` may not import
-// `src/serve`.
+// Which models each AI offers, as a provider's page shows them: the three
+// lists set against the model choices, and the block the tab draws. Which
+// model a choice is, and the shape of a reading, are the queue's
+// (`queue/providers/model-identity.ts`), since the Settings API decides
+// with them too.
 
 import { esc } from "../../ui/html.ts";
 import { buttonForm, facts, messageSlot } from "../../ui/components";
 import { aliasLabel } from "../../ui/components/model-label.ts";
 import { t, type Language } from "../../../i18n";
 import type { ModelChoice } from "../../../queue/types.ts";
+import {
+  choiceModel, choiceOf, sameModel, type OfferedModel, type ToolModels,
+} from "../../../queue/providers/model-identity.ts";
 import type { CheckableTool } from "./tools.ts";
 
-/** One model an AI offers. `model` is what its command line is given;
- *  `name` is the AI's own name for it, and `id` the model id a Claude
- *  model resolves to today. */
-export interface OfferedModel {
-  model: string;
-  name?: string;
-  id?: string;
-}
-
-/** One reading of an AI's models, made when a provider's Models tab was opened. */
-export interface ToolModels {
-  tool: CheckableTool;
-  /** When the reading was made. Like a check, it is a moment. */
-  at: string;
-  offered: OfferedModel[];
-  /** Claude only: the configured names that are no models of their own
-   *  (`opusplan`, the `[1m]` names), with the name and id Claude Code gave
-   *  each. Read for the version their choice shows; never offered. */
-  named?: OfferedModel[];
-  /** Set when the models could not be read. Never shown as none offered. */
-  error?: string;
-  /** The name of the provider whose folders the reading was made with. */
-  provider?: string;
-  /** That provider's key, for the notice's link to its Models tab. */
-  providerKey?: string;
-}
+export type { OfferedModel, ToolModels };
 
 /** What the tab is handed beside the reading: the live choices and the
  *  picker's own options, whose `ranAs` gives a Claude choice its version. */
@@ -51,16 +29,6 @@ export const MODELS_REMOVE_ROUTE = "/api/queue/settings/models/remove";
 
 const add = (lang: Language) => ({ label: t(lang, "settings.models.add"), pending: t(lang, "settings.models.adding") });
 const remove = (lang: Language) => ({ label: t(lang, "project.remove"), pending: t(lang, "dialog.removing") });
-
-/** What a choice hands its command line: its own `model`, else its key. */
-export const choiceModel = (key: string, choice: ModelChoice): string => choice.model ?? key;
-
-/** Whether a choice runs on `tool`. A stand-in's runs on none of them. */
-export const choiceOf = (tool: CheckableTool, choice: ModelChoice): boolean => (choice.tool ?? "claude") === tool;
-
-/** Claude Code takes a model name in any case; Codex and OpenCode do not. */
-export const sameModel = (tool: CheckableTool, a: string, b: string): boolean =>
-  tool === "claude" ? a.toLowerCase() === b.toLowerCase() : a === b;
 
 export interface ModelLists {
   /** Every choice of the AI: what can be picked on the board today. A

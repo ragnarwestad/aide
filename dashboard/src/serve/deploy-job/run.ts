@@ -14,13 +14,11 @@ import { fastForwardToOrigin } from "../../git/branch-merge/index.ts";
 import type { BranchStatusChecker } from "../../git/branch-status.ts";
 import type { GitRunner } from "../../git/process/index.ts";
 import { formatSentence, type Sentence } from "../../messages/format.ts";
-import { t } from "../../i18n";
 import type { Job, QueueStore } from "../../queue/queue.ts";
 import { boardStep } from "../board-step.ts";
 import { servedOlder, type InstallResult } from "../deployment";
 import { DEPLOY_RESTART_WAIT_MS } from "../serve-helpers";
-import { DEPLOY_STEPS, type DeployMark, type DeployStep } from "./plan.ts";
-import { STEP_LABEL } from "../../render/pages/projects-page/deploy-dialog.ts";
+import { markDeployStep, type DeployMark, type DeployStep } from "./plan.ts";
 import { sendDeploy, type DeployEvent } from "../../queue/deploy/machine.ts";
 import type { DeployFailure } from "../state.ts";
 
@@ -78,9 +76,7 @@ function startDeployRun(deps: DeployRunDeps, jobId: string, resultFile: string, 
   let step: DeployStep = "fetch";
   const active = () => deps.queue.get(jobId)?.state === "running";
 
-  const mark = (which: DeployStep, ending: DeployMark): void => {
-    output.mark(`${DEPLOY_STEPS.indexOf(which) + 1} of ${DEPLOY_STEPS.length}`, t("en", STEP_LABEL[which]!), ending);
-  };
+  const mark = (which: DeployStep, ending: DeployMark): void => markDeployStep(output, which, ending);
   const at = (which: DeployStep, ending: DeployMark): void => {
     step = which;
     mark(which, ending);

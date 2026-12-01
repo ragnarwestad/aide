@@ -4,12 +4,10 @@
 // and is gone; this is the only one left to say whether it took.
 
 import { formatSentence, type Sentence } from "../../messages/format.ts";
-import { t } from "../../i18n";
 import { jobKind, type Job, type QueueStore } from "../../queue/queue.ts";
 import { boardStep } from "../board-step.ts";
 import { DEPLOY_RESTART_WAIT_MS } from "../serve-helpers";
-import { DEPLOY_STEPS, type DeployMark, type DeployStep } from "./plan.ts";
-import { STEP_LABEL } from "../../render/pages/projects-page/deploy-dialog.ts";
+import { markDeployStep, type DeployMark, type DeployStep } from "./plan.ts";
 import { deployStageOf, sendDeploy } from "../../queue/deploy/machine.ts";
 
 export interface AfterRestartDeps {
@@ -44,8 +42,7 @@ function containsFetched(deps: AfterRestartDeps, served: string, fetched: string
 
 function finish(deps: AfterRestartDeps, job: Job & { resultFile: string }): void {
   const output = boardStep({ resultFile: job.resultFile, streamFile: job.streamFile!, startedAt: job.stepStartedAt });
-  const mark = (step: DeployStep, ending: DeployMark): void =>
-    output.mark(`${DEPLOY_STEPS.indexOf(step) + 1} of ${DEPLOY_STEPS.length}`, t("en", STEP_LABEL[step]!), ending);
+  const mark = (step: DeployStep, ending: DeployMark): void => markDeployStep(output, step, ending);
   const root = job.deploy!.root;
   const fail = (step: DeployStep, sentence: Sentence): void => {
     const error = formatSentence("en", sentence) ?? "deploy failed";

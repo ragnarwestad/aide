@@ -120,3 +120,30 @@ export async function landAnalyzeWhile(
   );
   return updates.find((u) => "branchUrls" in u)!;
 }
+
+/** Lands `job`'s branch into `repos` as an analyze does, and returns what
+ *  the landing logged, kept off the test's own output. */
+export async function landLogged(
+  ctx: Record<string, unknown>,
+  job: { id: string; project: string; specFolder: string },
+  repos: { root: string; url: string }[],
+): Promise<string[]> {
+  const logged: string[] = [];
+  const real = console.error;
+  console.error = (...args: unknown[]) => void logged.push(args.join(" "));
+  try {
+    await landBranch(
+      ctx as unknown as Parameters<typeof landBranch>[0],
+      job as unknown as Parameters<typeof landBranch>[1],
+      { branch: BRANCH },
+      {
+        step: "analyze" as const,
+        repos,
+        failedNote: (why: string) => ({ key: "landing.analyzeLandingFailed" as const, values: { why } }),
+      } as unknown as Parameters<typeof landBranch>[3],
+    );
+  } finally {
+    console.error = real;
+  }
+  return logged;
+}

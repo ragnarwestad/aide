@@ -9,15 +9,13 @@ import { describe, expect, test } from "bun:test";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { landBranch } from "../../../src/serve/land-branch";
-import { BRANCH, landCtx, landingGit } from "./landing-fixtures.ts";
+import { landCtx, landingGit, landLogged } from "./landing-fixtures.ts";
 
 const JOB = { id: "job-1", project: "aide", specFolder: "150-spec" };
 const GONE = "/Users/nobody/aide-dashboard/checkouts/aide/code";
 
 async function land(repos: { root: string; url: string }[], defaultBranch: (root: string) => Promise<string>) {
   const updates: Record<string, unknown>[] = [];
-  const logged: string[] = [];
   const { ctx } = landCtx(landingGit().run, {
     queue: {
       get: () => undefined,
@@ -30,22 +28,7 @@ async function land(repos: { root: string; url: string }[], defaultBranch: (root
     },
     branchStatus: { defaultBranch, invalidate: () => {}, forgetOpenSpecBranch: () => {} },
   });
-  const real = console.error;
-  console.error = (...args: unknown[]) => void logged.push(args.join(" "));
-  try {
-    await landBranch(
-      ctx as unknown as Parameters<typeof landBranch>[0],
-      JOB as unknown as Parameters<typeof landBranch>[1],
-      { branch: BRANCH },
-      {
-        step: "analyze" as const,
-        repos,
-        failedNote: (why: string) => ({ key: "landing.analyzeLandingFailed" as const, values: { why } }),
-      } as unknown as Parameters<typeof landBranch>[3],
-    );
-  } finally {
-    console.error = real;
-  }
+  const logged = await landLogged(ctx, JOB, repos);
   return { updates, logged };
 }
 

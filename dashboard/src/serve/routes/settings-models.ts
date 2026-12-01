@@ -16,11 +16,11 @@ import { listedModelName } from "../../queue/model-name.ts";
 import { recordModelName } from "../../queue/store/model-ids.ts";
 import { capitalizeFirst } from "../../messages/shared/written.ts";
 import { stepLabel } from "../../format/step-label.ts";
-import {
-  choiceModel, choiceOf, MODELS_ADD_ROUTE, MODELS_REMOVE_ROUTE, sameModel, TOOL_TAB_LABELS, type ToolModels,
-} from "../../render";
+import { choiceModel, choiceOf, sameModel, type ToolModels } from "../../queue/providers/model-identity.ts";
+import { MODELS_ADD_ROUTE, MODELS_REMOVE_ROUTE, TOOL_TAB_LABELS } from "../../render";
 import { isClaudeFamily } from "../tool-models";
 import { json, readObjectBody } from "../serve-helpers";
+import { modelReferences, referencesTo } from "../serve-helpers/model-choices.ts";
 import type { RoutesContext } from "./";
 import { saveQueueSettings } from "./settings-save/index.ts";
 
@@ -91,12 +91,8 @@ async function addModel(ctx: RoutesContext, asked: Record<string, unknown>): Pro
   return json({ ok: true, name: key });
 }
 
-/** Each step whose default model is `name`, as the refusal names it. */
-function defaultFor(defaults: Record<string, string>, name: string): string[] {
-  return Object.entries(defaults)
-    .filter(([, value]) => value.toLowerCase() === name.toLowerCase())
-    .map(([step]) => (step === "default" ? "every step without its own" : stepLabel(step)));
-}
+/** A step as the refusal names it. */
+const stepNamed = (step: string): string => (step === "default" ? "every step without its own" : stepLabel(step));
 
 const listed = (words: string[]): string =>
   words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}`;
@@ -108,7 +104,8 @@ function removeModel(ctx: RoutesContext, asked: Record<string, unknown>): Respon
   const match = listedModelName(Object.keys(choices), text(asked.name));
   if (!("name" in match)) return refuse(`${text(asked.name) || "That"} is not a model choice — nothing to remove`);
   const name = match.name;
-  const steps = defaultFor(ctx.queue.defaults.model, name);
+  const refs = referencesTo(modelReferences(ctx), name);
+  const steps = refs.flatMap((ref) => (ref.source === "default" ? [stepNamed(ref.step)] : []));
   if (steps.length) {
     return refuse(
       `${name} is the default model for ${listed(steps)}, so it cannot be removed — ` +
@@ -116,15 +113,12 @@ function removeModel(ctx: RoutesContext, asked: Record<string, unknown>): Respon
         "in queue-config.json on the serving host",
     );
   }
-  const projectChoices = Object.entries(ctx.queue.defaults.projectModels ?? {}).sort(([a], [b]) => a.localeCompare(b)).flatMap(([project, own]) =>
-    defaultFor(own.model ?? {}, name).map((step) => `${step} in ${project}`));
+  const projectChoices = refs.flatMap((ref) => (ref.source === "project" ? [`${stepNamed(ref.step)} in ${ref.project}`] : []));
   if (projectChoices.length) {
     return refuse(`${name} is set for ${listed(projectChoices)}, so it cannot be removed — pick another model there first, on the project's Config tab`);
   }
-  const scheduled = [...ctx.allowed].sort().flatMap((project) =>
-    ctx.scheduleStore.list(project).filter((entry) => entry.model === name).map((entry) => `the scheduled job ${project}:${entry.name}`));
-  const picked = Object.entries(ctx.queue.pendingModels).flatMap(([spec, picks]) =>
-    Object.entries(picks).filter(([, model]) => model === name).map(([step]) => `${step} on ${spec.replace("/", ":")}`));
+  const scheduled = refs.flatMap((ref) => (ref.source === "schedule" ? [`the scheduled job ${ref.project}:${ref.job}`] : []));
+  const picked = refs.flatMap((ref) => (ref.source === "pending" ? [`${ref.step} on ${ref.spec.replace("/", ":")}`] : []));
   if (scheduled.length || picked.length) {
     return refuse(`${name} is set on ${listed([...scheduled, ...picked])}, so it cannot be removed — pick another model there first`);
   }

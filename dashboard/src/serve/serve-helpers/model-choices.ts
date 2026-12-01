@@ -46,12 +46,51 @@ export function modelChoiceOptions(queue: Pick<QueueStore, "defaults" | "modelId
   });
 }
 
+/** One place a model is set: a step's default, a project's own default for
+ *  a step, a scheduled job, or a phase picked before it runs. */
+export type ModelReference =
+  | { source: "default"; model: string; step: string }
+  | { source: "project"; model: string; step: string; project: string }
+  | { source: "schedule"; model: string; project: string; job: string }
+  | { source: "pending"; model: string; step: string; spec: string };
+
+type ReferenceSources = {
+  queue: Pick<QueueStore, "defaults" | "pendingModels">;
+  scheduleStore: Pick<ScheduleStore, "list">;
+  allowed: ReadonlySet<string>;
+};
+
+/** Every place a model is set, the one list both the pickers and a
+ *  removal read: defaults, then projects and scheduled jobs by project
+ *  name, then picked phases. */
+export function modelReferences(ctx: ReferenceSources): ModelReference[] {
+  const refs: ModelReference[] = [];
+  for (const [step, model] of Object.entries(ctx.queue.defaults.model ?? {})) refs.push({ source: "default", model, step });
+  const projects = Object.entries(ctx.queue.defaults.projectModels ?? {}).sort(([a], [b]) => a.localeCompare(b));
+  for (const [project, own] of projects) {
+    for (const [step, model] of Object.entries(own.model ?? {})) refs.push({ source: "project", model, step, project });
+  }
+  for (const project of [...ctx.allowed].sort()) {
+    for (const entry of ctx.scheduleStore.list(project)) {
+      if (entry.model) refs.push({ source: "schedule", model: entry.model, project, job: entry.name });
+    }
+  }
+  for (const [spec, picks] of Object.entries(ctx.queue.pendingModels)) {
+    for (const [step, model] of Object.entries(picks)) refs.push({ source: "pending", model, step, spec });
+  }
+  return refs;
+}
+
+/** The references that set `name`. A step's default, a project's own
+ *  included, matches in any case; a scheduled job and a picked phase
+ *  match only exactly. */
+export function referencesTo(refs: readonly ModelReference[], name: string): ModelReference[] {
+  return refs.filter((ref) =>
+    ref.source === "default" || ref.source === "project" ? ref.model.toLowerCase() === name.toLowerCase() : ref.model === name);
+}
+
 /** Every model a step's default, a phase picked before it runs, or a
  *  scheduled job is set to. */
-export function modelsInUse(ctx: { queue: Pick<QueueStore, "defaults" | "pendingModels">; scheduleStore: Pick<ScheduleStore, "list">; allowed: ReadonlySet<string> }): Set<string> {
-  const names = new Set(Object.values(ctx.queue.defaults.model ?? {}));
-  for (const picks of Object.values(ctx.queue.pendingModels)) for (const model of Object.values(picks)) names.add(model);
-  for (const own of Object.values(ctx.queue.defaults.projectModels ?? {})) for (const model of Object.values(own.model ?? {})) names.add(model);
-  for (const project of ctx.allowed) for (const entry of ctx.scheduleStore.list(project)) if (entry.model) names.add(entry.model);
-  return names;
+export function modelsInUse(ctx: ReferenceSources): Set<string> {
+  return new Set(modelReferences(ctx).map((ref) => ref.model));
 }

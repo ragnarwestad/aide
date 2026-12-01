@@ -181,6 +181,22 @@ describe("removing a model choice", () => {
     expect(readFileSync(file, "utf-8")).toBe(config);
   });
 
+  test("a project's own default is named before a scheduled job set to the same model", async () => {
+    const config = CONFIG.replace(/\n}\n?$/, `,
+  "schedules": { "aide": [{ "name": "Untangle", "cron": "0 6 * * *", "prompt": "docs/prompts/untangle.md", "model": "gpt-5.6-luna" }] }
+}
+`);
+    const { file, modelIdsPath } = ownFiles(config, ownDirs);
+    const queueDefaults = { ...defaultsOf(CHOICES, MODEL), projectModels: { aide: { model: { implement: "gpt-5.6-luna" } } } };
+    const { base } = start({ ...stubReads, queueDefaults, toolProbe: modelsProbe(), queueConfigFile: file, modelIdsPath });
+    const res = await post(base, REMOVE, { name: "gpt-5.6-luna" });
+    expect(res.status).toBe(400);
+    const error = await errorOf(res);
+    expect(error).toContain("in aide");
+    expect(error).not.toContain("aide:Untangle");
+    expect(readFileSync(file, "utf-8")).toBe(config);
+  });
+
   test("a name that is no choice is refused", async () => {
     const { base, file } = serve();
     expect((await post(base, REMOVE, { name: "gpt-0" })).status).toBe(400);

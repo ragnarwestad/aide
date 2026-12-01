@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { modelChoiceOptions, modelsInUse } from "../../../src/serve/serve-helpers";
+import { modelReferences, referencesTo } from "../../../src/serve/serve-helpers/model-choices.ts";
 
 const queue = (modelChoices: Record<string, { tool?: "claude" | "codex" | "opencode" | "fake-claude" }>, modelIds: Record<string, string>) =>
   ({ defaults: { modelChoices }, modelIds }) as Parameters<typeof modelChoiceOptions>[0];
@@ -80,5 +81,46 @@ describe("the option array the model pickers are built from", () => {
 
   test("no configured choices is an empty list", () => {
     expect(modelChoiceOptions({ defaults: {}, modelIds: {} } as Parameters<typeof modelChoiceOptions>[0])).toEqual([]);
+  });
+});
+
+describe("every place a model is set", () => {
+  const sources = {
+    queue: {
+      defaults: {
+        model: { default: "Sonnet", analyze: "Opus" },
+        projectModels: { zeta: { model: { implement: "Opus" } }, aide: { model: { review: "opus" } } },
+      },
+      pendingModels: { "aide/90-x": { implement: "Opus" } },
+    } as never,
+    scheduleStore: {
+      list: (project: string) => project === "aide" ? [
+        { name: "Untangle", cron: "0 6 * * *", prompt: "p.md", model: "Opus", enabled: true },
+        { name: "Plain", cron: "0 7 * * *", prompt: "p.md", enabled: true },
+      ] : [],
+    },
+    allowed: new Set(["zeta", "aide"]),
+  };
+
+  test("lists defaults, projects by name, scheduled jobs and picked phases, in that order", () => {
+    expect(modelReferences(sources)).toEqual([
+      { source: "default", model: "Sonnet", step: "default" },
+      { source: "default", model: "Opus", step: "analyze" },
+      { source: "project", model: "opus", step: "review", project: "aide" },
+      { source: "project", model: "Opus", step: "implement", project: "zeta" },
+      { source: "schedule", model: "Opus", project: "aide", job: "Untangle" },
+      { source: "pending", model: "Opus", step: "implement", spec: "aide/90-x" },
+    ]);
+  });
+
+  test("a default matches in any case; a scheduled job and a picked phase only exactly", () => {
+    const refs = modelReferences(sources);
+    expect(referencesTo(refs, "OPUS").map((ref) => ref.source)).toEqual(["default", "project", "project"]);
+    expect(referencesTo(refs, "Opus").map((ref) => ref.source)).toEqual(["default", "project", "project", "schedule", "pending"]);
+    expect(referencesTo(refs, "Haiku")).toEqual([]);
+  });
+
+  test("the pickers keep exactly the models the list names", () => {
+    expect([...modelsInUse(sources)].sort()).toEqual(["Opus", "Sonnet", "opus"]);
   });
 });

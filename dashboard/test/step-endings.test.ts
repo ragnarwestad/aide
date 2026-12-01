@@ -43,4 +43,9 @@ describe("the shared step-ending catalogue", () => {
     expect(endingMayRetry("overlap-decision-missing")).toBe(true);
     expect(endingMayRetry("tests-not-started")).toBe(false);
   });
+
+  test("names exactly the archive refusals that are guards, which no attempt count includes", () => {
+    expect(STEP_ENDINGS.filter(({ guard }) => guard).map(({ name }) => name).sort())
+      .toEqual(["acceptance-criteria-unticked", "not-implemented-yet"]);
+  });
 });

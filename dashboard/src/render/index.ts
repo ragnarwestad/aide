@@ -57,7 +57,7 @@ export type { CheckableTool, ExtraCheck, ToolCheck } from "./pages/settings-page
 export { usageView } from "./pages/settings-page/usage.ts";
 export type { ToolUsage, UsageView, UsageWindow } from "./pages/settings-page/usage.ts";
 export {
-  choiceModel, choiceOf, modelLists, modelsBlock, MODELS_ADD_ROUTE, MODELS_REMOVE_ROUTE, sameModel,
+  modelLists, modelsBlock, MODELS_ADD_ROUTE, MODELS_REMOVE_ROUTE,
 } from "./pages/settings-page/models.ts";
 export type { ModelsPanel, OfferedModel, ToolModels } from "./pages/settings-page/models.ts";
 

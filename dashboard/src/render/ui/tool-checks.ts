@@ -18,7 +18,8 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import {
   OTHER_ACCOUNT_PROBLEM, OTHER_ACCOUNT_REMOVAL, TOOL_TAB_LABELS, type CheckableTool, type ToolCheck,
 } from "../pages/settings-page/tools.ts";
-import { modelLists, sameModel, type ToolModels } from "../pages/settings-page/models.ts";
+import { modelLists } from "../pages/settings-page/models.ts";
+import { sameModel, type ToolModels } from "../../queue/providers/model-identity.ts";
 import type { ModelChoice } from "../../queue/types.ts";
 import type { BoardMessage } from "../../messages/types.ts";
 import { providerLoginCommand } from "../../queue/providers/login-command.ts";
