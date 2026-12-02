@@ -351,7 +351,11 @@ Everything else is reachable:
 - shell commands may write anywhere else in the home directory and in the temporary directories;
 - the step's own worktree and its spec's worktree in the specs repository are writable, and so is the main checkout's
   git directory they point into;
-- the network is open to a Claude step, and a command may start a server on localhost and reach it.
+- the network is open to a Claude step, and a command may start a server on localhost and reach it;
+- the MCP servers, plugins and skills the user has installed, and the project's own MCP servers, load into a Claude
+  step as into any session. In `bypassPermissions` their tools run without asking; in the other modes a call that
+  would ask is refused. The claude.ai account's own connectors (Gmail, Slack, Drive and the rest) are kept out
+  (`ENABLE_CLAUDEAI_MCP_SERVERS=false`).
 
 The sandbox confines shell commands only. Claude's file tools follow permission rules instead, so the runner passes the
 same paths as `Read(...)` and `Edit(...)` deny rules, which win over the user's own global `allow` of `Edit` and

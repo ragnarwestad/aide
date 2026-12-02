@@ -43,6 +43,10 @@ warning. `./uninstall.sh` takes the two entries out again.
 - a `Stop` hook that refuses to end a turn where source code changed and no tests or type checks ran;
 - permissions that allow reading and editing under `~/develop/` and running shell commands without asking.
 
+`"Bash"` with no pattern lets every shell command run without asking, anywhere on the machine and with the network
+open. To be asked before commands you have not listed, copy patterns such as `"Bash(git status)"` or
+`"Bash(npm test *)"` instead.
+
 ---
 
 ## Denying direct edits of spec files
