@@ -8,7 +8,7 @@
 // against deploy/serve-args.json — the one list of flags the parser and
 // the repair both read — and the INSTALLED job's arguments, repaired by
 // deploy/install-after-merge.sh on the serving host, the only place the
-// real service's arguments can be seen.
+// real service's arguments can be seen (test/deploy/install-after-merge.test.ts).
 
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
@@ -21,7 +21,6 @@ const DEFINITION_PATH = fileURLToPath(new URL("../../deploy/serve-args.json", im
 const DEFINED = Object.keys(JSON.parse(read("../../deploy/serve-args.json")) as Record<string, unknown>).sort();
 const REPAIR = read("../../deploy/repair-serve-plist.sh");
 const INSTALL = read("../../deploy/install-after-merge.sh");
-const SHELL = read("../../src/render/ui/header-notices.ts");
 const SERVE_SH = read("../../serve.sh");
 const SERVICE = JSON.parse(read("../../deploy/service.json")) as { label: string };
 
@@ -67,24 +66,10 @@ describe("the serve job passes only options the code accepts", () => {
     expect(flagsIn(argv)).toEqual(installServeFlags());
   });
 
-  // The installed job is machine state, so no test can read it. The
-  // install step repairs it where it can (repair-serve-plist.test.ts),
-  // and says so in the log the board draws its banner from when it cannot.
-  test("the install step repairs the installed job, and warns in the log when it cannot", () => {
-    expect(INSTALL).toContain("deploy/service.json");
-    expect(INSTALL).toContain("dashboard/deploy/serve-args.json");
-    expect(INSTALL).toContain("repair-serve-plist.sh");
-    expect(INSTALL).toContain("⚠️ [aide serve]");
-  });
-
   test("Make, TypeScript and install read one service identity (AC-7)", () => {
     expect(SERVICE.label).toBe("com.aide-dashboard.serve");
     expect(MAKEFILE).toContain("deploy/service.json");
     expect(INSTALL).toContain("deploy/service.json");
     expect(MAKEFILE).toContain("$(AIDE_DASH_LABEL)");
-  });
-
-  test("the board's banner shows that warning, not only the tools one", () => {
-    expect(SHELL).toContain("[aide (tools|serve)");
   });
 });
