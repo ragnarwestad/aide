@@ -145,6 +145,7 @@ plugins can ship always-on instructions (`docs/ROADMAP.md`, item 8).
 | MCP                 | `~/.claude/.mcp.json`, `.claude/.mcp.json`                   | MCP servers                                                                                                                      |
 | Memory              | `~/.claude/projects/<project>/memory/`                       | Auto-memory                                                                                                                      |
 | REVIEW.md           | `./REVIEW.md` on the default branch                          | What a local `/code-review` follows (v2.1.333); read from the default branch, not the working tree                               |
+| Folder REVIEW.md    | `<folder>/REVIEW.md` above a committed change                | Followed by a local `/code-review` as well as the root one (v2.1.334)                                                            |
 
 ### Rules
 
@@ -187,7 +188,11 @@ hook does not run at all.
 What happens when a hook fails or times out:
 
 - `timeout` is in seconds. The default is 600 for `command`, `http` and
-  `mcp_tool`, 30 for `prompt` and 60 for `agent`.
+  `mcp_tool`, 30 for `prompt` and 60 for `agent`. On `UserPromptSubmit`
+  the default is 30 for `command`, `http`, `mcp_tool` and `agent` alike.
+- A `prompt` hook that answers `"ok": true` leaves the action as it
+  would be without the hook: it is not an approval, and a permission
+  prompt still appears.
 - A failed or timed-out hook does not stop the action unless the hook
   sets `"onFailure": "block"`; then the failure counts as exit code 2.
   `onFailure` works on `command` and `http` hooks from v2.1.295, and on
@@ -458,6 +463,10 @@ the custom-agent docs before writing one.
   already approved: by `--allow-all-tools`, by `--yolo` or by an approval
   saved earlier. Autopilot asks before each launch, which nobody answers
   in a headless run.
+- **No child processes (v1.0.118):** `COPILOT_ALLOW_PROCESS_SPAWN=0`,
+  set before Copilot starts, stops its runtime from launching any child
+  process, shell commands and Git included. Aide neither sets it nor runs
+  Copilot from the board, so only a person's own session can have it.
 - **Exit code:** a non-interactive run exits 0 when a session write fails
   for a moment and the final save succeeds. A model pinned to a provider
   that is unavailable is an error, not a silent switch.
@@ -567,6 +576,21 @@ From v0.172 ([source](https://github.com/openai/codex/releases/tag/rust-v0.172.0
 - A connected app's tools can each have their own approval reviewer.
 - `code_mode_host_grpc` is deprecated: Code Mode always uses gRPC. Aide
   does not set it.
+
+From v0.173 ([source](https://github.com/openai/codex/releases/tag/rust-v0.173.0)):
+
+- Codex shares MCP connections by default, and supports older local
+  servers that need `initialize` as their first request.
+- A synchronous `command` or MCP tool hook may set `"onFailure":
+  "block"`: a `PreToolUse` check that fails then stops the tool. The two
+  `PreToolUse` rules Aide installs (`block-git-add-all`,
+  `block-watch-mode`) do not set it, as on Claude Code, so a crash in one
+  lets the command through.
+- `features.daemon_updates = false`, in a managed `requirements.toml` or
+  local MDM policy, blocks scheduled and manual daemon updates. Aide sets
+  no managed policy.
+- With `config_server.oauth` left out, Codex finds the OAuth endpoints a
+  config server publishes. Aide configures no config server.
 
 **Turning skills off** ([source](https://learn.chatgpt.com/docs/build-skills),
 2026-11-03). A skill is disabled without being deleted by a

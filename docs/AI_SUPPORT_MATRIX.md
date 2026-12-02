@@ -174,7 +174,8 @@ Which files each tool reads automatically:
 | `.claude/rules/*.md`  | Rule files — **automatically included** in context |
 
 `/code-review` also follows a `REVIEW.md` in the repository root (v2.1.333). It reads the file from the
-default branch, not from the working tree, so a change to it takes effect only once it is merged.
+default branch, not from the working tree, so a change to it takes effect only once it is merged. From v2.1.334
+a local review also follows a `REVIEW.md` in each folder above a committed change. Aide ships no `REVIEW.md`.
 
 ### Configuration
 
@@ -293,6 +294,9 @@ Aide installs its skills in `~/.agents/skills/`, which Copilot reads, so nothing
 - **Headless mode** — `copilot -p` runs a prompt with no one at the keyboard.
   What its sandbox, approvals and extensions do there from 1.0.117 is in
   the `ai-tools-reference` skill, "Sandbox, approvals and `-p`".
+- **No child processes:** from 1.0.118, `COPILOT_ALLOW_PROCESS_SPAWN=0`
+  stops Copilot from launching shell commands, Git or any other process.
+  Aide does not set it.
 - **MCP:** Support via the GitHub MCP server
 
 ### Installation into target projects
@@ -337,7 +341,11 @@ core/implementations/copilot/
 
 - **Aide skills** — read from `~/.agents/skills/`, where the installer puts `core/skills/`
 - **MCP:** Support via `~/.codex/config.toml`. From 0.172.0 an optional
-  stdio server with a cached tool list starts on its first tool call
+  stdio server with a cached tool list starts on its first tool call, and
+  from 0.173.0 MCP connections are shared by default
+- **Hooks:** installed to `~/.codex/hooks.json`. From 0.173.0 a
+  synchronous command or MCP tool hook can set `onFailure` to `block`;
+  Aide's hooks do not, so a hook that crashes lets the command through
 - **Parallel execution** — can work on several tasks at once
 - **Sandbox in a headless step:** `aide-run-spec` starts every Codex turn
   inside srt (`@anthropic-ai/sandbox-runtime` 0.0.83), always with
