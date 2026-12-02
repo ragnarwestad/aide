@@ -1,6 +1,9 @@
 Run this repository's (Aide's) news check headless, using the five progress steps below. Skill steps are
 instructions within these steps, not a second progress plan. Do not apply the skill's Steps 5 and 6.
 
+Do not fetch or pull: the board fetched origin and cut this run's checkout from its default branch just before the
+run, and the sandbox has no access to the SSH keys a fetch needs.
+
 ## Step 1 of 5: Collect the news sources
 
 Run Steps 1 and 2 of `/check-news`: find the last review date and collect MyAI first, then every official source,
