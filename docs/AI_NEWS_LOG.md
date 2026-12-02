@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-02](#2026-12-02)
   - [2026-12-01](#2026-12-01)
   - [2026-11-30](#2026-11-30)
   - [2026-11-29](#2026-11-29)
@@ -169,6 +170,72 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-02
+
+Review period: December 1–2, 2026.
+
+**Claude Code (review period):**
+
+| Date             | Version      | News                                                                                                                                                                                                      | Source                                                                    |
+| ---------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Dec 1            | 2.1.334      | Folder-level REVIEW.md; auto-compaction near 400K for most current 1M models, including -p/SDK; worktree, resume, plugin and stream-json fixes.                                                           | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.334) |
+| Dec 2 (observed) | watched docs | Hooks clarify that prompt-hook approval does not bypass permission prompts; agent hook timeout is 30 seconds on UserPromptSubmit. Best-practices text now says compaction occurs before the window fills. | [Source](https://code.claude.com/docs/en/hooks-guide)                     |
+
+**GitHub Copilot CLI (review period):**
+
+| Date    | Version                                  | News                                                                                                                                                          | Source                                                                                               |
+| ------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Dec 1   | 1.0.118                                  | Stable: concise transcripts; COPILOT_ALLOW_PROCESS_SPAWN=0 disables child-process launching; proxy, hook-directory, headless output, resume and plugin fixes. | [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.118)                                |
+| Dec 1–2 | 1.0.118-3; 1.0.119-0 to -3 (pre-release) | Preview-only fixes for shell state, prompt recovery, MCP trust/auth, background agents and ACP; not assessed as stable changes.                               | [Source](https://github.com/github/copilot-cli/releases)                                             |
+| Dec 1   | policy                                   | Targeted organization model rules preview closes January 12, 2027; existing rules migrate to organization settings. No dependency in Aide identified.         | [Source](https://github.blog/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/) |
+
+**OpenAI Codex CLI (review period):**
+
+| Date  | Version                                    | News                                                                                                                                                                                          | Source                                                               |
+| ----- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Dec 2 | 0.173.0                                    | Stable: shared MCP connections by default; synchronous command/MCP hooks can block on failure; managed daemon update control; OAuth discovery; running policy refresh; WebSocket diagnostics. | [Source](https://github.com/openai/codex/releases/tag/rust-v0.173.0) |
+| Dec 1 | 0.174.0-alpha.11 to .17; 0.173.0-alpha.4.1 | Pre-release tags only; no stable follow-up inferred.                                                                                                                                          | [Source](https://github.com/openai/codex/releases)                   |
+| Dec 1 | Cloud video                                | Native cloud computer/browser use, repository-free default environment, GitLab, and remote inspection demonstrated; cloud availability is environment-dependent.                              | [Source](https://www.youtube.com/watch?v=LmvFi7__9fc)                |
+
+**OpenCode (review period):**
+
+| Date              | Version      | News                                                                                                                                       | Source                                                   |
+| ----------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| Dec 1–2 (checked) | —            | No GitHub release since Dec 1. Website changelog is undated; no newly published release inferred.                                          | [Source](https://github.com/anomalyco/opencode/releases) |
+| Dec 2 (observed)  | watched docs | Optional agent frontmatter name overrides the path-derived ID; matching config ID is needed for merging. Already documented in the matrix. | [Source](https://opencode.ai/docs/agents)                |
+
+**Across tools (review period):**
+
+| Date              | Version | News                                                                                                                                                                                    | Source                                                         |
+| ----------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Dec 1             | videos  | Expert-led evaluations and traces; database metadata for agent context; explicit review criteria; excessive permissions discussed in five captioned videos.                             | [Source](https://www.youtube.com/watch?v=TI9MiZJnFSg)          |
+| Dec 1–2           | X       | Fresh MyAI posts corroborate 400K compaction; author reports describe attention limits and explicit workflow graphs. Enterprise auto-connect confirmed against connector documentation. | [Source](https://x.com/lydiahallie/status/2127937350835806672) |
+| Dec 1–2 (checked) | —       | Cookbooks latest commit Nov 20; Fowler latest dated article Nov 12. Coding Agent Index fetch exposes methodology, not chart values; no tool ranking inferred.                           | [Source](https://artificialanalysis.ai/agents/coding-agents)   |
+
+**Relevance for aide:**
+
+- ⭐ Document folder-level REVIEW.md in docs/AI_SUPPORT_MATRIX.md and .claude/skills/ai-tools-reference/SKILL.md; retain the distinction between default-branch review instructions and working-tree instructions. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.334)
+- ⚠️ Document the rolling auto-compaction default and assess long headless runs in the runner/replay guidance before choosing an override; do not assume a 1M context implies compaction near 1M. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.334); [Source](https://x.com/lydiahallie/status/2127937350835806672)
+- ⭐ Clarify prompt-hook permission semantics and event-specific agent-hook timeouts in .claude/skills/ai-tools-reference/SKILL.md. [Source](https://code.claude.com/docs/en/hooks-guide)
+- ⭐ Document Codex synchronous hook onFailure support in docs/AI_SUPPORT_MATRIX.md and .claude/skills/ai-tools-reference/SKILL.md; assess required installed hooks in core/implementations/codex/ before changing failure policy. [Source](https://github.com/openai/codex/releases/tag/rust-v0.173.0)
+- ⭐ Document shared MCP connections, automatic config-server OAuth discovery and managed daemon-update control in the Codex matrix/reference sections. No installer default should change without checking its effect. [Source](https://github.com/openai/codex/releases/tag/rust-v0.173.0)
+- ⭐ Document COPILOT_ALLOW_PROCESS_SPAWN in the Copilot matrix/reference sections as an optional runtime restriction; check inherited environment handling in the runner so it reports why commands cannot launch. [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.118)
+- ✅ Video — Codex Cloud Updates: update the cloud capability comparison in docs/AI_SUPPORT_MATRIX.md and the reference; evaluate cloud browser reproduction as an optional remote workflow, with environment and credential limits. [Source](https://www.youtube.com/watch?v=LmvFi7__9fc); [Source](https://learn.chatgpt.com/docs/cloud)
+- ⭐ Video — Building World-Class GTM into an Agent: extend docs/REPLAY.md evaluation guidance with expert-scored task outcomes and readable traces; passing code checks alone does not establish the quality of a generated analysis or report. [Source](https://www.youtube.com/watch?v=TI9MiZJnFSg)
+- ✅ Video — The New Job of the Data Team Is Providing Context to AI: add a database-task example to context guidance, using table/column/join metadata and known-answer evaluation cases. Use existing data infrastructure when applicable; no warehouse dependency is justified for Aide itself. [Source](https://www.youtube.com/watch?v=sMkeP2FQWbc)
+- ⭐ Video — At what point would you stop reading the code?: make review acceptance criteria explicit in review/replay guidance before comparing automation levels; this is an opinion, not evidence that review can safely be removed. [Source](https://www.youtube.com/watch?v=cHVVb0yJSGc)
+- ✅ Video — Blind Ranking AI threats with Huntress Cybersecurity Advisor: review installer/runner permission documentation against least privilege and third-party skill/MCP access. Treat the ranking as expert opinion, not measured prevalence. [Source](https://www.youtube.com/watch?v=jCH_ayAhzQs)
+- ✅ X: author accounts of human attention limits and explicit workflow graphs support existing board transitions and replay measurements. No migration to Warp is established. [Source](https://x.com/Steve_Yegge/status/2127977854944288923); [Source](https://x.com/zachlloydtweets/status/2127823010287563127)
+- ℹ X: enterprise auto-connect with Claude as trusted issuer is confirmed in connector documentation; no connector authorization server is maintained by Aide. [Source](https://x.com/ClaudeDevs/status/2127839008151736748); [Source](https://claude.com/docs/connectors/building/enterprise-managed-auth)
+- ℹ MCP Events article discovered on X is dated November 30, outside this review period; no new CLI support inferred. [Source](https://aaif.io/blog/mcp-events-teaching-agents-to-react)
+- ℹ OpenCode agent-name clarification is already covered in the matrix. Anthropic engineering-page changes affect acknowledgments only; agents.md changes counts only. No action.
+- ℹ No new dated vendor workflow article in the fetched listings. Speculative model routing, Antigravity access claims, third-party performance/security rates and sponsor claims are not treated as verified changes to the four supported tools.
+- ℹ All configured news sources, watched pages and YouTube channels were read. An additional attempted OpenAI partnership URL returned HTTP 404; the X Cyber announcement is retained as an announcement only, with no general-availability or installer change inferred. [Source](https://x.com/OpenAI/status/2127923202923860274)
+
+Coverage: all 16 Sources addresses, all 28 watched/followed pages and all 14 YouTube channels fetched successfully. Seven watched pages changed; cosmetic changes are distinguished above. Fourteen videos listed; five selected, all five captions read. No selected video lacks captions. MyAI: 302 collected posts, 10 retained as evidence/discovery; the exact 24-hour interval and retained links are in the run report. Unavailable configured sources: none.
+
+---
 
 ### 2026-12-01
 
