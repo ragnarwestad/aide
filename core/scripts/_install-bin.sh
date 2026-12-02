@@ -49,26 +49,9 @@ _core_lib_files() {
   while IFS= read -r f; do printf '%s ' "${f#"$d"/}"; done < <(find "$d" -type f ! -name '.*' | LC_ALL=C sort)
 }
 COMMON_BIN_LIB_SCRIPTS="$(_core_lib_files "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib")"
-# Non-AI CLI tools aide's installer keeps present via mise, using the
-# same npm:<pkg> declaration style as the AI CLIs in
-# ~/.config/mise/config.toml (npm:playwright is the existing precedent).
-# upgrade-ai-tools must upgrade every name listed here — a test in
-# core/tests/specs/unit/core/validation/test_core_scripts.py enforces it.
-#
-# Every external CLI aide's own scripts shell out to, declared once so
-# every machine that runs aide's installer has it. A tool
-# with no mise-manageable backend (mise itself: it cannot declare
-# itself) is checked instead of declared — its absence still reaches
-# the installed-files warning banner via install_mise_declared_tools's
-# own "no mise" warning. TestRequiredToolsAreDeclared fails when a
-# script or installer checks for a tool that is not in this list.
-MISE_DECLARED_TOOLS="npm:markdownlint-cli2 jq gh bun pandoc npm:md-to-pdf yt-dlp"
-# Declared at one version and never upgraded by upgrade-ai-tools, each as
-# <package>@<version>=<command>. srt, the sandbox a Codex or OpenCode step
-# runs in, refuses a settings file its schema does not accept, so the
-# runner's settings and srt move together (SRT_PACKAGE in
-# lib/run-spec/setup/srt.sh names the same version).
-MISE_PINNED_TOOLS="npm:@anthropic-ai/sandbox-runtime@0.0.83=srt"
+# MISE_DECLARED_TOOLS and MISE_PINNED_TOOLS: the CLI tools the installer
+# declares through mise, listed once for the installer and upgrade-ai-tools.
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/ai-tools/dependencies.sh"
 _CORE_SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Replace an installed script by RENAME, never by writing into it: bash

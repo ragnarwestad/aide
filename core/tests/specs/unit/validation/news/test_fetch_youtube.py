@@ -350,7 +350,7 @@ def test_without_yt_dlp_every_link_fails_saying_it_could_not_run_ac_6(module, tm
 
 
 def test_the_installer_declares_the_command_the_script_runs_ac_7(module, workspace_root):
-    text = (workspace_root / "core" / "scripts" / "_install-bin.sh").read_text()
+    text = (workspace_root / "core" / "scripts" / "lib" / "ai-tools" / "dependencies.sh").read_text()
     declared = re.search(r'^MISE_DECLARED_TOOLS="([^"]*)"', text, re.MULTILINE).group(1).split()
     assert module.YT_DLP in declared
 

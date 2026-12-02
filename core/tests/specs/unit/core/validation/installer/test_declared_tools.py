@@ -14,6 +14,13 @@ import pytest
 from .test_core_scripts import _scripts
 
 
+def _declared_tools(workspace_root):
+    text = (workspace_root / "core" / "scripts" / "lib" / "ai-tools" / "dependencies.sh").read_text()
+    match = re.search(r'^MISE_DECLARED_TOOLS="([^"]*)"', text, re.MULTILINE)
+    assert match and match.group(1).split(), "MISE_DECLARED_TOOLS is missing from dependencies.sh"
+    return match.group(1)
+
+
 def _fake_mise(tmp_path, body):
     """A stand-in `mise`, in its own directory so it can be prepended
     ahead of the ambient PATH — this machine (and likely others aide is
@@ -107,35 +114,6 @@ def _implementations(workspace_root):
 
 
 @pytest.mark.validation
-class TestMiseDeclaredToolsStayInStepWithUpgrade:
-    """A tool declared by the installer that upgrade-ai-tools never
-    upgrades would go stale forever after its first install."""
-
-    def test_every_mise_declared_tool_is_kept_current(self, workspace_root):
-        install_bin_text = (
-            workspace_root / "core" / "scripts" / "_install-bin.sh"
-        ).read_text()
-        match = re.search(r'^MISE_DECLARED_TOOLS="([^"]*)"', install_bin_text, re.MULTILINE)
-        assert match, "MISE_DECLARED_TOOLS is missing from _install-bin.sh"
-        declared_tools = match.group(1).split()
-        assert declared_tools, "MISE_DECLARED_TOOLS is empty"
-
-        upgrade_text = (
-            workspace_root / "core" / "scripts" / "upgrade-ai-tools"
-        ).read_text()
-        upgrade_line = next(
-            line for line in upgrade_text.splitlines()
-            if line.strip().startswith("mise upgrade")
-        )
-
-        missing = [tool for tool in declared_tools if tool not in upgrade_line]
-        assert not missing, (
-            f"{missing} are declared in MISE_DECLARED_TOOLS but never upgraded by "
-            f"upgrade-ai-tools: {upgrade_line}"
-        )
-
-
-@pytest.mark.validation
 class TestMiseDeclaredToolsCoversTheSixNamedTools:
     """Measured: jq, gh, bun, pandoc and md-to-pdf join
     markdownlint-cli2 as tools aide's installer declares on
@@ -149,15 +127,11 @@ class TestMiseDeclaredToolsCoversTheSixNamedTools:
         # mise, and the point is to never let it attempt a real network
         # install as a side effect of running the tests.
         fake_bin = _fake_mise(tmp_path, f'printf "%s\\n" "$*" >> {calls}\nexit 0')
-        installer = workspace_root / "core" / "scripts" / "_install-bin.sh"
         result = _run_declared(workspace_root, tmp_path, fake_bin, os.environ["PATH"])
         assert result.returncode == 0, result.stderr
         logged = calls.read_text() if calls.exists() else ""
 
-        text = installer.read_text()
-        match = re.search(r'^MISE_DECLARED_TOOLS="([^"]*)"', text, re.MULTILINE)
-        assert match, "MISE_DECLARED_TOOLS is missing from _install-bin.sh"
-        for pkg in match.group(1).split():
+        for pkg in _declared_tools(workspace_root).split():
             assert f"use -g {pkg}@latest" in logged, \
                 f"mise was never asked to declare {pkg}: {logged}"
 
@@ -184,12 +158,7 @@ class TestRequiredToolsAreDeclared:
     stays silently broken."""
 
     def test_every_command_v_check_is_declared_or_excluded(self, workspace_root):
-        installer = workspace_root / "core" / "scripts" / "_install-bin.sh"
-        match = re.search(
-            r'^MISE_DECLARED_TOOLS="([^"]*)"', installer.read_text(), re.MULTILINE
-        )
-        assert match, "MISE_DECLARED_TOOLS is missing from _install-bin.sh"
-        declared_tools = match.group(1)
+        declared_tools = _declared_tools(workspace_root)
 
         files = _scripts(workspace_root)
         for tool in _implementations(workspace_root):
@@ -209,13 +178,41 @@ class TestRequiredToolsAreDeclared:
 
 
 @pytest.mark.validation
-class TestUpgradeAiToolsReportsEveryToolItUpgrades:
-    """A tool the upgrade line names but the version report never greps
-    is upgraded silently: the run prints no evidence that it moved, and
-    a package that stopped resolving looks exactly like one that is
-    already current."""
+class TestUpgradeAiToolsUpgradesAndReportsTheDeclaredTools:
+    """A tool declared by the installer that upgrade-ai-tools never
+    upgrades goes stale forever after its first install, and one the
+    version report leaves out is upgraded silently: a package that
+    stopped resolving looks exactly like one that is already current."""
 
-    def test_every_upgraded_tool_appears_in_the_version_report(self, workspace_root):
-        text = (workspace_root / "core" / "scripts" / "upgrade-ai-tools").read_text()
-        assert 'report_names="$report_names|$report"' in text
-        assert 'grep -E "$report_names"' in text
+    def _upgrade(self, workspace_root, tmp_path):
+        calls = tmp_path / "mise-upgrade.txt"
+        # `mise upgrade` records its packages; `mise ls` lists each of them
+        # at its own version, plus one tool nothing asked for.
+        fake_bin = _fake_mise(tmp_path, f"""
+case "$1" in
+  upgrade) shift; printf '%s\\n' "$@" > {calls} ;;
+  ls) n=0; while read -r p; do n=$((n+1)); echo "$p  9.$n.0"; done < {calls}; echo "unasked  0.0.1" ;;
+esac""")
+        claude = fake_bin / "claude"
+        claude.write_text('#!/usr/bin/env bash\n[ "$1" = --version ] && echo "claude 7.7.7"\nexit 0\n')
+        claude.chmod(0o755)
+        result = subprocess.run(
+            [str(workspace_root / "core" / "scripts" / "upgrade-ai-tools")],
+            capture_output=True, text=True,
+            env={"PATH": f"{fake_bin}:/usr/bin:/bin", "HOME": str(tmp_path)},
+        )
+        assert result.returncode == 0, result.stderr
+        return calls.read_text().split(), result.stdout
+
+    def test_every_declared_tool_and_ollama_is_upgraded_and_no_pinned_one(self, workspace_root, tmp_path):
+        upgraded, _ = self._upgrade(workspace_root, tmp_path)
+        assert set(_declared_tools(workspace_root).split()) | {"ollama"} <= set(upgraded)
+        assert not [p for p in upgraded if "sandbox-runtime" in p]
+
+    def test_every_upgraded_tool_appears_in_the_version_report(self, workspace_root, tmp_path):
+        upgraded, out = self._upgrade(workspace_root, tmp_path)
+        report = out.split("Installed versions:", 1)[1]
+        missing = [p for p in upgraded if not any(l.startswith(p + "  9.") for l in report.splitlines())]
+        assert not missing, report
+        assert "unasked" not in report
+        assert "claude 7.7.7" in report

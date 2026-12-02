@@ -266,6 +266,6 @@ def test_a_review_on_codex_without_srt_stops_the_step_and_says_why(
 
 def test_the_runner_and_the_installer_name_the_same_srt(workspace_root):
     runner_side = re.search(r'^SRT_PACKAGE="([^"]+)"', (workspace_root / "core/scripts/lib/run-spec/setup/srt.sh").read_text(), re.M)
-    installer = re.search(r'^MISE_PINNED_TOOLS="([^"]*)"', (workspace_root / "core/scripts/_install-bin.sh").read_text(), re.M)
+    installer = re.search(r'^MISE_PINNED_TOOLS="([^"]*)"', (workspace_root / "core/scripts/lib/ai-tools/dependencies.sh").read_text(), re.M)
     assert runner_side and installer
     assert f"{runner_side.group(1)}=srt" in installer.group(1).split()

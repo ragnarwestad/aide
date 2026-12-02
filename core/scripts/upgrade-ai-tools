@@ -11,10 +11,10 @@ fi
 export PATH="$HOME/.local/bin:$PATH"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/lib/ai-tools/read.sh"
+source "$SCRIPT_DIR/lib/ai-tools/dependencies.sh"
 tool_ids="$(ai_tool_ids)" || exit 1
 mise_packages=""
 self_tools=""
-report_names="ollama|markdownlint|jq|gh|bun|pandoc|md-to-pdf|yt-dlp"
 for id in $tool_ids; do
   upgrade="$(ai_tool_field "$id" upgrade)" || exit 1
   cli="$(ai_tool_field "$id" cli)" || exit 1
@@ -22,14 +22,20 @@ for id in $tool_ids; do
     self_tools="$self_tools $cli"
   else
     mise_packages="$mise_packages $upgrade"
-    report="${upgrade#npm:}"
-    report="${report##*/}"
-    report_names="$report_names|$report"
   fi
+done
+mise_packages="$mise_packages $MISE_UPGRADE_ONLY_TOOLS $MISE_DECLARED_TOOLS"
+
+# The version report names every package upgraded above: npm:@scope/name
+# is listed by mise as its last part.
+report_names=""
+for package in $mise_packages; do
+  report="${package#npm:}"
+  report_names="${report_names:+$report_names|}${report##*/}"
 done
 
 echo "Upgrading AI tools via mise..."
-mise upgrade $mise_packages ollama npm:markdownlint-cli2 jq gh bun pandoc npm:md-to-pdf yt-dlp
+mise upgrade $mise_packages
 
 for cli in $self_tools; do
   echo ""
