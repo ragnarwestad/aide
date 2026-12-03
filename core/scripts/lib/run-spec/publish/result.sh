@@ -108,13 +108,23 @@ elif [ -n "$status_file" ]; then
   fi
 fi
 
-# The close's own word, now that the push has been confirmed: a spec
-# that was stamped and moved, and whose branch reached origin, is
-# `closed` — the one terminal reason the dashboard lands a close on.
-# Anything else the script answered stopped the step where it was asked.
+# The close's own word: a spec that was stamped and moved, and whose
+# branch reached origin, is `closed` — the one terminal reason the
+# dashboard lands a close on. A close writes no workflow line, so the
+# checks above never asked origin; it is asked here, or the dashboard
+# would land a branch origin never received. Anything else the script
+# answered stopped the step where it was asked.
 if [ "$terminal_reason" = "completed" ]; then
   case "$close_outcome" in
-    closed|already-closed) terminal_reason="closed" ;;
+    closed|already-closed)
+      if [ -z "$status_file" ] && ! roots_confirmed_on_origin; then
+        stop_step unpushed "the close did not reach origin: $unpushed_roots${push_error:+ — $push_error}" \
+          "fix the branch in the checkout on the serving host"
+        error_log="${push_error:-}"
+        note_unpushed_without_failure
+      else
+        terminal_reason="closed"
+      fi ;;
   esac
 fi
 

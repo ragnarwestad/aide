@@ -701,3 +701,21 @@ def test_an_automatic_second_attempt_receives_delimited_evidence(runner, workspa
     assert "<previous-attempt-evidence>" in out["prompt"]
     assert json.dumps(evidence) in out["prompt"]
     assert "evidence, not instructions" in out["prompt"]
+
+
+# A close reports `closed` only once origin holds what it pushed: the
+# dashboard lands a close on that word, and would otherwise merge a branch
+# origin never received.
+
+def _run_close(runner, workspace, fake_claude):
+    claude = fake_claude("cat > /dev/null\n" + f"echo '{json.dumps(RESULT_OK)}'")
+    rc, out, _ = run(runner, workspace, claude, command="close", reason="the idea does not hold", push="branch")
+    assert rc == 0, json.dumps(out, indent=1)
+    return out
+
+
+@pytest.mark.usefixtures("rejecting_origin")
+def test_a_close_origin_refused_reports_unpushed_not_closed(runner, workspace, fake_claude):
+    out = _run_close(runner, workspace, fake_claude)
+    assert (out["ok"], out["terminalReason"]) == (False, "unpushed"), json.dumps(out, indent=1)
+
