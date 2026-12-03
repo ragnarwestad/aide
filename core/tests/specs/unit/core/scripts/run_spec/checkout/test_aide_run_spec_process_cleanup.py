@@ -53,12 +53,13 @@ owned=$!
 set +m
 child=$owned
 cleanup_owned_process "$owned" terminate
-! kill -0 "$owned" 2>/dev/null
-kill -0 "$unrelated" 2>/dev/null
-ok=$?
+owned_alive=no; kill -0 "$owned" 2>/dev/null && owned_alive=yes
+unrelated_alive=no; kill -0 "$unrelated" 2>/dev/null && unrelated_alive=yes
+kill -KILL -- "-$owned" 2>/dev/null || true
 kill "$unrelated" 2>/dev/null || true
 wait "$unrelated" 2>/dev/null || true
-exit "$ok"
+echo "owned alive: $owned_alive, unrelated alive: $unrelated_alive"
+[ "$owned_alive" = no ] && [ "$unrelated_alive" = yes ]
 """
     )
     assert result.returncode == 0, result.stderr
@@ -110,17 +111,52 @@ kill -TERM "$$"
     assert result.stdout.splitlines() == ["lock project", "save"]
 
 
-def test_interrupted_named_tests_cannot_be_recorded_as_passed_ac_5_ac_6():
-    tests = STEP_TESTS.read_text()
+def _step_tests_harness(tmp_path: Path, body: str) -> subprocess.CompletedProcess[str]:
+    """The runner's own cleanup and test-log functions, with the stream
+    file a step writes beside its worktree."""
+    checkouts, tests = CHECKOUTS.read_text(), STEP_TESTS.read_text()
+    script = "set -u\n" + "".join(
+        _function(source, name) for source, name in (
+            (checkouts, "kill_group"), (checkouts, "cleanup_owned_process"), (checkouts, "on_signal"),
+            (tests, "preserve_step_test_log"), (tests, "run_red_files_again"),
+        )
+    ) + f"""
+kill_grace_sec=1
+child=""
+step_test_active_log=""
+work_dir="{tmp_path}/work"
+project_wt="{tmp_path}"
+stream_file="{tmp_path}/step.stream.jsonl"
+mkdir -p "$work_dir"
+stage() {{ :; }}
+""" + body
+    return subprocess.run(["bash", "-c", script], text=True, capture_output=True, timeout=20)
 
-    assert 'interrupted="false"' in tests
-    assert 'interrupted="true"' in tests
-    assert '[ "$interrupted" = "true" ] && rc=1' in tests
+
+def test_a_red_file_run_again_and_stopped_at_its_limit_counts_as_failed_ac_5_ac_6(tmp_path):
+    """The file's command exits 0 when it is stopped, so only the runner's
+    own knowledge that it stopped it keeps the run from passing."""
+    result = _step_tests_harness(tmp_path, """
+test_run_limit_sec=1
+step_tests_resolved='{"filesCommand":"sh -c \\"echo said-before-the-limit; trap \\\\\\"exit 0\\\\\\" TERM; while :; do sleep 0.1; done\\" x"}'
+failing_tests_files() { echo slow.test.ts; }
+test_results() { echo '{}'; }
+run_red_files_again '[]' "$work_dir/again.json"
+cat "$work_dir/again.json"
+""")
+    assert result.returncode == 0, result.stderr
+    assert '"passed": false' in result.stdout, result.stdout
+    assert "said-before-the-limit" in (tmp_path / "step.tests.log").read_text()
 
 
-def test_test_output_is_preserved_before_timeout_or_cancellation_removes_the_workdir_ac_5():
-    tests = STEP_TESTS.read_text()
-    checkouts = CHECKOUTS.read_text()
-
-    assert "preserve_step_test_log" in tests
-    assert "preserve_step_test_log" in checkouts
+def test_cancel_keeps_the_running_tests_output_before_the_workdir_goes_ac_5(tmp_path):
+    result = _step_tests_harness(tmp_path, """
+roots=()
+work_roots=()
+aide_part_close() { :; }
+printf 'what the tests said\\n' > "$work_dir/step-test-run.log"
+step_test_active_log="$work_dir/step-test-run.log"
+on_signal
+""")
+    assert result.returncode == 143, result.stderr
+    assert (tmp_path / "step.tests.log").read_text() == "what the tests said\n"
