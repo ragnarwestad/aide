@@ -262,6 +262,73 @@ OPENCODE_STREAM_FAILED = "\n".join(
 )
 
 
+ANTIGRAVITY_CONVERSATION_ID = "b1f0bb87-4610-433c-ad0b-7f803dbb15d2"
+ANTIGRAVITY_MODEL = "gemini-4-hydrogen-low"
+
+
+def _agy_step(index, state, step_type, **fields):
+    """One `step_update`, in the shape agy 1.5.23 emits."""
+    return {"event": "step_update", "step_update": {
+        "conversation_id": ANTIGRAVITY_CONVERSATION_ID, "step_index": index,
+        "state": state, "step_type": step_type, **fields}}
+
+
+def _agy_usage(input_t, output_t, thinking_t, cache_read):
+    return {"input_tokens": input_t, "output_tokens": output_t, "thinking_tokens": thinking_t,
+            "cache_read_tokens": cache_read, "total_tokens": input_t + output_t}
+
+
+def agy_said(text: str, index: int = 1) -> list:
+    """`text` as agy streams it: in pieces, a line split across events, the
+    response's step closed with its usage."""
+    pieces = [text[i:i + 7] for i in range(0, len(text), 7)]
+    return ([_agy_step(index, "ACTIVE", "agent_response", text_delta=p) for p in pieces]
+            + [_agy_step(index, "DONE", "agent_response", text_delta="\n",
+                         usage=_agy_usage(1000, 10, 5, 0))])
+
+
+# TWO model calls, deliberately: a resumed conversation's closing `result`
+# counts the whole conversation, so a turn's figures are the sum over its
+# own calls, and a fixture with one call would pass against code that read
+# the result alone.
+ANTIGRAVITY_STEPS_USAGE = [_agy_usage(12000, 300, 80, 20000), _agy_usage(8658, 168, 21, 19564)]
+ANTIGRAVITY_TOTALS = {"input": 20658, "output": 569, "cacheRead": 39564, "cacheCreation": 0}
+
+
+def _agy_stream(result):
+    return "\n".join(json.dumps(e) for e in [
+        {"event": "init", "conversation_id": ANTIGRAVITY_CONVERSATION_ID,
+         "init": {"model": ANTIGRAVITY_MODEL, "cwd": "/w", "tools": ["read_file", "run_command"]}},
+        _agy_step(0, "DONE", "user_input"),
+        _agy_step(1, "DONE", "agent_response", usage=ANTIGRAVITY_STEPS_USAGE[0]),
+        _agy_step(2, "DONE", "tool", tool_name="read_file",
+                  tool_info={"name": "read_file", "parameters": {"Path": "/w/AGENTS.md"}, "output": "2 lines"}),
+        _agy_step(3, "ACTIVE", "agent_response", text_delta="do"),
+        _agy_step(3, "DONE", "agent_response", text_delta="ne\n", usage=ANTIGRAVITY_STEPS_USAGE[1]),
+        {"event": "result", "result": result},
+    ])
+
+
+ANTIGRAVITY_STREAM_OK = _agy_stream({
+    "conversation_id": ANTIGRAVITY_CONVERSATION_ID, "status": "SUCCESS", "response": "done\n",
+    "duration_seconds": 12.6, "num_turns": 3,
+    # The conversation's figures, three turns of them: not this turn's.
+    "usage": {"input_tokens": 90000, "output_tokens": 2000, "thinking_tokens": 400,
+              "cache_read_tokens": 150000, "total_tokens": 92000}})
+
+
+def antigravity_failed(error: str) -> str:
+    """agy's closing event for a turn that failed with `error`."""
+    return "\n".join(json.dumps(e) for e in [
+        {"event": "init", "conversation_id": ANTIGRAVITY_CONVERSATION_ID, "init": {"model": ANTIGRAVITY_MODEL}},
+        {"event": "result", "result": {
+            "conversation_id": ANTIGRAVITY_CONVERSATION_ID, "status": "ERROR", "response": "", "error": error,
+            "duration_seconds": 0, "num_turns": 0, "finished_reason": "error",
+            "usage": {"input_tokens": 0, "output_tokens": 0, "thinking_tokens": 0,
+                      "cache_read_tokens": 0, "total_tokens": 0}}},
+    ])
+
+
 # Claude Code's closing result when the API answered 529 on every try, and
 # the same with no status, only the words. `api_retry` events are what it
 # writes while it retries on its own.

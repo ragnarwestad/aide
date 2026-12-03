@@ -12,7 +12,7 @@ import { asResultTool, asRunnableTool } from "../../../src/queue/steps.ts";
 
 const SRC = join(import.meta.dir, "../../../src");
 const SHARED_FILE = join(import.meta.dir, "../../../../core/scripts/lib/runnable-tools.json");
-const T = "(claude|codex|opencode|fake-claude|none)";
+const T = "(claude|codex|opencode|antigravity|fake-claude|none)";
 
 /** Every code line of every .ts file under src, as `file:line: text`, comments left out. */
 function codeLines(dir: string = SRC): { where: string; text: string }[] {
@@ -85,13 +85,13 @@ describe("the name maps are keyed by the tool type", () => {
     expect(Object.fromEntries(RUNNABLE_TOOLS.map((tool) => [tool, TOOLS[tool].name])) as Record<string, string>).toEqual(TOOL_NAMES);
     expect(Object.fromEntries(RUNNABLE_TOOLS.map((tool) => [tool, TOOLS[tool].shortName])) as Record<string, string>).toEqual(SHORT_TOOL_NAMES);
     const maps = codeLines().filter((line) =>
-      /(?:claude|codex|opencode):\s*["`](?:Claude(?: Code)?|Codex|OpenCode)["`]/.test(line.text),
+      /(?:claude|codex|opencode|antigravity):\s*["`](?:Claude(?: Code)?|Codex|OpenCode|Antigravity)["`]/.test(line.text),
     );
     expect(maps.every((line) => line.where.startsWith("queue/providers/tools.ts:"))).toBe(true);
   });
 
   test("one function decides every runnable tool's provider family (AC-2)", () => {
-    expect(RUNNABLE_TOOLS.map(providerFamily)).toEqual(["claude", "codex", "opencode", "claude"]);
+    expect(RUNNABLE_TOOLS.map(providerFamily)).toEqual(["claude", "codex", "opencode", "antigravity", "claude"]);
     const outside = codeLines().filter((line) =>
       !line.where.startsWith("queue/providers/tools.ts:") &&
       (/tool\s*===\s*["']fake-claude["']/.test(line.text) || /["']fake-claude["']\s*:\s*["']claude["']/.test(line.text))

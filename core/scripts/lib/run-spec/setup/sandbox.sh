@@ -22,6 +22,7 @@ sandbox_denied=(
   .npmrc
   .codex/auth.json
   .local/share/opencode/auth.json
+  .gemini/antigravity-cli/antigravity-oauth-token
   .aide-round-token
   .aide/replay-token
   .aide/dashboard/queue-token
@@ -55,6 +56,14 @@ sandbox_write_denied=(
   .agents
   .codex
   .config/opencode
+  .gemini/config
+  .gemini/AGENTS.md
+  .gemini/GEMINI.md
+  .gemini/skills
+  .gemini/antigravity-cli/settings.json
+  .gemini/antigravity-cli/builtin
+  .gemini/antigravity-cli/skills
+  .gemini/antigravity-cli/plugins
 )
 
 # What a step may not write under each Claude account's directory:

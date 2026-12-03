@@ -5,7 +5,7 @@
 // that runs no model.
 
 import { runScript, scriptFor } from "../process";
-import { TOOLS } from "../../queue/providers/tools.ts";
+import { TOOLS, toolProgram } from "../../queue/providers/tools.ts";
 import { TOOL_READERS } from "../tool-readers/index.ts";
 import type { CheckableTool, ToolModels } from "../../render";
 
@@ -36,8 +36,9 @@ export async function readModels(tool: CheckableTool, opts: ModelsOptions = {}):
   const base = { tool, at: (opts.now ?? (() => new Date()))().toISOString() };
   try {
     const reader = TOOLS[tool].readers.models;
-    if (reader === "claude") return await TOOL_READERS[reader].models(run, path(tool), opts.configured ?? [], base);
-    return await TOOL_READERS[reader].models(run, path(tool), base);
+    const bin = path(toolProgram(tool));
+    if (reader === "claude") return await TOOL_READERS[reader].models(run, bin, opts.configured ?? [], base);
+    return await TOOL_READERS[reader].models(run, bin, base);
   } catch (err) {
     return { ...base, offered: [], error: err instanceof Error ? err.message : String(err) };
   }

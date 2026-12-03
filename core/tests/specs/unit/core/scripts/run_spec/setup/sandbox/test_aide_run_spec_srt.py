@@ -1,4 +1,4 @@
-"""What a Codex or OpenCode turn may reach: it starts inside srt, with the
+"""What a Codex, OpenCode or Antigravity turn may reach: it starts inside srt, with the
 same denied paths a Claude step's sandbox has, its own login left readable,
 and what it may write set by its permission mode."""
 
@@ -112,7 +112,7 @@ def test_a_codex_turn_writes_its_sessions_but_not_its_settings(runner, workspace
         assert path in denied, path
 
 
-def test_only_codex_gets_the_macos_certificate_service(runner, workspace, fake_codex, fake_opencode):
+def test_opencode_does_not_get_the_macos_certificate_service_codex_needs(runner, workspace, fake_codex, fake_opencode):
     _, settings = _codex(runner, workspace, fake_codex)
     assert settings["enableWeakerNetworkIsolation"] is True
     rc, out, _ = run(runner, workspace, tool="opencode", opencode=fake_opencode(emits(OPENCODE_STREAM_OK)),

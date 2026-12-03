@@ -148,7 +148,7 @@ _BAREWORD_COMMAND_V = re.compile(r"command -v ([A-Za-z][A-Za-z0-9_.-]*)\b")
 # MISE_DECLARED_TOOLS is what EVERY installer puts on the machine —
 # declaring one there would have the Claude Code installer fetch the
 # others.
-_DECLARED_TOOL_EXCLUDE = {"mise", "claude", "codex", "copilot", "opencode", "curl"}
+_DECLARED_TOOL_EXCLUDE = {"mise", "claude", "codex", "copilot", "opencode", "agy", "curl"}
 
 
 @pytest.mark.validation

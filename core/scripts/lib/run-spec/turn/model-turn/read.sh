@@ -2,8 +2,8 @@
 # run-spec/turn/model-turn/read.sh — sourced by aide-run-spec before
 # run-spec/turn/model-turn/index.sh.
 #
-# Reading what came back from one model turn, for claude, codex and
-# opencode alike, into the step's own globals. Called from run_model_turn,
+# Reading what came back from one model turn, for claude, codex, opencode
+# and antigravity alike, into the step's own globals. Called from run_model_turn,
 # whose locals $turn_at, $turn_from and $result_json it writes.
 
 # --- reading what came back --------------------------------------------------
@@ -54,7 +54,7 @@ model_turn_reset_reads() {
   # approximate one from, so the field is left out of the result entirely
   # rather than defaulted to a number somebody would read as real.
   cost_known="true"
-  [ "$tool" = "codex" ] && cost_known="false"
+  case "$tool" in codex|antigravity) cost_known="false" ;; esac
 }
 
 # The stream holds one event per line, so the result must be SELECTED by
@@ -68,6 +68,7 @@ model_turn_read() {
   case "$tool" in
     codex) model_turn_read_codex ;;
     opencode) model_turn_read_opencode ;;
+    antigravity) model_turn_read_antigravity ;;
     *) model_turn_read_claude ;;
   esac
 }
@@ -213,6 +214,48 @@ model_turn_read_opencode_result() {
       [splits("\n") | select(length > 0) | fromjson?
        | select(type == "object" and .type == "step_finish") | .part.cost // 0] | add // 0')"
     cost_measured="true"
+    tokens_json="$(jq -c '{input, output, cacheRead, cacheCreation}
+      | . + {total: (.input + .output + .cacheRead + .cacheCreation)}' <<<"$steps_json")"
+  fi
+}
+
+model_turn_read_antigravity() {
+  # agy closes a turn with one `result` event, but on a resumed conversation
+  # its usage counts the whole conversation; every model call before it is a
+  # `step_update` carrying that call's own usage, so this turn's tokens are
+  # the sum over the calls in its own bytes. Thinking is billed as output,
+  # and counted there for the reason codex's reasoning is. agy names no
+  # dollar figure. Verified against agy 1.5.23, 2026-12-03.
+  local turn_bytes
+  error_json=""
+  turn_bytes="$(tail -c +"$turn_from" "$transcript" 2>/dev/null)"
+  result_json="$(jq -Rc 'fromjson? | select(type == "object" and .event == "result") | .result' \
+    <<<"$turn_bytes" 2>/dev/null | tail -n 1)"
+  [ -n "$result_json" ] || result_json='{}'
+  session_out="$(jq -r '.conversation_id // empty' <<<"$result_json" 2>/dev/null)"
+  [ -n "$session_out" ] || session_out="$(jq -Rr 'fromjson? | select(type == "object")
+    | (.conversation_id // .step_update.conversation_id // empty) | select(length > 0)' \
+    <<<"$turn_bytes" 2>/dev/null | head -n 1)"
+  model_id_out="$(jq -Rr 'fromjson? | select(type == "object" and .event == "init")
+    | .init.model // empty | select(type == "string" and length > 0)' <<<"$turn_bytes" 2>/dev/null | tail -n 1)"
+  turn_message="$(jq -r '.response // empty' <<<"$result_json" 2>/dev/null)"
+  steps_json="$(jq -Rsc '
+    [splits("\n") | select(length > 0) | fromjson?
+     | select(type == "object" and .event == "step_update") | .step_update.usage | select(type == "object")]
+    | {input:         (map(.input_tokens // 0)                              | add // 0),
+       output:        (map((.output_tokens // 0) + (.thinking_tokens // 0)) | add // 0),
+       cacheRead:     (map(.cache_read_tokens // 0)                         | add // 0),
+       cacheCreation: 0,
+       steps:         length}' <<<"$turn_bytes" 2>/dev/null)"
+  case "$(jq -r '.status // empty' <<<"$result_json" 2>/dev/null)" in
+    "") ;;
+    SUCCESS) have_result="true"; subtype="success" ;;
+    *) have_result="true"; subtype="turn_failed"
+       error_msg="$(jq -r '(.error // "") | tostring' <<<"$result_json" 2>/dev/null)"
+       [ -n "$error_msg" ] || error_msg="agy ended the turn: $(jq -r '.status' <<<"$result_json")"
+       provider_limit_out="$(antigravity_message_limit "$error_msg")" ;;
+  esac
+  if [ "$have_result" = "true" ] && [ "$(jq -r '.steps // 0' <<<"${steps_json:-{\}}" 2>/dev/null)" != "0" ]; then
     tokens_json="$(jq -c '{input, output, cacheRead, cacheCreation}
       | . + {total: (.input + .output + .cacheRead + .cacheCreation)}' <<<"$steps_json")"
   fi

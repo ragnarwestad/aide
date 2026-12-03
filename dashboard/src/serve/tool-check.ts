@@ -18,7 +18,7 @@
 import { homedir } from "node:os";
 import { runScript, scriptFor } from "./process";
 import { expandDir, providerLoginCommand, providerLoginEnv, type Provider } from "../queue/providers/index.ts";
-import { TOOLS, type ProviderTool } from "../queue/providers/tools.ts";
+import { TOOLS, toolProgram, type ProviderTool } from "../queue/providers/tools.ts";
 import { TOOL_READERS } from "./tool-readers/index.ts";
 import { CHECK_TIMEOUT_MS, stripAnsi } from "./tool-readers/run.ts";
 import { createToolReadings, type ToolReadings } from "../render/ui/tool-checks.ts";
@@ -125,6 +125,20 @@ async function opencodeProviderCheck(
   // version 2, "No authenticated integrations" from it.
   if (NO_CREDENTIALS.test(stripAnsi(providers.stdout))) return loginOut(command);
   return { question: LOGIN_QUESTION, ok: true, detail: "", answer: loggedIn(undefined, undefined) };
+}
+
+/** Antigravity has no login-status command; `agy models` lists the models
+ *  only when signed in, and says to sign in otherwise (agy 1.5.23). */
+async function antigravityLoginCheck(
+  run: typeof runScript,
+  bin: string,
+  command: string,
+): Promise<ExtraCheck> {
+  const result = await run([bin, "models"], process.cwd(), CHECK_TIMEOUT_MS);
+  if (result.timedOut) return loginUnknown("timedOut", "agy models");
+  if (result.code === 0) return { question: LOGIN_QUESTION, ok: true, detail: "", answer: loggedIn(undefined, undefined) };
+  if (/sign in/i.test(stripAnsi(`${result.stdout}\n${result.stderr}`))) return loginOut(command);
+  return loginUnknown("unreadable", "agy models");
 }
 
 const str = (v: unknown): string | undefined => (typeof v === "string" && v !== "" ? v : undefined);
@@ -248,6 +262,7 @@ export async function askLogin(
     claude: () => loginCheck("claude", true, run, bin, command, env),
     codex: () => loginCheck("codex", false, run, bin, command, env),
     opencode: () => opencodeProviderCheck((argv, cwd, ms) => run(argv, cwd, ms, undefined, env), bin, command),
+    antigravity: () => antigravityLoginCheck((argv, cwd, ms) => run(argv, cwd, ms, undefined, env), bin, command),
   };
   const answer = await loginReaders[TOOL_READERS[TOOLS[tool].readers.login].login]();
   if (!provider) return answer;
@@ -280,14 +295,14 @@ export async function checkTool(tool: CheckableTool, opts: CheckOptions = {}): P
   // A CLI that is not there cannot be asked anything, and asking would
   // report "not logged in" for what is really "not installed".
   const extra: ExtraCheck[] = [];
-  const binOf = (provider: Provider): string => provider.binary ? expandDir(provider.binary, opts.home ?? homedir()) : path(tool);
+  const binOf = (provider: Provider): string => provider.binary ? expandDir(provider.binary, opts.home ?? homedir()) : path(toolProgram(tool));
   if (opts.provider) {
     // A binary of its own can be asked when the tool's CLI is not found.
     if (found || opts.provider.binary) extra.push(await askLogin(tool, run, binOf(opts.provider), opts.provider, opts.home));
   } else if (found) {
     // A switched-off provider runs nothing, so its login is no fault.
     const own = Object.values(opts.providers?.() ?? {}).filter((p) => p.tool === tool && p.enabled !== false);
-    if (own.length === 0) extra.push(await askLogin(tool, run, path(tool)));
+    if (own.length === 0) extra.push(await askLogin(tool, run, path(toolProgram(tool))));
     for (const provider of own) extra.push(await askLogin(tool, run, binOf(provider), provider, opts.home));
   }
   return { tool, at, found, missing, paths, behind, extra };

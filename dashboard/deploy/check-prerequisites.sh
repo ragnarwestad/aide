@@ -45,11 +45,11 @@ command -v jq >/dev/null 2>&1 ||
   need "bun (~/$bun_path)" "installed by Aide's installer through mise; set REMOTE_BUN if yours lives elsewhere"
 
 ai_found=""
-for ai in claude codex opencode copilot; do
+for ai in claude codex opencode agy copilot; do
   command -v "$ai" >/dev/null 2>&1 && ai_found="$ai_found $ai"
 done
 [ -n "$ai_found" ] ||
-  warn "an AI CLI (claude, codex, opencode or copilot)" "no step can run until one is installed and signed in"
+  warn "an AI CLI (claude, codex, opencode, agy or copilot)" "no step can run until one is installed and signed in"
 if ! { [ -x "$HOME/.local/bin/aide-generate-pdf" ] && command -v md-to-pdf >/dev/null 2>&1; }; then
   warn "md-to-pdf" "the PDF button on a spec's page fails"
 fi

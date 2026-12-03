@@ -29,7 +29,7 @@ Usage:
   python3 scripts/replay_specs --project aide --specs 590,601 --aide-commit 4e8a481a \\
       --skip-analyze --implement claude sonnet
 
-A step is `TOOL MODEL [EFFORT]`, the tool one of claude, codex, opencode and fake-claude. --advisor gives every claude
+A step is `TOOL MODEL [EFFORT]`, the tool one of claude, codex, opencode, antigravity and fake-claude. --advisor gives every claude
 step that model as its advisor, through `advisorModel` in the step's Claude config folder.
 --repeat replays each spec that many times, a row and a log folder each, and adds how many of a spec's replays went
 green and the spread of implement's cost: one replay cannot tell a steady result from a lucky one.
@@ -82,6 +82,8 @@ def header(sha, run):
              *([f"judge claude {run.judge_model}"] if run.analyze else ["no analyze"])]
     if "opencode" in {s.tool for s in (run.analyze, run.implement) if s}:
         parts.append("opencode reads its global AGENTS.md from the installed one")
+    if "antigravity" in {s.tool for s in (run.analyze, run.implement) if s}:
+        parts.append("antigravity reads its global rules from the installed ones")
     return " · ".join(parts)
 
 

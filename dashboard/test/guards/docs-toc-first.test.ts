@@ -18,6 +18,7 @@ const READ_BY_PEOPLE = [
   "core/implementations/codex/README.md", "core/implementations/codex/mcp/BROWSER_TESTING_MCP_SETUP.md",
   "core/implementations/codex/mcp/CONTEXT7_MCP_SETUP.md", "core/implementations/copilot/README.md",
   "core/implementations/copilot/INSTALL.md", "core/implementations/opencode/README.md",
+  "core/implementations/antigravity/README.md",
 ];
 
 const pages = [

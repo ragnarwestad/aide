@@ -18,6 +18,12 @@ def _skill_names(workspace_root):
     return sorted(p.name for p in skills.iterdir() if p.is_dir())
 
 
+def _tool_count(workspace_root):
+    tools = workspace_root / "core" / "scripts" / "lib" / "ai-tools" / "tools.txt"
+    lines = tools.read_text().splitlines()
+    return sum(1 for line in lines if line.strip() and not line.startswith("#"))
+
+
 @pytest.mark.copilot
 class TestCopilotInstallSkills:
     def test_uninstall_keeps_the_shared_skills(self, workspace_root, tmp_path, run_installer):
@@ -48,7 +54,9 @@ class TestUninstallAllRemovesSharedSkills:
         foreign.mkdir(parents=True)
         (foreign / "SKILL.md").write_text("not ours")
 
-        result = run_installer("uninstall-all.sh", home=tmp_path, stdin="y\ny\ny\ny\n")
+        # uninstall-all.sh asks once per tool in tools.txt
+        answers = "y\n" * _tool_count(workspace_root)
+        result = run_installer("uninstall-all.sh", home=tmp_path, stdin=answers)
         assert result.returncode == 0, result.stdout + result.stderr
         for name in _skill_names(workspace_root):
             assert not (tmp_path / ".agents" / "skills" / name).exists(), (

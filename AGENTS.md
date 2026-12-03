@@ -26,7 +26,7 @@ Code config for this repo lives in `.claude/`.
 
 **Role 2 — Product:** `core/implementations/` contains source code we build
 and install into other projects. There are implementations
-for Claude Code, Codex, OpenCode and Copilot.
+for Claude Code, Codex, OpenCode, Antigravity and Copilot.
 
 **Implementation priority:**
 1. **Claude Code** — most important
@@ -35,7 +35,11 @@ for Claude Code, Codex, OpenCode and Copilot.
    provider's, named `provider/model`, and none is reachable until a
    provider is logged in or set up in its config. Its implementation is thin because it scans
    `~/.agents/skills` and `~/.claude/skills` for skills itself.
-4. **Copilot** — fourth.
+4. **Antigravity** — fourth. Google's `agy`, for the Gemini models, signed
+   in with one Google account per machine. Its implementation is thin: it
+   reads `~/.agents/skills` itself, and gets Aide's rules split into files
+   under 24,000 bytes, its limit per rule file.
+5. **Copilot** — fifth.
 
 ---
 

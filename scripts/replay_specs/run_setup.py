@@ -12,7 +12,7 @@ import steps
 from copies import Refusal
 from gitutil import git
 
-TOOLS = ("claude", "codex", "opencode", "fake-claude")
+TOOLS = ("claude", "codex", "opencode", "antigravity", "fake-claude")
 
 
 def step_argument(values, option):

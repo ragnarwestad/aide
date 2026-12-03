@@ -58,7 +58,7 @@ before starting:
   outside the sandbox later (shell startup files, PATH, git and AI-tool
   settings, `queue-config.json`, every checkout's `.git/hooks`,
   `.git/config` and `settings.yaml`). A schedule entry with
-  `"sandbox": false` runs without it. A Codex or OpenCode turn runs inside
+  `"sandbox": false` runs without it. A Codex, OpenCode or Antigravity turn runs inside
   srt instead (`run-spec/setup/srt.sh`), with the same lists but its own
   login readable, Codex's own sandbox off, and the network cut to a fixed
   list of hosts (`docs/the-runner.md`, "What a step can reach").

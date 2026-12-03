@@ -52,6 +52,7 @@ export const QUEUE_DEFAULTS: QueueDefaults = {
     Claude: { name: "Claude", tool: "claude" },
     Codex: { name: "Codex", tool: "codex" },
     OpenCode: { name: "OpenCode", tool: "opencode" },
+    Antigravity: { name: "Antigravity", tool: "antigravity" },
   }),
 };
 

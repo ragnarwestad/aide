@@ -13,6 +13,7 @@
 #   aide-preflight copilot
 #   aide-preflight codex
 #   aide-preflight opencode
+#   aide-preflight antigravity
 #   aide-preflight --facts claude   # what the board reads, one fact per line
 
 GREEN='\033[0;32m'
@@ -217,7 +218,7 @@ echo ""
 
 case "$TOOL" in
   -h|--help)
-    sed -n '9,16p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '9,17p' "$0" | sed 's/^# \{0,1\}//'
     exit 0 ;;
   all)
     tool_ids="$(ai_tool_ids)" || exit 1

@@ -60,7 +60,7 @@ describe("reading the providers", () => {
 
   test("no valid entry keeps the built-in providers, and a provider called Default is an ordinary one (AC-5)", () => {
     const withBuiltIn = mergeQueueDefaults(QUEUE_DEFAULTS, { providers: { x: { tool: "nope" } } });
-    expect(Object.keys(withBuiltIn.providers ?? {})).toEqual(["Claude", "Codex", "OpenCode"]);
+    expect(Object.keys(withBuiltIn.providers ?? {})).toEqual(["Claude", "Codex", "OpenCode", "Antigravity"]);
     const merged = mergeQueueDefaults(BASE, { providers: { Default: { name: "Default", tool: "claude" } } });
     expect(merged.providers).toEqual({ Default: { name: "Default", short: "DE", tool: "claude" } });
   });
@@ -71,7 +71,7 @@ describe("reading the providers", () => {
   });
 
   test("the board's built-in defaults carry a provider for each tool and no phase default (AC-23)", () => {
-    expect(Object.values(QUEUE_DEFAULTS.providers ?? {}).map((p) => p.tool)).toEqual(["claude", "codex", "opencode"]);
+    expect(Object.values(QUEUE_DEFAULTS.providers ?? {}).map((p) => p.tool)).toEqual(["claude", "codex", "opencode", "antigravity"]);
     expect(QUEUE_DEFAULTS.provider).toBeUndefined();
   });
 
@@ -85,13 +85,13 @@ describe("reading the providers", () => {
     });
     expect(Object.values(merged.providers ?? {}).map((p) => p.short)).toEqual(["C2", "CP", "CB"]);
     const builtIn = mergeQueueDefaults(QUEUE_DEFAULTS, {});
-    expect(Object.values(builtIn.providers ?? {}).map((p) => p.short)).toEqual(["CL", "CO", "OP"]);
+    expect(Object.values(builtIn.providers ?? {}).map((p) => p.short)).toEqual(["CL", "CO", "OP", "AN"]);
   });
 
-  test("a providers table with no entry stays empty, and one whose entries are all invalid keeps the built-in three (AC-22)", () => {
+  test("a providers table with no entry stays empty, and one whose entries are all invalid keeps the built-in four (AC-22)", () => {
     expect(mergeQueueDefaults(QUEUE_DEFAULTS, { providers: {} }).providers).toBeUndefined();
-    expect(Object.keys(mergeQueueDefaults(QUEUE_DEFAULTS, { providers: { x: { tool: "nope" } } }).providers ?? {})).toEqual(["Claude", "Codex", "OpenCode"]);
-    expect(Object.keys(mergeQueueDefaults(QUEUE_DEFAULTS, {}).providers ?? {})).toEqual(["Claude", "Codex", "OpenCode"]);
+    expect(Object.keys(mergeQueueDefaults(QUEUE_DEFAULTS, { providers: { x: { tool: "nope" } } }).providers ?? {})).toEqual(["Claude", "Codex", "OpenCode", "Antigravity"]);
+    expect(Object.keys(mergeQueueDefaults(QUEUE_DEFAULTS, {}).providers ?? {})).toEqual(["Claude", "Codex", "OpenCode", "Antigravity"]);
   });
 });
 

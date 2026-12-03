@@ -85,7 +85,7 @@ function readRuntime(tool: Provider["tool"], asked: Record<string, unknown>, hom
 function loginOf(provider: Provider, home: string): string {
   if (provider.tool === "claude") return expandDir(provider.configDir || NORMAL_CLAUDE_DIR, home);
   if (provider.tool === "codex") return expandDir(provider.shadowHome || provider.codexHome || NORMAL_CODEX_HOME, home);
-  return "opencode";
+  return provider.tool;
 }
 
 /** The fields a tool has, read off the body and checked: written from `/`
@@ -113,8 +113,9 @@ function conflict(providers: Record<string, Provider>, key: string | undefined, 
   const login = loginOf(provider, home);
   const taken = Object.entries(providers).find(([k, p]) => k !== key && p.tool === provider.tool && loginOf(p, home) === login);
   if (!taken) return null;
-  return provider.tool === "opencode"
-    ? `OpenCode has one login on the serving host and ${taken[1].name} already uses it — there is only one OpenCode provider`
+  const name = TOOL_NAMES[provider.tool];
+  return provider.tool === "opencode" || provider.tool === "antigravity"
+    ? `${name} has one login on the serving host and ${taken[1].name} already uses it — there is only one ${name} provider`
     : `${taken[1].name} already logs in under ${login} — give this provider a folder of its own`;
 }
 
@@ -201,7 +202,7 @@ function save(ctx: RoutesContext, key: string, provider: Provider, extra: Record
 
 function addProvider(ctx: RoutesContext, asked: Record<string, unknown>): Promise<Response> | Response {
   const tool = asProviderTool(asked.tool);
-  if (!tool) return refuse("Choose the tool the provider is for: Claude Code, Codex or OpenCode");
+  if (!tool) return refuse("Choose the tool the provider is for: Claude Code, Codex, OpenCode or Antigravity");
   return saveChecked(ctx, undefined, tool, asked);
 }
 

@@ -3,7 +3,7 @@
 // command out as the fields are typed.
 
 import type { Provider } from "./index.ts";
-import { TOOLS } from "./tools.ts";
+import { TOOLS, type ToolLogin } from "./tools.ts";
 
 /** A path as a shell word: left as written when it needs no quoting, else
  *  single-quoted, with a leading `~/` kept outside the quotes so it still
@@ -18,10 +18,11 @@ function shellWord(path: string): string {
  *  written as they are stored (quoted where a shell needs it), so a person
  *  can paste it into a terminal. */
 export function providerLoginCommand(provider: Pick<Provider, "tool"> & Partial<Provider>): string {
-  const program = provider.binary ? shellWord(provider.binary) : provider.tool;
-  const login = TOOLS[provider.tool].login;
+  const program = provider.binary ? shellWord(provider.binary) : TOOLS[provider.tool].program;
+  const login: ToolLogin = TOOLS[provider.tool].login;
   const folder = loginFolder(provider);
-  return `${folder ? `${folder.variable}=${shellWord(folder.path)} ` : ""}${program} ${login.args.join(" ")}`;
+  const env = Object.entries(login.env ?? {}).map(([name, value]) => `${name}=${shellWord(value)} `).join("");
+  return `${env}${folder ? `${folder.variable}=${shellWord(folder.path)} ` : ""}${program} ${login.args.join(" ")}`;
 }
 
 export function loginFolder(provider: Pick<Provider, "tool"> & Partial<Provider>): { variable: string; path: string } | undefined {

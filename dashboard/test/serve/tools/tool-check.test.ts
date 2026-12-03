@@ -414,17 +414,17 @@ describe("checkTool for OpenCode", () => {
 });
 
 describe("the check at start", () => {
-  test("it checks Claude Code, Codex and OpenCode only, never Copilot (AC-25)", async () => {
+  test("it checks Claude Code, Codex, OpenCode and Antigravity, never Copilot (AC-25)", async () => {
     const run = fakeRun({ "aide-preflight": { stdout: "cli\tfound\n" } });
     await checkAllTools(readings, opts(run));
-    expect(run.calls.filter((argv) => argv[0] === "aide-preflight").map((argv) => argv[2])).toEqual(["claude", "codex", "opencode"]);
-    expect(Object.keys(readings.lastChecks()).sort()).toEqual(["claude", "codex", "opencode"]);
+    expect(run.calls.filter((argv) => argv[0] === "aide-preflight").map((argv) => argv[2])).toEqual(["claude", "codex", "opencode", "antigravity"]);
+    expect(Object.keys(readings.lastChecks()).sort()).toEqual(["antigravity", "claude", "codex", "opencode"]);
   });
 
   test("it records into the store it is given and no other (AC-1)", async () => {
     const other = createToolReadings();
     await checkAllTools(readings, opts(fakeRun({ "aide-preflight": { stdout: "cli\tfound\n" } })));
-    expect(Object.keys(readings.lastChecks()).sort()).toEqual(["claude", "codex", "opencode"]);
+    expect(Object.keys(readings.lastChecks()).sort()).toEqual(["antigravity", "claude", "codex", "opencode"]);
     expect(other.lastChecks()).toEqual({});
   });
 });

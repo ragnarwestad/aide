@@ -3,8 +3,9 @@ import { summarizeEntries } from "./entries.ts";
 import { codexKind, esc, events, prose, splitMarks, transcriptFormat, type SummarizeOptions } from "./shared.ts";
 
 /** The assistant's own final message, in full — Claude's one `result`
- *  event's `result` field, Codex's LAST `agent_message` item's text, or
- *  opencode's last `text` part. Unclipped, unlike every entry
+ *  event's `result` field, Codex's LAST `agent_message` item's text,
+ *  opencode's last `text` part, or Antigravity's `result` event's
+ *  `response`. Unclipped, unlike every entry
  *  `summarizeStream` returns: this is the run's own closing word, not a
  *  one-line label for something else. */
 export function finalMessage(text: string, opts: SummarizeOptions = {}): string | undefined {
@@ -23,6 +24,12 @@ function rawFinalMessage(text: string, opts: SummarizeOptions): string | undefin
       const r = item as Record<string, unknown>;
       if (codexKind(r) !== "agent_message") continue;
       if (typeof r.text === "string" && r.text.trim()) found = r.text;
+    } else if (tool === "antigravity") {
+      if (event.event !== "result") continue;
+      const result = event.result;
+      if (result === null || typeof result !== "object" || Array.isArray(result)) continue;
+      const response = (result as Record<string, unknown>).response;
+      if (typeof response === "string" && response.trim()) found = response;
     } else if (tool === "opencode") {
       const part = event.part;
       if (part === null || typeof part !== "object" || Array.isArray(part)) continue;

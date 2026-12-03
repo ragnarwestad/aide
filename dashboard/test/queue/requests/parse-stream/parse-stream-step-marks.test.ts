@@ -1,4 +1,4 @@
-import { commitPartTitle } from "../../../src/queue/parse-stream/step-plan.ts";
+import { commitPartTitle } from "../../../../src/queue/parse-stream/step-plan.ts";
 // Skill-step marks in a transcript: the lines `step_log_note` asks the
 // model to write, one per step start and end. Each is a line of its own
 // in the Log, and no bound on the number of lines drops one.
@@ -16,8 +16,8 @@ import {
   summarizeEntries,
   summarizeStream,
   type StepMark,
-} from "../../../src/queue/parse-stream";
-import { WORKFLOW_STEP_RECORDS } from "../../../src/workflow-steps.ts";
+} from "../../../../src/queue/parse-stream";
+import { WORKFLOW_STEP_RECORDS } from "../../../../src/workflow-steps.ts";
 
 const line = (o: unknown) => JSON.stringify(o);
 const say = (text: string) => line({ type: "assistant", message: { content: [{ type: "text", text }] } });
@@ -46,7 +46,7 @@ describe("a mark is a line of its own", () => {
 // The line rule is decided twice, in bash (`model-marks.sh` records the lines) and
 // here (`splitMarks` shows them); one table pins both.
 describe("which lines are marks, for every case of the shared table", () => {
-  const cases = JSON.parse(readFileSync(join(import.meta.dir, "../../../../core/tests/fixtures/model-marks.json"), "utf-8")).cases as {
+  const cases = JSON.parse(readFileSync(join(import.meta.dir, "../../../../../core/tests/fixtures/model-marks.json"), "utf-8")).cases as {
     name: string;
     text: string;
     shown: string[];
@@ -87,7 +87,7 @@ describe("the prompt's own format is what the parser reads", () => {
   // to name its own. Both write the same mark line and endings.
   for (const name of ["step_log_note", "schedule_step_note"] as const) {
     test(`each line ${name} asks for is a mark`, () => {
-      const script = readFileSync(join(import.meta.dir, "../../../../core/scripts/lib/run-spec/setup/invocation.sh"), "utf-8");
+      const script = readFileSync(join(import.meta.dir, "../../../../../core/scripts/lib/run-spec/setup/invocation.sh"), "utf-8");
       const at = script.indexOf(`${name}="`);
       expect(at).toBeGreaterThanOrEqual(0);
       const note = script.slice(at, script.indexOf('"\n', at));
@@ -306,7 +306,7 @@ describe("stepPlan", () => {
   });
 
   test("the parts the runner opens in bash are the parts stepPlan holds", () => {
-    const scripts = join(import.meta.dir, "../../../../core/scripts");
+    const scripts = join(import.meta.dir, "../../../../../core/scripts");
     const files = (dir: string): string[] =>
       readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]));
     const sources = ["aide-run-spec", ...files(join(scripts, "lib")).map((f) => f.slice(scripts.length + 1))].map((f) =>

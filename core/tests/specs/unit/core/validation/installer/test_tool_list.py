@@ -5,7 +5,7 @@ from .tool_list import read_tools
 
 def test_reader_returns_every_tool_and_field_ac_1(workspace_root):
     tools = read_tools(workspace_root)
-    assert [tool["id"] for tool in tools] == ["claude", "copilot", "codex", "opencode"]
+    assert [tool["id"] for tool in tools] == ["claude", "copilot", "codex", "opencode", "antigravity"]
     reader = workspace_root / "core/scripts/lib/ai-tools/read.sh"
     result = subprocess.run(
         ["/bin/bash", "-c", f'source "{reader}"; ai_tool_field codex implementation'],

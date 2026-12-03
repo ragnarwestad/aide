@@ -27,9 +27,9 @@ const mapOf = <V>(maps: WeakMap<object, Map<string, V>>, owner: object): Map<str
 };
 
 /** The tools whose usage the server reads: the ones that report usage windows. */
-export const readsUsage = (tool: string): boolean => tool === "claude" || tool === "codex";
+export const readsUsage = (tool: string): boolean => tool === "claude" || tool === "codex" || tool === "antigravity";
 
-/** What reads a Claude Code or Codex usage on this server: the test's probe,
+/** What reads a Claude Code, Codex or Antigravity usage on this server: the test's probe,
  *  the real tools on a server started to check them, and otherwise nothing,
  *  so a server nobody asked to check anything never starts a CLI for it. */
 export function usageReader(opts: { usageProbe?: UsageRead; checkToolsOnStart?: boolean }): UsageRead | undefined {

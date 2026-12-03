@@ -105,12 +105,12 @@ export function settingsStates(): PageState[] {
     Fraverende: statusOf("Fraverende", undefined, false),
   };
   states.push(
-    providersPage("Providers", { providers, statuses }, [...names, "opencode"]),
-    providersPage("Providers, none", { providers: {} }, ["opencode"]),
+    providersPage("Providers", { providers, statuses }, [...names, "opencode", "antigravity"]),
+    providersPage("Providers, none", { providers: {} }, ["opencode", "antigravity"]),
   );
   // The chosen provider, on the Providers page, with what was read of it.
   const PROVIDER_DATA = [...names, "~/.claude-konto", "~/.codex-kodeks", "2.1.273", "noen@eksempel.no, Max", "CODEX_HOME=~/.codex-kodeks codex login",
-    "Planlegg 1", "claude-planlegg-1", "Raskkodex", "raskkodex", "Ukjent", "ukjent", "Dagens kvote", "Nov 3 at 11:20pm (Europe/Oslo)", "Max", "claude", "codex", "opencode", "300000", "~/.claude", "~/.codex", "~/.codex-shadow"];
+    "Planlegg 1", "claude-planlegg-1", "Raskkodex", "raskkodex", "Ukjent", "ukjent", "Dagens kvote", "Nov 3 at 11:20pm (Europe/Oslo)", "Max", "claude", "codex", "opencode", "antigravity", "300000", "~/.claude", "~/.codex", "~/.codex-shadow"];
   type Detail = NonNullable<Parameters<typeof renderProvidersPage>[2]["detail"]>;
   const chosen = (page: string, key: keyof typeof providers, over: Partial<Detail> = {}): PageState =>
     providersPage(page, {

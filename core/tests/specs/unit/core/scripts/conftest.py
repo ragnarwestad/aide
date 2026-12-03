@@ -259,6 +259,34 @@ def fake_opencode(tmp_path, fake_launcher):
     return make
 
 
+@pytest.fixture
+def fake_antigravity(tmp_path, fake_launcher):
+    """Factory for a stand-in `agy`, mirroring `fake_opencode`. Records
+    argv, the stream-json it was handed on stdin, and the environment
+    variables that decide where agy keeps its sign-in."""
+    calls = tmp_path / "agy-calls.txt"
+
+    def make(body: str):
+        path = tmp_path / "fake-agy"
+        return _stand_in(
+            path,
+            fake_launcher,
+            "#!/usr/bin/env bash\n"
+            f'printf "%s\\n" "$*" >> {calls}\n'
+            f'printf "%s\\n" "$PWD" >> {tmp_path / "agy-cwd.txt"}\n'
+            f'printf "SSH_CONNECTION=%s AGY_CLI_DISABLE_AUTO_UPDATE=%s\\n" "${{SSH_CONNECTION:-}}" '
+            f'"${{AGY_CLI_DISABLE_AUTO_UPDATE:-}}" >> {tmp_path / "agy-env.txt"}\n'
+            f'cat > {tmp_path / "agy-prompt.jsonl"}\n'
+            f"{body}\n",
+        )
+
+    make.calls = calls  # type: ignore[attr-defined]
+    make.cwd_log = tmp_path / "agy-cwd.txt"  # type: ignore[attr-defined]
+    make.env_log = tmp_path / "agy-env.txt"  # type: ignore[attr-defined]
+    make.prompt_log = tmp_path / "agy-prompt.jsonl"  # type: ignore[attr-defined]
+    return make
+
+
 FAKE_SRT = (
     "#!/usr/bin/env bash\n"
     'dir="$(dirname "$0")"\n'
@@ -277,7 +305,7 @@ def fake_srt(ws):
     return stand_in(ws["project"].parent / "fake-srt", FAKE_SRT)
 
 
-def run(runner, ws, claude=None, codex=None, opencode=None, return_stderr=False, **kwargs):
+def run(runner, ws, claude=None, codex=None, opencode=None, antigravity=None, return_stderr=False, **kwargs):
     """Invoke the runner; return (returncode, parsed json line, stdout).
 
     `codex=` is the sibling of `claude=` and exists for the same reason
@@ -327,8 +355,10 @@ def run(runner, ws, claude=None, codex=None, opencode=None, return_stderr=False,
         env["AIDE_CODEX_BIN"] = str(codex)
     if opencode:
         env["AIDE_OPENCODE_BIN"] = str(opencode)
-    # Every Codex and OpenCode turn starts inside srt, a step's own or a
-    # side turn beside a Claude step.
+    if antigravity:
+        env["AIDE_ANTIGRAVITY_BIN"] = str(antigravity)
+    # Every Codex, OpenCode and Antigravity turn starts inside srt, a step's
+    # own or a side turn beside a Claude step.
     env.setdefault("AIDE_SRT_BIN", str(fake_srt(ws)))
     proc = subprocess.run(args, capture_output=True, text=True, env=env)
     line = proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else "{}"

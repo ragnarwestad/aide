@@ -17,6 +17,12 @@
 # is skipped to its newline rather than stalling the recording of what follows.
 MODEL_MARKS_CAP=1048576
 
+# Which of the model's lines are marks.
+# shellcheck disable=SC2016  # a jq program, not shell
+MODEL_MARKS_LINE_JQ='
+  gsub("^\\s+|\\s+$"; "") | gsub("^[`*]+|[`*]+$"; "")
+  | select(test("^--- Step [0-9]+ of [0-9]+: .+ — (planned|started|done|skipped|stopped)\\b"))'
+
 # Where the model's text sits, per tool, and which of its lines are marks.
 # shellcheck disable=SC2016  # a jq program, not shell
 MODEL_MARKS_JQ='
@@ -30,14 +36,42 @@ MODEL_MARKS_JQ='
        | .message.content[]? | select(.type == "text") | .text
      end)
   | strings | split("\n")[]
-  | gsub("^\\s+|\\s+$"; "") | gsub("^[`*]+|[`*]+$"; "")
-  | select(test("^--- Step [0-9]+ of [0-9]+: .+ — (planned|started|done|skipped|stopped)\\b"))'
+  | '"$MODEL_MARKS_LINE_JQ"
+
+# Antigravity streams the model's text in pieces (`text_delta`), a line
+# often split across several events, so its text is joined before it is
+# split into lines; the part after the last newline waits in $marks_carry
+# for the next read.
+# shellcheck disable=SC2016  # a jq program, not shell
+MODEL_MARKS_DELTA_JQ='
+  fromjson? | select(type == "object" and .event == "step_update") | .step_update
+  | select(.step_type == "agent_response") | .text_delta | strings'
 
 # A turn starts reading at the transcript's size when it started, so a second
 # or third turn of one step never records the first turn's marks again.
 model_marks_begin() {   # <byte the turn's output begins at>
   marks_at="${1:-0}"
   marks_skip=""
+  marks_carry=""
+}
+
+# Antigravity's marks in the joined text of <lines-file>, with the text
+# carried over from the last read in front; `final` reads the carry too.
+_marks_from_deltas() {   # <lines-file> [final]
+  local text complete
+  # The `.` keeps a trailing newline that command substitution would drop.
+  text="$marks_carry$(jq -Rj "$MODEL_MARKS_DELTA_JQ" "$1" 2>/dev/null; printf .)"
+  text="${text%.}"
+  if [ "${2:-}" = "final" ]; then
+    complete="$text"; marks_carry=""
+  else
+    case "$text" in
+      *$'\n'*) complete="${text%$'\n'*}"; marks_carry="${text##*$'\n'}" ;;
+      *) complete=""; marks_carry="$text" ;;
+    esac
+  fi
+  [ -n "$complete" ] || return 0
+  printf '%s\n' "$complete" | jq -Rr "$MODEL_MARKS_LINE_JQ" 2>/dev/null
 }
 
 # Bytes of file $1 up to and including its last newline, 0 when it has none.
@@ -100,6 +134,12 @@ _marks_step() {   # [final]
 
   marks_at=$(( marks_at + whole ))
   head -c "$whole" "$chunk" > "$lines" 2>/dev/null || return 0
+  if [ "$tool" = "antigravity" ]; then
+    while IFS= read -r mark; do
+      [ -n "$mark" ] && stage_line "$mark"
+    done < <(_marks_from_deltas "$lines" "$final")
+    return 0
+  fi
   # Most polls hold no mark at all; do not start jq for them.
   grep -aq 'Step [0-9]' "$lines" 2>/dev/null || return 0
   while IFS= read -r mark; do

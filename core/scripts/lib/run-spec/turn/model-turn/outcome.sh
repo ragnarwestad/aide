@@ -21,7 +21,7 @@ model_turn_record_totals() {
   # are not believed, so they are not recorded either.
   if [ -z "$stopped" ] && [ -n "${result_json:-}" ]; then
     case "$tool" in
-      opencode) ;;
+      opencode|antigravity) ;;
       codex) session_totals_apply "$session_out" "$(resumed_session)" yes ;;
       *) session_totals_apply "$session_out" "$(resumed_session)" "$(jq -r \
            'if (.modelUsage | type) == "object" and (.modelUsage | length) > 0 then "yes" else "no" end' \

@@ -13,12 +13,12 @@
 
 ---
 
-Spec-driven development with Claude Code, Codex and OpenCode.
+Spec-driven development with Claude Code, Codex, OpenCode and Antigravity.
 
 ## What Aide is
 
 Aide takes a code change from a written description to merged code, using the AI CLI you already have: Claude Code,
-Codex or OpenCode.
+Codex, OpenCode or Antigravity.
 
 For each change, the AI CLI analyses the code, writes a plan and implements it in a git worktree of its own. Aide
 merges the code only when the project's own tests pass and you have ticked the acceptance criteria.
@@ -105,6 +105,7 @@ once (`claude`, then `/exit`). To install for one AI CLI only, run its own insta
 | GitHub Copilot | `core/implementations/copilot/install.sh`     | [INSTALL.md](core/implementations/copilot/INSTALL.md)     |
 | Codex          | `core/implementations/codex/install.sh`       | [README.md](core/implementations/codex/README.md)         |
 | OpenCode       | `core/implementations/opencode/install.sh`    | [README.md](core/implementations/opencode/README.md)      |
+| Antigravity    | `core/implementations/antigravity/install.sh` | [README.md](core/implementations/antigravity/README.md)   |
 
 Then install the board on the one machine that will run it: `dashboard/install.sh` on macOS, which runs it as a
 service, or `dashboard/serve.sh` on Linux, which runs it in a terminal. It answers at `http://127.0.0.1:8788`. What

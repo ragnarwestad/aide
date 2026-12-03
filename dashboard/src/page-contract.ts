@@ -31,8 +31,9 @@ export const TRACKED_FORM_SELECTOR =
 
 export const SPINNER = '<span class="spin" aria-hidden="true"></span>';
 
-/** The three tools a provider runs, each a shape of its own: a burst for
- *  Claude Code, a ring of loops for Codex, brackets for OpenCode. */
+/** The four tools a provider runs, each a shape of its own: a burst for
+ *  Claude Code, a ring of loops for Codex, brackets for OpenCode, and a
+ *  peak with an arrow rising out of it for Antigravity. */
 export const TOOL_ICONS = {
   claude:
     `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">` +
@@ -45,6 +46,9 @@ export const TOOL_ICONS = {
   opencode:
     `<svg class="mark-opencode" viewBox="0 0 32 40" fill="currentColor" aria-hidden="true">` +
     `<path class="mark-opencode-inner" d="M24 32H8V16H24V32Z"></path><path d="M24 8H8V32H24V8ZM32 40H0V0H32V40Z"></path></svg>`,
+  antigravity:
+    `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+    `<path d="M2 14.5L8 6l6 8.5"></path><path d="M8 10.5V1.5M5.5 4L8 1.5 10.5 4"></path></svg>`,
 } as const;
 
 /** A tool's mark, hidden from a screen reader; with a title, shown on hover

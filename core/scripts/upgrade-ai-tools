@@ -38,6 +38,8 @@ echo "Upgrading AI tools via mise..."
 mise upgrade $mise_packages
 
 for cli in $self_tools; do
+  # A tool updating itself is one this machine may not have installed.
+  command -v "$cli" >/dev/null 2>&1 || continue
   echo ""
   echo "Upgrading $cli (not managed by mise)..."
   "$cli" update
@@ -46,4 +48,6 @@ done
 echo ""
 echo "Installed versions:"
 mise ls | grep -E "$report_names"
-for cli in $self_tools; do "$cli" --version; done
+for cli in $self_tools; do
+  if command -v "$cli" >/dev/null 2>&1; then "$cli" --version; fi
+done

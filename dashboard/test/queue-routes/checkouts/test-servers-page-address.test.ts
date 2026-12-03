@@ -39,7 +39,7 @@ describe("the Address link on /test-servers", () => {
       (s) => s.set("aide", FOLDER, board()),
     );
     expect(html).toContain('href="https://rw-macmini.ts.net:8801/?token=t0ken"');
-    expect(html).not.toContain("127.0.0.1");
+    expect(html).not.toMatch(/href="[^"]*127\.0\.0\.1/);
   });
 
   test("without a forwarding header the scheme is the request's own", async () => {

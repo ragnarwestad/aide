@@ -16,6 +16,7 @@ INSTALLERS = {
     "codex": "codex",
     "copilot": "copilot",
     "opencode": "opencode",
+    "antigravity": "antigravity",
 }
 
 

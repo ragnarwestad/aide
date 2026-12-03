@@ -13,6 +13,7 @@
 - [GitHub Copilot](#github-copilot)
 - [Codex CLI](#codex-cli)
 - [OpenCode](#opencode)
+- [Antigravity](#antigravity)
 - [Installation](#installation)
 - [See also](#see-also)
 
@@ -32,6 +33,7 @@ and which configuration files each tool reads.
 | GitHub Copilot CLI | 1.0.118 | 2026-12-03    | ✅ Supported |
 | Codex CLI          | 0.173.0 | 2026-12-03    | ✅ Supported |
 | OpenCode           | 2.4.3   | 2026-12-03    | ✅ Supported |
+| Antigravity CLI    | 1.5.23  | 2026-12-03    | ✅ Supported |
 
 **The Version and Last verified columns are stamped from probing — do not
 edit them by hand.** Run:
@@ -71,6 +73,10 @@ everyone believed was an E is how rules break silently.
 | Hooks (markdownlint, `git add .` block, watch-mode block, Stop) | **E** — `git add .` and watch-mode blocks only | **—**                                                | **E** — via `~/.codex/hooks.json` (verified live against 0.147.0; needs one-time hook trust, which `codex exec` keeps through thread start and resume since 0.141)                    | **—**                                                          |
 | Spec steps (create → … → archive)                               | **E** — the board runs it                      | **—**                                                | **E** — the board runs it                                                                                                                                                             | **E** — the board runs it                                      |
 
+Antigravity gets: rules **I**, as text in
+`~/.gemini/config/rules/aide-rules-*.md`; skills **H**, read in place from
+`~/.agents/skills/`; no hooks; spec steps **E**, run by the board.
+
 Verified hands-on against Copilot CLI 1.0.79 (`copilot skill list`,
 2026-08-13): personal skills are read from `~/.agents/skills/` — **not**
 `~/.claude/skills/` anymore (a probe skill placed only there was not listed).
@@ -98,6 +104,7 @@ an allowlist test. See the frontmatter table in the ai-tools reference.
 | GitHub Copilot CLI | `auto` (chooses itself); Claude Fable 5.1, Sonnet 5, Haiku 5.5, GPT-6 Astra and GPT-5.6 available                                                     |
 | OpenAI Codex CLI   | GPT-6.2 Sol (default on 0.171.0); GPT-6.1 Sol before it                                                                                               |
 | OpenCode           | None of its own: every model is its provider's, named `provider/model`                                                                                |
+| Antigravity CLI    | Gemini 4 Hydrogen at four efforts (`gemini-4-hydrogen-low`, `-medium`, `-high`, `-xhigh`), signed in with a Google account                           |
 
 Release dates and history are in the [news log](./AI_NEWS_LOG.md).
 
@@ -473,7 +480,7 @@ reads the prompt from stdin and prints one JSON event per line; OpenCode
   files in `.opencode/plans/` in the project and in `plans/` under
   OpenCode's data directory, and it does not restrict shell commands. On
   its own it is therefore not read-only, so for the `plan` and `default`
-  permission modes `core/scripts/lib/run-spec/setup/invocation.sh` also
+  permission modes `core/scripts/lib/run-spec/setup/safety-flags.sh` also
   passes `OPENCODE_CONFIG_CONTENT` denying `edit`, `bash` and `task`, both
   for every agent and for the plan agent itself. That config outranks the
   project's `opencode.json`, but a project's rule for one agent outranks a
@@ -552,6 +559,78 @@ runner reads none of the renamed or removed names (checked 2026-12-03):
   itself by setting `event.response`, and versioned MCP skills run
   without asking by default. Aide installs no OpenCode plugin or MCP
   server.
+
+---
+
+## Antigravity
+
+**Version and last verified:** see [Supported versions](#supported-versions)
+
+Antigravity CLI (`agy`) is Google's agent for the Gemini models, and the
+successor of Gemini CLI, which stopped serving personal Google accounts on
+18 June 2026. Everything below was verified against 1.5.23 on 2026-12-03.
+
+### Instruction files (read automatically)
+
+| File                                             | Description                                                                                       |
+|--------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| `~/.gemini/config/rules/*.md`                    | Global rules; a file applies to every turn when its frontmatter says `trigger: always_on`         |
+| `~/.gemini/GEMINI.md`, `~/.gemini/AGENTS.md`     | Global rules too, and their counterparts under `~/.gemini/config/`                                 |
+| `AGENTS.md` / `GEMINI.md` in the project         | Read from the working directory up to the repository root                                         |
+
+Each rule file is cut at 24,000 bytes, and all always-on rules share a
+20,000-token budget. `core/AGENTS.md` is over the first, so the installer
+writes it as `~/.gemini/config/rules/aide-rules-<n>.md`, one file per
+top-level heading (`core/implementations/antigravity/_rules.sh`).
+
+### Skills (read in place — nothing installed)
+
+| Directory                                  | Description                                     |
+|--------------------------------------------|-------------------------------------------------|
+| `~/.agents/skills/`                        | Shared with Codex and Copilot                   |
+| `~/.gemini/config/skills/`, `~/.gemini/skills/` | agy's own; a skill there wins over one of the same name |
+
+### Sign-in
+
+agy keeps its Google sign-in in the macOS login keychain, which no step
+may read. When it believes it runs over SSH (`SSH_CONNECTION` set) it keeps
+it in `~/.gemini/antigravity-cli/antigravity-oauth-token` instead. The
+board signs in that way and runs every agy turn with `SSH_CONNECTION` set,
+so a step is given that one file and no keychain. `agy models` exits 0
+when signed in and 1 with "Please sign in" when not.
+
+### Headless use
+
+`-p`/`--print` takes the prompt as an argument only and does not read
+stdin. The runner therefore starts `agy --input-format stream-json
+--output-format stream-json` without `-p` and writes one
+`{"event":"user","message":{"content":…}}` line; agy ends at end of input.
+The merge's repair session uses `--print <prompt>`.
+
+- Events: `init` (conversation id, model), `step_update` (one per step,
+  with `text_delta` pieces, tool calls and the step's `usage`) and a last
+  `result` (`status` `SUCCESS` or `ERROR`, `response`, `error`, `usage`).
+- On a resumed conversation the `result`'s usage counts the whole
+  conversation, so the runner sums the steps' usages instead. Thinking
+  tokens are counted as output. agy names no price.
+- `--conversation <id>` continues a conversation; `--model <id>` picks a
+  model; `--add-dir` adds a directory.
+- `--dangerously-skip-permissions` answers every approval. The runner
+  passes it in every permission mode: srt is the boundary, as for Codex.
+- `AGY_CLI_DISABLE_AUTO_UPDATE=true` stops agy updating itself on start;
+  `upgrade-ai-tools` runs `agy update`.
+
+Inside srt agy needs `allowPty` (its shell tool runs in a terminal),
+`enableWeakerNetworkIsolation` (TLS through the macOS certificate
+service), `googleapis.com` and `*.googleapis.com`, and write access to
+`~/.gemini/antigravity-cli`, where it rewrites its own helper on every
+start. Its settings, skills and rules folders stay denied for writing
+(`core/scripts/lib/run-spec/setup/srt.sh` and `sandbox.sh`).
+
+A spent quota ends the turn with an error naming `QUOTA_EXHAUSTED`,
+`RESOURCE_EXHAUSTED` or 429, which the runner reads as a provider limit,
+with `quotaResetTimeStamp` or `quotaResetDelay` as its reset. These names
+come from Google's API and have not yet been seen from agy itself.
 
 ---
 

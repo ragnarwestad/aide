@@ -27,8 +27,8 @@ side_argv_for() {  # <tool> <model> <name> [<bin>]
   # which is the step's provider's program, not this turn's.
   side_bin="$(tool_bin "$side_tool" "$own_bin")" || return 1
   [ -n "$side_bin" ] && [ -x "$side_bin" ] || return 1
-  # A Codex or OpenCode turn runs only inside srt (setup/srt.sh).
-  case "$side_tool" in codex|opencode)
+  # A Codex, OpenCode or Antigravity turn runs only inside srt (setup/srt.sh).
+  case "$side_tool" in codex|opencode|antigravity)
     [ -n "${srt_bin:-}" ] && [ -x "$srt_bin" ] \
       || { side_error="cannot find srt, the sandbox a $side_tool turn runs in"; return 1; } ;;
   esac

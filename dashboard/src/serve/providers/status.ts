@@ -7,6 +7,7 @@
 
 import { homedir } from "node:os";
 import { expandDir, providerLoginEnv, type Provider } from "../../queue/providers/index.ts";
+import { toolProgram } from "../../queue/providers/tools.ts";
 import { runScript, scriptFor } from "../process";
 import { askLogin, CHECK_TIMEOUT_MS, stripAnsi, type CheckOptions } from "../tool-check.ts";
 import { readUsage, type UsageOptions } from "../tool-usage";
@@ -30,7 +31,7 @@ export async function readProviderStatus(
   const home = opts.home ?? homedir();
   const bin = provider.binary
     ? expandDir(provider.binary, home)
-    : (opts.scriptPath ?? ((name: string) => scriptFor(name)))(provider.tool);
+    : (opts.scriptPath ?? ((name: string) => scriptFor(name)))(toolProgram(provider.tool));
   const at = (opts.now ?? (() => new Date()))().toISOString();
   const env = providerLoginEnv(provider, home);
 

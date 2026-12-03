@@ -31,7 +31,7 @@ install_steps_finish() {
     claude) path_step=3; cli_step=3 ;;
     copilot) path_step=4; cli_step=5 ;;
     codex) path_step=5; cli_step=6 ;;
-    opencode) path_step=4; cli_step=5 ;;
+    opencode|antigravity) path_step=4; cli_step=5 ;;
   esac
   echo "${path_step}️⃣  Verifying PATH..."
   if [[ ":$PATH:" == *":$HOME/.local/bin:"* ]]; then

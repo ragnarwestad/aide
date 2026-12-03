@@ -137,7 +137,7 @@ export function stepLog(
     });
   }
 
-  const claude = tool === "codex" || tool === "opencode" || !/"name":\s*"Agent"/.test(transcript.text) ? new Map() : claudeSubagents(transcript.text);
+  const claude = tool === "codex" || tool === "opencode" || tool === "antigravity" || !/"name":\s*"Agent"/.test(transcript.text) ? new Map() : claudeSubagents(transcript.text);
   const owned = codex && o.codexSession ? spawnsByTurn(turns, transcript.text, o.codexSession) : new Map<AiTurn, Owned[]>();
   const built = aideParts.flatMap((p) =>
     "part" in p ? [p] : aiParts(p, opts, { final: o.final, claude, spawns: owned.get(p) ?? [], reader: o.codexSession }),

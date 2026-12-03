@@ -21,7 +21,7 @@ def rule(source, name):
     (source / f"{name}.md").write_text(f"# {name}\n")
 
 
-@pytest.mark.parametrize("tool_id", ["claude", "copilot", "codex", "opencode"])
+@pytest.mark.parametrize("tool_id", ["claude", "copilot", "codex", "opencode", "antigravity"])
 def test_every_installer_uses_the_shared_steps_ac_5(workspace_root, tool_id):
     tool = next(item for item in read_tools(workspace_root) if item["id"] == tool_id)
     text = (workspace_root / "core/implementations" / tool["implementation"] / "install.sh").read_text()

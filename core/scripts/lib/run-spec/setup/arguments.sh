@@ -51,7 +51,7 @@ _runnable_tools_file="$SCRIPT_DIR/lib/runnable-tools.json"
 RUNNABLE_TOOLS="$(jq -r '.runnableTools | join(" ")' "$_runnable_tools_file" 2>/dev/null)"
 [ -n "$RUNNABLE_TOOLS" ] \
   || early_refusal "{\"ok\":false,\"exitCode\":2,\"terminalReason\":\"refused\",\"error\":\"could not read runnableTools from $_runnable_tools_file\"}"
-# The same names as a refusal lists them: "claude, codex, opencode or fake-claude".
+# The same names as a refusal lists them: "claude, codex, opencode, antigravity or fake-claude".
 RUNNABLE_TOOLS_LISTED="$(jq -r '.runnableTools | if length > 1 then (.[:-1] | join(", ")) + " or " + .[-1] else .[0] end' "$_runnable_tools_file")"
 
 # is_runnable_tool <name> — whole-word match against RUNNABLE_TOOLS, so

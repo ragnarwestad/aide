@@ -105,3 +105,25 @@ codex_message_limit() {   # $1: Codex's error message
         end)
   ' 2>/dev/null
 }
+
+# Antigravity: a spent account ends the turn with an error naming Google's
+# own status, `QUOTA_EXHAUSTED` or `RESOURCE_EXHAUSTED` (or a bare 429), and
+# when Google said when it resets, a `quotaResetTimeStamp` or a
+# `quotaResetDelay` such as "3h12m5s". Prints nothing for any other error.
+# The shapes are the ones T3 Code reads from the same CLI; no run here has
+# been spent yet.
+antigravity_message_limit() {   # $1: agy's error
+  jq -nc --arg m "$1" '
+    def seconds: [scan("([0-9]+(?:\\.[0-9]+)?)(ms|h|m|s)")
+                  | (.[0] | tonumber) * ({"h": 3600, "m": 60, "s": 1, "ms": 0.001}[.[1]])] | add // 0;
+    if ($m | test("QUOTA_EXHAUSTED|RESOURCE_EXHAUSTED|\\b429\\b|quota (exceeded|exhausted)"; "i")) | not then empty
+    else
+      ([$m | capture("quotaResetTimeStamp\\\\?\"?\\s*:\\s*\\\\?\"?(?<t>[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z)")] | first) as $at
+      | ([$m | capture("quotaResetDelay\\\\?\"?\\s*:\\s*\\\\?\"?(?<d>(?:[0-9.]+(?:ms|h|m|s))+)")] | first) as $delay
+      | {tool: "antigravity", window: "provider"}
+        + (if $at != null then {resetsAt: ($at.t | sub("\\.[0-9]+Z$"; "Z"))}
+           elif $delay != null then {resetsAt: ((now + ($delay.d | seconds)) | floor | todateiso8601)}
+           else {} end)
+    end
+  ' 2>/dev/null
+}

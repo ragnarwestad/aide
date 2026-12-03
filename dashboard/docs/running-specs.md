@@ -36,8 +36,8 @@ Seven pages sit beside this one:
 - [Branches and merging](landing.md) — how each step's branch is merged, and what stops one from merging
 
 
-The spec list runs Aide's workflow steps headless on this machine: each step is an AI CLI process (Claude Code, Codex
-or OpenCode) started by Aide's `aide-run-spec`, told to read the step's `lib/steps/aide-<step>/SKILL.md`. A job is an ordered list of steps; a
+The spec list runs Aide's workflow steps headless on this machine: each step is an AI CLI process (Claude Code, Codex,
+OpenCode or Antigravity) started by Aide's `aide-run-spec`, told to read the step's `lib/steps/aide-<step>/SKILL.md`. A job is an ordered list of steps; a
 step that ends either advances the job or ends it, and several jobs run at once ([How many run at once](#how-many-run-at-once)).
 
 ## Making a spec from the page
@@ -314,13 +314,18 @@ picker offers, and each entry may name a `tool` and a `model` of its own:
 }
 ```
 
-`tool` is `claude` (the default), `codex` or `opencode`. `model` is the literal value handed to the CLI when it differs
+`tool` is `claude` (the default), `codex`, `opencode` or `antigravity`. `model` is the literal value handed to the CLI when it differs
 from the entry's own key; the key is what the picker shows and what a request posts, so it can be the name the tool
 itself shows for the model. Each option sits under a group named after its tool.
 
 **An OpenCode model carries its provider.** Every model belongs to a provider and is named `provider/model`, and that
 whole string is what `model` holds (`opencode/gemini-3.1-pro`). Nothing OpenCode offers is reachable until a provider is
 logged in (`opencode auth login`); the page of an OpenCode provider answers whether one is.
+
+**An Antigravity provider is signed in once per machine**, with a Google account, as
+`SSH_CONNECTION='127.0.0.1 0 127.0.0.1 0' AGY_CLI_DISABLE_AUTO_UPDATE=true agy acp --login`: with `SSH_CONNECTION` set,
+agy keeps the sign-in in a file a step may read rather than in the keychain. Its page answers whether it is signed in
+that way, and the board has one Antigravity provider.
 
 **A provider's page has four tabs under its heading: Config, Usage, Models and Installation**, and opens on
 Config. Config holds the form with the display name and the runtime fields, with Save and Cancel, and nothing else;
@@ -335,7 +340,7 @@ answers. While the page waits, the click shows the same Loading cover as any oth
 fails or runs out of time says so in the tab. The models are read with the provider's own folders in the environment. Each opening reads again and
 records what it read: the models feed Add, the pickers and the notice about models no longer offered, and the
 installation check feeds the notice about a login. The installation check also runs at start and before a waiting job,
-for Claude Code, Codex and OpenCode, which is what that notice at the top of every page reads. The notice has one
+for Claude Code, Codex, OpenCode and Antigravity, which is what that notice at the top of every page reads. The notice has one
 line per AI, and each thing wrong is said with its own fix:
 
 - **Not installed:** install the AI on the machine the board runs on.
@@ -366,7 +371,8 @@ picker shows it under its own AI. Remove refuses a choice that one of those is s
 folders: once when it starts, then every minute, and a provider again at once when it is saved. No page reads it. A
 reading is kept until the next reading of the same provider replaces it, and a provider whose reading is still under
 way when the next one is due is not read a second time. Claude Code's comes from `claude -p /usage`, and Codex's from
-`codex app-server`'s `account/rateLimits/read`; neither runs a model, so a reading costs none of the subscription.
+`codex app-server`'s `account/rateLimits/read`, and Antigravity's from `agy usage --json`, whose weekly and five-hour
+windows are Gemini's; none runs a model, so a reading costs none of the subscription.
 OpenCode and Copilot report no usage windows and are not read.
 
 **The Usage tab shows the chosen provider's kept reading** and answers without reading first: each usage window with
@@ -397,7 +403,7 @@ default model is refused until another model is picked for that step. Claude Cod
 with the version it gives today, and every Claude choice. Of the choices, only a full id Claude Code names is offered:
 the other names it takes (`best`, `default`, `opusplan`, the `[1m]` names) are listed as no longer offered. A fixed
 Claude version, such as `claude-opus-4-8`, is a choice written into `queue-config.json`. Codex's models come from `codex
-debug models`, without the ones it marks hidden, and OpenCode's from `opencode models`. The lists are gone after a
+debug models`, without the ones it marks hidden, OpenCode's from `opencode models` and Antigravity's from `agy models`. The lists are gone after a
 restart until the Models tab is opened again.
 
 **A Claude choice shows the version it gives** in every model picker and on a Claude provider's Models tab. The model id it resolves to
@@ -407,7 +413,7 @@ records the id Claude Code names. `model-names.json` keeps the name Claude Code 
 the Models tab is opened.
 
 **The tool is a choice per PHASE, not per row.** Every phase's dropdown lists every configured model, grouped per CLI,
-`Claude Code` first, then `Codex`, then `OpenCode`; a tool with nothing configured draws no group. A row can run analyze on one CLI and
+`Claude Code` first, then `Codex`, `OpenCode` and `Antigravity`; a tool with nothing configured draws no group. A row can run analyze on one CLI and
 implement on another (`runnerArgv`, `src/serve/serve-helpers/runner-argv.ts` derives `--model` and `--tool` from that
 one entry). There is no row-wide AI select.
 
@@ -434,10 +440,11 @@ The queue, the worktrees, the wall-clock timeout and all the git handling are on
   be, never `$0.00`. A job mixing both tools has a `spentUsd` covering its Claude steps only.
 
 A step's log works for every tool. Safety modes are stored as Claude's own names, per step, and
-`aide-run-spec` translates them. Every Codex and OpenCode turn runs inside srt, whose settings say what each mode may
+`aide-run-spec` translates them. Every Codex, OpenCode and Antigravity turn runs inside srt, whose settings say what each mode may
 write. Codex's own sandbox cannot start there, so every mode becomes `--dangerously-bypass-approvals-and-sandbox`.
 For OpenCode, `bypassPermissions` becomes `--agent build --auto`, `acceptEdits` becomes `--agent build`, and `plan`
-and `default` become `--agent plan` with editing, shell and subagents denied. A mode with no entry in that table
+and `default` become `--agent plan` with editing, shell and subagents denied. Antigravity gets
+`--dangerously-skip-permissions` in every mode, as Codex is let past its approvals: srt is the boundary. A mode with no entry in that table
 refuses the run.
 
 ## How the board finds a CLI

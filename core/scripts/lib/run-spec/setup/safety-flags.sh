@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# run-spec/setup/safety-flags.sh — turning a step's permission mode into the
+# flags of the tool that runs it. Sourced by aide-run-spec before
+# setup/invocation.sh, whose invocation_build calls these.
+
+# Claude's safety is ONE string; Codex's is a sandbox mode and (in the
+# interactive command only) an approval policy. The queue stores
+# Claude's own names for the modes, so the translation lives here — the
+# one place that ever has to turn an aide-level mode name into a CLI
+# flag. Kept deliberately as a table with no fall-through: a mode with
+# no entry REFUSES rather than being guessed at, because guessing wrong
+# means a step running in the wrong sandbox and nobody finding out.
+#
+# Verified against codex-cli 0.147.0 (2026-08-20): `codex exec` accepts
+# `--sandbox read-only|workspace-write|danger-full-access` and
+# `--dangerously-bypass-approvals-and-sandbox`, and has NO
+# `--ask-for-approval` — that flag belongs to the interactive command.
+# `codex exec` never asks in the first place, so the sandbox mode is the
+# whole of what there is to say.
+#
+# It SETS $safety_flags rather than printing them: `mapfile` is bash 4,
+# and this script's shebang finds whatever bash the machine has — which
+# on a Mac is still 3.2.
+safety_flags=()
+# opencode's safety is an AGENT plus one auto-approve switch, and the
+# same no-fall-through rule applies. Verified against opencode 1.18.31
+# (2026-09-16) on this host: the `plan` agent refuses to create a file
+# and says so ("I'm currently in Plan mode (read-only)"), while the
+# default `build` agent already allows every tool and `--auto` is what
+# additionally answers the rules it would otherwise ASK about. There is
+# no sandbox flag to set: the agent IS the boundary.
+#
+# The `plan` agent alone is not read-only, though: on 1.19.0 it still writes
+# `.opencode/plans/*.md`, runs any shell command, and can start a subagent
+# through `task` that does both. So a read-only mode also hands opencode a
+# config in $opencode_config, which run_model_turn exports as
+# OPENCODE_CONFIG_CONTENT. Verified on 1.19.0 (2026-10-25): that config
+# outranks the project's own `opencode.json`, but a project's rule for ONE
+# agent outranks a general rule, which is why the deny is written for the
+# plan agent too and `task` is denied with it. The plan agent is then left
+# with glob, grep, read, skill, todowrite, webfetch and websearch.
+# Verified on 2.4.1 (2026-11-26) with `opencode debug agents --standalone`,
+# which prints each agent's resolved rules: OpenCode 2 names `bash` and
+# `task` there `shell` and `subagent`, and under this config the plan
+# agent's last matching rule denies edit (its own plan files included),
+# shell and subagent. A test asks the installed OpenCode the same question
+# when it is 2.4.2 or later.
+# The turn runs with `--standalone` (below): OpenCode 2's background service
+# never sees OPENCODE_CONFIG_CONTENT, and a plan turn under the deny ran a
+# shell command through it (2.3.0).
+# Every mode turns automations off (2.4.0): one would run a prompt or a
+# shell command later, after the turn and outside its boundaries.
+opencode_config=""
+opencode_safety_flags() {
+  local deny='{"edit":"deny","bash":"deny","task":"deny"}'
+  opencode_config='{"automations":false}'
+  case "$1" in
+    bypassPermissions) safety_flags=(--agent build --auto) ;;
+    acceptEdits)       safety_flags=(--agent build) ;;
+    plan|default)      safety_flags=(--agent plan)
+                       opencode_config="{\"automations\":false,\"permission\":$deny,\"agent\":{\"plan\":{\"permission\":$deny}}}" ;;
+    *) opencode_config=""; return 1 ;;
+  esac
+}
+
+# Codex's own sandbox cannot start inside srt, which every Codex turn runs
+# in (setup/srt.sh): it is always off, and srt's settings say what each
+# mode may write.
+codex_safety_flags() {
+  case "$1" in
+    bypassPermissions|acceptEdits|plan|default)
+      safety_flags=(--dangerously-bypass-approvals-and-sandbox) ;;
+    *) return 1 ;;
+  esac
+}
+
+# Antigravity, like Codex, is bounded by srt alone: its own sandbox
+# (sandbox-exec) cannot start inside srt's, and in print mode every action
+# it would ask about is refused unless approval is skipped. So every mode
+# skips it, and srt's settings say what the mode may write. Verified with
+# agy 1.5.23 inside srt 0.0.83, 2026-12-03.
+# Its print mode takes the prompt only as an argument, or as stream-json on
+# stdin, which is what a turn hands it (`model_turn_launch`): one user
+# message, after which agy ends at end of input. invocation_build asks for
+# stream-json both ways.
+antigravity_safety_flags() {
+  case "$1" in
+    bypassPermissions|acceptEdits|plan|default)
+      safety_flags=(--dangerously-skip-permissions) ;;
+    *) return 1 ;;
+  esac
+}

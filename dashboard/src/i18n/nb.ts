@@ -460,6 +460,7 @@ export const nb: Record<TranslationKey, string> = {
   "settings.providers.card.claude": "Kodeagenten fra Anthropic.",
   "settings.providers.card.codex": "Kodeagenten fra OpenAI.",
   "settings.providers.card.opencode": "En åpen kildekode-agent som kjører modellene til andre leverandører.",
+  "settings.providers.card.antigravity": "Googles agent for Gemini-modellene, logget inn med en Google-konto.",
   "job.provider": "Provider",
   "settings.models.supported": "Støttes av Aide nå",
   "settings.models.available": "Tilgjengelig",

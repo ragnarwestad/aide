@@ -17,7 +17,7 @@ import { listedModelName, resolveStepModel } from "../model-name.ts";
 import { specReference } from "../../project/spec-folder.ts";
 
 import { shortNameError, withShortNames } from "./short-name.ts";
-import { PROVIDER_TOOLS, asProviderTool, providerFamily, type ProviderTool } from "./tools.ts";
+import { PROVIDER_TOOLS, TOOLS, asProviderTool, providerFamily, type ProviderTool, type ToolLogin } from "./tools.ts";
 export { PROVIDER_TOOLS, asProviderTool, type ProviderTool };
 
 export interface Provider {
@@ -222,11 +222,13 @@ export function providerFolders(
 /** The environment a command for this provider runs with — a step's, and
  *  the board's own status reads: `CLAUDE_CONFIG_DIR` for a Claude Code
  *  provider with a config folder, `CODEX_HOME` for a Codex one (its shadow
- *  home when it has one, else its home), expanded against `home`. Nothing
- *  for a provider on its tool's own folder, and nothing for OpenCode. */
+ *  home when it has one, else its home), expanded against `home`, and what
+ *  every command for its tool runs with (Antigravity's). Nothing else for a
+ *  provider on its tool's own folder, and nothing for OpenCode. */
 export function providerLoginEnv(provider: Provider, home: string): Record<string, string> {
   const folder = loginFolder(provider);
-  return folder ? { [folder.variable]: expandDir(folder.path, home) } : {};
+  const login: ToolLogin = TOOLS[provider.tool].login;
+  return { ...login.env, ...(folder ? { [folder.variable]: expandDir(folder.path, home) } : {}) };
 }
 
 

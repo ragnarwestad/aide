@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# run-spec/setup/srt.sh — the sandbox a Codex or OpenCode turn runs in.
+# run-spec/setup/srt.sh — the sandbox a Codex, OpenCode or Antigravity turn runs in.
 #
 # Claude runs its own sandbox around its shell commands (setup/sandbox.sh).
-# Codex and OpenCode are started inside srt instead (`@anthropic-ai/
+# Codex, OpenCode and Antigravity are started inside srt instead (`@anthropic-ai/
 # sandbox-runtime`, the engine of Claude's own sandbox), with the same
 # lists of what a step may not read and not write. srt confines the whole
 # tool, not only its commands, so the tool's own login stays readable:
@@ -28,6 +28,7 @@ srt_provider_domains=(
   anthropic.com '*.anthropic.com'
   openai.com '*.openai.com' chatgpt.com '*.chatgpt.com'
   opencode.ai '*.opencode.ai' models.dev openrouter.ai '*.openrouter.ai'
+  googleapis.com '*.googleapis.com'
 )
 srt_fetch_domains=(
   github.com '*.github.com' '*.githubusercontent.com'
@@ -84,6 +85,7 @@ srt_own_login() {  # <tool>
 ${AIDE_CODEX_HOMES:-}"
       srt_rule_path "$HOME/.codex/auth.json" ;;
     opencode) srt_rule_path "$HOME/.local/share/opencode/auth.json" ;;
+    antigravity) srt_rule_path "$HOME/.gemini/antigravity-cli/antigravity-oauth-token" ;;
   esac
 }
 
@@ -99,6 +101,7 @@ srt_own_state() {  # <tool>
       srt_rule_path "$HOME/.local/share/opencode"
       srt_rule_path "$HOME/.local/state/opencode"
       srt_rule_path "$HOME/.cache/opencode" ;;
+    antigravity) srt_rule_path "$HOME/.gemini/antigravity-cli" ;;
   esac
 }
 
@@ -149,7 +152,10 @@ srt_settings_json() {  # <tool> <permission-mode> <settings-file> [<writable-dir
       network: {allowedDomains: $domains, deniedDomains: [], allowLocalBinding: true},
       filesystem: {denyRead: $reads, allowWrite: $allow, denyWrite: ($reads + $writes)}
     }
-    # Codex checks a certificate through macOS (trustd), which srt shuts
-    # off unless asked; without it no request of Codex gets through.
-    + (if $tool == "codex" then {enableWeakerNetworkIsolation: true} else {} end)'
+    # Codex and agy check a certificate through macOS (trustd), which srt
+    # shuts off unless asked; without it none of their requests gets through.
+    + (if $tool == "codex" or $tool == "antigravity" then {enableWeakerNetworkIsolation: true} else {} end)
+    # agy runs every shell command in a pseudo-terminal, and fails each one
+    # without it.
+    + (if $tool == "antigravity" then {allowPty: true} else {} end)'
 }

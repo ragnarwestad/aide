@@ -11,7 +11,7 @@ import {
   finalMessage,
   summarizeOpencodeStream,
   summarizeStream,
-} from "../../../src/queue/parse-stream";
+} from "../../../../src/queue/parse-stream";
 
 const SESSION = "ses_f5706d229ffeybcta39ML4GY02";
 

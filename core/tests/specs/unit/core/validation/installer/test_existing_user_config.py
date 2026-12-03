@@ -11,7 +11,8 @@ import pytest
 
 SYSTEM_PATH = "/usr/bin:/bin"
 
-INSTALLERS = {"claude": "claude-code", "codex": "codex", "copilot": "copilot", "opencode": "opencode"}
+INSTALLERS = {"claude": "claude-code", "codex": "codex", "copilot": "copilot", "opencode": "opencode",
+              "antigravity": "antigravity"}
 
 # The user's files each install must leave in place: path -> text.
 OWN = {
@@ -23,6 +24,8 @@ OWN = {
     "codex": {".codex/AGENTS.md": "My Codex rule.\n"},
     "copilot": {".copilot/copilot-instructions.md": "My Copilot rule.\n"},
     "opencode": {".config/opencode/AGENTS.md": "My OpenCode rule.\n"},
+    "antigravity": {".gemini/config/rules/mine.md": "My Antigravity rule.\n",
+                    ".gemini/GEMINI.md": "My Gemini rule.\n"},
 }
 
 USER_HOOK = {"hooks": {"Stop": [{"hooks": [{"type": "command", "command": "say done"}]}]}}

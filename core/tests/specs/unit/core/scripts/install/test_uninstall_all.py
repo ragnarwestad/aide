@@ -6,7 +6,7 @@ import subprocess
 
 import pytest
 
-TOOLS = 4  # core/scripts/lib/ai-tools/tools.txt
+TOOLS = 5  # core/scripts/lib/ai-tools/tools.txt
 
 
 def uninstall_all(workspace_root, home, answers):
@@ -25,11 +25,11 @@ def test_saying_no_to_every_tool_keeps_the_shared_scripts(workspace_root, tmp_pa
     proc, shared = uninstall_all(workspace_root, tmp_path, ["n"] * TOOLS)
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert shared.exists()
-    assert "Kept tools: claude-code copilot codex opencode" in proc.stdout
+    assert "Kept tools: claude-code copilot codex opencode antigravity" in proc.stdout
 
 
 def test_keeping_one_tool_keeps_the_shared_scripts(workspace_root, tmp_path):
-    proc, shared = uninstall_all(workspace_root, tmp_path, ["y", "n", "y", "y"])
+    proc, shared = uninstall_all(workspace_root, tmp_path, ["y", "n", "y", "y", "y"])
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert shared.exists()
     assert "Kept tools: copilot" in proc.stdout

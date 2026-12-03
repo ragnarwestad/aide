@@ -60,7 +60,7 @@ async function addModel(ctx: RoutesContext, asked: Record<string, unknown>): Pro
   const refuse = (error: string) => json({ error }, 400);
   if (!ctx.opts.queueConfigFile) return refuse("this server has no queue config file");
   const tool = asProviderTool(asked.tool);
-  if (!tool) return refuse("unknown AI: models can be added for claude, codex and opencode");
+  if (!tool) return refuse("unknown AI: models can be added for claude, codex, opencode and antigravity");
   const model = text(asked.model);
   const ai = TOOL_TAB_LABELS[tool];
   if (!model) return refuse(`no model was named — pick one on the Models tab of a ${ai} provider's page`);

@@ -25,10 +25,12 @@ def _bash(body: str, env: dict | None = None, project_root: str = "/nonexistent-
     """Run `body` after the side turn's functions and their stubs. `env` replaces
     the environment, so no program of the machine's own is found by accident."""
     invocation = (SCRIPTS / "lib/run-spec/setup/invocation.sh").read_text()
+    safety = (SCRIPTS / "lib/run-spec/setup/safety-flags.sh").read_text()
     side = (SCRIPTS / "lib/run-spec/turn/side-turn.sh").read_text()
     spec_lib = (SCRIPTS / "_aide-spec-lib.sh").read_text()
     functions = "\n".join(
-        [_function(invocation, n) for n in ("opencode_safety_flags", "codex_safety_flags", "invocation_build", "find_bin")]
+        [_function(safety, n) for n in ("opencode_safety_flags", "codex_safety_flags", "antigravity_safety_flags")]
+        + [_function(invocation, n) for n in ("invocation_build", "find_bin")]
         + [_function(invocation, "tool_bin", required=False), _function(spec_lib, "aide_config_get")]
         + [_function(side, n) for n in ("side_argv_for", "side_turn")]
     )
@@ -114,6 +116,7 @@ printf 'seen=%s\\nafter-turn=%s\\n' "$seen_config" "$opencode_config"
 @pytest.mark.parametrize("which_tool,key", [
     ("claude", "AIDE_CLAUDE_BIN"), ("fake-claude", "AIDE_CLAUDE_BIN"),
     ("codex", "AIDE_CODEX_BIN"), ("opencode", "AIDE_OPENCODE_BIN"),
+    ("antigravity", "AIDE_ANTIGRAVITY_BIN"),
 ])
 def test_an_explicit_program_wins_over_the_environment_and_the_project_config_AC_1(machine, which_tool, key):
     explicit = _program(machine["tmp"] / "explicit", "chosen")

@@ -168,7 +168,7 @@ export function tabIcon(tab: SiteTab): string {
   return `<span class="kindicon" data-tab="${tab}" aria-hidden="true">${TAB_ICONS[tab]}</span>`;
 }
 
-/** The three tools' marks, written once in the page contract so the browser
+/** The tools' marks, written once in the page contract so the browser
  *  can draw them too; typed here by the tools a provider runs, so a tool
  *  with no mark fails the type check. */
 export const TOOL_ICONS: Record<ProviderTool, string> = CONTRACT_TOOL_ICONS;

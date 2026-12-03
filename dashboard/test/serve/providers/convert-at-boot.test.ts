@@ -47,7 +47,7 @@ describe("convertProvidersAtBoot", () => {
     convertProvidersAtBoot(opts, HOME);
 
     const written = readConfig();
-    expect(Object.keys(written.providers)).toEqual(["Claude", "Codex", "OpenCode", "Work", "Spare"]);
+    expect(Object.keys(written.providers)).toEqual(["Claude", "Codex", "OpenCode", "Antigravity", "Work", "Spare"]);
     expect(written.provider).toEqual({ implement: "Codex" });
     expect(written).not.toHaveProperty("claudeAccounts");
     expect(written.schedules.aide[0].provider).toBe("Claude");
@@ -56,7 +56,7 @@ describe("convertProvidersAtBoot", () => {
     expect(moved).not.toHaveProperty("claudeAccount");
     expect(moved).not.toHaveProperty("usageLimitLeft");
     expect(done!.results[0].provider).toEqual({ key: "Codex", name: "Codex" });
-    expect(Object.keys(opts.queueDefaults!.providers!)).toEqual(["Claude", "Codex", "OpenCode", "Work", "Spare"]);
+    expect(Object.keys(opts.queueDefaults!.providers!)).toEqual(["Claude", "Codex", "OpenCode", "Antigravity", "Work", "Spare"]);
   });
 
   test("a config that already has providers is left alone, written or not (AC-7)", () => {

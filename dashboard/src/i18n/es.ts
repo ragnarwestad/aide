@@ -457,6 +457,7 @@ export const es: Record<TranslationKey, string> = {
   "settings.providers.card.claude": "El agente de código de Anthropic.",
   "settings.providers.card.codex": "El agente de código de OpenAI.",
   "settings.providers.card.opencode": "Un agente de código abierto que ejecuta modelos de otros proveedores.",
+  "settings.providers.card.antigravity": "El agente de Google para los modelos Gemini, con sesión iniciada en una cuenta de Google.",
   "job.provider": "Proveedor",
   "settings.models.supported": "Compatibles con Aide ahora",
   "settings.models.available": "Disponibles",

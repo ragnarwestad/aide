@@ -79,11 +79,12 @@ def test_a_scheduled_job_s_session_is_named_for_its_project_and_entry(runner, wo
     assert _name(out["argv"]) == "proj schedule nightly-report"
 
 
-@pytest.mark.parametrize("tool", ["codex", "opencode"])
-def test_a_codex_or_opencode_session_gets_no_name(
-    runner, workspace, fake_codex, fake_opencode, tool
+@pytest.mark.parametrize("tool", ["codex", "opencode", "antigravity"])
+def test_a_codex_opencode_or_antigravity_session_gets_no_name(
+    runner, workspace, fake_codex, fake_opencode, fake_antigravity, tool
 ):
-    stand_in = {"codex": fake_codex("exit 1"), "opencode": fake_opencode("exit 1")}[tool]
+    stand_in = {"codex": fake_codex("exit 1"), "opencode": fake_opencode("exit 1"),
+                "antigravity": fake_antigravity("exit 1")}[tool]
     for kwargs in ({"command": "analyze"}, {"command": "implement", "resume_session": SESSION}):
         rc, out, _ = run(runner, workspace, tool=tool, **{tool: stand_in}, dry_run=True, **kwargs)
         assert rc == 0, out

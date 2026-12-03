@@ -226,12 +226,14 @@ export function prose(text: string, whole: boolean): string {
   return whole ? text.trim() : clip(text);
 }
 /** Which schema this text is in, when nobody said. Codex's events are
- *  the only ones whose `type` is dotted, and opencode's are the only
- *  ones carrying a `part` object, so one parsable line settles it; a
- *  file that says none of them falls to claude, which is what every
- *  transcript written before there was a second tool is. */
+ *  the only ones whose `type` is dotted, opencode's the only ones carrying
+ *  a `part` object, and Antigravity's the only ones named by `event`, so
+ *  one parsable line settles it; a file that says none of them falls to
+ *  claude, which is what every transcript written before there was a
+ *  second tool is. */
 export function sniff(text: string): ProviderTool {
   for (const event of events(text)) {
+    if (event.event === "init" || event.event === "step_update" || event.event === "result") return "antigravity";
     if (typeof event.type !== "string") continue;
     if (/^(thread|turn|item)\./.test(event.type)) return "codex";
     if (event.part !== null && typeof event.part === "object" && !Array.isArray(event.part)) {

@@ -25,3 +25,5 @@ codex     skills        core/skills/                            ~/.agents/skills
 opencode  instructions  core/AGENTS.md                          ~/.config/opencode/AGENTS.md
 opencode  skills        -                                       ~/.agents/skills/
 opencode  claudeSkills  -                                       ~/.claude/skills/
+antigravity  rules     core/AGENTS.md                          ~/.gemini/config/rules/
+antigravity  skills    -                                       ~/.agents/skills/

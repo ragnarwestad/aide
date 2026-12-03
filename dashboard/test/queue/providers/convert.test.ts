@@ -33,6 +33,7 @@ describe("convertToProviders", () => {
       Claude: { name: "Claude", tool: "claude" },
       Codex: { name: "Codex", tool: "codex" },
       OpenCode: { name: "OpenCode", tool: "opencode" },
+      Antigravity: { name: "Antigravity", tool: "antigravity" },
       Work: { name: "Work", tool: "claude", configDir: "~/.claude-2" },
       Spare: { name: "Spare", tool: "claude", configDir: "/opt/claude-3" },
     });

@@ -4,7 +4,7 @@
 // nowhere else; it does not depend on the transcript schema.
 
 import { describe, expect, test } from "bun:test";
-import { linesWithFinalMessage } from "../../../src/queue/parse-stream";
+import { linesWithFinalMessage } from "../../../../src/queue/parse-stream";
 
 const line = (o: unknown) => JSON.stringify(o);
 

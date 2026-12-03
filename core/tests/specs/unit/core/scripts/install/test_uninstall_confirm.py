@@ -32,7 +32,7 @@ def test_anything_else_aborts_as_declined(workspace_root, answer):
     assert "went-on" not in proc.stdout
 
 
-@pytest.mark.parametrize("tool", ["claude-code", "copilot", "codex", "opencode"])
+@pytest.mark.parametrize("tool", ["claude-code", "copilot", "codex", "opencode", "antigravity"])
 def test_the_uninstaller_stops_before_removing_anything_on_no(workspace_root, tmp_path, tool):
     script = workspace_root / "core" / "implementations" / tool / "uninstall.sh"
     proc = subprocess.run(

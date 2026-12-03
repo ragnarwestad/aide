@@ -12,6 +12,7 @@
 # If you only want to install one AI, run its script directly, e.g.:
 #   core/implementations/codex/install.sh
 #   core/implementations/opencode/install.sh
+#   core/implementations/antigravity/install.sh
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 

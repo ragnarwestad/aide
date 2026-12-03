@@ -33,6 +33,7 @@ tool_bin() {  # <tool> <explicit>
   case "$which_tool" in
     codex) name=codex; [ -n "$chosen" ] || chosen="${AIDE_CODEX_BIN:-}" ;;
     opencode) name=opencode; [ -n "$chosen" ] || chosen="${AIDE_OPENCODE_BIN:-}" ;;
+    antigravity) name=agy; [ -n "$chosen" ] || chosen="${AIDE_ANTIGRAVITY_BIN:-}" ;;
     claude|fake-claude)
       name=claude
       [ -n "$chosen" ] || chosen="${AIDE_CLAUDE_BIN:-}"
@@ -43,97 +44,28 @@ tool_bin() {  # <tool> <explicit>
   find_bin "$chosen" "$name"
 }
 
-claude_bin=""; codex_bin=""; opencode_bin=""
+claude_bin=""; codex_bin=""; opencode_bin=""; antigravity_bin=""
 step_bin="$(tool_bin "$tool" "${bin_arg:-}")" || step_bin=""
 case "$tool" in
   codex) codex_bin="$step_bin"
     [ -n "$codex_bin" ] && [ -x "$codex_bin" ] || refuse_fix "cannot find the codex binary" "set AIDE_CODEX_BIN" ;;
   opencode) opencode_bin="$step_bin"
     [ -n "$opencode_bin" ] && [ -x "$opencode_bin" ] || refuse_fix "cannot find the opencode binary" "set AIDE_OPENCODE_BIN" ;;
+  antigravity) antigravity_bin="$step_bin"
+    [ -n "$antigravity_bin" ] && [ -x "$antigravity_bin" ] || refuse_fix "cannot find agy, the Antigravity CLI" "set AIDE_ANTIGRAVITY_BIN" ;;
   *)
     [ "$tool" != "fake-claude" ] || [ -n "$step_bin" ] \
       || refuse_fix "--tool fake-claude needs a stand-in binary" "set AIDE_CLAUDE_BIN in the project's .aide/config"
     claude_bin="$step_bin"
     [ -n "$claude_bin" ] && [ -x "$claude_bin" ] || refuse_fix "cannot find the claude binary" "set AIDE_CLAUDE_BIN" ;;
 esac
-# srt, which every Codex and OpenCode turn runs in (setup/srt.sh). A step on
-# either does not start without it; a side turn on either is not run.
+# srt, which every Codex, OpenCode and Antigravity turn runs in (setup/srt.sh).
+# A step on any of them does not start without it; a side turn is not run.
 srt_bin="$(find_bin "${AIDE_SRT_BIN:-}" srt)"
-case "$tool" in codex|opencode)
+case "$tool" in codex|opencode|antigravity)
   [ -n "$srt_bin" ] && [ -x "$srt_bin" ] \
     || refuse_fix "cannot find srt, the sandbox a $tool step runs in" "install it with: mise use -g $SRT_PACKAGE" ;;
 esac
-
-# Claude's safety is ONE string; Codex's is a sandbox mode and (in the
-# interactive command only) an approval policy. The queue stores
-# Claude's own names for the modes, so the translation lives here — the
-# one place that ever has to turn an aide-level mode name into a CLI
-# flag. Kept deliberately as a table with no fall-through: a mode with
-# no entry REFUSES rather than being guessed at, because guessing wrong
-# means a step running in the wrong sandbox and nobody finding out.
-#
-# Verified against codex-cli 0.147.0 (2026-08-20): `codex exec` accepts
-# `--sandbox read-only|workspace-write|danger-full-access` and
-# `--dangerously-bypass-approvals-and-sandbox`, and has NO
-# `--ask-for-approval` — that flag belongs to the interactive command.
-# `codex exec` never asks in the first place, so the sandbox mode is the
-# whole of what there is to say.
-#
-# It SETS $safety_flags rather than printing them: `mapfile` is bash 4,
-# and this script's shebang finds whatever bash the machine has — which
-# on a Mac is still 3.2.
-safety_flags=()
-# opencode's safety is an AGENT plus one auto-approve switch, and the
-# same no-fall-through rule applies. Verified against opencode 1.18.31
-# (2026-09-16) on this host: the `plan` agent refuses to create a file
-# and says so ("I'm currently in Plan mode (read-only)"), while the
-# default `build` agent already allows every tool and `--auto` is what
-# additionally answers the rules it would otherwise ASK about. There is
-# no sandbox flag to set: the agent IS the boundary.
-#
-# The `plan` agent alone is not read-only, though: on 1.19.0 it still writes
-# `.opencode/plans/*.md`, runs any shell command, and can start a subagent
-# through `task` that does both. So a read-only mode also hands opencode a
-# config in $opencode_config, which run_model_turn exports as
-# OPENCODE_CONFIG_CONTENT. Verified on 1.19.0 (2026-10-25): that config
-# outranks the project's own `opencode.json`, but a project's rule for ONE
-# agent outranks a general rule, which is why the deny is written for the
-# plan agent too and `task` is denied with it. The plan agent is then left
-# with glob, grep, read, skill, todowrite, webfetch and websearch.
-# Verified on 2.4.1 (2026-11-26) with `opencode debug agents --standalone`,
-# which prints each agent's resolved rules: OpenCode 2 names `bash` and
-# `task` there `shell` and `subagent`, and under this config the plan
-# agent's last matching rule denies edit (its own plan files included),
-# shell and subagent. A test asks the installed OpenCode the same question
-# when it is 2.4.2 or later.
-# The turn runs with `--standalone` (below): OpenCode 2's background service
-# never sees OPENCODE_CONFIG_CONTENT, and a plan turn under the deny ran a
-# shell command through it (2.3.0).
-# Every mode turns automations off (2.4.0): one would run a prompt or a
-# shell command later, after the turn and outside its boundaries.
-opencode_config=""
-opencode_safety_flags() {
-  local deny='{"edit":"deny","bash":"deny","task":"deny"}'
-  opencode_config='{"automations":false}'
-  case "$1" in
-    bypassPermissions) safety_flags=(--agent build --auto) ;;
-    acceptEdits)       safety_flags=(--agent build) ;;
-    plan|default)      safety_flags=(--agent plan)
-                       opencode_config="{\"automations\":false,\"permission\":$deny,\"agent\":{\"plan\":{\"permission\":$deny}}}" ;;
-    *) opencode_config=""; return 1 ;;
-  esac
-}
-
-# Codex's own sandbox cannot start inside srt, which every Codex turn runs
-# in (setup/srt.sh): it is always off, and srt's settings say what each
-# mode may write.
-codex_safety_flags() {
-  case "$1" in
-    bypassPermissions|acceptEdits|plan|default)
-      safety_flags=(--dangerously-bypass-approvals-and-sandbox) ;;
-    *) return 1 ;;
-  esac
-}
 
 # The project's name as the board shows it. The dashboard keeps every
 # project's clone at `checkouts/<project>/code`, so there the project is the
@@ -173,6 +105,12 @@ invocation_build() {  # <tool> <bin> <permission> <model> <effort> <requested-id
       invocation_argv=("$invocation_bin" run --standalone --format json "${safety_flags[@]}")
       [ -n "$invocation_model" ] && invocation_argv+=(--model "$invocation_model")
       [ -z "$invocation_resume" ] || invocation_argv+=(--session "$invocation_resume")
+      ;;
+    antigravity)
+      antigravity_safety_flags "$invocation_permission" || return 1
+      invocation_argv=("$invocation_bin" --input-format stream-json --output-format stream-json "${safety_flags[@]}")
+      [ -n "$invocation_model" ] && invocation_argv+=(--model "$invocation_model")
+      [ -z "$invocation_resume" ] || invocation_argv+=(--conversation "$invocation_resume")
       ;;
     claude|fake-claude)
       invocation_argv=("$invocation_bin" -p --output-format stream-json --verbose
@@ -408,7 +346,7 @@ unset AIDE_PREVIOUS_ATTEMPT_CONTEXT
 
 session_name=""
 invocation_add_dirs=()
-if [ "$tool" != "codex" ] && [ "$tool" != "opencode" ]; then
+if [ "$tool" != "codex" ] && [ "$tool" != "opencode" ] && [ "$tool" != "antigravity" ]; then
   session_project="$(worktree_project_key "$project_root")"
   case "$command_name" in
     create)   session_name="$session_project new create" ;;
@@ -446,6 +384,12 @@ elif [ "$tool" = "opencode" ]; then
   opencode_safety_flags "$permission_mode" \
     || refuse "invalid --permission-mode for opencode: $permission_mode"
   invocation_bin="$opencode_bin"
+elif [ "$tool" = "antigravity" ]; then
+  # No session argument, for the reason codex has none: agy names its own
+  # conversation, and the result parser reads that back.
+  antigravity_safety_flags "$permission_mode" \
+    || refuse "invalid --permission-mode for antigravity: $permission_mode"
+  invocation_bin="$antigravity_bin"
 else
   # stream-json, not json: `json` prints ONE object at the very end, so a
   # 25-minute run says nothing at all until it is over. stream-json emits

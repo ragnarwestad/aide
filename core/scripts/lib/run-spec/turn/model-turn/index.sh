@@ -2,7 +2,7 @@
 # run-spec/turn/model-turn/index.sh — sourced by aide-run-spec before run-spec/turn/spec-paths.sh.
 #
 # The model's one turn, and the reading of what came back, for claude,
-# codex and opencode alike. A function, defined here and called from
+# codex, opencode and antigravity alike. A function, defined here and called from
 # run-spec/turn/spec-paths.sh (the step's own turn and the analysis-session
 # retry), run-spec/turn/review.sh (the review and its fix turn) and
 # run-spec/turn/step-tests.sh (a fix turn after red tests).
@@ -73,9 +73,15 @@ model_turn_launch() {
   # connectors (Gmail, Slack, Drive, Calendar, Docs) out of the session: claude
   # loads them into every session, `-p` too, and no step needs them. `--chrome`
   # and a project's own MCP servers are left as they are (verified 2.1.310).
+  # Antigravity reads its prompt as one stream-json message (setup/invocation.sh).
+  local input="$1"
+  if [ "$tool" = "antigravity" ]; then
+    input="$1.stream"
+    jq -Rsc '{event: "user", message: {content: .}}' < "$1" > "$input"
+  fi
   ( cd "$project_wt" || exit
     turn_launch || exit 126
-    AIDE_HEADLESS=1 ENABLE_CLAUDEAI_MCP_SERVERS=false exec "${launch_argv[@]}" ) < "$1" >> "$transcript" 2>> "$work_dir/err" &
+    AIDE_HEADLESS=1 ENABLE_CLAUDEAI_MCP_SERVERS=false exec "${launch_argv[@]}" ) < "$input" >> "$transcript" 2>> "$work_dir/err" &
   child=$!
   set +m
 }

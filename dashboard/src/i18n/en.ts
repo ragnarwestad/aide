@@ -465,6 +465,7 @@ export const en = {
   "settings.providers.card.claude": "Anthropic's coding agent.",
   "settings.providers.card.codex": "OpenAI's coding agent.",
   "settings.providers.card.opencode": "An open-source agent that runs other providers' models.",
+  "settings.providers.card.antigravity": "Google's agent for Gemini models, signed in with a Google account.",
   "job.provider": "Provider",
   "settings.models.supported": "Currently supported by Aide",
   "settings.models.available": "Available",

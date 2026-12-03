@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { summarizeEntries } from "../../../src/queue/parse-stream";
+import { summarizeEntries } from "../../../../src/queue/parse-stream";
 
 // The messages filter: only what the model wrote, asked for
 // before the bound.

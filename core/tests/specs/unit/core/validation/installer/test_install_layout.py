@@ -171,7 +171,7 @@ class TestInstallersWireUpShellPath:
 
         result = subprocess.run(
             [str(workspace_root / "uninstall-all.sh")],
-            input="y\ny\ny\ny\n",
+            input="y\ny\ny\ny\ny\n",
             capture_output=True,
             text=True,
             env={"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)},

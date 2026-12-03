@@ -5,7 +5,7 @@
 // in a way that runs no model, with the provider's folders in the environment.
 
 import { runScript, scriptFor } from "../process";
-import { TOOLS } from "../../queue/providers/tools.ts";
+import { TOOLS, toolProgram } from "../../queue/providers/tools.ts";
 import { TOOL_READERS } from "../tool-readers/index.ts";
 import { CHECK_TIMEOUT_MS } from "../tool-readers/run.ts";
 import { appServerExchange, type UsageExchange } from "./codex.ts";
@@ -39,8 +39,9 @@ export async function readUsage(tool: CheckableTool, opts: UsageOptions = {}): P
   const runWithEnv: typeof runScript = (argv, cwd, timeoutMs, owner, extra) => run(argv, cwd, timeoutMs, owner, { ...extra, ...env });
   try {
     const reader = TOOLS[tool].readers.usage;
-    if (reader === "claude") return await TOOL_READERS[reader].usage(runWithEnv, path(tool), base);
-    if (reader === "codex") return await TOOL_READERS[reader].usage(opts.exchange ?? appServerExchange, path(tool), base, opts.timeoutMs ?? CHECK_TIMEOUT_MS, env);
+    const bin = path(toolProgram(tool));
+    if (reader === "claude" || reader === "antigravity") return await TOOL_READERS[reader].usage(runWithEnv, bin, base);
+    if (reader === "codex") return await TOOL_READERS[reader].usage(opts.exchange ?? appServerExchange, bin, base, opts.timeoutMs ?? CHECK_TIMEOUT_MS, env);
     return await TOOL_READERS[reader].usage(base);
   } catch (err) {
     return { ...base, windows: [], error: err instanceof Error ? err.message : String(err) };

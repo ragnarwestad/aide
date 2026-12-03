@@ -4,6 +4,8 @@
 //   Claude    one `assistant` event per content block, the events of one message sharing its `message.id`
 //             and its `message.usage`: counted once per id, wherever its events stand.
 //   opencode  one `step_finish` per model step, from its `step_start`.
+//   Antigravity one `agent_response` step per model call, its text in pieces and its usage on the piece that
+//             closes it.
 //   Codex     one `turn.completed` per turn, carrying its thread's usage so far: a turn counts what it
 //             grew by since the thread's last turn. A step is given a turn only when the step was open
 //             through the whole of it; a turn that holds the step's marks gives it nothing.
@@ -12,7 +14,7 @@
 // A step no usage can be attributed to has no entry. The sum is the four-way sum the runner
 // reports for a whole step (`tokens_json` in core/scripts/lib/run-spec/turn/model-turn/index.sh).
 import { summarizeEntries } from "./entries.ts";
-import { transcriptFormat, type SummarizeOptions } from "./shared.ts";
+import { splitMarks, transcriptFormat, type SummarizeOptions } from "./shared.ts";
 import { markOf } from "./step-marks.ts";
 
 /** What one model call wrote: the marks in it, and the usage it reported. */
@@ -39,6 +41,13 @@ function opencodeUsage(part: Record<string, unknown> | undefined): number | unde
   if (!t) return undefined;
   const cache = obj(t.cache);
   return num(t.input) + num(t.output) + num(t.reasoning) + num(cache?.read) + num(cache?.write);
+}
+
+/** Antigravity's usage on a closed `agent_response` step: input, output with thinking, and cache read. */
+function antigravityUsage(usage: unknown): number | undefined {
+  const u = obj(usage);
+  if (!u) return undefined;
+  return num(u.input_tokens) + num(u.output_tokens) + num(u.thinking_tokens) + num(u.cache_read_tokens);
 }
 
 /** Codex's `turn.completed` usage: its thread's so far, every turn of it. The input holds the cached input
@@ -154,6 +163,26 @@ class StepTokenCounter {
     else this.lone(line);
   }
 
+  /** The text of the Antigravity call being written, which its marks are read from once it closes. */
+  private writing = "";
+
+  antigravity(event: Record<string, unknown>): void {
+    // A new invocation (the review's, a fix turn's): the step it finds open is not its own.
+    if (event.event === "init") {
+      this.flush();
+      this.open = undefined;
+      this.writing = "";
+      return;
+    }
+    const step = obj(event.step_update);
+    if (event.event !== "step_update" || step?.step_type !== "agent_response") return;
+    this.writing += typeof step.text_delta === "string" ? step.text_delta : "";
+    if (step.state !== "DONE") return;
+    const marks = splitMarks(this.writing).filter((p) => p.mark).flatMap((p) => markOf(p.text) ?? []);
+    this.writing = "";
+    this.apply({ marks, usage: antigravityUsage(step.usage) });
+  }
+
   codex(event: Record<string, unknown>, type: string, line: string): void {
     if (type === "thread.started") this.thread = typeof event.thread_id === "string" ? event.thread_id : "";
     else if (type === "turn.started") this.turnOpen = this.open;
@@ -182,6 +211,7 @@ export function stepTokens(text: string, tool?: SummarizeOptions["tool"]): Map<s
     const type = typeof event.type === "string" ? event.type : "";
     if (kind === "claude") counter.claude(event, type, line);
     else if (kind === "opencode") counter.opencode(event, type, line);
+    else if (kind === "antigravity") counter.antigravity(event);
     else counter.codex(event, type, line);
   }
   counter.flush();

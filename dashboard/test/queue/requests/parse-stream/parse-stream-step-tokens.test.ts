@@ -3,7 +3,7 @@
 // than per call gives a step what can be attributed to it, and nothing else.
 
 import { describe, expect, test } from "bun:test";
-import { stepLog, stepMarks, stepTokens } from "../../../src/queue/parse-stream";
+import { stepLog, stepMarks, stepTokens } from "../../../../src/queue/parse-stream";
 
 const line = (o: unknown) => JSON.stringify(o);
 const text = (t: string) => ({ type: "text", text: t });

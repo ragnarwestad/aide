@@ -518,11 +518,11 @@ def test_an_unknown_tool_is_refused_naming_the_runnable_ones_ac_2(runner, worksp
     claude = fake_claude("exit 1")
     rc, out, _ = run(runner, workspace, claude, tool="gemini")
     assert rc == 2, out
-    assert out["error"].startswith("invalid --tool: gemini (claude, codex, opencode or fake-claude)"), out
+    assert out["error"].startswith("invalid --tool: gemini (claude, codex, opencode, antigravity or fake-claude)"), out
     rc, out, _ = run(runner, workspace, claude, review_tool="gemini")
     assert rc == 2, out
     assert out["error"].startswith(
-        "invalid Review or Verify tool: gemini (claude, codex, opencode or fake-claude)"), out
+        "invalid Review or Verify tool: gemini (claude, codex, opencode, antigravity or fake-claude)"), out
     assert not fake_claude.calls.exists()
 
 

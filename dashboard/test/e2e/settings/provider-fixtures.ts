@@ -30,7 +30,7 @@ export function startProviderBoard(
         providers: structuredClone(PROVIDERS),
       },
       providerProbe: async (key: string) => ({ key, at: AT, installed: true }),
-      usageProbe: async (_key: string, provider: { tool: "claude" | "codex" | "opencode" }) => ({ tool: provider.tool, at: AT, windows: [] }),
+      usageProbe: async (_key: string, provider: { tool: "claude" | "codex" | "opencode" | "antigravity" }) => ({ tool: provider.tool, at: AT, windows: [] }),
       ...probes,
     },
   }).base;

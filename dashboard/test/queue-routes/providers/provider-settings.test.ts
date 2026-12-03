@@ -288,6 +288,14 @@ describe("what a provider's folders have to be", () => {
     expect((await post(base, ADD, { tool: "codex", name: "CLAUDE" })).status).toBe(400);
   });
 
+  test("a second Antigravity provider is refused: agy has one login on the serving host", async () => {
+    const { base } = serve();
+    expect((await post(base, ADD, { tool: "antigravity", name: "Gemini" })).status).toBe(200);
+    const res = await post(base, ADD, { tool: "antigravity", name: "Gemini-2" });
+    expect(res.status).toBe(400);
+    expect(await errorOf(res)).toContain("only one Antigravity provider");
+  });
+
   test("a shadow home with a sessions folder of its own is refused with the conflict sentence (AC-16)", async () => {
     const { base, file } = serve();
     const shared = folder();

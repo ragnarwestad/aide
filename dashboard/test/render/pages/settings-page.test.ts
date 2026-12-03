@@ -151,7 +151,7 @@ describe("the Settings tabs", () => {
   test("the one row has four tabs, with Providers on a page of its own", () => {
     expect([...SETTINGS_PANELS]).toEqual(["phases", "process", "notifications", "appearance"]);
     expect(SETTINGS_PANELS.map(tabLabel)).toEqual(["Models per phase", "Process", "Notifications", "Appearance"]);
-    expect([...CHECKABLE_TOOLS]).toEqual(["claude", "codex", "opencode"]);
+    expect([...CHECKABLE_TOOLS]).toEqual(["claude", "codex", "opencode", "antigravity"]);
   });
 
   test("the page opens on Models per phase, as do the AI tab it had, no tab and an unknown one", () => {

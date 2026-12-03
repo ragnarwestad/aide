@@ -2,7 +2,7 @@
 // the Running tab can unfold its own part of it.
 
 import { describe, expect, test } from "bun:test";
-import { stepSlices, type LogPart } from "../../../src/queue/parse-stream";
+import { stepSlices, type LogPart } from "../../../../src/queue/parse-stream";
 
 const PREP = "10:00:00 +0s --- Step Aide: preparing — started";
 const PREP_DONE = "10:00:02 +2s --- Step Aide: preparing — done";

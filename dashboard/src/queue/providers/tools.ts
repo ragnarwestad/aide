@@ -6,7 +6,7 @@
 import runnableToolsData from "../../../../core/scripts/lib/runnable-tools.json" with { type: "json" };
 
 /** The tools a provider can be a login for. */
-export const PROVIDER_TOOLS = ["claude", "codex", "opencode"] as const;
+export const PROVIDER_TOOLS = ["claude", "codex", "opencode", "antigravity"] as const;
 export type ProviderTool = (typeof PROVIDER_TOOLS)[number];
 
 // The type checker needs the names as literals; the values come from the
@@ -37,22 +37,38 @@ export function checkRunnableTools(fromFile: readonly string[], described: reado
 }
 
 export type LoginFolderField = "configDir" | "shadowHome" | "codexHome";
-export interface ToolLogin { args: readonly string[]; folderVariable?: string; folderFields: readonly LoginFolderField[] }
-interface ToolDescriptor { name: string; shortName: string; family: ProviderTool; readers: { transcript: ProviderTool } }
+/** How a tool is logged in: the arguments after its program, the variable
+ *  that points it at a provider's folder, and `env`, what every command for
+ *  it runs with, the login included. */
+export interface ToolLogin {
+  args: readonly string[];
+  folderVariable?: string;
+  folderFields: readonly LoginFolderField[];
+  env?: Readonly<Record<string, string>>;
+}
+/** `program` is the command the tool is installed as, which need not be its name. */
+interface ToolDescriptor { name: string; shortName: string; program: string; family: ProviderTool; readers: { transcript: ProviderTool } }
 type ProviderToolDescriptor = ToolDescriptor & {
   login: ToolLogin;
   readers: ToolDescriptor["readers"] & { login: ProviderTool; models: ProviderTool; usage: ProviderTool };
 };
 
 export const TOOLS = {
-  claude: { name: "Claude Code", shortName: "Claude", family: "claude", readers: { transcript: "claude", login: "claude", models: "claude", usage: "claude" }, login: { args: ["auth", "login"], folderVariable: "CLAUDE_CONFIG_DIR", folderFields: ["configDir"] } },
-  codex: { name: "Codex", shortName: "Codex", family: "codex", readers: { transcript: "codex", login: "codex", models: "codex", usage: "codex" }, login: { args: ["login"], folderVariable: "CODEX_HOME", folderFields: ["shadowHome", "codexHome"] } },
-  opencode: { name: "OpenCode", shortName: "OpenCode", family: "opencode", readers: { transcript: "opencode", login: "opencode", models: "opencode", usage: "opencode" }, login: { args: ["auth", "login"], folderFields: [] } },
-  "fake-claude": { name: "Fake-Claude", shortName: "Fake-Claude", family: "claude", readers: { transcript: "claude" } },
+  claude: { name: "Claude Code", shortName: "Claude", program: "claude", family: "claude", readers: { transcript: "claude", login: "claude", models: "claude", usage: "claude" }, login: { args: ["auth", "login"], folderVariable: "CLAUDE_CONFIG_DIR", folderFields: ["configDir"] } },
+  codex: { name: "Codex", shortName: "Codex", program: "codex", family: "codex", readers: { transcript: "codex", login: "codex", models: "codex", usage: "codex" }, login: { args: ["login"], folderVariable: "CODEX_HOME", folderFields: ["shadowHome", "codexHome"] } },
+  opencode: { name: "OpenCode", shortName: "OpenCode", program: "opencode", family: "opencode", readers: { transcript: "opencode", login: "opencode", models: "opencode", usage: "opencode" }, login: { args: ["auth", "login"], folderFields: [] } },
+  // agy keeps its Google sign-in in the login keychain, which no step may
+  // read, unless it believes it runs over SSH: then it keeps it in a file of
+  // its own, the one a step is given (core/scripts/lib/run-spec/setup/srt.sh).
+  // Every command for it, the login first, runs that way.
+  antigravity: { name: "Antigravity", shortName: "Antigravity", program: "agy", family: "antigravity", readers: { transcript: "antigravity", login: "antigravity", models: "antigravity", usage: "antigravity" }, login: { args: ["acp", "--login"], folderFields: [], env: { SSH_CONNECTION: "127.0.0.1 0 127.0.0.1 0", AGY_CLI_DISABLE_AUTO_UPDATE: "true" } } },
+  "fake-claude": { name: "Fake-Claude", shortName: "Fake-Claude", program: "claude", family: "claude", readers: { transcript: "claude" } },
 } as const satisfies { [T in RunnableTool]: T extends ProviderTool ? ProviderToolDescriptor : ToolDescriptor };
 checkRunnableTools(RUNNABLE_TOOLS, Object.keys(TOOLS));
 
 export const providerFamily = (tool: RunnableTool): ProviderTool => TOOLS[tool].family;
+/** The command `tool` is installed as. */
+export const toolProgram = (tool: RunnableTool): string => TOOLS[tool].program;
 export const asProviderTool = (value: unknown): ProviderTool | undefined =>
   (PROVIDER_TOOLS as readonly unknown[]).includes(value) ? (value as ProviderTool) : undefined;
 
@@ -78,7 +94,7 @@ export const SHORT_TOOL_NAMES: Record<RunnableTool, string> = Object.fromEntries
 
 /** Whether a run on `tool` can leave its sandbox, which a scheduled entry's
  *  Sandbox choice asks for. Only Claude can (`aide-run-spec --no-sandbox`);
- *  Codex and OpenCode always run inside srt. A model naming no tool is
+ *  Codex, OpenCode and Antigravity always run inside srt. A model naming no tool is
  *  Claude's. Read by the save routes, the form's page script and the entry's
  *  Settings tab, so all three agree. */
 export const sandboxApplies = (tool: string | undefined): boolean => (tool ?? "claude") === "claude";

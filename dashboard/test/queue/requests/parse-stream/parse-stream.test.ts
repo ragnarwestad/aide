@@ -9,8 +9,8 @@ import {
   stepTokens,
   summarizeEntries,
   summarizeStream,
-} from "../../../src/queue/parse-stream";
-import { transcriptFormat } from "../../../src/queue/parse-stream/shared.ts";
+} from "../../../../src/queue/parse-stream";
+import { transcriptFormat } from "../../../../src/queue/parse-stream/shared.ts";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -289,7 +289,7 @@ describe("summarizeEntries", () => {
     expect(stepTokens(line({ type: "result", usage: { input_tokens: 2, output_tokens: 3 } }), "fake-claude"))
       .toEqual(stepTokens(line({ type: "result", usage: { input_tokens: 2, output_tokens: 3 } }), "claude"));
 
-    const dir = join(import.meta.dir, "../../../src/queue/parse-stream");
+    const dir = join(import.meta.dir, "../../../../src/queue/parse-stream");
     const calls = readdirSync(dir).filter((name) => name.endsWith(".ts")).flatMap((name) =>
       readFileSync(join(dir, name), "utf8").split("\n").map((text, index) => ({ name, index: index + 1, text })),
     ).filter((line) => /\bsniff\(/.test(line.text) && !line.text.trimStart().startsWith("//") && !/function sniff/.test(line.text));

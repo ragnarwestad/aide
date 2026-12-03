@@ -42,7 +42,7 @@ have it ready:
 - **git**, with `user.name` and `user.email` set — a run commits as that user
 - **Aide itself**: `./install-all.sh` at the repository root, on that machine. Every phase the dashboard runs goes
   through Aide's own scripts, so they have to be there first
-- **An AI CLI, signed in**: run `claude` on that machine and sign in. Codex or OpenCode work too
+- **An AI CLI, signed in**: run `claude` on that machine and sign in. Codex, OpenCode or Antigravity work too
 
 ### Installing
 

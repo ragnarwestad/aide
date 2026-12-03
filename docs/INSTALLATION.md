@@ -18,8 +18,9 @@ For a person installing Aide on a machine for one or more AI CLIs, or checking t
 holds what every installer does. What each CLI gets on top of that is on its own page:
 [Claude Code](../core/implementations/claude-code/INSTALL.md),
 [GitHub Copilot](../core/implementations/copilot/INSTALL.md),
-[Codex](../core/implementations/codex/README.md) and
-[OpenCode](../core/implementations/opencode/README.md).
+[Codex](../core/implementations/codex/README.md),
+[OpenCode](../core/implementations/opencode/README.md) and
+[Antigravity](../core/implementations/antigravity/README.md).
 
 ## What you need first
 
@@ -82,7 +83,7 @@ Open a new terminal afterwards: the installer puts `~/.local/bin` on PATH throug
    `upgrade-ai-tools` and the rest — and everything under `core/scripts/lib/` to `~/.local/bin/lib/`. That includes
    the command rules (`lib/command-rules/`) and the instructions for a spec's steps (`lib/steps/`).
 3. **Declares the shared tools through mise:** markdownlint-cli2, jq, gh, bun, pandoc, md-to-pdf and yt-dlp, which
-   `upgrade-ai-tools` keeps current, and srt, the sandbox a Codex or OpenCode step runs in, at a fixed version it
+   `upgrade-ai-tools` keeps current, and srt, the sandbox a Codex, OpenCode or Antigravity step runs in, at a fixed version it
    leaves alone.
 4. **Puts `~/.local/bin` on PATH** in a marked block in `~/.zshenv` and `~/.bashrc`, so a non-interactive shell
    (ssh, launchd) finds the scripts too.
@@ -109,6 +110,8 @@ Every install writes to your home directory only, and keeps what you already hav
   of Aide's is replaced.
 - OpenCode's `~/.config/opencode/opencode.json` gets `"CLAUDE.md"` added to its `instructions`; the rest of the file
   is kept, and an uninstall takes out only that entry. A config with comments (`opencode.jsonc`) is left alone.
+- Antigravity's rules are files of Aide's own, `~/.gemini/config/rules/aide-rules-*.md`, replaced whole by an install
+  and removed by an uninstall; your own rule files in that folder stay.
 - Folders of your own under `~/.claude/`, such as `commands/`, are not touched.
 
 ---
