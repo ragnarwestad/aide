@@ -340,7 +340,9 @@ answers. While the page waits, the click shows the same Loading cover as any oth
 fails or runs out of time says so in the tab. The models are read with the provider's own folders in the environment. Each opening reads again and
 records what it read: the models feed Add, the pickers and the notice about models no longer offered, and the
 installation check feeds the notice about a login. The installation check also runs at start and before a waiting job,
-for Claude Code, Codex, OpenCode and Antigravity, which is what that notice at the top of every page reads. The notice has one
+for Claude Code, Codex, OpenCode and Antigravity, which is what that notice at the top of every page reads. Each time the
+Providers page opens, Check again included, a login it reads replaces the one stored for that provider, so the notice
+follows what the list shows; a login it could not read leaves the stored one. The notice has one
 line per AI, and each thing wrong is said with its own fix:
 
 - **Not installed:** install the AI on the machine the board runs on.

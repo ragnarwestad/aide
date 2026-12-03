@@ -22,7 +22,11 @@ const CHOICES = { Opus: { model: "opus" }, Fable: { model: "fable" }, "gpt-5.5":
 
 /** A board with the three providers, a probe that counts what it is asked, and
  *  the page's own reads stubbed so no CLI starts. */
-function serve(probe: ReturnType<typeof countingProbe> | ReturnType<typeof modelsProbe>, providers?: Record<string, Provider>) {
+function serve(
+  probe: ReturnType<typeof countingProbe> | ReturnType<typeof modelsProbe>,
+  providers?: Record<string, Provider>,
+  providerProbe: typeof stubReads.providerProbe = stubReads.providerProbe,
+) {
   const { file, modelIdsPath } = ownFiles(JSON.stringify({
     model: { default: "Opus" },
     modelChoices: CHOICES,
@@ -33,7 +37,7 @@ function serve(probe: ReturnType<typeof countingProbe> | ReturnType<typeof model
     },
   }, null, 2), ownDirs);
   const { base, server } = startServer({
-    ...stubReads, queueDefaults: { ...defaultsOf(CHOICES, { default: "Opus" }), ...(providers ? { providers } : {}) },
+    ...stubReads, providerProbe, queueDefaults: { ...defaultsOf(CHOICES, { default: "Opus" }), ...(providers ? { providers } : {}) },
     queueConfigFile: file, modelIdsPath, toolProbe: probe,
   });
   current = server;
@@ -208,5 +212,36 @@ describe("opening the page", () => {
     }
     expect(probe.checks).toHaveLength(0);
     expect(probe.modelReads).toHaveLength(0);
+  });
+
+  // The notice on every page reads the stored check, so a login the page
+  // has just read, on Check again, replaces the one stored for it.
+  const TWO: Record<string, Provider> = { Claude: { name: "Claude", tool: "claude" }, "Claude-2": { name: "Claude-2", tool: "claude", configDir: "/srv/claude-2" } };
+  const OLD = "2026-10-03T12:00:00.000Z";
+  const answer = (provider: string, ok: boolean | null): ExtraCheck =>
+    ({ question: "Is it logged in?", ok, detail: "", provider, ...(ok === false ? { problem: `${provider} not logged in` } : {}) });
+  const statuses = (logins: Record<string, boolean | null>) => async (key: string) =>
+    ({ key, at: AT, installed: true, login: answer(TWO[key]!.name, logins[key]!) });
+  const storedLogins = () => Object.fromEntries(lastChecks().claude!.extra.map((e) => [e.provider, e.ok]));
+
+  test("the logins it reads replace the stored ones, keeping the stored check's time", async () => {
+    const { base } = serve(countingProbe(), TWO, statuses({ Claude: true, "Claude-2": true }));
+    recordCheck({ tool: "claude", at: OLD, found: true, extra: [answer("Claude", true), answer("Claude-2", false)] });
+    expect((await fetch(`${base}/providers?provider=Claude-2`)).status).toBe(200);
+    expect(storedLogins()).toEqual({ Claude: true, "Claude-2": true });
+    expect(lastChecks().claude!.at).toBe(OLD);
+  });
+
+  test("a login it could not read leaves the stored answer", async () => {
+    const { base } = serve(countingProbe(), TWO, statuses({ Claude: true, "Claude-2": null }));
+    recordCheck({ tool: "claude", at: OLD, found: true, extra: [answer("Claude", true), answer("Claude-2", false)] });
+    await fetch(`${base}/providers?provider=Claude-2`);
+    expect(storedLogins()).toEqual({ Claude: true, "Claude-2": false });
+  });
+
+  test("with no check stored yet, none is made up", async () => {
+    const { base } = serve(countingProbe(), TWO, statuses({ Claude: false, "Claude-2": false }));
+    await fetch(`${base}/providers?provider=Claude-2`);
+    expect(lastChecks().claude).toBeUndefined();
   });
 });

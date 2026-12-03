@@ -8,6 +8,7 @@
 import { pendingCommits } from "../../deploy-job/commits.ts";
 import { providerPickerOptions } from "../../providers/options.ts";
 import { readProviderStatus } from "../../providers/status.ts";
+import { withProviderAnswer } from "../../tool-check.ts";
 import { providerDetailFor } from "../providers/page.ts";
 import { selectedProviderKey } from "../../../render/pages/settings-page/providers.ts";
 import { existsSync } from "node:fs";
@@ -34,6 +35,20 @@ async function readProviderStatuses(ctx: RoutesContext): Promise<Record<string, 
   return Object.fromEntries(await Promise.all(providers.map(async ([key, provider]) => [key, await read(key, provider)] as const)));
 }
 
+/** Each login the page read, in place of the one stored for its provider:
+ *  the notice on every page reads the stored check, and Check again would
+ *  otherwise show a login the notice still says is missing. A login that
+ *  could not be read leaves the stored answer, and no check is made up
+ *  for a tool none is stored for. */
+function recordProviderLogins(ctx: RoutesContext, statuses: Record<string, ProviderStatus>): void {
+  for (const [key, status] of Object.entries(statuses)) {
+    const provider = ctx.queue.defaults.providers?.[key];
+    if (!provider || status.login?.ok == null) continue;
+    const last = ctx.toolReadings.lastChecks()[provider.tool];
+    if (last) ctx.toolReadings.recordCheck(withProviderAnswer(last, { ...last, extra: [status.login] }, provider));
+  }
+}
+
 /** The page, as HTML, with the language cookie the request asked for. */
 function htmlResponse(html: string, setCookie: string | undefined): Response {
   const headers = new Headers({ "content-type": "text/html; charset=utf-8" });
@@ -46,6 +61,7 @@ function htmlResponse(html: string, setCookie: string | undefined): Response {
 async function providersPageResponse(ctx: RoutesContext, req: Request, url: URL): Promise<Response> {
   const langResult = languageChoice(url, req);
   const providerStatuses = await readProviderStatuses(ctx);
+  recordProviderLogins(ctx, providerStatuses);
   const providers = ctx.queue.defaults.providers;
   const chosen = selectedProviderKey(providers, url.searchParams.get("provider"));
   const detail = chosen
