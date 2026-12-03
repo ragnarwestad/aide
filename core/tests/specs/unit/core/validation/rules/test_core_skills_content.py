@@ -230,3 +230,17 @@ def test_analyze_names_every_reference_and_each_exists():
     actual = {str(path.relative_to(analyze)) for path in (analyze / "references").glob("*.md")}
     assert actual, "No analyze references found"
     assert named == actual, f"Unnamed: {actual - named}; missing: {named - actual}"
+
+
+@pytest.mark.validation
+def test_no_step_asks_the_session_to_fetch_from_origin():
+    """The runner fetches every repository before a step, and the step's
+    sandbox cannot reach the credentials a fetch needs, so a pull asked for
+    in a step fails."""
+    asking = [
+        f"{path.relative_to(CORE_STEPS_DIR)}:{number}"
+        for path in sorted(CORE_STEPS_DIR.rglob("*.md"))
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1)
+        if re.search(r"\bgit (pull|fetch)\b", line)
+    ]
+    assert not asking, f"these step lines ask for a fetch: {asking}"

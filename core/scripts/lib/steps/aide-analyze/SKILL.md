@@ -115,12 +115,8 @@ with the criteria and the two worked examples in
 `references/complexity-and-analysis.md`, the one place they are written.
 Keep each factor with the files that show it, for Step 7's Scope.
 
-Scale the analysis to the complexity:
-- **LOW:** Find the file, read it, check tests. < 15 min.
-- **MEDIUM:** Find dependencies, related files, API impact. 20-45 min.
-- **HIGH:** Search broadly, categorize files, create a migration plan. 1-3 hours.
-
-See `references/complexity-and-analysis.md` for detailed steps per level.
+Scale the analysis to the grade: how far to read for each level is in
+`references/complexity-and-analysis.md`, "Analysis per level".
 
 **Choose the analysis.** Write a SHORT analysis only when Step 1 found the
 prompt line, this is not a held-back or reopened round, the description
@@ -344,8 +340,8 @@ then write it with `aide-write-spec --file 4-status.md` (never
 Write/Edit). Follow the spec structure § 4-status.
 - A short analysis: the template's four phase tables, one row each, the
   last one `Run the full test suite`, and no `## Plan review` section
-- LOW: Simple checklist (< 30 lines)
-- MEDIUM/HIGH: Phase-based tracking (50-100 lines)
+- LOW: a simple checklist
+- MEDIUM/HIGH: phase-based tracking
 
 Sections already filled in per Step 4 are left untouched.
 

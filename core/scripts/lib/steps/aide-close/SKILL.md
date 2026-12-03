@@ -108,11 +108,11 @@ report's first line ends `— not finished, the merge of spec files into main is
 
 
 ```text
-Closed: 17-a-spec-that-turned-out-wrong
+Close of 17-a-spec-that-turned-out-wrong not finished — the merge of spec files into main is next (Step 4)
 
 - 4-status.md stamped: Closed: 2026-09-05 — the idea does not hold
 - Moved to: specs/archive/17-a-spec-that-turned-out-wrong/
-- Code branch: deleted (never merged)
+- Code branch: left for the merge to delete, never merged
 
 The spec stays findable: /aide-to-pdf 17
 ```

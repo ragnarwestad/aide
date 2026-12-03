@@ -6,10 +6,6 @@
   - [Worked example: shared code, few files](#worked-example-shared-code-few-files)
   - [Worked example: a large, self-contained addition](#worked-example-a-large-self-contained-addition)
 - [Analysis per level](#analysis-per-level)
-  - [LOW (Quick Fix, < 15 min analysis)](#low-quick-fix--15-min-analysis)
-  - [MEDIUM (Component analysis, 20-45 min)](#medium-component-analysis-20-45-min)
-  - [HIGH (Broad analysis, 1-3 hours)](#high-broad-analysis-1-3-hours)
-- [Example: Expected output (MEDIUM)](#example-expected-output-medium)
 
 ---
 
@@ -86,60 +82,13 @@ new files, and one line in the route table. Nine acceptance criteria.
 
 ## Analysis per level
 
-### LOW (Quick Fix, < 15 min analysis)
+The grade's reach says how far the analysis reads:
 
-1. Find the single file
-2. Read the file, identify line numbers
-3. Check whether tests exist
-4. Document the findings (< 80 lines in 2-analysis.md)
-
-### MEDIUM (Component analysis, 20-45 min)
-
-1. Find the main file
-2. Read it and identify dependencies (imports/exports)
-3. Find related files (tests, consumers of the component)
-4. Check API impact (use the project's API docs if any, else search the backend code)
-5. Document all affected files with file:line (100-200 lines)
-
-### HIGH (Broad analysis, 1-3 hours)
-
-1. Search broadly for patterns in the codebase
-2. Categorize files: LOW/MEDIUM/HIGH complexity per file
-3. Analyze ripple effects and API impact
-4. Create a phase-based migration plan (pilot → batch 1 → batch 2 → complex)
-5. Document with categorization and migration plan (200-400 lines)
-
-## Example: Expected output (MEDIUM)
-
-```text
-Codebase analysis completed for XX-slug
-
-Findings:
-- Complexity: MEDIUM — reach MEDIUM (the forms' callers, inside one part); a refactor keeps the band; 15 files, a signal
-- Type: Refactoring
-- Risk level: Low
-
-Affected files (categorized):
-LOW complexity (8 files):
-- src/forms/SimpleForm.tsx:12 (< 10 fields, basic validation)
-- src/forms/ContactForm.tsx:45 (simple form)
-
-MEDIUM complexity (5 files):
-- src/forms/UserProfileForm.tsx:120 (15 fields, sync validation)
-- src/forms/AddressForm.tsx:89 (custom components)
-
-HIGH complexity (2 files):
-- src/forms/WizardForm.tsx:234 (multi-step, FieldArray)
-- src/forms/DynamicForm.tsx:456 (async validation)
-
-Implementation plan created:
-- Phase 1: Pilot (3-5 simple forms) - 1-2 days
-- Phase 2: Batch 1 (LOW complexity) - 3-5 days
-- Phase 3: Batch 2 (MEDIUM complexity) - 5-7 days
-- Phase 4: Complex forms - 2-3 days
-
-Files updated:
-- specs/XX-slug/2-analysis.md
-- specs/XX-slug/3-solution.md
-- specs/XX-slug/4-status.md
-```
+- **LOW:** the code the change modifies, its one caller where it has one,
+  and the tests that cover it.
+- **MEDIUM:** the same, plus every caller inside the part, and the API the
+  part offers, from the project's API docs or its own code.
+- **HIGH:** every caller across the parts, every interface between them,
+  and every stored format the change touches, with how existing data
+  reaches the new code. When the change has to land in stages, the plan
+  says which and in what order.

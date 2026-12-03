@@ -34,11 +34,15 @@ Show:
 - Number of steps implemented
 - All tests pass
 
-## Phase 3: VERIFY — Full suite, types, lint and build
+## Phase 3: VERIFY — Covering tests, types, lint and build
+
+This is `4-status.md`'s `## Phase 4: VERIFY`. The whole test suite is the
+runner's: it runs the project's test command once on what this step
+delivers, so never run it here.
 
 ```bash
-# 1. Full test suite (no regressions)
-pnpm test -- --run
+# 1. The test files that cover the change, each file once
+pnpm test -- --run <test file> <test file>
 
 # 2. TypeScript (no type errors)
 npx tsc --noEmit
@@ -53,7 +57,7 @@ pnpm run build
 After all checks:
 1. Update `specs/XX-slug/4-status.md` by writing the result with
    `aide-write-spec --file 4-status.md` (never Write/Edit)
-2. Show a summary and confirm completion
+2. Show a summary
 
 ## Expected output per phase
 
@@ -90,10 +94,10 @@ Continuing to VERIFY.
 ```text
 PHASE 3: VERIFY PHASE — DONE
 
-Full test suite: 134 passed
+Covering tests: 12 passed (src/__tests__/UserProfile.test.tsx, src/__tests__/UserForm.test.tsx)
 TypeScript check: No errors
 ESLint: No errors
 Build: Success
 
-IMPLEMENTATION COMPLETED!
+The runner runs the full test suite next.
 ```

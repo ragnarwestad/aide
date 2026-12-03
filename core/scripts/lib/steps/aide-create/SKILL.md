@@ -50,8 +50,9 @@ First write `--- Step 1 of 7: Find the specs root — started`, and when this st
   (helper: `aide_specs_root` in `_aide-spec-lib.sh` does the whole lookup)
 - If the key is set: use that path as the specs root
 - Otherwise: use `specs/` in the project root
-- `git pull --ff-only` the specs root, so Step 4 works from what is on
-  origin now, not from whatever it was when this checkout was made.
+- Do not fetch or pull: the runner fetched origin and cut this checkout
+  from the default branch just before the step, and the step's sandbox
+  cannot reach the credentials a fetch needs.
 
 ### Step 2 of 7: Find the next available number
 
@@ -256,7 +257,7 @@ repo, is the user's responsibility before the analysis runs. Name
 the ids you wrote for a requirement too thin to be sure of.
 
 ```text
-Task created: 55-clean-up-console-log
+Create of 55-clean-up-console-log not finished — the merge of spec files into main is next (Step 7)
 
 Files created:
 - specs/55-clean-up-console-log/0-README.md

@@ -110,8 +110,9 @@ tests for the behaviour it replaced are deleted here, before the commit
 in Step 3** (`core/rules/testing.md`, "Replaced behaviour takes its tests
 with it"): a test whose subject is gone, and a check that the old thing
 is still absent where the test already checks what replaced it. A check
-whose absence IS the rule stays. Run the project's tests afterwards, and
-name what was deleted in the summary — the reader has to see it, since
+whose absence IS the rule stays. Afterwards run the test files you
+deleted tests from, each once, never the full suite: the merge runs that.
+Name what was deleted in the summary — the reader has to see it, since
 this is the one step that can remove a test nobody asked about.
 
 Then read all four spec files and identify what should OUTLIVE the spec:
@@ -146,7 +147,7 @@ subfolder automatically). Then continue straight to Step 3.
 First write `--- Step 3 of 5: Commit spec files and documentation — started`, and when this step ends, `--- Step 3 of 5: Commit spec files and documentation — done`.
 
 
-Steps 1 to 4 left their changes in the working directory; this step
+Steps 1 and 2 left their changes in the working directory; this step
 gets them onto a commit.
 
 `aide-run-spec` writes `Workflow steps completed:` from the spec's own
