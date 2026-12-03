@@ -90,6 +90,14 @@ export const JOBS_CATALOG = {
     fr: "retenu : {message} — ce déploiement démarre une fois terminé",
     statement: "the deploy starts by itself when the named work finishes",
   },
+  "runner.landingPauseQueued": {
+    en: "held back: {message}, and it is number {position} in the queue — this deploy starts when everything ahead of it has finished",
+    nb: "holdt tilbake: {message}, og den er nummer {position} i køen — denne deployen starter når alt foran den er ferdig",
+    es: "retenido: {message}, y es el número {position} en la cola — este despliegue empieza cuando todo lo que va delante haya terminado",
+    de: "zurückgehalten: {message}, und es ist Nummer {position} in der Warteschlange — dieses Deployment startet, sobald alles davor fertig ist",
+    fr: "retenu : {message}, et il est numéro {position} dans la file — ce déploiement démarre quand tout ce qui le précède est terminé",
+    statement: "the deploy starts after the named work and every job queued ahead of it",
+  },
   "runner.landingRunning": {
     statement: "names the step and spec whose work is finishing",
     en: "{doing} is running on {spec}",

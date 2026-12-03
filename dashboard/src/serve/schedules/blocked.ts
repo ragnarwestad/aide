@@ -233,7 +233,14 @@ export function approachChoiceHolds(ctx: ScheduleContext): Map<string, BoardMess
 
 /** Queued deploy jobs waiting for a landing to settle. */
 export function deployLandingHolds(ctx: ScheduleContext): Map<string, BoardMessage> {
-  return new Map([...deployWaitingForLanding(ctx)].map((id) => [id, deployHold(ctx.queue.list(), id, ctx.queue.waiting.admitted)]));
+  const ids = deployWaitingForLanding(ctx);
+  if (!ids.size) return new Map();
+  const entries = ctx.queue.waiting.snapshot().entries;
+  const place = (id: string): number | undefined => {
+    const index = entries.findIndex((entry) => entry.jobId === id);
+    return index < 0 ? undefined : index + 1;
+  };
+  return new Map([...ids].map((id) => [id, deployHold(ctx.queue.list(), id, ctx.queue.waiting.admitted, place(id))]));
 }
 
 /** Which queued `archive` jobs `aide-archive-spec` would only refuse,

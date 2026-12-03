@@ -16,7 +16,9 @@ export function deployWaitsFor(jobs: Job[], exceptJobId?: string, _admitted?: Re
     (deploy?.state === "queued" || !deploy?.deployWaitForLandings || deploy.deployWaitForLandings.includes(job.id)));
 }
 
-export function deployHold(jobs: Job[], exceptJobId?: string, admitted?: ReadonlySet<string>): BoardMessage {
+/** `position` is the deploy's place in the queue: past first, the jobs
+ *  ahead of it start before it does, so the hold names its place too. */
+export function deployHold(jobs: Job[], exceptJobId?: string, admitted?: ReadonlySet<string>, position?: number): BoardMessage {
   const landings: BoardMessage[] = deployWaitsFor(jobs, exceptJobId, admitted)
     .map((job): BoardMessage => job.steps[job.stepIndex] === "land" && job.branch
       // A Merge is named as its row is: by its branch, not as a spec.
@@ -28,7 +30,10 @@ export function deployHold(jobs: Job[], exceptJobId?: string, admitted?: Readonl
           spec: specReference(job.project, job.specFolder),
         },
       });
-  return { key: "runner.landingPause", inner: landings.length ? landings : { key: "runner.landingUnnamed" } };
+  const inner = landings.length ? landings : { key: "runner.landingUnnamed" } as const;
+  return position !== undefined && position > 1
+    ? { key: "runner.landingPauseQueued", values: { position }, inner }
+    : { key: "runner.landingPause", inner };
 }
 
 export async function waitForDeploy(

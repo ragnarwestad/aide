@@ -32,6 +32,22 @@ describe("a queued deploy is held back while a landing is in flight", () => {
     expect(holds.has(other.id)).toBe(false);
   });
 
+  test("with jobs queued ahead of it, the hold says its place rather than starting when the landing ends", () => {
+    landing();
+    enqueue({ specFolder: "land", steps: ["land"], branch: "next-in-line" });
+    const d = deploy();
+    const hold = deployLandingHolds(ctx()).get(d.id);
+    expect(hold?.key).toBe("runner.landingPauseQueued");
+    expect(hold?.values).toEqual({ position: 2 });
+    expect(hold?.inner).toEqual([{ key: "runner.landingRunning", values: { doing: "analyze", spec: "aide:91" } }]);
+  });
+
+  test("first in the queue, it starts when the landing has finished", () => {
+    landing();
+    const d = deploy();
+    expect(deployLandingHolds(ctx()).get(d.id)?.key).toBe("runner.landingPause");
+  });
+
   test("a tick leaves it queued with the sentence on the row, and starts it once the landing has cleared", () => {
     const l = landing();
     const d = deploy();
