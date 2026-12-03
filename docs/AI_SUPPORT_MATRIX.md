@@ -218,6 +218,10 @@ a local review also follows a `REVIEW.md` in each folder above a committed chang
   (`core/scripts/lib/run-spec/setup/sandbox.sh`). Checked on 2.1.310:
   - the sandbox confines shell commands only; the file tools follow
     permission rules, and a `deny` rule wins over a global `allow`;
+  - a `Read(...)` deny rule also covers some Bash commands, such as `cat
+    .env`, but not a script that opens the file, so the sandbox's
+    `denyRead` is what keeps a shell command out (best-practices page,
+    2026-12-03);
   - a permission rule must start `~/` or `//`; one that starts with a single
     `/` is read relative to the settings file and denies nothing;
   - `Write(...)` rules are not used for files; `Edit(...)` covers every
@@ -229,7 +233,14 @@ a local review also follows a `REVIEW.md` in each folder above a committed chang
 - **Hooks:** Pre/post hooks for tool calls via `settings.json`. In a `-p`
   run, a call that would ask for permission is denied unless a
   `PermissionRequest` hook answers `allow` (verified 2.1.331). Aide
-  installs no such hook.
+  installs no such hook. From 2.1.335 an `Interrupt` hook fires when a
+  turn is interrupted, and says who stopped it; Aide installs none.
+- **Remote MCP servers as connectors (2.1.335):** `claude mcp add --web`
+  adds one as a claude.ai connector, on paid plans. A step on the board
+  does not load claude.ai connectors (`ENABLE_CLAUDEAI_MCP_SERVERS=false`).
+- **Plugins in a headless first start (2.1.335):** a plugin fetched during
+  the first `claude -p` start may not load until a later start. Board
+  steps run where the plugins are already installed.
 - **Auto-apply edits:** Can be configured to write files without confirmation
 - **Claude Ship (beta, 2026-11-23):** Code Review, PR Steward and Claude
   Approvals working on a GitHub pull request. `/ship` in Claude Code
@@ -297,6 +308,9 @@ Aide installs its skills in `~/.agents/skills/`, which Copilot reads, so nothing
 - **No child processes:** from 1.0.118, `COPILOT_ALLOW_PROCESS_SPAWN=0`
   stops Copilot from launching shell commands, Git or any other process.
   Aide does not set it.
+- **Hooks and folder trust:** from 1.0.119 hooks from installed plugins
+  run in a folder that is not trusted, while a repository's own hooks
+  still need folder trust. Aide installs no Copilot hooks or plugins.
 - **MCP:** Support via the GitHub MCP server
 
 ### Installation into target projects
@@ -519,6 +533,25 @@ server:
   turn: an automation would run after the turn had ended and outside its
   boundaries. 2.3.2 accepts the
   key.
+
+### Changes in 2.4.4
+
+[Source](https://github.com/anomalyco/opencode/releases/tag/v2.4.4). The
+runner reads none of the renamed or removed names (checked 2026-12-03):
+
+- The `recommended_api` flag is gone: each model's recommended API from
+  `models.dev` is on by default. Aide never set the flag.
+- The shell result field `outputPath` is now `fullOutputPath`, and long
+  shell output keeps both its start and its end when it is cut.
+- Managed policy gains `experimental.tool.auto` and
+  `experimental.permission.save`. While a managed shell deny policy is
+  active, a shell command OpenCode cannot parse must be asked about, and
+  `opencode run --auto` respects approval policies marked
+  `metadata.required`. Aide sets no managed policy.
+- A plugin's `session.http.request` hook can answer a model request
+  itself by setting `event.response`, and versioned MCP skills run
+  without asking by default. Aide installs no OpenCode plugin or MCP
+  server.
 
 ---
 

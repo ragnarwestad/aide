@@ -121,7 +121,8 @@ installs files instead (verified 2026-11-22):
 Claude Code, Codex and Copilot name a plugin's skills `plugin:skill`, so
 `aide-explore` would be called by a new name. Plugins load headless in
 `claude -p` (not `--bare`) and `copilot -p`; for `codex exec` and
-`opencode run` it is not documented. Revisit when Claude Code and Codex
+`opencode run` it is not documented. From Claude Code v2.1.335 a plugin
+fetched during a headless first start may not load until a later start. Revisit when Claude Code and Codex
 plugins can ship always-on instructions (`docs/ROADMAP.md`, item 8).
 
 ---
@@ -332,6 +333,37 @@ Auto mode and v2.1.304 to v2.1.309, against a `-p` run:
   `"autoUpdate": false` on its entry turns that off. Aide sets no managed
   marketplaces.
 
+### Interrupt hook, connectors and plugins (v2.1.335)
+
+- An `Interrupt` hook event fires when a turn is interrupted, and says
+  whether a person, another session or the system stopped it. Aide
+  installs no `Interrupt` hook.
+- `claude mcp add --web` adds a remote MCP server as a claude.ai
+  connector from the terminal, on paid plans. The connector belongs to
+  the claude.ai account, so a step on the board does not load it
+  (`ENABLE_CLAUDEAI_MCP_SERVERS=false`).
+- Cloud sessions load the plugins and mods in a repository's
+  `.claude/skills`. There a plugin hook that reaches out of its own
+  folder with `../` fails and can block shell commands. Local sessions
+  are not affected, and Aide ships no plugin or mod in a repository.
+- Plugins fetched during a headless first start (`-p`, Agent SDK) may not
+  load until a later start or an SDK reload. A step on the board runs
+  where the plugins are already installed, so only the first `-p` run
+  after a plugin is installed can miss it.
+- `/claude-api harness-audit` looks for agent harness code written for
+  older models, such as loop limits, sub-agents and injected reminders,
+  and proposes fixes as a diff. `/claude-api prompt-audit` now flags broad
+  ask-first rules, instructions to always delegate and lines that treat
+  earlier answers as done.
+
+### Permission rules and the sandbox (best-practices page, 2026-12-03)
+
+A `Read(...)` deny rule blocks the Read tool, and Claude Code applies it
+to some Bash commands such as `cat .env`. It does not apply to a script
+that opens the file. Only the sandbox's `denyRead` stops that, which is
+why `aide-run-spec` passes the same paths both as deny rules and to the
+sandbox (`core/scripts/lib/run-spec/setup/sandbox.sh`).
+
 ### Claude Ship and `/ship` (beta, 2026-11-23)
 
 [Source](https://claude.com/resources/articles/introducing-claude-ship).
@@ -467,6 +499,16 @@ the custom-agent docs before writing one.
   set before Copilot starts, stops its runtime from launching any child
   process, shell commands and Git included. Aide neither sets it nor runs
   Copilot from the board, so only a person's own session can have it.
+- **Hooks and folder trust (v1.0.119):** hooks from installed plugins and
+  `--plugin-dir` plugins run again in a folder that is not trusted, while
+  a repository's own hooks still need folder trust. Aide installs no
+  Copilot hooks or plugins.
+- **`-p` in v1.0.119:** `copilot -p --agent` can select a custom agent
+  that a CLI extension provides, when extensions are enabled, and
+  OpenTelemetry traces and metrics from `copilot -p` reach configured
+  files and OTLP/HTTP collectors again.
+- **Assisted Permissions (v1.0.119):** an action that matches an
+  enterprise `permissions.ask` rule always needs a person's approval.
 - **Exit code:** a non-interactive run exits 0 when a session write fails
   for a moment and the final save succeeds. A model pinned to a provider
   that is unavailable is an error, not a silent switch.
@@ -688,6 +730,7 @@ structured inter-agent messaging.
 - MCP: <https://code.claude.com/docs/en/mcp.md>
 - Code Mode: <https://code.claude.com/docs/en/code-mode>
 - Permission modes: <https://code.claude.com/docs/en/permission-modes>
+- Best practices (where permission rules stop): <https://code.claude.com/docs/en/best-practices>
 - Release notes: <https://github.com/anthropics/claude-code/releases>
 - Haiku 5.5 refusals: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5>
 
