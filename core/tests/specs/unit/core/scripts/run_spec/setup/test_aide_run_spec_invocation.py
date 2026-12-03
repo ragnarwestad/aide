@@ -507,6 +507,21 @@ def test_a_session_that_failed_closes_nothing(runner, workspace, fake_claude):
     assert out["terminalReason"] != "closed", out
     assert not (workspace["specs"] / "archive" / workspace["folder"]).exists()
 
+# A close reports `closed` only once origin holds its branch: the dashboard
+# lands a close on that word, and would otherwise merge a branch origin
+# never received.
+
+def _close_pushed(runner, workspace, fake_claude):
+    claude = fake_claude("cat > /dev/null\n" + f"echo '{json.dumps(RESULT_OK)}'")
+    rc, out, _ = run(runner, workspace, claude, command="close", reason="the idea does not hold", push="branch")
+    assert rc == 0, json.dumps(out, indent=1)
+    return out
+
+def test_a_close_origin_holds_reports_closed(runner, workspace, fake_claude, local_origins):
+    out = _close_pushed(runner, workspace, fake_claude)
+    assert (out["ok"], out["terminalReason"]) == (True, "closed"), json.dumps(out, indent=1)
+    assert git(local_origins["specs"], "branch", "--list", BRANCH) != ""
+
 def test_help_flag_never_runs_the_self_copy(runner, tmp_path):
     """--help must exit before the mktemp self-copy (the
     "Run from a private copy of ourselves" block) ever runs. The run

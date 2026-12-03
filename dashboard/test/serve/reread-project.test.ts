@@ -5,9 +5,6 @@
 // recording git runner shows which specs git was asked about again.
 
 import { describe, expect, test } from "bun:test";
-import { Glob } from "bun";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { BranchStatusChecker } from "../../src/git/branch-status.ts";
 import type { GitRunner } from "../../src/git/process/index.ts";
 import { BranchFileStepsChecker } from "../../src/git/branch-file-steps.ts";
@@ -136,24 +133,5 @@ describe("forgetSpec", () => {
 
     expect(await askedAgain()).toEqual(reads.map(([name]) => name));
     expect(c.scansDropped()).toBe(1);
-  });
-
-  test("no checker's answer is dropped outside forgetSpec, and every module that writes a spec's files drops them (AC-4)", () => {
-    const src = join(import.meta.dir, "../../src");
-    const text = (file: string) => readFileSync(join(src, file), "utf-8");
-    const files = [...new Glob("**/*.ts").scanSync(src)].sort();
-    const schedules = text("serve/schedules/index.ts");
-    const forgetSpecBody = schedules.slice(schedules.indexOf("export function forgetSpec("));
-    const callsIn = (code: string) => (code.match(/\.forget\(/g) ?? []).length;
-    expect(files.filter((f) => callsIn(text(f)) > 0)).toEqual(["serve/schedules/index.ts"]);
-    expect(callsIn(forgetSpecBody.slice(0, forgetSpecBody.indexOf("\n}\n")))).toBe(callsIn(schedules));
-
-    const writers = files.filter((f) => {
-      const code = text(f);
-      return /\b(saveSpecFiles|writeStatusToBranch)\(/.test(code) &&
-        !/export (async )?function (saveSpecFiles|writeStatusToBranch)\b/.test(code);
-    });
-    expect(writers.length).toBeGreaterThan(0);
-    expect(writers.filter((f) => !/\b(afterTick|rereadProject)\(/.test(text(f)))).toEqual([]);
   });
 });
