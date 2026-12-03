@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-03](#2026-12-03)
   - [2026-12-02](#2026-12-02)
   - [2026-12-01](#2026-12-01)
   - [2026-11-30](#2026-11-30)
@@ -170,6 +171,74 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-03
+
+Review period: December 2–3, 2026.
+
+**Claude Code (review period):**
+
+| Date             | Version        | News                                                                                                                                                                                   | Source                                                                                   |
+| ---------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Dec 3            | 2.1.335        | Interrupt hook, claude mcp add --web, cloud repository skills/mods, harness audit; headless first-start plugins may load only on a later start; SIGTERM transcript and worktree fixes. | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.335)                |
+| Dec 3 (observed) | watched docs   | Read deny applies to some Bash commands, not scripts opening files; retain sandbox protection. Hooks-guide edit only rewords Stop continuation.                                        | [Source](https://code.claude.com/docs/en/best-practices)                                 |
+| Dec 2            | Managed Agents | Bedrock public preview: AWS-operated service, tools in customer account; AWS AI Factories provides on-premises inference. Separate from local CLI sandboxing.                          | [Source](https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock) |
+
+**GitHub Copilot CLI (review period):**
+
+| Date    | Version                                | News                                                                                                                                                                                                         | Source                                                                                                 |
+| ------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| Dec 2   | 1.0.119                                | Change session directory tool, restored headless OpenTelemetry exports, custom extension agents, background-agent failure recovery; plugin hooks outside trusted folders; explicit enterprise ask respected. | [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.119)                                  |
+| Dec 2–3 | 1.0.119-2–4; 1.0.120-0–2 (pre-release) | Preview fixes and additions listed separately; no stable configuration change inferred.                                                                                                                      | [Source](https://github.com/github/copilot-cli/releases)                                               |
+| Dec 2   | usage REST API                         | Per-model raw token counts now included in AI credit usage endpoints. Aide does not consume this API.                                                                                                        | [Source](https://github.blog/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/) |
+
+**OpenAI Codex CLI (review period):**
+
+| Date    | Version                          | News                                                                                                                                | Source                                                               |
+| ------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Dec 2   | 0.173.0                          | Shared MCP connections, blocking onFailure hooks, daemon-update control and OAuth discovery already covered in the previous review. | [Source](https://github.com/openai/codex/releases/tag/rust-v0.173.0) |
+| Dec 2–3 | 0.175.0-alpha.1–15 (pre-release) | Published alpha tags: 1–10 and 12–15; no alpha.11 in fetched releases. No stable change inferred.                                   | [Source](https://github.com/openai/codex/releases)                   |
+| Dec 2–3 | videos                           | Iterative prototypes and recorded physical-device bugs demonstrated in two captioned OpenAI interviews.                             | [Source](https://www.youtube.com/watch?v=RF7Tv4AF4tU)                |
+
+**OpenCode (review period):**
+
+| Date  | Version | News                                                                                                                                                                        | Source                                                              |
+| ----- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Dec 3 | 2.4.4   | Recommended model API enabled by default; managed approval policy changes; fullOutputPath rename; HTTP hooks can return responses; sandbox, MCP and concurrent-write fixes. | [Source](https://github.com/anomalyco/opencode/releases/tag/v2.4.4) |
+
+**Across tools (review period):**
+
+| Date              | Version | News                                                                                                                                                          | Source                                                        |
+| ----------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Dec 2–3           | videos  | Short instruction maps, friction logs, deterministic checks, independent review and evaluation-driven model routing in five captioned videos.                 | [Source](https://www.youtube.com/watch?v=Zo4hSRXD1Ww)         |
+| Dec 2–3           | X       | Fresh MyAI: factory risk policies, measurable outcomes and ambitious tasks with explicit checks; anecdotal model claims kept separate from verified releases. | [Source](https://x.com/BHolmesDev/status/2128230520068915221) |
+| Dec 2–3 (checked) | sources | Cookbooks latest commit Nov 20; Fowler latest dated article Nov 12; Coding Agent Index charts expose placeholders, so no ranking inferred.                    | [Source](https://artificialanalysis.ai/agents/coding-agents)  |
+
+**Relevance for aide:**
+
+- ⭐ Document the Interrupt event and remote connector command, including the distinction between cloud repository skills/mods and globally installed local skills. Follow up: Update the Claude hook and connector sections of docs/AI_SUPPORT_MATRIX.md and .claude/skills/ai-tools-reference/SKILL.md. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.335)
+- ⚠️ Headless first-start plugin loading can be delayed. Cloud hooks reaching outside the plugin folder can fail and block shell commands. Follow up: Qualify the headless plugin guarantee in .claude/skills/ai-tools-reference/SKILL.md; check first-start LSP availability in core/implementations/claude-code/install.sh and runner startup before adding a workaround. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.335)
+- ✅ New harness-audit and improved prompt-audit target obsolete loop limits, context management and unconditional delegation. Audit suggestions need measured review. Follow up: Use the audit against core/scripts/lib/steps/ and core/rules/ in a session, and compare proposed changes with docs/REPLAY.md cases before adoption. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.335)
+- ⭐ Read deny wording now explicitly limits Bash coverage to some commands; scripts opening files remain outside the permission rule. Follow up: Clarify the permission-rule limits in .claude/skills/ai-tools-reference/SKILL.md; keep the OS sandbox distinction in docs/AI_SUPPORT_MATRIX.md and runner setup. [Source](https://code.claude.com/docs/en/best-practices)
+- ⭐ Copilot stable 1.0.119 restores headless telemetry, supports extension-provided custom agents and runs plugin hooks outside trusted folders; repository hooks remain trust-gated. Follow up: Update docs/AI_SUPPORT_MATRIX.md and .claude/skills/ai-tools-reference/SKILL.md on hook trust and headless capabilities; check dashboard telemetry handling against restored exports. [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.119)
+- ⚠️ OpenCode 2.4.4 changes managed approval behavior, removes recommended_api and renames shell outputPath to fullOutputPath. It also adds HTTP-hook response overrides. Follow up: Update OpenCode sections in docs/AI_SUPPORT_MATRIX.md and .claude/skills/ai-tools-reference/SKILL.md; check core/scripts/lib/run-spec/ event consumers and managed-policy assumptions before changing runner flags. [Source](https://github.com/anomalyco/opencode/releases/tag/v2.4.4)
+- ⭐ Video — Closing the Agentic Loop: keep AGENTS.md a short map, collect development friction, and make shipping checks deterministic; use risk and reversibility to decide human review. Aide already has scripted Merge and fresh review, but lacks this explicit friction feedback in its step guidance. Follow up: Review core/scripts/lib/steps/ reporting and core/rules/ instruction size; add a bounded friction record and use docs/REPLAY.md to assess it. Review backup recovery and post-deploy checks without adopting unattended merges by default. [Source](https://www.youtube.com/watch?v=Zo4hSRXD1Ww)
+- ✅ Video — I Will Make You a Top 1% Claude User in 10 Minutes (2027 Guide): goal/context/questions, reusable skills and fresh-context verification support existing Aide practices. Cross-model review still needs actual installed tools and access. Follow up: Add a worked fresh-context verification example to review guidance under core/scripts/lib/steps/; state tool and account prerequisites instead of promising automatic cross-model review. [Source](https://www.youtube.com/watch?v=-g_mz75HR7o)
+- ✅ Video — Building Pico Cam with Codex: a physical-device recording is used to reproduce a bug the author could not screen-record; results still need device verification. Follow up: Add a device-bug example to analysis/implementation guidance under core/scripts/lib/steps/: attach the recording, expected result, affected device and a repeatable check. [Source](https://www.youtube.com/watch?v=RF7Tv4AF4tU)
+- ✅ Video — Unleash your creativity with Codex: build and inspect a working prototype iteratively rather than expecting one complete prompt to settle the design. Follow up: Add an optional prototype-and-feedback example to core/skills/aide-explore/SKILL.md guidance, preserving its no-file contract; implementation of a prototype requires a separately authorized session. [Source](https://www.youtube.com/watch?v=NXDwvNO4_HI)
+- ✅ Video — Your Automation Is Overthinking It: keep deterministic steps in code and evaluate small decision models against the same task data before replacing general reasoning. Vendor speed/cost figures are their own measurements. Follow up: Extend docs/REPLAY.md with a routing experiment that compares quality, total cost and wall time on fixed cases; do not add UiPath or a decision-model dependency based on the demo. [Source](https://www.youtube.com/watch?v=L7hEflQAQeg)
+- ⭐ X article — Your Ambition is your Agent’s Bottleneck: test a larger outcome with explicit checks, keep failed task/prompt/context/check cases and rerun them as models improve. This goes beyond replaying successful archived specs. Follow up: Extend docs/REPLAY.md and exploration guidance with a failed-task evaluation set and explicit outcome/retirement criteria; keep broader scope as a chosen experiment, not an automatic instruction. [Source](https://x.com/addyosmani/status/2128026328871952420)
+- ⭐ X — Warp factory account: risk-based review, targeted security checks and outcome/defect measurements complement cost and throughput. Optional review on obvious changes differs from mandatory review; this is the author’s own experience, not proof that review can be dropped. Follow up: Compare risk-specific review in core/scripts/lib/steps/ with replay defect cases; extend docs/REPLAY.md measurements before changing review policy. [Source](https://x.com/BHolmesDev/status/2128230520068915221)
+- ℹ Watched hooks-guide diff rewords Stop continuation; agents.md changes repository counts only. Neither changes advice. [Source](https://code.claude.com/docs/en/hooks-guide)
+- ℹ AWS Managed Agents preview and on-premises inference are deployment options, not a new local CLI permission boundary or an installer requirement. [Source](https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock)
+- ℹ The news landing page’s December 3 label does not date Fable 5.2: the linked announcement is November 9. Do not count it as a new release. [Source](https://www.anthropic.com/claude-fable-and-mythos-5-2)
+- ℹ Fresh X speculation about 2M Claude context, unreleased models, quota/performance claims and replacing unit tests is not treated as a verified change. X vendor PQC statements do not establish a change to an Aide dependency. [Source](https://x.com/Deepusleepy/status/2128304461735231660)
+- ℹ AAIF’s direct-MCP-to-goose article distinguishes a model refusal, a permission refusal and a server error; useful evidence vocabulary, but no goose integration is maintained here. [Source](https://aaif.io/blog/from-a-direct-mcp-client-to-goose)
+- ℹ Additional article linked by the Chase AI video could not be fetched: curl returned HTTP 403. Its advice is unassessed. [Source](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)
+
+Coverage: all 16 Sources addresses, all 28 watched/followed pages and all 14 YouTube channels fetched successfully. Three watched pages changed. 29 videos listed; five selected, all five captions read. No selected video lacks captions. MyAI: 339 posts collected; 30 retained as evidence/discovery, not 30 confirmed changes. The run report records the exact 24-hour interval and retained links. No configured source unavailable; one additional article returned HTTP 403.
+
+---
 
 ### 2026-12-02
 
