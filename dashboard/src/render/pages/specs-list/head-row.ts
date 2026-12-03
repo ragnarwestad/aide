@@ -138,8 +138,9 @@ function specNameLabel(g: SpecGroup, opts: SpecsPageOptions, lang: Language): st
   const number = g.named ? g.specFolder.split("-")[0] : "";
   const specName = g.title ? (number ? `${number}-${g.title}` : g.title) : g.specFolder;
   // The project is a link to its page and the rest, from the colon, the
-  // spec's part (`rowLabel`): the Projects icon in the project's link, the
-  // spec icon after the colon. The name sits in a span of its own beside
+  // spec's part (`rowLabel`): the Projects icon in the project's link, and
+  // on the Running tab the spec job's icon after the colon. The Specs list
+  // leaves that icon out, since every row on it is a spec. The name sits in a span of its own beside
   // the colon: the label is a flex row, so a name that wraps hangs under
   // itself rather than running back under the project.
   // On the Running tab the title opens the Specs list at its row. The Specs
@@ -150,7 +151,7 @@ function specNameLabel(g: SpecGroup, opts: SpecsPageOptions, lang: Language): st
   // tooltip, since the whole name is already on the line, and no spec page
   // to open yet, so only the project is a link.
   const identifier = `${g.project}:${g.specFolder}`;
-  const base = { project: g.project, kind: "spec" as const, name: specName, lang };
+  const base = { project: g.project, kind: opts.openSpec ? undefined : "spec" as const, name: specName, lang };
   const jobsHref = `/?q=${encodeURIComponent(`${g.project}:${number}`)}`;
   return g.named && opts.openSpec
     ? rowLabel({ ...base, title: identifier, href: g.hasJobs ? jobsHref : undefined })

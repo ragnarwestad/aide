@@ -27,10 +27,11 @@ export function projectLink(project: string, o: { className?: string; icon?: boo
 /** A row's name on the Jobs tab and the Specs list: the project's icon and
  *  name as one link to its page, then the colon, the row's kind icon and its
  *  name — one link to `href` when the row has one, text when it does not.
- *  The two parts touch, with no whitespace between them. */
+ *  The two parts touch, with no whitespace between them. Without `kind` the
+ *  name has no kind icon: on the Specs list every row is a spec. */
 export function rowLabel(o: {
   project: string;
-  kind: RowKind;
+  kind?: RowKind;
   name: string;
   lang: Language;
   href?: string;
@@ -43,7 +44,7 @@ export function rowLabel(o: {
   const close = o.href === undefined ? "</span>" : "</a>";
   return (
     `<span class="label">${projectLink(o.project, { className: "muted", icon: true })}` +
-    `${open}<span class="muted">:</span>${kindIcon(o.kind, o.lang)}` +
+    `${open}<span class="muted">:</span>${o.kind ? kindIcon(o.kind, o.lang) : ""}` +
     `<span class="specname">${esc(o.name)}</span>${close}</span>`
   );
 }

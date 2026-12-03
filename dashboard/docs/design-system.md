@@ -102,9 +102,9 @@ beside it, which `test/guards/six-shapes-one-component-each.test.ts` checks:
 | `switchControl()`     | on or off, drawn from `aria-checked`, with its word beside it; moved by `setSwitch()`; disabled; a class hook and `data-`             |
 | `.iconlink`           | a link or control that is its icon alone, no button frame — the spec page's PDF link, whose `.icon-pdf` is `--pdf` red in every theme |
 | `badge()`             | `b-idle`, `b-running`, `b-waiting`, `b-ready`, `b-refused`, `b-done`; the state word and its icon                                     |
-| `kindIcon()`          | the kind after the colon, before a row's name on Jobs or Specs; named for screen readers and on hover, coloured by kind               |
+| `kindIcon()`          | the kind after the colon, before a row's name on Jobs; named for screen readers and on hover, coloured by kind                        |
 | `tabIcon()`           | the decorative icon before a site tab's word, and the Projects icon in a row's project link                                           |
-| `rowLabel()`          | a row's `project:name` on Jobs or Specs: the Projects icon and project as one link, the kind icon and name as one                     |
+| `rowLabel()`          | a row's `project:name` on Jobs or Specs: the Projects icon and project as one link, the kind icon (Jobs only) and name as one         |
 | `phaseChip()`         | `default`, `checked`, `done`, `off` (with the reason in `title`)                                                                      |
 | `phases()`            | a group of chips in one wrapper, so the row carries no spacing rule of its own                                                        |
 | `pips()`              | one pip per phase, its first letter above it, the full name in `title`                                                                |
@@ -138,8 +138,9 @@ alone, since the state column there is sized for the word.
 for a deploy, a forked branch for a merge, a calendar for a scheduled job and a stack for an execution group. These shapes are
 separate from the badge shapes. Each kind icon takes its kind's colour from `data-kind`: `--kind-spec`, `--kind-deploy`,
 `--kind-land`, `--kind-schedule` and `--kind-group`, set for both themes and never a state colour. Only the icon
-takes it; the row's name, badges and pips keep their own colours. On Jobs and the Specs list the kind icon stands after
-the colon, before the row's name, inside the name's link where the name is one (`rowLabel()`).
+takes it; the row's name, badges and pips keep their own colours. On Jobs the kind icon stands after the colon, before
+the row's name, inside the name's link where the name is one (`rowLabel()`). The Specs list leaves it out, since every
+row there is a spec.
 
 `tabIcon()` draws an icon before each site tab's word. Specs and Schedule reuse their kind drawings and colours. Jobs
 uses `--tab-jobs`, and Projects uses `--tab-projects`; both tokens have light and dark values and are separate from

@@ -30,6 +30,14 @@ describe("the Specs list's columns", () => {
     expect(jobs.indexOf('data-folder="82-dear"')).toBeLessThan(jobs.indexOf('data-folder="81-cheap"'));
     expect(jobs).toContain("sort=cost");
   });
+
+  test("marks a row as a spec job on Jobs, and not on the Specs list, where every row is a spec", () => {
+    const rows = [ran("81-cheap", 1)];
+    const specs = renderSpecsRows(rows, { runnerAvailable: true, targets, openSpec: {} });
+    const jobs = renderSpecsRows(rows, { runnerAvailable: true, targets });
+    expect(specs).not.toContain('class="kindicon" data-kind=');
+    expect(jobs).toContain('class="kindicon" data-kind="spec"');
+  });
 });
 
 describe("each row's actions act on that row's spec", () => {
