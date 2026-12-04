@@ -311,7 +311,9 @@ Aide installs its skills in `~/.agents/skills/`, which Copilot reads, so nothing
 - **Slash commands** — reads the personal skills from `~/.agents/skills/` (e.g. `/aide-explore`)
 - **Headless mode** — `copilot -p` runs a prompt with no one at the keyboard.
   What its sandbox, approvals and extensions do there from 1.0.117 is in
-  the `ai-tools-reference` skill, "Sandbox, approvals and `-p`".
+  the `ai-tools-reference` skill, "Sandbox, approvals and `-p`". From
+  1.0.120 it no longer exits before the final reply when a background
+  agent finishes, and `-p --silent` prints only the main agent's reply.
 - **No child processes:** from 1.0.118, `COPILOT_ALLOW_PROCESS_SPAWN=0`
   stops Copilot from launching shell commands, Git or any other process.
   Aide does not set it.
@@ -380,6 +382,10 @@ core/implementations/copilot/
 - **Resumed thread:** from 0.172.0 `codex exec resume` keeps the sandbox
   the thread started with. Every turn starts with Codex's own sandbox off,
   so a resumed turn passes the same flag.
+- **Approvals in `codex exec`:** from 0.174.0 (release notes) it follows
+  the approval policy in `config.toml`, and a resumed or forked thread
+  keeps the one it was saved with. The bypass flag every step passes
+  skips approvals, so no policy reaches a step.
 
 ### Implementation
 

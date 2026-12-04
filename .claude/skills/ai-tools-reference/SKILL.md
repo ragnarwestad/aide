@@ -203,6 +203,35 @@ What happens when a hook fails or times out:
   crashes or times out stops the push. The hooks Aide installs into
   other projects do not, so a crash there lets the command through.
 
+Exit code 2 means "stop, don't do this", and what it stops depends on
+the event (hooks reference, "Exit code 2 behavior per event"):
+
+- `PreToolUse` blocks the tool call, `UserPromptSubmit` the prompt.
+- `Stop` and `SubagentStop` keep Claude or the subagent working, with the
+  hook's stderr as the reason. A `continue: false` in the hook's JSON
+  wins over exit code 2 there and ends the turn.
+- `PostToolUse` shows stderr to Claude, since the tool already ran.
+- `PermissionRequest` does not read exit code 2; it denies only through
+  its `decision` object.
+- Exit code 0 shows stderr to nobody but the debug log.
+
+A `Stop` hook that keeps Claude working until a check passes:
+
+```bash
+#!/usr/bin/env bash
+# Stop hook: refuse to finish while the check fails.
+input=$(cat)
+# Already continuing because of this hook: let it stop, or it loops.
+[ "$(jq -r '.stop_hook_active' <<<"$input")" = true ] && exit 0
+if ! out=$(scripts/check-docs 2>&1); then
+  printf 'The docs check fails; fix it before finishing:\n%s\n' "$out" >&2
+  exit 2
+fi
+```
+
+`onFailure: "block"` does not apply to `Stop`: a `Stop` hook that crashes
+lets Claude stop, so the check's own failure must come out as exit 2.
+
 Code Mode and refused calls (v2.1.328):
 
 - Code Mode no longer runs `UserPromptSubmit` hooks on a script's
@@ -356,6 +385,25 @@ Auto mode and v2.1.304 to v2.1.309, against a `-p` run:
   ask-first rules, instructions to always delegate and lines that treat
   earlier answers as done.
 
+### Retry watchdog and headless fixes (v2.1.336)
+
+- `CLAUDE_CODE_RETRY_WATCHDOG=1` keeps an unattended session retrying
+  `429` and `529` errors past `CLAUDE_CODE_MAX_RETRIES`, and at a usage
+  limit it waits for the reset. `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS`
+  (new) lets it end a subagent's wait at some usage limits instead of
+  sleeping until the reset; the env-vars page does not list it yet.
+- Neither `aide-run-spec` nor the board's host sets
+  `CLAUDE_CODE_RETRY_WATCHDOG` (checked 2026-12-04), so neither variable
+  touches a step. A step that hits a usage limit stops with
+  `provider-limit` (the runner's `provider-limit.sh`),
+  and the board starts it again after the reset
+  (`dashboard/src/queue/runner/usage-limit.ts`).
+- Headless fixes: `claude -p` no longer waits up to 30 seconds at exit
+  when a plugin's npm registry cannot be reached; `-p --resume` and
+  `--continue` no longer fail when a session's saved name is not text;
+  and a resumed conversation no longer loses its last messages after a
+  crash or kill in sessions with telemetry off.
+
 ### Permission rules and the sandbox (best-practices page, 2026-12-03)
 
 A `Read(...)` deny rule blocks the Read tool, and Claude Code applies it
@@ -507,6 +555,13 @@ the custom-agent docs before writing one.
   that a CLI extension provides, when extensions are enabled, and
   OpenTelemetry traces and metrics from `copilot -p` reach configured
   files and OTLP/HTTP collectors again.
+- **`-p` in v1.0.120:** `copilot -p` no longer exits before the final
+  reply when a background agent finishes and the main agent resumes;
+  `-p --silent` prints only the main agent's reply, not a sub-agent's
+  ahead of it; and `copilot -p` honours MCP sampling approvals saved for
+  the repository or directory. When the model ends tool work with an
+  empty answer, a non-interactive run asks it once for a summary. The
+  runner does not run Copilot, so nothing in Aide reads that output.
 - **Assisted Permissions (v1.0.119):** an action that matches an
   enterprise `permissions.ask` rule always needs a person's approval.
 - **Exit code:** a non-interactive run exits 0 when a session write fails
@@ -665,8 +720,17 @@ server instead of a local one; Aide does not use it.
 nor `--add-dir` (verified on 0.154.0). From v0.172 a resumed thread
 keeps the sandbox, working directory and workspace roots it started with
 unless overridden, and `-c sandbox_mode="<mode>"` overrides the sandbox
-(verified on 0.172.0, 2026-11-24): `aide-run-spec` passes it on every
-resume outside `bypassPermissions`. Hook trust granted once persists through `codex exec`
+(verified on 0.172.0, 2026-11-24). `aide-run-spec` does not use it: every
+Codex turn, resumed or not, runs inside srt with
+`--dangerously-bypass-approvals-and-sandbox` (the runner's
+`safety-flags.sh`).
+From v0.174 (release notes, not probed) `codex exec` follows the
+`approval_policy` in `config.toml` for a new thread, and `resume` and
+`fork` keep the policy and reviewer the thread was saved with. It warns
+when a human reviewer is required and declines a request that needs a
+person's approval. The bypass flag skips approvals, so neither a
+configured nor a saved policy reaches a step on the board.
+Hook trust granted once persists through `codex exec`
 thread start and resume (v0.141). An untrusted project gets no
 project-level `AGENTS.md` (v0.150). Aide's own instructions are global
 (`~/.codex/AGENTS.md`), which trust does not gate; a project that ships

@@ -3,8 +3,8 @@
 # flags of the tool that runs it. Sourced by aide-run-spec before
 # setup/invocation.sh, whose invocation_build calls these.
 
-# Claude's safety is ONE string; Codex's is a sandbox mode and (in the
-# interactive command only) an approval policy. The queue stores
+# Claude's safety is ONE string; Codex's is a sandbox mode and an
+# approval policy. The queue stores
 # Claude's own names for the modes, so the translation lives here — the
 # one place that ever has to turn an aide-level mode name into a CLI
 # flag. Kept deliberately as a table with no fall-through: a mode with
@@ -15,8 +15,12 @@
 # `--sandbox read-only|workspace-write|danger-full-access` and
 # `--dangerously-bypass-approvals-and-sandbox`, and has NO
 # `--ask-for-approval` — that flag belongs to the interactive command.
-# `codex exec` never asks in the first place, so the sandbox mode is the
-# whole of what there is to say.
+# From 0.174.0 (release notes, not probed) `codex exec` follows the
+# approval policy in config.toml, a resumed or forked thread keeps the
+# policy and reviewer it was saved with, and a request that needs a
+# person's approval is declined. Every Codex turn here passes
+# `--dangerously-bypass-approvals-and-sandbox`, which skips approvals, so
+# no configured or saved policy reaches a step.
 #
 # It SETS $safety_flags rather than printing them: `mapfile` is bash 4,
 # and this script's shebang finds whatever bash the machine has — which
