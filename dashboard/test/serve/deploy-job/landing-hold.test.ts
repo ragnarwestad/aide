@@ -11,22 +11,25 @@ const job = (o: Partial<Job>): Job =>
   ({ id: "j", project: "aide", specFolder: "745-list-the-ways", steps: ["analyze", "implement", "archive"], stepIndex: 2, state: "running", ...o }) as Job;
 
 describe("deployHold", () => {
-  test("names each landing spec as project:number with the step that is landing", () => {
+  test("names a landing spec as project:number with the step that is landing, and counts the others", () => {
+    const queuedLanding = job({ id: "b", project: "skjera", specFolder: "96-code-health", state: "queued", stepIndex: 2, landing: "merging" });
     const hold = deployHold([
       job({ id: "a", landing: "merging" }),
-      job({ id: "b", project: "skjera", specFolder: "96-code-health", state: "queued", stepIndex: 2, landing: "merging" }),
+      queuedLanding,
       job({ id: "c" }),
     ]);
     expect(hold.key).toBe("runner.landingPause");
-    expect(hold.inner).toEqual([
-      { key: "runner.landingRunning", values: { doing: "archive", spec: "aide:745" } },
-      { key: "runner.landingRunning", values: { doing: "implement", spec: "skjera:96" } },
-    ]);
+    expect(hold.inner).toEqual({
+      key: "runner.landingAndMore",
+      values: { count: 1 },
+      inner: { key: "runner.landingRunning", values: { doing: "archive", spec: "aide:745" } },
+    });
+    expect(deployHold([queuedLanding]).inner).toEqual({ key: "runner.landingRunning", values: { doing: "implement", spec: "skjera:96" } });
   });
 
   test("names a Merge by its branch and project, not as a spec", () => {
     const hold = deployHold([job({ id: "m", specFolder: "land", steps: ["land"], stepIndex: 0, branch: "fix/deploy-hold-wording", landing: "merging" })]);
-    expect(hold.inner).toEqual([{ key: "runner.mergeOfRunning", values: { branch: "fix/deploy-hold-wording", project: "aide" } }]);
+    expect(hold.inner).toEqual({ key: "runner.mergeOfRunning", values: { branch: "fix/deploy-hold-wording", project: "aide" } });
   });
 
   test("leaves out the deploy job itself", () => {

@@ -11,6 +11,7 @@ export const es: Record<TranslationKey, string> = {
   "queue.empty": "La cola está vacía.",
   "queue.lost": "Se perdió el bloqueo de edición. Cierra y abre la cola de nuevo.",
   "queue.removed": "El trabajo seleccionado ya no está esperando.",
+  "queue.underWay": "ya se está fusionando: Deploy la espera sea cual sea el orden",
   "queue.help": "El orden determina la prioridad. Los trabajos bloqueados esperan hasta poder empezar.",
 
   "shell.colorScheme": "Esquema de color",

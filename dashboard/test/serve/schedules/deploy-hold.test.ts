@@ -28,7 +28,7 @@ describe("a queued deploy is held back while a landing is in flight", () => {
     const d = deploy();
     const other = enqueue({ steps: ["implement"] });
     const holds = deployLandingHolds(ctx());
-    expect(holds.get(d.id)?.inner).toEqual([{ key: "runner.landingRunning", values: { doing: "analyze", spec: "aide:91" } }]);
+    expect(holds.get(d.id)?.inner).toEqual({ key: "runner.landingRunning", values: { doing: "analyze", spec: "aide:91" } });
     expect(holds.has(other.id)).toBe(false);
   });
 
@@ -39,7 +39,22 @@ describe("a queued deploy is held back while a landing is in flight", () => {
     const hold = deployLandingHolds(ctx()).get(d.id);
     expect(hold?.key).toBe("runner.landingPauseQueued");
     expect(hold?.values).toEqual({ position: 2 });
-    expect(hold?.inner).toEqual([{ key: "runner.landingRunning", values: { doing: "analyze", spec: "aide:91" } }]);
+    expect(hold?.inner).toEqual({ key: "runner.landingRunning", values: { doing: "analyze", spec: "aide:91" } });
+  });
+
+  test("with several landings in flight, it names the one merging now and counts the rest", () => {
+    const testing = enqueue({ specFolder: "land", steps: ["land"], branch: "merging-now" });
+    store.writeUnchecked(testing.id, { landing: "testing", state: "running" });
+    const waitingForLock = enqueue({ specFolder: "land", steps: ["land"], branch: "second-in-line" });
+    store.writeUnchecked(waitingForLock.id, { landing: "lock-wait", state: "running" });
+    // The queue lists the newest first, so the one waiting its turn comes first here.
+    expect(store.list()[0]?.id).toBe(waitingForLock.id);
+    const d = deploy();
+    expect(deployLandingHolds(ctx()).get(d.id)?.inner).toEqual({
+      key: "runner.landingAndMore",
+      values: { count: 1 },
+      inner: { key: "runner.mergeOfRunning", values: { branch: "merging-now", project: "aide" } },
+    });
   });
 
   test("first in the queue, it starts when the landing has finished", () => {
@@ -71,6 +86,22 @@ describe("a queued deploy is held back while a landing is in flight", () => {
     expect(store.get(d.id)?.state).toBe("running");
     expect(spawns).toHaveLength(1);
   });
+});
+
+test("the queue marks a landing as under way, and a Deploy cannot be saved ahead of it", () => {
+  // A Merge waiting for the repository's merge lock, as the merge registers it.
+  const l = enqueue({ specFolder: "land", steps: ["land"], branch: "waiting-for-the-lock" });
+  store.writeUnchecked(l.id, { landing: "lock-wait", state: "running" });
+  const mergeId = `merge:${l.id}:land:/repo`;
+  store.waiting.pending.set(mergeId, { id: mergeId, jobId: l.id, project: "aide", label: "waiting-for-the-lock", operation: "land", reason: "Waiting for the repository merge lock" });
+  const d = deploy();
+  const entries = store.waiting.snapshot().entries;
+  expect(entries.find((e) => e.jobId === l.id)?.underWay).toBe(true);
+  const target = entries.find((e) => e.jobId === d.id)!;
+  const owner = store.waiting.open("editor", target.id);
+  const ahead = [target.id, ...entries.filter((e) => e.id !== target.id).map((e) => e.id)];
+  expect(() => store.waiting.save(owner, ahead)).toThrow();
+  store.waiting.cancel(owner);
 });
 
 test("a merge admitted after enqueue still finishes before Deploy starts (AC-6)", () => {

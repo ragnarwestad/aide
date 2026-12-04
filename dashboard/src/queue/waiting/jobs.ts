@@ -47,6 +47,7 @@ export function createWaiting(store: QueueStore, mirrorPath?: string): WaitingQu
     admit: (entry, entries, admitted) => mayAdmit(entry, entries, store.list(), admitted),
     reasonOf: (entry, entries, admitted) =>
       entry.id.startsWith("merge:") ? mergeTurnReason(entry, entries, store.list(), admitted) : undefined,
+    underWay: entry => !!(entry.jobId && store.get(entry.jobId)?.landing),
     retainAbsent: id => keepsPlace(kept.get(id)) || (!id.startsWith("job:") && !id.startsWith("group:")),
     placeOf: entry => {
       const job = entry.id.startsWith("merge:") && entry.operation === "land" && entry.jobId ? store.get(entry.jobId) : undefined;

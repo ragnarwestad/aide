@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { WaitingQueue } from "../../../src/queue/waiting";
+import { pinnedFor } from "../../../src/queue/waiting/movement.ts";
 import {
   entryText, losesOwnership, moveAllowed, movedIds, positionText, reconcileRows, refreshAllowed, rowControls, saveAllowed, saveBody, targetGone, type DraftRules,
 } from "../../../src/specs-client/waiting/draft.ts";
@@ -38,6 +39,21 @@ describe("moving an entry", () => {
     const arrived = rules({ snapshotIds: ["a", "b", "c"], owner: { targetId: "a", openingIds: ["a", "b"] } });
     expect(moveAllowed(arrived, ["b", "a", "c"])).toBe(true);
     expect(moveAllowed(arrived, ["b", "c", "a"])).toBe(false);
+  });
+});
+
+describe("a Deploy and a merge under way", () => {
+  test("a Deploy cannot move up past a merge under way, and other work can", () => {
+    const at = (targetId: string) => rules({ owner: { targetId, openingIds: ["a", "b", "c"] }, pinned: targetId === "b" ? new Set(["a"]) : new Set() });
+    expect(rowControls(at("b"), ["a", "b", "c"], "b").up).toBe(true);
+    expect(moveAllowed(at("b"), ["a", "c", "b"])).toBe(true);
+    expect(rowControls(at("c"), ["a", "b", "c"], "c").up).toBe(false);
+  });
+
+  test("only a Deploy's own entry is held behind the entries under way", () => {
+    const entries = [{ id: "m", underWay: true, operation: "land" }, { id: "d", operation: "deploy" }, { id: "x", operation: "analyze" }];
+    expect([...pinnedFor(entries, "d")]).toEqual(["m"]);
+    expect(pinnedFor(entries, "x").size).toBe(0);
   });
 });
 

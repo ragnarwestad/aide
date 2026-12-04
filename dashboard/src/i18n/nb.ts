@@ -11,6 +11,7 @@ export const nb: Record<TranslationKey, string> = {
   "queue.empty": "Køen er tom.",
   "queue.lost": "Du har mistet redigeringslåsen. Lukk og åpne køen igjen.",
   "queue.removed": "Den valgte jobben venter ikke lenger.",
+  "queue.underWay": "fletter allerede: Deploy venter på den uansett rekkefølge",
   "queue.help": "Rekkefølgen bestemmer prioritet. Blokkert arbeid venter til det kan starte.",
 
   "shell.colorScheme": "Fargeskjema",

@@ -10,6 +10,8 @@ export interface DraftRules {
   present: ReadonlySet<string> | ReadonlyMap<string, unknown>;
   snapshotIds: readonly string[];
   owner: Pick<Owner, "targetId" | "openingIds">;
+  /** The entries the selected job may not pass on its way up (`pinnedFor`). */
+  pinned?: ReadonlySet<string>;
 }
 
 /** The draft with `id` moved `offset` places, or none when that leaves the list. */
@@ -23,7 +25,7 @@ export function movedIds(ids: readonly string[], id: string, offset: number): st
  *  the selected job is still waiting, and only a move the server accepts. */
 export function moveAllowed(rules: DraftRules, next: string[]): boolean {
   const { targetId, openingIds } = rules.owner;
-  return rules.certain && rules.present.has(targetId) && legalMove(rules.snapshotIds, next, targetId, openingIds);
+  return rules.certain && rules.present.has(targetId) && legalMove(rules.snapshotIds, next, targetId, openingIds, rules.pinned);
 }
 
 /** Which of a row's controls are disabled: only the selected job moves. */
@@ -41,9 +43,10 @@ export function positionText(ids: readonly string[], id: string): string {
   return `${ids.indexOf(id) + 1}/${ids.length}`;
 }
 
-/** A row's text: the entry's project, label and operation, and its reason when it has one. */
-export function entryText(entry: WaitingEntry): string {
-  return `${entry.project}: ${entry.label} · ${entry.operation}${entry.reason ? ` — ${entry.reason}` : ""}`;
+/** A row's text: the entry's project, label and operation, its reason when
+ *  it has one, and `note` when the selected job cannot pass it. */
+export function entryText(entry: WaitingEntry, note?: string): string {
+  return `${entry.project}: ${entry.label} · ${entry.operation}${entry.reason ? ` — ${entry.reason}` : ""}${note ? ` — ${note}` : ""}`;
 }
 
 /** How a fresh snapshot changes the draft's rows: rows whose entry is gone

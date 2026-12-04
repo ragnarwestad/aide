@@ -121,3 +121,14 @@ test("a vanished target cannot save an old issued snapshot (AC-3, AC-5)", () => 
   expect(q.snapshot()).toMatchObject({ revision: owner.revision, entries: [entry("a")] });
   q.cancel(owner);
 });
+test("a Deploy cannot be saved ahead of a merge under way, which goes first whatever the order; other work can", () => {
+  const q = new WaitingQueue({ underWay: e => e.id === "m" });
+  q.reconcile([entry("m"), entry("b"), entry("a")]);
+  expect(q.snapshot().entries.map(e => !!e.underWay)).toEqual([true, false, false]);
+  const deploy = q.open("deploy", "b");
+  expect(() => q.save(deploy, ["b", "m", "a"])).toThrow();
+  q.save(deploy, ["m", "a", "b"]);
+  const other = q.open("other", "a");
+  q.save(other, ["a", "m", "b"]);
+  expect(q.snapshot().entries.map(e => e.id)).toEqual(["a", "m", "b"]);
+});

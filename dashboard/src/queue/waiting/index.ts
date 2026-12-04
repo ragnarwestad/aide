@@ -1,4 +1,4 @@
-import { legalMove } from "./movement.ts";
+import { legalMove, pinnedFor } from "./movement.ts";
 import { loadOrder, writeOrder } from "./order.ts";
 import { nextLeaseState, type LeaseEvent } from "./lease-machine.ts";
 import type { Credential, Owner, WaitingEntry, WaitingOptions, WaitingSnapshot } from "./types.ts";
@@ -81,8 +81,9 @@ export class WaitingQueue {
   snapshot(): WaitingSnapshot {
     this.refresh();
     const entries = this.order.flatMap(id => this.entries.has(id) ? [{ ...this.entries.get(id)!, reason: this.reasons.get(id) ?? this.entries.get(id)!.reason }] : []);
-    const reasonOf = this.options.reasonOf;
-    return { revision: this.revision, entries: reasonOf ? entries.map(entry => ({ ...entry, reason: reasonOf(entry, entries, this.admitted) ?? entry.reason })) : entries };
+    const { reasonOf, underWay } = this.options;
+    const reasoned = reasonOf ? entries.map(entry => ({ ...entry, reason: reasonOf(entry, entries, this.admitted) ?? entry.reason })) : entries;
+    return { revision: this.revision, entries: underWay ? reasoned.map(entry => underWay(entry) ? { ...entry, underWay: true } : entry) : reasoned };
   }
   private owned(owner: Credential): void {
     if (!this.paused || !this.lease || owner.generation !== this.generation || owner.token !== this.lease.token) {
@@ -127,7 +128,7 @@ export class WaitingQueue {
         new Set(ids).size !== ids.length || ids.some(id => !issued.includes(id))) {
       throw new Error("Save must contain each entry from the issued snapshot exactly once");
     }
-    if (!this.entries.has(this.lease!.targetId) || !legalMove(issued, ids, this.lease!.targetId, this.lease!.openingIds)) {
+    if (!this.entries.has(this.lease!.targetId) || !legalMove(issued, ids, this.lease!.targetId, this.lease!.openingIds, pinnedFor(this.snapshot().entries, this.lease!.targetId))) {
       throw new Error("Only the selected job may move, and not behind work that arrived after the queue was opened");
     }
     const present = new Set(this.entries.keys());

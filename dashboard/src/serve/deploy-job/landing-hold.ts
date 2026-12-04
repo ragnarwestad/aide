@@ -16,21 +16,34 @@ export function deployWaitsFor(jobs: Job[], exceptJobId?: string, _admitted?: Re
     (deploy?.state === "queued" || !deploy?.deployWaitForLandings || deploy.deployWaitForLandings.includes(job.id)));
 }
 
+/** A landing that is merging, testing or pushing, rather than waiting its turn. */
+const MERGING_NOW = new Set(["merging", "testing", "pushing"]);
+
+/** One landing, as its row names it. */
+function landingMessage(job: Job): BoardMessage {
+  // A Merge is named as its row is: by its branch, not as a spec.
+  if (job.steps[job.stepIndex] === "land" && job.branch) {
+    return { key: "runner.mergeOfRunning", values: { branch: job.branch, project: job.project } };
+  }
+  return {
+    key: "runner.landingRunning",
+    values: {
+      doing: job.steps[landingStepIndex(job.state, job.stepIndex)] ?? "archive",
+      spec: specReference(job.project, job.specFolder),
+    },
+  };
+}
+
 /** `position` is the deploy's place in the queue: past first, the jobs
- *  ahead of it start before it does, so the hold names its place too. */
+ *  ahead of it start before it does, so the hold names its place too.
+ *  It names one landing, one merging now if there is one, and counts the
+ *  rest, so the sentence stays one line however many are in flight. */
 export function deployHold(jobs: Job[], exceptJobId?: string, admitted?: ReadonlySet<string>, position?: number): BoardMessage {
-  const landings: BoardMessage[] = deployWaitsFor(jobs, exceptJobId, admitted)
-    .map((job): BoardMessage => job.steps[job.stepIndex] === "land" && job.branch
-      // A Merge is named as its row is: by its branch, not as a spec.
-      ? { key: "runner.mergeOfRunning", values: { branch: job.branch, project: job.project } }
-      : {
-        key: "runner.landingRunning",
-        values: {
-          doing: job.steps[landingStepIndex(job.state, job.stepIndex)] ?? "archive",
-          spec: specReference(job.project, job.specFolder),
-        },
-      });
-  const inner = landings.length ? landings : { key: "runner.landingUnnamed" } as const;
+  const waitsFor = deployWaitsFor(jobs, exceptJobId, admitted);
+  const first = waitsFor.find((job) => MERGING_NOW.has(job.landing ?? "")) ?? waitsFor[0];
+  const inner: BoardMessage = !first ? { key: "runner.landingUnnamed" }
+    : waitsFor.length > 1 ? { key: "runner.landingAndMore", values: { count: waitsFor.length - 1 }, inner: landingMessage(first) }
+    : landingMessage(first);
   return position !== undefined && position > 1
     ? { key: "runner.landingPauseQueued", values: { position }, inner }
     : { key: "runner.landingPause", inner };

@@ -18,6 +18,15 @@ test("automatic holds queue Archive and Merge with or without positions; a held 
   expect(jobPresentation(row({ steps: ["deploy"], state: "queued", errorReason: "held-back", error: { key: "runner.landingPause" } })).state).toBe("queued");
   expect(jobPresentation(row({ state: "waiting", stopReason: "provider-limit", usageLimitWait: { until: "2027-01-01T00:00:00Z", resetKnown: true } })).state).toBe("waiting");
 });
+test("a queued deploy held back behind a landing is queued with its place, wherever it stands in the queue", () => {
+  const deploy = { steps: ["deploy"], state: "queued" as const, errorReason: "held-back" as const };
+  for (const error of [{ key: "runner.landingPause" as const }, { key: "runner.landingPauseQueued" as const, values: { position: 2 } }]) {
+    const queuePosition = { ...position, id: "job:d1:0", operation: "deploy" };
+    const got = jobPresentation(row({ ...deploy, error, queuePosition }));
+    expect(got).toMatchObject({ state: "queued", variant: "waiting" });
+    expect(got.waiting).toEqual(queuePosition);
+  }
+});
 test("person-dependent holds and declined steps override numbered membership (AC-4)", () => {
   expect(jobPresentation(row({ state: "queued", queuePosition: position, errorReason: "held-back", error: "Choose an approach" })).state).toBe("needs-action");
   for (const terminalReason of ["acceptance-criteria-unticked", "approach-choice"]) {

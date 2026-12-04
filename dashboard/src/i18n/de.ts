@@ -11,6 +11,7 @@ export const de: Record<TranslationKey, string> = {
   "queue.empty": "Die Warteschlange ist leer.",
   "queue.lost": "Die Bearbeitungssperre ist verloren gegangen. Schließen und erneut öffnen.",
   "queue.removed": "Der ausgewählte Auftrag wartet nicht mehr.",
+  "queue.underWay": "wird bereits gemergt: Deploy wartet unabhängig von der Reihenfolge darauf",
   "queue.help": "Die Reihenfolge bestimmt die Priorität. Blockierte Arbeit wartet, bis sie starten kann.",
 
   "shell.colorScheme": "Farbschema",

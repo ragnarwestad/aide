@@ -746,7 +746,10 @@ The page's own browser code does one thing to the controls: it keeps the reader 
   offers Cancel while queued and nothing once it runs. The open row has a line per step (`deploySteps`,
   `serve/spec-views/job-marks.ts`), and the row draws its hold, or why it failed, as one message
   line under its state, open or shut. A deploy held back for a merge reads Queued before it has started and as
-  running once it has, with Cancel until its fetch begins.
+  running once it has, with Cancel until its fetch begins. Queued, it shows its place, Queued n/N, wherever it
+  stands in the queue, and the place opens the queue editor like any other row's. The line names one merge,
+  one that is merging, testing or pushing before one waiting its turn, and counts the rest (`deployHold`,
+  `serve/deploy-job/landing-hold.ts`).
 - **A standalone Merge names its destination and source**, for example "Merge to trunk · feature/topic".
   The destination is the project's current default branch; an unreadable destination is shown as unknown.
   Merge is also the type filter and the retry action. Archive keeps its own step name.

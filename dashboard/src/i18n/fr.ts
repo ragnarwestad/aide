@@ -11,6 +11,7 @@ export const fr: Record<TranslationKey, string> = {
   "queue.empty": "La file est vide.",
   "queue.lost": "Le verrou de modification a été perdu. Fermez puis rouvrez la file.",
   "queue.removed": "La tâche sélectionnée n’attend plus.",
+  "queue.underWay": "fusion déjà en cours : Deploy l’attend quel que soit l’ordre",
   "queue.help": "L’ordre définit la priorité. Les tâches bloquées attendent de pouvoir démarrer.",
 
   "shell.colorScheme": "Jeu de couleurs",

@@ -1,6 +1,7 @@
 import { credentialOf } from "../../queue/waiting/credential.ts";
 import { showAsk } from "../ask.ts";
 import type { Owner, WaitingEntry } from "../../queue/waiting";
+import { pinnedFor } from "../../queue/waiting/movement.ts";
 import { bindPointerMoves } from "./reorder.ts";
 import { entryText, losesOwnership, moveAllowed, movedIds, positionText, reconcileRows, refreshAllowed, rowControls, saveAllowed, saveBody, targetGone, type DraftRules } from "./draft.ts";
 import { swapRows } from "../row-swap";
@@ -86,7 +87,8 @@ class WaitingEditor {
   }
 
   private rules(): DraftRules {
-    return { certain: this.certain, present: this.current, snapshotIds: this.snapshotIds, owner: this.state.owner };
+    return { certain: this.certain, present: this.current, snapshotIds: this.snapshotIds, owner: this.state.owner,
+      pinned: pinnedFor([...this.current.values()], this.state.owner.targetId) };
   }
 
   private readonly allowed = (next: string[]): boolean => moveAllowed(this.rules(), next);
@@ -110,6 +112,7 @@ class WaitingEditor {
     this.current = new Map(entries.map(entry => [entry.id, entry]));
     const { removed, added } = reconcileRows(this.ids(), entries.map(entry => entry.id));
     for (const row of this.rows()) if (removed.includes(row.dataset.waitingId!)) row.remove();
+    const pinned = pinnedFor(entries, this.state.owner.targetId);
     for (const entry of entries) {
       let row = this.rows().find(row => row.dataset.waitingId === entry.id);
       if (added.includes(entry.id)) {
@@ -117,7 +120,7 @@ class WaitingEditor {
         const text = document.createElement("span"); text.dataset.waitingText = ""; row.append(text);
         if (entry.id === this.state.owner.targetId) row.append(this.dialog.querySelector<HTMLTemplateElement>("[data-waiting-controls]")!.content.cloneNode(true)); this.list.append(row);
       }
-      row!.querySelector<HTMLElement>("[data-waiting-text]")!.textContent = entryText(entry);
+      row!.querySelector<HTMLElement>("[data-waiting-text]")!.textContent = entryText(entry, pinned.has(entry.id) ? this.box.dataset.underWay : undefined);
     }
     if (!entries.length) this.note.textContent = this.box.dataset.empty!;
     this.numbered();

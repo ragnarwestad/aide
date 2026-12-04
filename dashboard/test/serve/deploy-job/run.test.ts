@@ -235,7 +235,7 @@ describe("a deploy waits for a landing before its fetch", () => {
     const running = runDeploy(s.deps, s.id, join(dir, `${s.id}.json`));
     await wait(60);
     expect(s.git.some((l) => l.startsWith("fetch"))).toBe(false);
-    expect(store.get(s.id)?.error).toEqual({ key: "runner.landingPause", inner: [{ key: "runner.landingRunning", values: { doing: "archive", spec: "aide:81" } }] });
+    expect(store.get(s.id)?.error).toEqual({ key: "runner.landingPause", inner: { key: "runner.landingRunning", values: { doing: "archive", spec: "aide:81" } } });
     expect(store.get(s.id)?.errorReason).toBe("held-back");
     expect(s.writes()).toBe(1);
 

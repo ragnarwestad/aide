@@ -12,6 +12,7 @@ export const en = {
   "queue.empty": "The queue is empty.",
   "queue.lost": "Editing ownership was lost. Close and open the queue again.",
   "queue.removed": "The selected job is no longer waiting.",
+  "queue.underWay": "already merging: Deploy waits for it whatever the order",
   "queue.help": "Order sets priority. Blocked work waits until it can start.",
 
   "shell.colorScheme": "Color scheme",
