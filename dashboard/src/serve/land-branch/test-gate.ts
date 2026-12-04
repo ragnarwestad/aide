@@ -6,6 +6,8 @@ import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { LANDING_GATE_TIMEOUT_MS } from "../serve-helpers";
 import { runScript, scriptFor } from "./run-script.ts";
+import { scriptArgv } from "../../integrations/script-argv.ts";
+import { spawnEnv } from "../tool-path.ts";
 import { checkoutForGate, runWorktreeSetup, type WorktreeSetup } from "./worktree-setup.ts";
 import { NO_GIT_HOOKS } from "../../integrations/no-git-hooks.ts";
 import { alreadySeenGreen, type GatedJob } from "./seen-green.ts";
@@ -319,6 +321,16 @@ async function skippedAsSeenGreen(root: string, liveRoot: string, job: GatedJob,
   return true;
 }
 
+/** How much lower than the board's own the suite's priority is: it takes
+ *  every core it is given, and the pages are answered first. */
+const SUITE_NICENESS = 10;
+
+/** `argv` started under `nice`. The script is put behind its interpreter
+ *  first (`scriptArgv`), since `nice` would otherwise exec it directly. */
+function belowTheBoard(argv: string[]): string[] {
+  return ["nice", "-n", String(SUITE_NICENESS), ...scriptArgv(argv, spawnEnv().PATH)];
+}
+
 /** One run of the recorder over the commands, its progress followed into
  *  the step's Log and its output kept in both logs. */
 function suiteRunner(
@@ -334,7 +346,7 @@ function suiteRunner(
     const follow = followProgress(job, progress, label === " (retry)" ? " on the merge (retry)" : label || " on the merge");
     const runArgv = [...argv];
     runArgv[2] = runRoot;
-    const out = await runScript([...runArgv, "--progress-file", progress], runRoot, LANDING_GATE_TIMEOUT_MS, job.id, { ...env, ...(opts.queueMirrorPath ? { AIDE_QUEUE_MIRROR: opts.queueMirrorPath } : {}) }).finally(follow.stop);
+    const out = await runScript(belowTheBoard([...runArgv, "--progress-file", progress]), runRoot, LANDING_GATE_TIMEOUT_MS, job.id, { ...env, ...(opts.queueMirrorPath ? { AIDE_QUEUE_MIRROR: opts.queueMirrorPath } : {}) }).finally(follow.stop);
     keepStepOutput(job, `${out.stdout}${out.stderr}`);
     // The run's own output, kept where the archive step used to keep
     // it, under the same header a reader already knows.

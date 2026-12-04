@@ -61,6 +61,9 @@ Aide's own suites keep to it: pytest starts that many workers, and the dashboard
 test processes. A project's own test command may read `AIDE_TEST_WORKERS` to do the same. Run outside the board,
 with nothing set, pytest starts one worker per core and `run-tests.sh` leaves two cores free.
 
+The test run of a Merge or Archive starts under `nice -n 10`. It shares the machine with the board, so the pages are
+answered before the tests get the time that is left.
+
 A project without `AIDE_TEST_CMD` has nothing to run, and passes. Its page says there is no test command.
 
 ---
