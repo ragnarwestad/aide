@@ -12,8 +12,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { assignSpecNumberAfterMerge } from "../../../src/serve/land-branch/finalize-create.ts";
 import { scriptFor, translationMergeArgs } from "../../../src/serve/land-branch/run-script.ts";
-
-const SERVICES = readFileSync(new URL("../../../src/serve/create-server/services.ts", import.meta.url), "utf8");
+import { runnerLocalLandServices } from "../../../src/serve/create-server/services.ts";
+import type { ServerOptions } from "../../../src/serve/options.ts";
+import { QueueStore } from "../../../src/queue/queue.ts";
 
 describe("scriptFor", () => {
   test("the copy beside the runner wins over the installed one; the override wins over both", () => {
@@ -80,18 +81,43 @@ describe("the landed create's number", () => {
   });
 });
 
-describe("the server wires the runner's own directory into both", () => {
-  test("the numbering and the test gate get dirname(queueRunnerBin)", () => {
-    const scriptDir = /function runnerScriptDir\(opts: ServerOptions\)[^{]*\{\s*return opts\.queueRunnerBin \? dirname\(opts\.queueRunnerBin\)/;
-    const wired = /const scriptDir = runnerScriptDir\(opts\);/;
-    const numbering = /finalizeCreateSpec:[\s\S]*?assignSpecNumberAfterMerge\([\s\S]*?\{ scriptDir \}/;
-    const gate = /landingGate:[\s\S]*?createLandingGate\(queue, scriptDir/;
-    const translations = /translationMergeArgs: \(root, work\) => translationMergeArgs\(root, work, \{ scriptDir \}/;
-    expect(SERVICES).toMatch(scriptDir);
-    expect(SERVICES).toMatch(wired);
-    expect(SERVICES).toMatch(numbering);
-    expect(SERVICES).toMatch(gate);
-    expect(SERVICES).toMatch(translations);
+describe("the server's landing services", () => {
+  test("run aide-create-spec, the test gate's scripts and aide-translation-merge-args from beside its runner", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "aide-runner-local-services-"));
+    const previousLog = process.env.AIDE_TEST_GATE_LOG;
+    process.env.AIDE_TEST_GATE_LOG = join(dir, "gate.log");
+    try {
+      const bin = join(dir, "bin");
+      const root = join(dir, "code");
+      const marker = join(dir, "called");
+      mkdirSync(bin);
+      mkdirSync(root);
+      const stub = (name: string, answer: string) =>
+        writeFileSync(join(bin, name), `#!/bin/sh\necho ${name} >> '${marker}'\n${answer}\n`, { mode: 0o755 });
+      stub("aide-create-spec", `printf '%s\\n' '{"ok":true,"specFolder":"07-x"}'`);
+      stub("aide-resolve-test-cmd", `printf '%s\\n' '{"ok":true,"commands":["true"]}'`);
+      stub("aide-record-test-run", "true");
+      stub("aide-translation-merge-args", "echo -c");
+      writeFileSync(join(root, "code.ts"), "export {};\n");
+      for (const args of [["init", "-q", "-b", "main"], ["config", "user.name", "Test"], ["config", "user.email", "test@example.com"], ["add", "code.ts"], ["commit", "-qm", "initial"]]) {
+        if (Bun.spawnSync(["git", "-C", root, ...args]).exitCode) throw new Error("git setup failed");
+      }
+      const queue = new QueueStore({ mirrorPath: undefined, resolve: () => ({ specFolders: [] }),
+        defaults: { model: {}, permissionMode: {}, timeoutSec: { default: 1200 } } });
+      const job = queue.enqueue({ project: "p", specFolder: "land", steps: ["land"], branch: "feature" });
+      if (!job.ok) throw new Error(job.error);
+
+      const services = runnerLocalLandServices({ queueRunnerBin: join(bin, "aide-run-spec") } as ServerOptions, queue);
+      expect(await services.finalizeCreateSpec(root, root, root, "new-abc12345")).toEqual({ ok: true, specFolder: "07-x" });
+      expect((await services.landingGate(root, job.job, "feature", "Land")).ok).toBe(true);
+      expect(await services.translationMergeArgs(root, root)).toEqual(["-c"]);
+      expect(readFileSync(marker, "utf8").trim().split("\n").sort()).toEqual(
+        ["aide-create-spec", "aide-record-test-run", "aide-resolve-test-cmd", "aide-translation-merge-args"],
+      );
+    } finally {
+      if (previousLog === undefined) delete process.env.AIDE_TEST_GATE_LOG; else process.env.AIDE_TEST_GATE_LOG = previousLog;
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

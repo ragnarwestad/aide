@@ -162,9 +162,22 @@ export function wireTestServers(w: Wiring): TestServers {
   });
 }
 
+/** The landing services that run Aide's own scripts, each from beside
+ *  the runner this server was started with, so a board serving a branch
+ *  numbers, gates and merges translations with that branch's own copies. */
+export function runnerLocalLandServices(opts: ServerOptions, queue: QueueStore) {
+  const scriptDir = runnerScriptDir(opts);
+  return {
+    landingGate: opts.landingGate ?? createLandingGate(queue, scriptDir, opts.queueMirrorPath),
+    finalizeCreateSpec:
+      opts.finalizeCreateSpec ??
+      ((work: string, root: string, specs: string, folder: string) => assignSpecNumberAfterMerge(work, root, specs, folder, { scriptDir })),
+    translationMergeArgs: (root: string, work: string) => translationMergeArgs(root, work, { scriptDir }),
+  };
+}
+
 export function wireLand(w: Wiring, schedules: Schedules, testServersCtx: TestServers["testServersCtx"]): Land {
   const { opts, resolution, queue } = w;
-  const scriptDir = runnerScriptDir(opts);
   return setupLand(w.state, {
     machineryProjectDir: resolution.machineryProjectDir,
     displayProjectDir: resolution.displayProjectDir,
@@ -189,14 +202,7 @@ export function wireLand(w: Wiring, schedules: Schedules, testServersCtx: TestSe
     restartDeferTimeoutMs: opts.restartDeferTimeoutMs,
     dashboardRoot: opts.dashboardRoot ?? resolve(import.meta.dir, "..", "..", "..", ".."),
     conflictRepair: (work, job, branch, base, files) => conflictRepairSession(queue.defaults, job, () => queue.get(job.id)?.state === "cancelled")({ work, branch, base, files }),
-    landingGate: opts.landingGate ?? createLandingGate(queue, scriptDir, opts.queueMirrorPath),
-    // The script that numbers a landed create lives beside the runner
-    // this server was started with, so a board serving a branch numbers
-    // with that branch's own copy.
-    finalizeCreateSpec:
-      opts.finalizeCreateSpec ??
-      ((work, root, specs, folder) => assignSpecNumberAfterMerge(work, root, specs, folder, { scriptDir })),
-    translationMergeArgs: (root, work) => translationMergeArgs(root, work, { scriptDir }),
+    ...runnerLocalLandServices(opts, queue),
     testServers: testServersCtx,
   });
 }
