@@ -447,8 +447,8 @@ $step_tests_failing"
         if [ "$step_fix_fresh" = "yes" ] && [ "$step_fix_round" -eq 1 ]; then
           fresh_fix_prompt "$work_dir/prompt-fix-$step_fix_round" "$step_fix_what" "$step_fix_ask"
           invocation_build "$tool" "${argv[0]}" "$permission_mode" "$step_main_model" "$effort" "" "" \
-            "${session_project:-} ${spec_id:-} test fix"
-          argv=("${invocation_argv[@]}")
+            "${session_project:-} ${spec_id:-} test fix" && invocation_adopt
+          argv=(${built_argv[@]+"${built_argv[@]}"})
         else
           printf '%s\n' "The project's test suite is red on what you delivered. The runner ran it itself; this is what failed:" "" "$step_fix_what" "" \
             "$step_fix_ask" > "$work_dir/prompt-fix-$step_fix_round"

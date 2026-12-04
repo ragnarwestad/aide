@@ -80,34 +80,41 @@ worktree_project_key() {
 # Build any provider invocation from explicit policy and identity inputs.
 # The actual identity minted by a provider still comes from its output; these
 # two values are only what the caller knows before the process starts.
+#
+# The result is $built_argv, $built_requested_id, $built_resume_id and
+# $built_opencode_config, and nothing else is changed: the step's own
+# invocation is set from them only by `invocation_adopt`, so a side turn
+# builds its command with no step state to save and put back. A failure
+# leaves $built_argv empty, with a mode the tool has no flags for named in
+# $built_error.
 invocation_build() {  # <tool> <bin> <permission> <model> <effort> <requested-id> <resume-id> <name>
   local invocation_tool="$1" invocation_bin="$2" invocation_permission="$3" \
     invocation_model="$4" invocation_effort="$5" invocation_requested="$6" \
-    invocation_resume="$7" invocation_name="$8" invocation_dir
+    invocation_resume="$7" invocation_name="$8"
+  # The safety helpers write these; local, so they write the build's own.
+  local -a safety_flags=()
+  local opencode_config=""
+  built_argv=(); built_requested_id=""; built_resume_id=""; built_opencode_config=""; built_error=""
   [ -n "$invocation_bin" ] && [ -x "$invocation_bin" ] || return 1
-  invocation_argv=()
-  invocation_requested_id="$invocation_requested"
-  invocation_resume_id="$invocation_resume"
+  invocation_safety "$invocation_tool" "$invocation_permission" \
+    || { built_error="invalid --permission-mode for $invocation_tool: $invocation_permission"; return 1; }
+  local -a invocation_argv=()
   case "$invocation_tool" in
     codex)
       if [ -n "$invocation_resume" ]; then
-        codex_safety_flags "$invocation_permission" || return 1
         invocation_argv=("$invocation_bin" exec resume --json "${safety_flags[@]}")
       else
-        codex_safety_flags "$invocation_permission" || return 1
         invocation_argv=("$invocation_bin" exec --json "${safety_flags[@]}")
       fi
       [ -n "$invocation_model" ] && invocation_argv+=(--model "$invocation_model")
       [ -z "$invocation_resume" ] || invocation_argv+=("$invocation_resume" -)
       ;;
     opencode)
-      opencode_safety_flags "$invocation_permission" || return 1
       invocation_argv=("$invocation_bin" run --standalone --format json "${safety_flags[@]}")
       [ -n "$invocation_model" ] && invocation_argv+=(--model "$invocation_model")
       [ -z "$invocation_resume" ] || invocation_argv+=(--session "$invocation_resume")
       ;;
     antigravity)
-      antigravity_safety_flags "$invocation_permission" || return 1
       invocation_argv=("$invocation_bin" --input-format stream-json --output-format stream-json "${safety_flags[@]}")
       [ -n "$invocation_model" ] && invocation_argv+=(--model "$invocation_model")
       [ -z "$invocation_resume" ] || invocation_argv+=(--conversation "$invocation_resume")
@@ -129,22 +136,53 @@ invocation_build() {  # <tool> <bin> <permission> <model> <effort> <requested-id
       ;;
     *) return 1 ;;
   esac
-  # `opencode run` has no `--add-dir` (2.4.2 refuses it as an unknown flag):
-  # its build agent may reach any directory, and srt's settings say which
-  # it may write (turn/model-turn/launch.sh).
-  if [ "$invocation_tool" != "opencode" ] \
-    && { [ "$invocation_tool" != "codex" ] || [ -z "$invocation_resume" ]; } \
-    && [ "${#invocation_add_dirs[@]}" -gt 0 ]; then
-    for invocation_dir in "${invocation_add_dirs[@]}"; do
-      invocation_argv+=(--add-dir "$invocation_dir")
-    done
-  fi
+  invocation_add_dir_args "$invocation_tool" "$invocation_resume"
+  built_argv=("${invocation_argv[@]}")
+  built_requested_id="$invocation_requested"
+  built_resume_id="$invocation_resume"
+  built_opencode_config="$opencode_config"
+}
+
+# <permission> as <tool>'s own flags, into the calling build's $safety_flags
+# (and $opencode_config for OpenCode). Fails for a mode with no entry; Claude
+# takes the mode as it is.
+invocation_safety() {  # <tool> <permission>
+  case "$1" in
+    codex) codex_safety_flags "$2" ;;
+    opencode) opencode_safety_flags "$2" ;;
+    antigravity) antigravity_safety_flags "$2" ;;
+  esac
+}
+
+# Every directory the step may reach beyond its own, appended to the calling
+# build's $invocation_argv. `opencode run` has no `--add-dir` (2.4.2 refuses
+# it as an unknown flag): its build agent may reach any directory, and srt's
+# settings say which it may write (turn/model-turn/launch.sh). A resumed
+# Codex thread takes none either.
+invocation_add_dir_args() {  # <tool> <resume-id>
+  local invocation_dir
+  [ "$1" != "opencode" ] || return 0
+  [ "$1" != "codex" ] || [ -z "$2" ] || return 0
+  [ "${#invocation_add_dirs[@]}" -gt 0 ] || return 0
+  for invocation_dir in "${invocation_add_dirs[@]}"; do
+    invocation_argv+=(--add-dir "$invocation_dir")
+  done
+}
+
+# Make what `invocation_build` just built the step's own invocation: the
+# session ids the result is read against, and the OpenCode config its turn
+# runs under (turn/model-turn/launch.sh).
+invocation_adopt() {
+  invocation_requested_id="$built_requested_id"
+  invocation_resume_id="$built_resume_id"
+  opencode_config="$built_opencode_config"
 }
 
 resume_argv() {
   invocation_build "$tool" "${argv[0]}" "$permission_mode" "$model" "$effort" "" "$1" "" \
     || return 1
-  resumed_argv=("${invocation_argv[@]}")
+  invocation_adopt
+  resumed_argv=("${built_argv[@]}")
 }
 
 # How a step asks for its instructions: the same sentence on every CLI. A
@@ -366,8 +404,6 @@ if [ "$tool" = "codex" ]; then
   # the wall-clock timeout is the whole of what stops a runaway step, for
   # both (`dashboard/README.md` says so where a reader picking a model
   # can see it).
-  codex_safety_flags "$permission_mode" \
-    || refuse "invalid --permission-mode for codex: $permission_mode"
   invocation_bin="$codex_bin"
 elif [ "$tool" = "opencode" ]; then
   # `opencode run --format json` is the same idea a third CLI over: one
@@ -381,14 +417,10 @@ elif [ "$tool" = "opencode" ]; then
   # would fail. opencode names its own session and the result parser
   # reads that back. The model is `provider/model`, which is why the
   # configured name is passed through whole rather than split.
-  opencode_safety_flags "$permission_mode" \
-    || refuse "invalid --permission-mode for opencode: $permission_mode"
   invocation_bin="$opencode_bin"
 elif [ "$tool" = "antigravity" ]; then
   # No session argument, for the reason codex has none: agy names its own
   # conversation, and the result parser reads that back.
-  antigravity_safety_flags "$permission_mode" \
-    || refuse "invalid --permission-mode for antigravity: $permission_mode"
   invocation_bin="$antigravity_bin"
 else
   # stream-json, not json: `json` prints ONE object at the very end, so a
@@ -405,10 +437,13 @@ else
   # opencode get none: `codex exec` has no way to name a session.
 fi
 
-invocation_build "$tool" "$invocation_bin" "$permission_mode" "$model" "$effort" \
-  "$session_id" "" "$session_name" \
-  || refuse "invalid invocation data for $tool" "check the tool binary and --permission-mode"
-argv=("${invocation_argv[@]}")
+if ! invocation_build "$tool" "$invocation_bin" "$permission_mode" "$model" "$effort" \
+  "$session_id" "" "$session_name"; then
+  [ -z "$built_error" ] || refuse "$built_error"
+  refuse "invalid invocation data for $tool" "check the tool binary and --permission-mode"
+fi
+invocation_adopt
+argv=("${built_argv[@]}")
 
 # An implement that continues its analysis's own session (the board passes
 # --resume-session only when both ran with this tool and the analysis ended

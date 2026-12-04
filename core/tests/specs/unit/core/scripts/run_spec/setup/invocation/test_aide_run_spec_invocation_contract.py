@@ -50,3 +50,13 @@ def test_fresh_and_resumed_turns_use_one_contract_for_every_provider_ac_1_ac_2_a
         assert out["argv"][out["argv"].index("--model") + 1] == model
 
 
+
+
+def test_an_unknown_permission_mode_is_refused_with_the_mode_named_ac_4(
+    runner, workspace, fake_codex, fake_opencode, fake_antigravity
+):
+    binaries = {"codex": fake_codex("exit 1"), "opencode": fake_opencode("exit 1"), "antigravity": fake_antigravity("exit 1")}
+    for tool, binary in binaries.items():
+        rc, out, _ = run(runner, workspace, tool=tool, permission_mode="no-such-mode", dry_run=True, **{tool: binary})
+        assert rc != 0
+        assert out["error"] == f"invalid --permission-mode for {tool}: no-such-mode", out

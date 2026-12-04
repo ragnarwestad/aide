@@ -30,7 +30,7 @@ def _bash(body: str, env: dict | None = None, project_root: str = "/nonexistent-
     spec_lib = (SCRIPTS / "_aide-spec-lib.sh").read_text()
     functions = "\n".join(
         [_function(safety, n) for n in ("opencode_safety_flags", "codex_safety_flags", "antigravity_safety_flags")]
-        + [_function(invocation, n) for n in ("invocation_build", "find_bin")]
+        + [_function(invocation, n) for n in ("invocation_build", "invocation_safety", "invocation_add_dir_args", "find_bin")]
         + [_function(invocation, "tool_bin", required=False), _function(spec_lib, "aide_config_get")]
         + [_function(side, n) for n in ("side_argv_for", "side_turn")]
     )
@@ -191,3 +191,23 @@ def test_a_claude_side_turn_after_a_stand_in_step_runs_on_its_own_claude_AC_6(ma
     out = _bash(f'claude_bin="{stand_in}"; side_argv_for claude some-model "a review"; echo "${{side_argv[*]}}"',
                 env=machine["env"], project_root=machine["project"])
     assert _first(out) == local
+
+
+@pytest.mark.parametrize("which_tool", ["claude", "codex", "opencode", "antigravity"])
+def test_building_a_command_leaves_the_steps_invocation_as_it_was(which_tool):
+    out = _bash(f"""
+invocation_requested_id=STEP-ID; invocation_resume_id=STEP-RESUME; opencode_config=STEP; safety_flags=(--step)
+invocation_build {which_tool} /bin/echo plan some/model "" NEW-ID "" "a review"
+printf 'ids=%s %s\\nconfig=%s\\nflags=%s\\n' "$invocation_requested_id" "$invocation_resume_id" "$opencode_config" "${{safety_flags[*]}}"
+""")
+    assert dict(line.split("=", 1) for line in out.splitlines()) == {
+        "ids": "STEP-ID STEP-RESUME", "config": "STEP", "flags": "--step"}
+
+
+def test_a_failed_build_leaves_the_steps_invocation_as_it_was():
+    out = _bash("""
+invocation_requested_id=STEP-ID; opencode_config=STEP; safety_flags=(--step)
+invocation_build opencode /bin/echo no-such-mode some/model "" NEW-ID "" "" || echo refused
+printf 'ids=%s\\nconfig=%s\\nflags=%s\\n' "$invocation_requested_id" "$opencode_config" "${safety_flags[*]}"
+""")
+    assert out.splitlines() == ["refused", "ids=STEP-ID", "config=STEP", "flags=--step"]

@@ -24,8 +24,8 @@
 #
 # It SETS $safety_flags rather than printing them: `mapfile` is bash 4,
 # and this script's shebang finds whatever bash the machine has — which
-# on a Mac is still 3.2.
-safety_flags=()
+# on a Mac is still 3.2. invocation_build declares it local, so each
+# build gets its own.
 # opencode's safety is an AGENT plus one auto-approve switch, and the
 # same no-fall-through rule applies. Verified against opencode 1.18.31
 # (2026-09-16) on this host: the `plan` agent refuses to create a file
