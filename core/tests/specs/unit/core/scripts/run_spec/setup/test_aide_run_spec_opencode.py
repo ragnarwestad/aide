@@ -207,6 +207,30 @@ def _effect(rules, action, resource):
     return effect
 
 
+# How many times the plan rules are asked for. `opencode debug agents`
+# (2.4.4) at times answers before it has read OPENCODE_CONFIG_CONTENT, with
+# only its built-in rules: seen when several OpenCodes start at once and when
+# one starts slowly. `opencode run`, what a step runs, kept Aide's rules in
+# 17 plan turns started up to six at a time (2026-12-04).
+PLAN_RULE_ASKS = 3
+
+
+def _plan_rules(binary, repo, config):
+    """The plan agent's resolved rules, from the first answer built with
+    Aide's config. Its rules for subagents are the mark: the built-in plan
+    agent has none."""
+    for _ in range(PLAN_RULE_ASKS):
+        said = subprocess.run(
+            [binary, "debug", "agents", "--standalone"], cwd=repo, capture_output=True, text=True,
+            timeout=120, env={**os.environ, "OPENCODE_CONFIG_CONTENT": json.dumps(config)},
+        )
+        assert said.returncode == 0, said.stderr
+        rules = next(agent for agent in json.loads(said.stdout) if agent["id"] == "plan")["permissions"]
+        if any(rule["action"] == "subagent" for rule in rules):
+            return rules
+    pytest.fail(f"OpenCode answered {PLAN_RULE_ASKS} times without Aide's config: {rules}")
+
+
 def test_a_real_opencode_keeps_the_plan_agent_read_only_under_aides_config_ac_1(
     runner, workspace, fake_opencode, tmp_path
 ):
@@ -220,13 +244,7 @@ def test_a_real_opencode_keeps_the_plan_agent_read_only_under_aides_config_ac_1(
     repo = tmp_path / "fixture"
     repo.mkdir()
     subprocess.run(["git", "init", "-q", str(repo)], check=True)
-    said = subprocess.run(
-        [binary, "debug", "agents", "--standalone"], cwd=repo, capture_output=True, text=True,
-        timeout=120, env={**os.environ, "OPENCODE_CONFIG_CONTENT": json.dumps(config)},
-    )
-    assert said.returncode == 0, said.stderr
-    plan = next(agent for agent in json.loads(said.stdout) if agent["id"] == "plan")
-    rules = plan["permissions"]
+    rules = _plan_rules(binary, repo, config)
     edited = ["README.md", str(repo / "src" / "app.py")]
     edited += [rule["resource"] for rule in rules if rule["action"] == "edit" and rule["effect"] == "allow"]
     for resource in edited:
