@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-04](#2026-12-04)
   - [2026-12-03](#2026-12-03)
   - [2026-12-02](#2026-12-02)
   - [2026-12-01](#2026-12-01)
@@ -171,6 +172,77 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-04
+
+Review period: December 3–4, 2026.
+
+**Claude Code (review period):**
+
+| Date             | Version      | News                                                                                                                                                                    | Source                                                                                          |
+| ---------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Dec 3            | 2.1.336      | Headless exit/resume and stopped-command fixes; subagent usage-limit watchdog setting; plugin bin validation; managed organization hooks.                               | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.336)                       |
+| Dec 3            | article      | IDC study of four enterprises: measure outcomes against local data; human product, priority and compliance decisions remain.                                            | [Source](https://claude.com/resources/articles/understanding-the-business-value-of-claude-code) |
+| Dec 4 (observed) | watched docs | Best-practices text drops plugins from its --bare list without establishing changed loading behavior; hooks guide clarifies success and non-blocking error diagnostics. | [Source](https://code.claude.com/docs/en/hooks-guide)                                           |
+
+**GitHub Copilot CLI (review period):**
+
+| Date    | Version                              | News                                                                                                                                                                                               | Source                                                                                                                        |
+| ------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Dec 3   | 1.0.120                              | Headless final-reply/background completion fixes; -p --silent excludes subagent replies; saved MCP sampling approvals; SIGTERM startup fixes; --extension-preload and --blind.                     | [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.120)                                                         |
+| Dec 3–4 | 1.0.120-2; 1.0.121-0–2 (pre-release) | Preview release notes; no stable follow-up inferred.                                                                                                                                               | [Source](https://github.com/github/copilot-cli/releases)                                                                      |
+| Dec 3   | SDK / connectors                     | Server-to-server authentication GA uses GitHub App installation tokens; 17 connectors in public preview, including Azure DevOps and Cypress. SDK authentication is not proof of CLI token support. | [Source](https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/) |
+| Dec 3   | code review                          | Dependency and license scans in public preview, off by default, consume additional AI credits; not CLI unit-test coverage.                                                                         | [Source](https://github.blog/changelog/2026-12-03-copilot-code-review-dependency-scans/)                                      |
+
+**OpenAI Codex CLI (review period):**
+
+| Date    | Version                                            | News                                                                                                                                                                         | Source                                                               |
+| ------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Dec 4   | 0.174.0                                            | Configured exec approvals and inherited resume/fork reviewer; read-only resume and symlink sandbox fixes; --cloud terminal chats; signed remote-plugin archive verification. | [Source](https://github.com/openai/codex/releases/tag/rust-v0.174.0) |
+| Dec 3–4 | 0.175.0-alpha.14–28; 0.176.0-alpha.1 (pre-release) | Alpha releases listed separately; no stable configuration change inferred.                                                                                                   | [Source](https://github.com/openai/codex/releases)                   |
+
+**OpenCode (review period):**
+
+| Date  | Version | News                                                                                                                                                                  | Source                                                              |
+| ----- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Dec 3 | 2.4.4   | HTTP plugin response interception; recommended API default; required approval policies; shell fullOutputPath and concurrent-write fixes. Already assessed December 3. | [Source](https://github.com/anomalyco/opencode/releases/tag/v2.4.4) |
+
+**Cross-tool articles and videos (review period):**
+
+| Date  | Version        | News                                                                                                                                                 | Source                                                    |
+| ----- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Dec 3 | X / evaluation | Evaluate instruction removal on isolated tasks; inspect real traces; keep held-out cases and separate graders.                                       | [Source](https://x.com/poteto/status/2128595523787431957) |
+| Dec 3 | video          | Should This Merge? — Itamar Friedman, Qodo: separate reach, complexity and possible damage.                                                          | [Source](https://www.youtube.com/watch?v=u97zh6Rx8to)     |
+| Dec 3 | video          | Build a Coding Agent Harness From an Empty Loop — Tejas Kumar, IBM: enforce tool permissions and task budgets outside the model.                     | [Source](https://www.youtube.com/watch?v=hUCn9ZnXujQ)     |
+| Dec 3 | video          | He Ships 50 GitHub Issues a Day With Autonomous Coding Agents: coordinator triage and conflict routing; throughput is personal experience.           | [Source](https://www.youtube.com/watch?v=9XrFl4WDjiM)     |
+| Dec 3 | video          | Anthropic Just Rewrote the Claude Rulebook: deterministic checks, risk-sensitive review and sandbox boundaries; checked against vendor docs.         | [Source](https://www.youtube.com/watch?v=BO23yu3MjWs)     |
+| Dec 3 | video          | Lessons from Creating Agent Plugins — Jonathan Hefner, Vercel: implementer commitments and portable packaging, not arbitrary frontmatter extensions. | [Source](https://www.youtube.com/watch?v=wz9xCv_UHts)     |
+
+**Relevance for aide:**
+
+- ⚠️ Codex 0.174.0 changes how exec honors configured approvals and carries the saved policy/reviewer on resume and fork. The runner currently bypasses the native sandbox inside srt; this needs a precise reference, not an inferred runner regression. Follow up: Re-verify .claude/skills/ai-tools-reference/SKILL.md, Headless runs, and docs/AI_SUPPORT_MATRIX.md, Codex CLI; reconcile the old exec approval statement in core/scripts/lib/run-spec/setup/safety-flags.sh with current CLI behavior. Keep the srt boundary explicit. [Source](https://github.com/openai/codex/releases/tag/rust-v0.174.0)
+- ✅ Copilot 1.0.120 fixes premature headless completion and silent-mode output; saved MCP sampling approvals apply in prompt mode. Follow up: Update .claude/skills/ai-tools-reference/SKILL.md, Sandbox, approvals and -p, and docs/AI_SUPPORT_MATRIX.md with stable headless completion and sampling behavior; add a narrow recorded-output regression case under core/tests/specs/unit/core/scripts/run_spec/ if current result parsing depends on the old behavior. [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.120)
+- ✅ Claude 2.1.336 improves headless exit, resume and cancellation. The new watchdog can bound some subagent waits at usage limits. Follow up: Document CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS in .claude/skills/ai-tools-reference/SKILL.md; assess its use alongside core/scripts/lib/run-spec/turn/provider-limit.sh instead of assigning an unverified timeout. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.336)
+- ⭐ X — instruction removal needs empirical evaluation, not more prose by default. Aide already enforces code-health rules, but docs/REPLAY.md does not describe blinded full/domain/minimal instruction comparisons. Follow up: Extend docs/REPLAY.md with isolated full/domain/minimal instruction comparisons, a predefined retention rule, repeated runs and a blind judge. Review core/rules/ and core/skills/ only after measuring which text helps. [Source](https://x.com/poteto/status/2128595523787431957)
+- ⭐ X article — Greg Isenberg recommends held-out cases, calibrated independent graders and a skill-only optimization boundary. Aide already has repeats and cost/time reporting; the missing experiment is protected grading/cases plus held-out skill evaluation. Follow up: Add a skill-evaluation example to docs/REPLAY.md with protected cases/grader, held-out cases and calibration against human scores; permit only an explicitly scoped skill file to change during an experiment. [Source](https://x.com/gregisenberg/status/2128546860163879229)
+- ⭐ X — inspect agent conversations to identify recurring friction and measure improvements. This complements replayed archived specs rather than replacing them. Follow up: Extend docs/REPLAY.md and core/scripts/lib/steps/ reporting with a bounded proposal for trace-derived failure cases; review and redact traces before reuse, then measure changes on the fixed cases. [Source](https://x.com/zachlloydtweets/status/2128674703963312478)
+- ⭐ Video — Should This Merge?: review reach, behavioral complexity and potential damage separately, and repeat the assessment after risk mitigation. Aide already has independent review; explicit separate risk explanations would improve it. Follow up: Extend review instructions under core/scripts/lib/steps/ with one evidence-backed sentence for each risk dimension and a fresh assessment after changes. Test against docs/REPLAY.md defect cases before changing any approval policy. [Source](https://www.youtube.com/watch?v=u97zh6Rx8to)
+- ✅ Video — Build a Coding Agent Harness From an Empty Loop: tool permissions and usage limits belong in the harness. The permission refusal is demonstrated; the token/step-limit demo is not a rigorous verification. Follow up: Compare task limits and cancellation in core/scripts/lib/run-spec/turn/ with an explicit per-task budget test: blocked tools must not execute and exceeded budgets must end the run. Keep example limits out of defaults until measured. [Source](https://www.youtube.com/watch?v=hUCn9ZnXujQ)
+- ⭐ Video — He Ships 50 GitHub Issues a Day With Autonomous Coding Agents: a coordinator batches triage and routes conflicting work. The speaker works on main and rejects unit tests; neither is evidence for abandoning Aide branches or TDD. Follow up: Add a triage-and-conflict-routing experiment to docs/REPLAY.md and assess dashboard/src/queue/ scheduling against it, retaining isolated worktrees, Merge and existing tests. Measure correctness and human decisions as well as throughput. [Source](https://www.youtube.com/watch?v=9XrFl4WDjiM)
+- ✅ Video — Anthropic Just Rewrote the Claude Rulebook: executable checkpoints and independent review support Aide practices; permissions and a process sandbox protect different boundaries. Video performance percentages remain anecdotal. Follow up: Add an event-specific hook example to .claude/skills/ai-tools-reference/SKILL.md showing a failing check that blocks completion. Explain exit-code behavior per event and preserve the documented limitation that Read deny is not a boundary for arbitrary scripts. [Source](https://www.youtube.com/watch?v=BO23yu3MjWs)
+- ✅ Video — Lessons from Creating Agent Plugins: implementer support defines portability; dependencies may belong in build/distribution tooling. This supports Aide’s thin installers and additive-only skill metadata. Follow up: Add a portable-packaging check to docs/SKILL_GUIDE.md for skills that share scripts or call other skills: verify the installed directory contains every required dependency; keep unsupported dependency fields out of frontmatter. [Source](https://www.youtube.com/watch?v=wz9xCv_UHts)
+- ✅ Anthropic’s business-value article recommends checking assumptions against local outcomes. It describes an Anthropic-sponsored four-company IDC study, not a causal productivity guarantee; Aide already measures time, cost and quality. [Source](https://claude.com/resources/articles/understanding-the-business-value-of-claude-code)
+- ✅ Watched hooks guide now describes Stop additionalContext diagnostics and non-blocking stderr more precisely. Best-practices changes mostly reword permissions and the --bare description; no changed plugin behavior is established. agents.md changes repository counters only. [Source](https://code.claude.com/docs/en/hooks-guide)
+- ✅ OpenCode 2.4.4 changes are already in the previous review and current support matrix; no duplicate follow-up. [Source](https://github.com/anomalyco/opencode/releases/tag/v2.4.4)
+- ℹ Copilot SDK server authentication, connector additions and optional dependency scans do not require a new Aide installer or imply those SDK credentials work with the CLI. [Source](https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/)
+- ℹ No new cookbook recipe since November 20; no in-period Fowler article or OpenAI developer-blog article found. Artificial Analysis still provides placeholders for its browser-rendered comparison. [Source](https://artificialanalysis.ai/agents/coding-agents)
+- ℹ The Anthropic news landing page’s December 4 label is not the Fable/Mythos release date: the linked announcement is November 9. [Source](https://www.anthropic.com/claude-fable-and-mythos-5-2)
+- ℹ X model speculation, subscription comparisons and headline benchmark numbers do not establish a configuration change. ShellBench’s publisher link returned HTTP 403, so the detailed benchmark was not assessed. [Source](https://openclaw.ai/blog/shellbench-december-update)
+- ℹ Additional X-linked Tailscale changelog returned HTTP 403; the post alone is not verification of a dependency upgrade. [Source](https://tailscale.com/changelog#2026-12-02)
+- ℹ AAIF’s A2A article distinguishes internal calls, service APIs and cross-domain collaboration. Aide’s existing process/queue interfaces need no new protocol. [Source](https://aaif.io/blog/when-to-use-a2a-for-agent-integration)
+
+Coverage: all 16 Sources addresses, all 28 watched/followed pages and all 14 YouTube channels fetched successfully. Three watched pages changed. 33 videos listed; five selected, all five captions read. OpenAI feed is limited to its newest 15 videos; more in-period videos may exist. No selected video lacks captions. MyAI: 323 posts collected; 33 retained as evidence/discovery, not confirmed changes. The report records the exact 24-hour interval. No configured source unavailable. Additional Tailscale and ShellBench pages returned HTTP 403.
+
 
 ### 2026-12-03
 
