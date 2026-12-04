@@ -1,4 +1,4 @@
-import type { runScript } from "../process";
+import type { runProcess } from "../process";
 import { CHECK_TIMEOUT_MS, stripAnsi } from "../tool-readers/run.ts";
 import type { OfferedModel, ToolModels } from "../../render";
 
@@ -12,7 +12,7 @@ export function parseAntigravityModels(stdout: string): OfferedModel[] {
 }
 
 export async function readAntigravityModels(
-  run: typeof runScript,
+  run: typeof runProcess,
   bin: string,
   base: Pick<ToolModels, "tool" | "at">,
 ): Promise<ToolModels> {

@@ -4,7 +4,7 @@
 // job call `checkTool()`, which reads none of it. Each reader asks the tool
 // in a way that runs no model, with the provider's folders in the environment.
 
-import { runScript, scriptFor } from "../process";
+import { runProcess, scriptFor } from "../process";
 import { TOOLS, toolProgram } from "../../queue/providers/tools.ts";
 import { TOOL_READERS } from "../tool-readers/index.ts";
 import { CHECK_TIMEOUT_MS } from "../tool-readers/run.ts";
@@ -17,7 +17,7 @@ export type { UsageExchange };
 
 export interface UsageOptions {
   /** Test seam: what runs `claude` instead of the real binary. */
-  run?: typeof runScript;
+  run?: typeof runProcess;
   /** Test seam: what talks to `codex app-server` instead of the real one. */
   exchange?: UsageExchange;
   /** Test seam: where to find the binaries. */
@@ -35,8 +35,8 @@ export async function readUsage(tool: CheckableTool, opts: UsageOptions = {}): P
   const path = opts.scriptPath ?? ((name: string) => scriptFor(name));
   const base = { tool, at: (opts.now ?? (() => new Date()))().toISOString() };
   const env = opts.env ?? {};
-  const run = opts.run ?? runScript;
-  const runWithEnv: typeof runScript = (argv, cwd, timeoutMs, owner, extra) => run(argv, cwd, timeoutMs, owner, { ...extra, ...env });
+  const run = opts.run ?? runProcess;
+  const runWithEnv: typeof runProcess = (argv, cwd, timeoutMs, extra) => run(argv, cwd, timeoutMs, { ...extra, ...env });
   try {
     const reader = TOOLS[tool].readers.usage;
     const bin = path(toolProgram(tool));

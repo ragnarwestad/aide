@@ -4,7 +4,7 @@
 // round would be too many for either. Each reader asks the tool in a way
 // that runs no model.
 
-import { runScript, scriptFor } from "../process";
+import { runProcess, scriptFor } from "../process";
 import { TOOLS, toolProgram } from "../../queue/providers/tools.ts";
 import { TOOL_READERS } from "../tool-readers/index.ts";
 import type { CheckableTool, ToolModels } from "../../render";
@@ -17,7 +17,7 @@ export interface ModelsOptions {
    *  them. Claude asks each full id among them as well as its families. */
   configured?: string[];
   /** Test seam: what runs the CLI instead of the real binary. */
-  run?: typeof runScript;
+  run?: typeof runProcess;
   /** Test seam: where to find the binaries. */
   scriptPath?: (name: string) => string;
   now?: () => Date;
@@ -30,9 +30,9 @@ export interface ModelsOptions {
  *  started is a reading that failed, said as one. */
 export async function readModels(tool: CheckableTool, opts: ModelsOptions = {}): Promise<ToolModels> {
   const path = opts.scriptPath ?? ((name: string) => scriptFor(name));
-  const inner = opts.run ?? runScript;
+  const inner = opts.run ?? runProcess;
   const env = opts.env ?? {};
-  const run: typeof runScript = (argv, cwd, timeoutMs, owner, extra) => inner(argv, cwd, timeoutMs, owner, { ...extra, ...env });
+  const run: typeof runProcess = (argv, cwd, timeoutMs, extra) => inner(argv, cwd, timeoutMs, { ...extra, ...env });
   const base = { tool, at: (opts.now ?? (() => new Date()))().toISOString() };
   try {
     const reader = TOOLS[tool].readers.models;

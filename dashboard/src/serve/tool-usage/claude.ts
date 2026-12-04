@@ -4,7 +4,7 @@
 // terminal, not a contract, so what cannot be read as windows is kept as
 // the tool printed it rather than guessed at.
 
-import type { runScript } from "../process";
+import type { runProcess } from "../process";
 import { CHECK_TIMEOUT_MS, stripAnsi } from "../tool-readers/run.ts";
 import type { ToolUsage, UsageWindow } from "../../render";
 
@@ -35,7 +35,7 @@ export function parseClaudeUsage(text: string): UsageWindow[] {
  *  shown as it came, whatever the exit code (a "not logged in" too);
  *  nothing printed, or no end in time, is a reading that failed. */
 export async function readClaudeUsage(
-  run: typeof runScript,
+  run: typeof runProcess,
   bin: string,
   base: Pick<ToolUsage, "tool" | "at">,
 ): Promise<ToolUsage> {

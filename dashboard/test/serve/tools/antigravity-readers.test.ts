@@ -15,13 +15,13 @@ type RunResult = { code: number; stdout: string; stderr: string; timedOut: boole
 function fakeRun(answers: Record<string, Partial<RunResult>>) {
   const calls: string[][] = [];
   const envs: Record<string, string>[] = [];
-  const run = async (argv: string[], _cwd?: string, _timeout?: number, _owner?: string, extraEnv?: Record<string, string>): Promise<RunResult> => {
+  const run = async (argv: string[], _cwd?: string, _timeout?: number, extraEnv?: Record<string, string>): Promise<RunResult> => {
     calls.push(argv);
     envs.push(extraEnv ?? {});
     const key = Object.keys(answers).find((k) => argv.join(" ").includes(k));
     return { code: 0, stdout: "", stderr: "", timedOut: false, ...(key ? answers[key] : {}) };
   };
-  return Object.assign(run as never as typeof import("../../../src/serve/process").runScript, { calls, envs });
+  return Object.assign(run as never as typeof import("../../../src/serve/process").runProcess, { calls, envs });
 }
 
 const opts = (run: ReturnType<typeof fakeRun>) => ({ run, scriptPath: (name: string) => `/bin/${name}`, now: () => new Date("2026-12-03T21:00:00.000Z") });

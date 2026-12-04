@@ -1,4 +1,4 @@
-import type { runScript } from "../process";
+import type { runProcess } from "../process";
 import { CHECK_TIMEOUT_MS, stripAnsi } from "../tool-readers/run.ts";
 import type { ToolUsage, UsageWindow } from "../../render";
 
@@ -30,7 +30,7 @@ export function parseAntigravityUsage(json: unknown): UsageWindow[] {
 }
 
 export async function readAntigravityUsage(
-  run: typeof runScript,
+  run: typeof runProcess,
   bin: string,
   base: Pick<ToolUsage, "tool" | "at">,
 ): Promise<ToolUsage> {

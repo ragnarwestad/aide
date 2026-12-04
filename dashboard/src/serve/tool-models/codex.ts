@@ -3,7 +3,7 @@
 // `visibility` of `list` or `hide` (codex-cli 0.160.0, 2026-10-03). The
 // hidden ones are Codex's own and never offered.
 
-import type { runScript } from "../process";
+import type { runProcess } from "../process";
 import { CHECK_TIMEOUT_MS, stripAnsi } from "../tool-readers/run.ts";
 import type { OfferedModel, ToolModels } from "../../queue/providers/model-identity.ts";
 
@@ -35,7 +35,7 @@ export function parseCodexModels(stdout: string): OfferedModel[] | { error: stri
 }
 
 export async function readCodexModels(
-  run: typeof runScript,
+  run: typeof runProcess,
   bin: string,
   base: Pick<ToolModels, "tool" | "at">,
 ): Promise<ToolModels> {

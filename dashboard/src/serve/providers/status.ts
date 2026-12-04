@@ -8,7 +8,7 @@
 import { homedir } from "node:os";
 import { expandDir, providerLoginEnv, type Provider } from "../../queue/providers/index.ts";
 import { toolProgram } from "../../queue/providers/tools.ts";
-import { runScript, scriptFor } from "../process";
+import { runProcess, scriptFor } from "../process";
 import { askLogin, CHECK_TIMEOUT_MS, stripAnsi, type CheckOptions } from "../tool-check.ts";
 import { readUsage, type UsageOptions } from "../tool-usage";
 import type { ProviderStatus, ToolUsage } from "../../render";
@@ -27,7 +27,7 @@ export async function readProviderStatus(
     login?: boolean;
   } = {},
 ): Promise<ProviderStatus> {
-  const run = opts.run ?? runScript;
+  const run = opts.run ?? runProcess;
   const home = opts.home ?? homedir();
   const bin = provider.binary
     ? expandDir(provider.binary, home)
@@ -37,7 +37,7 @@ export async function readProviderStatus(
 
   let printed: string | undefined;
   try {
-    const result = await run([bin, "--version"], process.cwd(), CHECK_TIMEOUT_MS, undefined, env);
+    const result = await run([bin, "--version"], process.cwd(), CHECK_TIMEOUT_MS, env);
     // A shim left behind by a version manager runs and exits 127 for a tool
     // it no longer has.
     if (result.code === 127) return { key, at, installed: false };

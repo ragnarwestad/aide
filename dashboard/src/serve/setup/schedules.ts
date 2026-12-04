@@ -42,7 +42,7 @@ import { setUsageEntries } from "../../render/ui/usage-dialog/index.ts";
 import { setDeployWaiting, type DeployWaiting } from "../../render/ui/deploy-mark/index.ts";
 import { deployWaiting } from "../deploy-job/waiting.ts";
 import { resolveInstallCmd } from "../../project/discover";
-import { runScript } from "../process";
+import { runProcess } from "../process";
 import { createRootLock, SPEC_CACHE_POLL_MS } from "../serve-helpers";
 import type { ServerState } from "../state.ts";
 import { firstSweepMark } from "../schedules/first-sweep.ts";
@@ -50,7 +50,7 @@ import type { ScheduleStore } from "../../queue/schedule-store.ts";
 
 export interface ScheduleSetupOptions {
   projectRoot?: string;
-  /** How GitHub is asked about a pull request; `gh` through `runScript` unless a test supplies one. */
+  /** How GitHub is asked about a pull request; `gh` through `runProcess` unless a test supplies one. */
   ghRun?: GhRunner;
   driftPollMs?: number;
   specCachePollMs?: number;
@@ -97,7 +97,7 @@ export function specCacheTimes(pollMs = SPEC_CACHE_POLL_MS): { pollMs: number; t
 /** `gh` on the PATH a step's own spawn gets, so it is the one the runner
  *  finds. No answer, not an error, where it cannot be run. */
 const runGh: GhRunner = (dir, args) =>
-  runScript(["gh", ...args], dir, 10_000, undefined, { GH_PROMPT_DISABLED: "1", GH_NO_UPDATE_NOTIFIER: "1" }).catch(
+  runProcess(["gh", ...args], dir, 10_000, { GH_PROMPT_DISABLED: "1", GH_NO_UPDATE_NOTIFIER: "1" }).catch(
     () => ({ code: 127, stdout: "" }),
   );
 

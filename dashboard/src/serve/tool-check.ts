@@ -16,7 +16,7 @@
 // start and before waiting jobs.
 
 import { homedir } from "node:os";
-import { runScript, scriptFor } from "./process";
+import { runProcess, scriptFor } from "./process";
 import { expandDir, providerLoginCommand, providerLoginEnv, type Provider } from "../queue/providers/index.ts";
 import { TOOLS, toolProgram, type ProviderTool } from "../queue/providers/tools.ts";
 import { TOOL_READERS } from "./tool-readers/index.ts";
@@ -60,7 +60,7 @@ function readFacts(text: string): { found: boolean; missing: string[]; paths: Re
 
 export interface CheckOptions {
   /** Test seam: what to run instead of the real binaries. */
-  run?: typeof runScript;
+  run?: typeof runProcess;
   /** Test seam: where to find the scripts. */
   scriptPath?: (name: string) => string;
   /** Where the board's runner is: the preflight is looked for beside it
@@ -114,7 +114,7 @@ const NO_CREDENTIALS = /\b0 credentials\b|No authenticated integrations/;
  *  three answer with a status command, asked the way OpenCode can
  *  answer it. */
 async function opencodeProviderCheck(
-  run: typeof runScript,
+  run: typeof runProcess,
   bin: string,
   command: string,
 ): Promise<ExtraCheck> {
@@ -130,7 +130,7 @@ async function opencodeProviderCheck(
 /** Antigravity has no login-status command; `agy models` lists the models
  *  only when signed in, and says to sign in otherwise (agy 1.5.23). */
 async function antigravityLoginCheck(
-  run: typeof runScript,
+  run: typeof runProcess,
   bin: string,
   command: string,
 ): Promise<ExtraCheck> {
@@ -189,14 +189,14 @@ function mixedLogins(parsed: Record<string, unknown>): string | undefined {
 async function loginCheck(
   tool: ProviderTool,
   claude: boolean,
-  run: typeof runScript,
+  run: typeof runProcess,
   bin: string,
   command: string,
   env: Record<string, string>,
 ): Promise<ExtraCheck> {
   const args = claude ? ["auth", "status"] : ["login", "status"];
   const asked = [tool, ...args].join(" ");
-  const result = await run([bin, ...args], process.cwd(), CHECK_TIMEOUT_MS, undefined, env);
+  const result = await run([bin, ...args], process.cwd(), CHECK_TIMEOUT_MS, env);
   if (result.timedOut) return loginUnknown("timedOut", asked);
   const text = stripAnsi(`${result.stdout}\n${result.stderr}`).trim();
 
@@ -251,7 +251,7 @@ function loginEnds(value: unknown): string | undefined {
  *  carrying the provider's name. */
 export async function askLogin(
   tool: CheckableTool,
-  run: typeof runScript,
+  run: typeof runProcess,
   bin: string,
   provider?: Provider,
   home: string = homedir(),
@@ -261,8 +261,8 @@ export async function askLogin(
   const loginReaders = {
     claude: () => loginCheck("claude", true, run, bin, command, env),
     codex: () => loginCheck("codex", false, run, bin, command, env),
-    opencode: () => opencodeProviderCheck((argv, cwd, ms) => run(argv, cwd, ms, undefined, env), bin, command),
-    antigravity: () => antigravityLoginCheck((argv, cwd, ms) => run(argv, cwd, ms, undefined, env), bin, command),
+    opencode: () => opencodeProviderCheck((argv, cwd, ms) => run(argv, cwd, ms, env), bin, command),
+    antigravity: () => antigravityLoginCheck((argv, cwd, ms) => run(argv, cwd, ms, env), bin, command),
   };
   const answer = await loginReaders[TOOL_READERS[TOOLS[tool].readers.login].login]();
   if (!provider) return answer;
@@ -275,7 +275,7 @@ export async function askLogin(
 export async function checkTool(tool: CheckableTool, opts: CheckOptions = {}): Promise<ToolCheck> {
   const path = opts.scriptPath ?? ((name: string) => scriptFor(name));
   const at = (opts.now ?? (() => new Date()))().toISOString();
-  const run = opts.run ?? runScript;
+  const run = opts.run ?? runProcess;
 
   const preflight = opts.scriptDir ? scriptFor("aide-preflight", { beside: opts.scriptDir }) : path("aide-preflight");
   const result = await run([preflight, "--facts", tool], process.cwd(), CHECK_TIMEOUT_MS);

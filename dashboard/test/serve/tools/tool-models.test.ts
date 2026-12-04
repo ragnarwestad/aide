@@ -7,15 +7,15 @@ import { describe, expect, test } from "bun:test";
 import { askClaudeModel, readModels } from "../../../src/serve/tool-models";
 
 type RunResult = { code: number; stdout: string; stderr: string; timedOut: boolean };
-type Run = typeof import("../../../src/serve/process").runScript;
+type Run = typeof import("../../../src/serve/process").runProcess;
 
 const AT = new Date("2026-10-03T13:30:00.000Z");
 
-/** A stand-in for `runScript` that answers each command through `answer`. */
+/** A stand-in for `runProcess` that answers each command through `answer`. */
 function fakeRun(answer: (argv: string[]) => Partial<RunResult>) {
   const calls: string[][] = [];
   const envs: Record<string, string>[] = [];
-  const run = async (argv: string[], _cwd?: string, _timeout?: number, _owner?: string, extraEnv?: Record<string, string>): Promise<RunResult> => {
+  const run = async (argv: string[], _cwd?: string, _timeout?: number, extraEnv?: Record<string, string>): Promise<RunResult> => {
     calls.push(argv);
     envs.push(extraEnv ?? {});
     return { code: 0, stdout: "", stderr: "", timedOut: false, ...answer(argv) };

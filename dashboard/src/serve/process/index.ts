@@ -26,9 +26,32 @@ export async function runProcess(
   timeoutMs: number,
   extraEnv: Record<string, string> = {},
   hooks: ProcessHooks = {},
-): Promise<{ code: number; stdout: string; stderr: string; timedOut: boolean }> {
+): Promise<ProcessResult> {
   const env = { ...spawnEnv(), ...extraEnv };
-  const proc = Bun.spawn({ cmd: scriptArgv(argv, env.PATH), cwd, env, stdout: "pipe", stderr: "pipe", detached: true });
+  return runBounded(scriptArgv(argv, env.PATH), cwd, timeoutMs, env, hooks);
+}
+
+export interface ProcessResult {
+  code: number;
+  stdout: string;
+  stderr: string;
+  timedOut: boolean;
+}
+
+/** Runs `cmd` as-is in a process group of its own and bounds it by
+ *  `timeoutMs` until the process itself has exited, not until its output
+ *  closes: a command can close both streams and keep running. Whatever
+ *  the group left running is stopped before the output is read, since a
+ *  leftover holding the pipes open would keep the read waiting. Without
+ *  `env`, the command inherits the server's own environment. */
+export async function runBounded(
+  cmd: string[],
+  cwd: string,
+  timeoutMs: number,
+  env?: Record<string, string | undefined>,
+  hooks: ProcessHooks = {},
+): Promise<ProcessResult> {
+  const proc = Bun.spawn({ cmd, cwd, ...(env ? { env } : {}), stdout: "pipe", stderr: "pipe", detached: true });
   hooks.started?.(proc.pid);
   let timedOut = false;
   let stopping = () => {};
@@ -46,14 +69,4 @@ export async function runProcess(
   leftovers();
   stopping();
   return out;
-}
-
-export function runScript(
-  argv: string[],
-  cwd: string,
-  timeoutMs: number,
-  _owner?: string,
-  extraEnv: Record<string, string> = {},
-) {
-  return runProcess(argv, cwd, timeoutMs, extraEnv);
 }

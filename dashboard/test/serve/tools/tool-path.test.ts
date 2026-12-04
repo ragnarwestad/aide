@@ -11,7 +11,7 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { runScript } from "../../../src/serve/process";
+import { runProcess } from "../../../src/serve/process";
 import { extraPathDirs, pathWithToolDirs, spawnEnv } from "../../../src/serve/tool-path.ts";
 
 const dirs: string[] = [];
@@ -105,7 +105,7 @@ describe("pathWithToolDirs", () => {
   });
 });
 
-describe("runScript, the way the tool check calls it", () => {
+describe("runProcess, the way the tool check calls it", () => {
   // The whole point, stated as the failure that was reported: a binary
   // that lives only in ~/.local/bin is found by name. Take the prepend
   // out of tool-path.ts and this goes red while everything else stays
@@ -122,7 +122,7 @@ describe("runScript, the way the tool check calls it", () => {
     // launchd's shape: no ~/.local/bin anywhere in it.
     process.env.PATH = "/usr/bin:/bin";
 
-    const result = await runScript(["aide-fake-cli"], dir, 10_000);
+    const result = await runProcess(["aide-fake-cli"], dir, 10_000);
     expect(result.code).toBe(0);
     expect(result.stdout.trim()).toBe("found-it");
   });
@@ -138,7 +138,7 @@ describe("runScript, the way the tool check calls it", () => {
     process.env.HOME = dir;
     process.env.PATH = "/usr/bin:/bin";
 
-    const result = await runScript([script], dir, 10_000);
+    const result = await runProcess([script], dir, 10_000);
     expect(result.stdout.startsWith(join(dir, ".local", "bin"))).toBe(true);
   });
 });

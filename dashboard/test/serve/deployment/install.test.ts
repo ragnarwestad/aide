@@ -2,7 +2,7 @@
 // in whole lines, for the (?) behind the message.
 
 import { afterEach, describe, expect, test } from "bun:test";
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { installCheckout } from "../../../src/serve/deployment";
@@ -60,12 +60,26 @@ describe("an install that runs past its timeout", () => {
     expect(result).toMatchObject({ ok: false, error: { key: "landing.installCommandTimedOut" } });
   }, 15_000);
 
-  test("whose child holds its output open is stopped with it", async () => {
-    const { root } = checkout("sleep 300 &\necho started");
+  test("that closes its output and keeps running is stopped at the timeout", async () => {
+    const { root } = checkout("exec >/dev/null 2>&1\nsleep 300");
     const began = Date.now();
     const result = await installCheckout(root, 200);
     expect(Date.now() - began).toBeLessThan(8_000);
     expect(result).toMatchObject({ ok: false, error: { key: "landing.installCommandTimedOut" } });
+  }, 15_000);
+
+});
+
+describe("an install that leaves a child running", () => {
+  test("ends with its own exit, and the child holding its output open is stopped", async () => {
+    const { root } = checkout("sleep 300 &\necho $! > \"$(dirname \"$0\")/pid\"\necho started");
+    const began = Date.now();
+    const result = await installCheckout(root, 30_000);
+    expect(Date.now() - began).toBeLessThan(8_000);
+    expect(result).toEqual({ ok: true });
+    const pid = Number(readFileSync(join(root, "pid"), "utf-8"));
+    await Bun.sleep(200);
+    expect(() => process.kill(pid, 0)).toThrow();
   }, 15_000);
 });
 

@@ -8,7 +8,7 @@ import { afterEach, expect, test } from "bun:test";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { runScript } from "../../src/serve/process";
+import { runProcess } from "../../src/serve/process";
 
 const dirs: string[] = [];
 afterEach(() => {
@@ -32,7 +32,7 @@ test("what the script left running is stopped, and its output still comes back (
   // suite does: a run that waited for the pipe to close never returned.
   writeFileSync(script, `#!/bin/bash\nsleep 300 &\necho $! > "${dir}/pid"\necho done\n`);
   const began = Date.now();
-  const out = await runScript(["bash", script], dir, 30_000);
+  const out = await runProcess(["bash", script], dir, 30_000);
   expect(Date.now() - began).toBeLessThan(10_000);
   expect(out.code).toBe(0);
   expect(out.stdout).toContain("done");
@@ -47,7 +47,7 @@ test("a script that ignores TERM is killed after its timeout, not waited on", as
   const script = join(dir, "ignores-term.sh");
   writeFileSync(script, `#!/bin/bash\ntrap '' TERM\nsleep 300\n`);
   const began = Date.now();
-  const out = await runScript(["bash", script], dir, 200);
+  const out = await runProcess(["bash", script], dir, 200);
   expect(Date.now() - began).toBeLessThan(8_000);
   expect(out.timedOut).toBe(true);
 }, 15_000);

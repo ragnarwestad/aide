@@ -8,17 +8,17 @@ import type { Provider } from "../../../src/queue/providers/index.ts";
 
 type RunResult = { code: number; stdout: string; stderr: string; timedOut: boolean };
 
-/** A stand-in for `runScript`: answers by command, records the argv and the
+/** A stand-in for `runProcess`: answers by command, records the argv and the
  *  environment of each call, and throws for a binary it is told is missing. */
 function fakeRun(answers: Record<string, Partial<RunResult>>, missing = false) {
   const calls: { argv: string; env: Record<string, string> }[] = [];
-  const run = async (argv: string[], _cwd?: string, _timeout?: number, _owner?: string, extraEnv?: Record<string, string>): Promise<RunResult> => {
+  const run = async (argv: string[], _cwd?: string, _timeout?: number, extraEnv?: Record<string, string>): Promise<RunResult> => {
     calls.push({ argv: argv.join(" "), env: extraEnv ?? {} });
     if (missing) throw new Error("ENOENT: no such file or directory");
     const key = Object.keys(answers).find((k) => argv.join(" ").includes(k));
     return { code: 0, stdout: "", stderr: "", timedOut: false, ...(key ? answers[key] : {}) };
   };
-  return Object.assign(run as never as typeof import("../../../src/serve/process").runScript, { calls });
+  return Object.assign(run as never as typeof import("../../../src/serve/process").runProcess, { calls });
 }
 
 const CLAUDE_2: Provider = { name: "Claude-2", tool: "claude", configDir: "~/.claude-2" };

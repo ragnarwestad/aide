@@ -13,16 +13,16 @@ type RunResult = { code: number; stdout: string; stderr: string; timedOut: boole
 const ESC = String.fromCharCode(27);
 const AT = new Date("2026-10-02T19:00:00.000Z");
 
-/** A stand-in for `runScript`, answering every command the same way. */
+/** A stand-in for `runProcess`, answering every command the same way. */
 function fakeRun(answer: Partial<RunResult> = {}) {
   const calls: string[][] = [];
   const envs: Record<string, string>[] = [];
-  const run = async (argv: string[], _cwd?: string, _timeout?: number, _owner?: string, extraEnv?: Record<string, string>): Promise<RunResult> => {
+  const run = async (argv: string[], _cwd?: string, _timeout?: number, extraEnv?: Record<string, string>): Promise<RunResult> => {
     calls.push(argv);
     envs.push(extraEnv ?? {});
     return { code: 0, stdout: "", stderr: "", timedOut: false, ...answer };
   };
-  return Object.assign(run as never as typeof import("../../../src/serve/process").runScript, { calls, envs });
+  return Object.assign(run as never as typeof import("../../../src/serve/process").runProcess, { calls, envs });
 }
 
 /** A stand-in for the app-server exchange: records what it was sent. */

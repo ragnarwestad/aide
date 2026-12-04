@@ -4,7 +4,7 @@
 // the model resolves to; the result's text names it as Claude Code shows
 // it, and an unknown model is answered with the asked string itself.
 
-import type { runScript } from "../process";
+import type { runProcess } from "../process";
 import { events } from "../../queue/parse-stream/shared.ts";
 import { CHECK_TIMEOUT_MS, stripAnsi } from "../tool-readers/run.ts";
 import type { OfferedModel, ToolModels } from "../../queue/providers/model-identity.ts";
@@ -51,7 +51,7 @@ export function parseClaudeModel(asked: string, stdout: string): ClaudeModelAnsw
 
 /** Asks Claude Code to name `model`. Never throws for an answer it cannot
  *  read: that is an error answer, said in a sentence. */
-export async function askClaudeModel(run: typeof runScript, bin: string, model: string): Promise<ClaudeModelAnswer> {
+export async function askClaudeModel(run: typeof runProcess, bin: string, model: string): Promise<ClaudeModelAnswer> {
   const shown = `claude -p --model ${model} /model`;
   const result = await run([bin, ...claudeModelArgs(model)], process.cwd(), CHECK_TIMEOUT_MS);
   if (result.timedOut) return { error: `${shown} did not finish in time.` };
@@ -67,7 +67,7 @@ export async function askClaudeModel(run: typeof runScript, bin: string, model: 
  *  never offered. Any ask that fails makes the whole reading one that
  *  failed. */
 export async function readClaudeModels(
-  run: typeof runScript,
+  run: typeof runProcess,
   bin: string,
   configured: string[],
   base: Pick<ToolModels, "tool" | "at">,

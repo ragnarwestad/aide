@@ -25,18 +25,18 @@ type RunResult = { code: number; stdout: string; stderr: string; timedOut: boole
 
 const ESC = String.fromCharCode(27);
 
-/** A stand-in for `runScript`, answering by the command it was given. */
+/** A stand-in for `runProcess`, answering by the command it was given. */
 function fakeRun(answers: Record<string, Partial<RunResult>>) {
   const calls: string[][] = [];
   const envs: Record<string, string>[] = [];
-  const run = async (argv: string[], _cwd?: string, _timeout?: number, _owner?: string, extraEnv?: Record<string, string>): Promise<RunResult> => {
+  const run = async (argv: string[], _cwd?: string, _timeout?: number, extraEnv?: Record<string, string>): Promise<RunResult> => {
     calls.push(argv);
     envs.push(extraEnv ?? {});
     const key = Object.keys(answers).find((k) => argv.join(" ").includes(k));
     const answer = key ? answers[key]! : {};
     return { code: 0, stdout: "", stderr: "", timedOut: false, ...answer };
   };
-  return Object.assign(run as never as typeof import("../../../src/serve/process").runScript, { calls, envs });
+  return Object.assign(run as never as typeof import("../../../src/serve/process").runProcess, { calls, envs });
 }
 
 const opts = (run: ReturnType<typeof fakeRun>, extra: Record<string, unknown> = {}) => ({
