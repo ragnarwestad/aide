@@ -4,7 +4,10 @@ import { join } from "node:path";
 import { describe, expect, test } from "bun:test";
 import { cleanupProcesses, runCleanup, type CleanupProcess } from "../../src/serve/process-cleanup";
 import type { CleanupProgress } from "../../src/serve/process-cleanup/engine.ts";
-import { hostProcesses, parseHostProcessLine, parseLsofCwds, testTempDirs } from "../../src/serve/process-cleanup/host.ts";
+import { hostCleanupDependencies, hostProcesses, parseHostProcessLine, parseLsofCwds, testTempDirs } from "../../src/serve/process-cleanup/host.ts";
+import { jobWorktreeBase } from "../../src/serve/runner-setup/paths.ts";
+import type { Job } from "../../src/queue/queue.ts";
+import type { TestServerStore } from "../../src/serve/test-servers/store.ts";
 
 const now = Date.parse("2026-11-08T12:00:00Z");
 const process = (overrides: Partial<CleanupProcess> = {}): CleanupProcess => ({
@@ -79,6 +82,12 @@ describe("process cleanup", () => {
       wait: async () => {}, ports: [], graceMs: 1,
     });
     expect(signals).toEqual([]);
+  });
+
+  test("protects a queued job's worktree where the runner puts it, under a configured result folder", () => {
+    const queued = { state: "queued", project: "aide", specFolder: "733" } as Job;
+    const deps = hostCleanupDependencies(() => [queued], {} as TestServerStore, jobWorktreeBase("/srv/board/jobs"));
+    expect(deps.protectedRoots()).toEqual(["/srv/board/worktrees/aide/733"]);
   });
 
   test("rechecks identity and kills only a survivor (AC-8)", async () => {

@@ -10,12 +10,14 @@ import { homedir } from "node:os";
 import { join, normalize as normalizePath } from "node:path";
 import { CronExpressionParser } from "cron-parser";
 import { scheduleTrackingKey } from "../project/spec-names.ts";
+import { NAME_RE } from "./request/fields.ts";
 
-/** The same character class `queue.ts`'s `NAME_RE` checks a job's own
- *  names against — a schedule entry's name becomes half of a job's
- *  `schedule-<name>` tracking key, which has to survive as a git branch
- *  name and a directory-shaped string wherever the queue writes it. */
-export const SCHEDULE_NAME_RE = /^[A-Za-z0-9._-]{1,64}$/;
+/** The queue's own rule for a job's names, so a schedule stores only
+ *  the names, models and providers the queue accepts — a schedule entry's
+ *  name becomes half of a job's `schedule-<name>` tracking key, which has
+ *  to survive as a git branch name and a directory-shaped string wherever
+ *  the queue writes it. */
+export const SCHEDULE_NAME_RE = NAME_RE;
 
 /** One recurring job: a cron expression and the prompt file its run
  *  sends verbatim, relative to the project root. Stored in the serving

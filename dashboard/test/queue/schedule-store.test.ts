@@ -3,7 +3,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createScheduleStore, parseScheduleEntries } from "../../src/queue/schedule-store.ts";
-import { scheduleNotifyOf, type ScheduleEntry } from "../../src/queue/schedule.ts";
+import { SCHEDULE_NAME_RE, scheduleNotifyOf, type ScheduleEntry } from "../../src/queue/schedule.ts";
+import { NAME_RE } from "../../src/queue/request/fields.ts";
 
 let dir: string;
 let file: string;
@@ -274,4 +275,8 @@ describe("an entry's sandbox choice", () => {
     expect("sandbox" in written[1]).toBe(false);
     expect(store.list("aide")[0]!.sandbox).toBe(false);
   });
+});
+
+test("a schedule's names, models and providers are checked by the queue's own name rule", () => {
+  expect(SCHEDULE_NAME_RE).toBe(NAME_RE);
 });

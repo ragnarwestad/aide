@@ -1,6 +1,6 @@
 import { readdirSync, statSync } from "node:fs";
 import { rm } from "node:fs/promises";
-import { homedir, tmpdir } from "node:os";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { writing, type Job } from "../../queue/queue.ts";
 import { signalProcess } from "../serve-helpers/signal-group.ts";
@@ -73,7 +73,7 @@ const alive = (pid: number): boolean => {
   try { process.kill(pid, 0); return true; } catch { return false; }
 };
 
-export function hostCleanupDependencies(jobs: () => Job[], store: TestServerStore): CleanupDependencies {
+export function hostCleanupDependencies(jobs: () => Job[], store: TestServerStore, worktreeBase: string): CleanupDependencies {
   return {
     now: Date.now,
     processes: hostProcesses,
@@ -83,7 +83,7 @@ export function hostCleanupDependencies(jobs: () => Job[], store: TestServerStor
       ...landingProcessGroups(),
       ...jobs().filter(writing).flatMap((job) => [job.pid, job.pgid].filter((pid): pid is number => typeof pid === "number")),
     ]),
-    protectedRoots: () => jobs().filter((job) => job.state === "queued").map((job) => join(homedir(), ".aide", "dashboard", "worktrees", job.project, job.specFolder)),
+    protectedRoots: () => jobs().filter((job) => job.state === "queued").map((job) => join(worktreeBase, job.project, job.specFolder)),
     signal: signalProcess,
     alive,
     wait: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),

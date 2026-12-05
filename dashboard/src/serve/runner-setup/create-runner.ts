@@ -8,14 +8,13 @@
 // so the read is never a TDZ error; a plain value captured at
 // construction time would be.
 import { resumeCutLandings } from "../../queue/runner/cut-landing.ts";
-import { join } from "node:path";
-import { homedir } from "node:os";
 import { readFileSync, rmSync } from "node:fs";
 import { Runner } from "../../queue/runner";
 import { DEFAULT_QUEUE_CONCURRENCY } from "../serve-helpers";
 import type { RunnerSetupContext } from "./context.ts";
 import { stepSpawner } from "./spawn-step.ts";
 import { stepDoneHandler } from "./step-done.ts";
+import { jobResultDir } from "./paths.ts";
 
 /** A step's result file, or null while there is none. */
 function readResultFile(path: string): unknown {
@@ -39,7 +38,7 @@ export function createQueueRunner(ctx: RunnerSetupContext): Runner | null {
     projectDir: ctx.machineryProjectDir,
     specsRoot: ctx.machinerySpecsRoot,
     runnerBin,
-    resultDir: ctx.queueResultDir ?? join(homedir(), ".aide", "dashboard", "jobs"),
+    resultDir: jobResultDir(ctx.queueResultDir),
     maxConcurrent: ctx.queueConcurrency ?? DEFAULT_QUEUE_CONCURRENCY,
     now: () => new Date().toISOString(),
     today: () => new Date().toISOString().slice(0, 10),

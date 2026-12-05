@@ -2,7 +2,7 @@
 // (`aide-run-spec`, or the deploy or land job) that runs it.
 import { NORMAL_CODEX_HOME, expandDir, providerFolders, resolveStepProvider } from "../../queue/providers/index.ts";
 import { prepareShadowHome } from "../providers/shadow-home.ts";
-import { dirname, join } from "node:path";
+import { dirname } from "node:path";
 import { spawnEnv } from "../tool-path.ts";
 import { scriptArgv } from "../../integrations/script-argv.ts";
 import { homedir } from "node:os";
@@ -18,6 +18,7 @@ import { noteStartedGroup } from "../../queue/job-rules/started-groups.ts";
 import { isSignallablePid } from "../serve-helpers/signal-group.ts";
 import { PICK_PARTS } from "../../queue/providers/side-tools.ts";
 import { forProject } from "../../queue/providers/project-defaults.ts";
+import { jobWorktreeBase } from "./paths.ts";
 import { acceptanceNotRequiredForAnalyze, type RunnerSetupContext } from "./context.ts";
 
 type Env = Record<string, string | undefined>;
@@ -163,7 +164,7 @@ function runnerOptions(ctx: RunnerSetupContext, runnerBin: string, l: StepLaunch
     // disagree about where a spec belongs.
     specsRoot: ctx.machinerySpecsRoot(job.project),
     branch: groupBranchForJob(ctx.store.executionGroups, ctx.machinerySpecsRoot(job.project), job),
-    worktreeBase: join(dirname(ctx.queueResultDir ?? join(homedir(), ".aide", "dashboard", "jobs")), "worktrees"),
+    worktreeBase: jobWorktreeBase(ctx.queueResultDir),
     scriptsDir: dirname(runnerBin),
     // The global setting speaks for every project
     // on this host at once; a project that reviews its code
