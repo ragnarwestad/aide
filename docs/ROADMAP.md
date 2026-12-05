@@ -25,6 +25,7 @@
   - [35. Claude Ship on a project that lands through pull requests](#35-claude-ship-on-a-project-that-lands-through-pull-requests)
   - [36. A pull request that shows the criteria it touches and the tests that prove them](#36-a-pull-request-that-shows-the-criteria-it-touches-and-the-tests-that-prove-them)
   - [37. Cancel reaches work an agent started outside the machine](#37-cancel-reaches-work-an-agent-started-outside-the-machine)
+  - [38. Specs that failed, replayed when a new model comes](#38-specs-that-failed-replayed-when-a-new-model-comes)
 
 ---
 
@@ -40,7 +41,7 @@ An idea that becomes a spec names it, and leaves this page once the spec is arch
 
 Each idea has a number that stays with it. A new idea gets the next number after the highest one ever given, and
 the number of an idea taken off the page is never used again, so a number can be referred to and still mean the
-same idea later. The next number is 38.
+same idea later. The next number is 39.
 
 ## To consider
 
@@ -721,3 +722,21 @@ Cancel on the board sends `SIGTERM` to the job's whole process group on the serv
 agent started elsewhere, such as a background task on an MCP server, and no step does that today. Worth taking up
 when a step gets an MCP server that runs tasks of its own: Cancel then has to stop those tasks too, or the board has
 to say that it could not.
+
+### 38. Specs that failed, replayed when a new model comes
+
+From [Give Claude the Project You've Been Putting Off](https://www.youtube.com/watch?v=PLT4RrYCFfg) (Bart
+Slodyczka, Dec 4, 2026), which credits the method to Addy Osmani; that credit was not checked. Keep the tasks an
+agent failed at, with the prompt, the context and the check that failed, try them again on each new model, and count
+how often the agent's work has to be undone.
+
+Replay (`docs/REPLAY.md`) runs only archived specs, the ones that succeeded, so it tells whether a new model is as
+good on work Aide can already do, not whether it can do work Aide could not. The idea: a spec that was closed or
+reopened because its steps could not deliver is kept as a replay case, with the commit it started from and what
+stopped it, and a new model is replayed on those cases too. Undone work is counted alongside quality, cost and time.
+
+Open questions:
+
+- Which specs count as failed: closed without archiving, reopened, or held back for many rounds.
+- What counts as undone: a revert on the default branch, a later spec that changes the same lines back, or a reopen.
+- What a failed case is measured against, since it has no merged code whose tests a replay could run.
