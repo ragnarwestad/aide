@@ -24,6 +24,25 @@ The argument's first word is the spec: its number, its folder name, or an issue 
 
 ---
 
+## How the analysis and the plan are written
+
+A person reads `2-analysis.md` and `3-solution.md` and decides from them. Write their text by these rules, the
+writing rules of Simplified Technical English (ASD-STE100) without its dictionary:
+
+- One topic in each sentence. A sentence that says what to do has at most 20 words. A sentence that describes
+  has at most 25.
+- The active voice: the sentence names who or what does the action.
+- One word for one thing, through both files. Use the word that the description or the code uses, and never a
+  variation of it.
+- Conditions, alternatives and lists of three or more items go in a bulleted list, not in one long sentence.
+- Two statements are two sentences, not one joined by a semicolon or a dash.
+- Ordinary English words: `once`, `so` and `happens` are correct.
+
+The rules apply to the text only. Template headings, code, paths, commands and quoted text keep their form, and a
+table cell can be a short phrase.
+
+---
+
 ## Workflow
 
 The steps below are this skill's own, inside the queue's `analyze` step.
@@ -188,7 +207,7 @@ real content), then write it with:
 
 Never use the Write or Edit tool on a spec file — `aide-write-spec` is
 the only legitimate path. Follow the spec structure §
-2-analysis. Include: Tracking info, mapping, affected files with
+2-analysis, and write the text by "How the analysis and the plan are written". Include: Tracking info, mapping, affected files with
 file:line, API impact, test coverage.
 
 Under Findings, write `### Files to change`: one line for every file the
@@ -275,7 +294,8 @@ First write `--- Step 7 of 11: Create the implementation plan (3-solution.md) �
 
 Assemble the complete new text of `3-solution.md` the same way as Step 5,
 then write it with `aide-write-spec --file 3-solution.md` (never
-Write/Edit). Follow the spec structure § 3-solution.
+Write/Edit). Follow the spec structure § 3-solution, and write the text by
+"How the analysis and the plan are written".
 
 Sections already filled in per Step 4 are left untouched.
 
