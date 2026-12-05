@@ -3,7 +3,8 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { chromium, type Browser, type Page } from "playwright";
+import type { Browser, Page } from "playwright";
+import { launchBrowser } from "../helpers/setup/e2e-browser.ts";
 import { browserDeadline } from "../helpers/browser-deadline.ts";
 import { queueHarness, ran } from "../helpers/queue-server.ts";
 import { recording } from "../spec-page/spec-checks-fixtures.ts";
@@ -32,7 +33,7 @@ let base: string;
 let dir: string;
 
 beforeAll(async () => {
-  browser = await chromium.launch();
+  browser = await launchBrowser();
   page = await browser.newPage();
   const started = harness.start({
     extra: { gitRun: recording().run },

@@ -4,7 +4,8 @@ import { fakeGit } from "../../helpers/fake-git.ts";
 // the term already shown, an empty one included, asks nothing at all.
 
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { chromium, type Browser, type Page } from "playwright";
+import type { Browser, Page } from "playwright";
+import { launchBrowser } from "../../helpers/setup/e2e-browser.ts";
 import { browserDeadline } from "../../helpers/browser-deadline.ts";
 import { createdJob, queueHarness } from "../../helpers/queue-server.ts";
 
@@ -15,7 +16,7 @@ let browser: Browser;
 let base: string;
 
 beforeAll(async () => {
-  browser = await chromium.launch();
+  browser = await launchBrowser();
   base = harness.start({ queueMirror: JSON.stringify([createdJob()]) }).base;
 });
 

@@ -7,7 +7,8 @@ import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from "bun:te
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { chromium, type Browser, type Page } from "playwright";
+import type { Browser, Page } from "playwright";
+import { launchBrowser } from "../helpers/setup/e2e-browser.ts";
 import { browserDeadline } from "../helpers/browser-deadline.ts";
 import { queueHarness } from "../helpers/queue-server.ts";
 
@@ -33,7 +34,7 @@ beforeAll(async () => {
     ]),
   );
   base = harness.start({ alsoSpecs: [IDLE], extra: { queueMirrorPath: join(scratch, "queue.json") } }).base;
-  browser = await chromium.launch();
+  browser = await launchBrowser();
 });
 
 // A page of its own per test, rather than one shared by all of them. Every

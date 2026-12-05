@@ -6,7 +6,8 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { chromium, type Browser } from "playwright";
+import type { Browser } from "playwright";
+import { launchBrowser } from "../helpers/setup/e2e-browser.ts";
 import { browserDeadline } from "../helpers/browser-deadline.ts";
 import { WAITING_RUNNER } from "../helpers/waiting-runner.ts";
 import { ANALYSIS_TAB, DESCRIPTION, DESCRIPTION_TAB, PAGE, SPEC, createSpecSaveHarness, descriptionPath, fillAnalysisAndSolution, savable, specFilePath } from "../spec-page/spec-save-fixtures.ts";
@@ -18,7 +19,7 @@ const runnerResults = mkdtempSync(join(tmpdir(), "aide-e2e-description-save-resu
 let browser: Browser;
 
 beforeAll(async () => {
-  browser = await chromium.launch();
+  browser = await launchBrowser();
 });
 
 afterAll(async () => {

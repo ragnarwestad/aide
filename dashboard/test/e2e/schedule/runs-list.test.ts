@@ -5,7 +5,8 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { chromium, type Browser } from "playwright";
+import type { Browser } from "playwright";
+import { launchBrowser } from "../../helpers/setup/e2e-browser.ts";
 import { browserDeadline } from "../../helpers/browser-deadline.ts";
 import { scheduleRunOutputDir } from "../../../src/queue/schedule.ts";
 import { queueHarness } from "../../helpers/queue-server.ts";
@@ -52,7 +53,7 @@ beforeAll(async () => {
     extra: { scheduleOutputRoot: outputRoot, queueMirrorPath: join(scratch, "queue.json"), queueConfigFile },
   });
   base = started.base;
-  browser = await chromium.launch();
+  browser = await launchBrowser();
 });
 
 afterAll(async () => {

@@ -1,12 +1,13 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { chromium, type Browser } from "playwright";
+import type { Browser } from "playwright";
+import { launchBrowser } from "../../helpers/setup/e2e-browser.ts";
 import { queueHarness } from "../../helpers/queue-server.ts";
 import { browserDeadline } from "../../helpers/browser-deadline.ts";
 
 browserDeadline();
 const harness = queueHarness("aide-scheduled-actions-");
 let browser: Browser;
-beforeAll(async () => { browser = await chromium.launch(); });
+beforeAll(async () => { browser = await launchBrowser(); });
 afterAll(async () => { await browser.close(); harness.cleanup(); });
 
 const attempt = (id: string, name: string) => ({ id, project: "aide", specFolder: `schedule-${name}`, steps: ["schedule"], stepIndex: 0,

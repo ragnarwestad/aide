@@ -4,7 +4,8 @@
 // `make test` runs it, and by hand:
 // `cd dashboard && bun test --timeout 20000 test/e2e/reopen-in-a-dialog.test.ts`.
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { chromium, type Browser, type Page } from "playwright";
+import type { Browser, Page } from "playwright";
+import { launchBrowser } from "../helpers/setup/e2e-browser.ts";
 import { browserDeadline } from "../helpers/browser-deadline.ts";
 import { ARCHIVED, STAMPED, harness, start } from "../archived/archived-specs-fixtures.ts";
 
@@ -14,7 +15,7 @@ let browser: Browser;
 let base: string;
 
 beforeAll(async () => {
-  browser = await chromium.launch();
+  browser = await launchBrowser();
   base = start({}, ARCHIVED).base;
 });
 

@@ -1,7 +1,8 @@
 // The header's Deploy mark opens the same question as the Deploy tab, and
 // OK queues a job and opens its row on the Running tab.
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { chromium, type Browser } from "playwright";
+import type { Browser } from "playwright";
+import { launchBrowser } from "../../helpers/setup/e2e-browser.ts";
 import { setDeployWaiting } from "../../../src/render/ui/deploy-mark/index.ts";
 import { browserDeadline } from "../../helpers/browser-deadline.ts";
 import { heldDeployBoard, routeBoard } from "../../project/detail/project-detail-route-fixtures.ts";
@@ -12,7 +13,7 @@ let browser: Browser;
 let base: string;
 
 beforeAll(async () => {
-  browser = await chromium.launch();
+  browser = await launchBrowser();
   base = heldDeployBoard("aide-deploy-mark-job-");
   setDeployWaiting(() => ({ project: "aide", commits: 1, branch: "main" }));
 });

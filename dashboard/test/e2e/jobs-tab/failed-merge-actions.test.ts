@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, test } from "bun:test";
-import { chromium, type Browser } from "playwright";
+import type { Browser } from "playwright";
+import { launchBrowser } from "../../helpers/setup/e2e-browser.ts";
 import { queueHarness } from "../../helpers/queue-server.ts";
 import { browserDeadline } from "../../helpers/browser-deadline.ts";
 import { CLEAN_MASTER, fakeGit } from "../../helpers/fake-git.ts";
@@ -7,7 +8,7 @@ import { CLEAN_MASTER, fakeGit } from "../../helpers/fake-git.ts";
 browserDeadline();
 const harness = queueHarness("aide-failed-merge-actions-");
 let browser: Browser;
-beforeAll(async () => { browser = await chromium.launch(); });
+beforeAll(async () => { browser = await launchBrowser(); });
 afterAll(async () => { await browser.close(); harness.cleanup(); });
 
 const failedMerge = { id: "m1", project: "aide", specFolder: "land", steps: ["land"], stepIndex: 0, state: "failed", branch: "fix/topic",

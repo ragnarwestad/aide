@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { chromium, type Browser } from "playwright";
+import type { Browser } from "playwright";
+import { launchBrowser } from "../../helpers/setup/e2e-browser.ts";
 import { browserDeadline } from "../../helpers/browser-deadline.ts";
 import { createdJob, queueHarness } from "../../helpers/queue-server.ts";
 
@@ -8,7 +9,7 @@ const harness = queueHarness("aide-e2e-running-count-");
 let browser: Browser;
 let base: string;
 beforeAll(async () => {
-  browser = await chromium.launch();
+  browser = await launchBrowser();
   base = harness.start({ queueMirror: JSON.stringify([createdJob()]) }).base;
 });
 afterAll(async () => { await browser.close(); harness.cleanup(); });

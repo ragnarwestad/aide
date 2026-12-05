@@ -5,7 +5,8 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { chromium, type Browser } from "playwright";
+import type { Browser } from "playwright";
+import { launchBrowser } from "../../helpers/setup/e2e-browser.ts";
 import { projectWithOrigin } from "../../helpers/branch-fixture.ts";
 import { browserDeadline } from "../../helpers/browser-deadline.ts";
 import { queueHarness } from "../../helpers/queue-server.ts";
@@ -28,7 +29,7 @@ beforeAll(async () => {
   const started = harness.start({ extra: { queueConfigFile } });
   projectWithOrigin(started.dir, "aide", { "docs/nightly.md": "# Nightly\n\nWhat the job does.\n" });
   base = started.base;
-  browser = await chromium.launch();
+  browser = await launchBrowser();
 });
 
 afterAll(async () => {

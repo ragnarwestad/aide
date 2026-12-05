@@ -2,7 +2,8 @@
 // place the browser's own truncation and the script's measurement meet, and
 // a unit test can only stand in for the truncation.
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { chromium, type Browser } from "playwright";
+import type { Browser } from "playwright";
+import { launchBrowser } from "../../helpers/setup/e2e-browser.ts";
 import { browserDeadline } from "../../helpers/browser-deadline.ts";
 import { queueHarness } from "../../helpers/queue-server.ts";
 
@@ -13,7 +14,7 @@ let browser: Browser;
 let base: string;
 
 beforeAll(async () => {
-  browser = await chromium.launch();
+  browser = await launchBrowser();
   base = harness.start().base;
 });
 

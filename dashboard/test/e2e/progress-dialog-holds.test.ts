@@ -6,7 +6,8 @@
 // By hand: `cd dashboard && bun test --timeout 20000 test/e2e/progress-dialog-holds.test.ts`.
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { rmSync } from "node:fs";
-import { chromium, type Browser, type Page } from "playwright";
+import type { Browser, Page } from "playwright";
+import { launchBrowser } from "../helpers/setup/e2e-browser.ts";
 import { browserDeadline } from "../helpers/browser-deadline.ts";
 import {
   INSTALLS, behindBy, harness, loadUntil, ownDirs, projectsRoot, serve,
@@ -18,7 +19,7 @@ let browser: Browser;
 let base: string;
 
 beforeAll(async () => {
-  browser = await chromium.launch();
+  browser = await launchBrowser();
   const root = projectsRoot({ aide: INSTALLS });
   base = serve(root, behindBy(root, "aide", 1), 25);
   await loadUntil(base, "aide", "commit behind origin", 5000, "deploy");

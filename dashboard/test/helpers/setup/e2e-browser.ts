@@ -7,6 +7,19 @@ import { chromium, type Browser, type Page } from "playwright";
 import { withBrowser } from "../browser-deadline.ts";
 import { ran, type QueueHarness } from "../queue-server.ts";
 
+/** Launches chromium for a browser test. Every context and page it opens
+ *  blocks the board's service worker unless the caller asks otherwise: a
+ *  worker that takes over a page after the test set a `page.route` takes
+ *  the page's requests past that route (`routes-see-the-page.test.ts`). */
+export async function launchBrowser(): Promise<Browser> {
+  const browser = await withBrowser(chromium.launch(), "chromium.launch()");
+  const newContext = browser.newContext.bind(browser);
+  const newPage = browser.newPage.bind(browser);
+  browser.newContext = (options = {}) => newContext({ serviceWorkers: "block", ...options });
+  browser.newPage = (options = {}) => newPage({ serviceWorkers: "block", ...options });
+  return browser;
+}
+
 /** Registers the calling file's `beforeAll`, which launches chromium and
  *  then runs `start` with it — where the file opens its pages and starts
  *  its board — and its `afterAll`, which closes the browser and then
@@ -14,7 +27,7 @@ import { ran, type QueueHarness } from "../queue-server.ts";
 export function e2eBrowser(board: { cleanup(): void }, start: (browser: Browser) => unknown): void {
   let browser: Browser;
   beforeAll(async () => {
-    browser = await withBrowser(chromium.launch(), "chromium.launch()");
+    browser = await launchBrowser();
     await start(browser);
   });
   afterAll(async () => {

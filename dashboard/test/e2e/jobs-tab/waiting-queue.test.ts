@@ -1,6 +1,7 @@
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from "bun:test";
-import { chromium, type Browser, type Page } from "playwright";
-import { browserDeadline, withBrowser } from "../../helpers/browser-deadline.ts";
+import type { Browser, Page } from "playwright";
+import { launchBrowser } from "../../helpers/setup/e2e-browser.ts";
+import { browserDeadline } from "../../helpers/browser-deadline.ts";
 import { queueHarness } from "../../helpers/queue-server.ts";
 browserDeadline();
 const harness = queueHarness("waiting-browser-");
@@ -8,7 +9,7 @@ let browser: Browser;
 let page: Page;
 let base: string;
 const job = (id: string, folder: string) => ({ id, project: "aide", specFolder: folder, steps: id === "b" ? ["deploy"] : ["analyze"], stepIndex: 0, state: "queued", createdAt: "2026-11-17T10:00:00Z", timeoutSec: {}, permissionMode: {}, model: {}, results: [] });
-beforeAll(async () => { browser = await withBrowser(chromium.launch(), "chromium.launch()"); });
+beforeAll(async () => { browser = await launchBrowser(); });
 beforeEach(async () => {
   page = await browser.newPage();
   ({ base } = harness.start({ alsoSpecs: ["82-next", "83-added"], queueMirror: JSON.stringify([job("a", "81-queue-and-runner"), job("b", "deploy")]) }));

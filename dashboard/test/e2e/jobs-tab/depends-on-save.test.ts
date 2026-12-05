@@ -4,7 +4,8 @@
 
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { chromium, type Browser, type Page } from "playwright";
+import type { Browser, Page } from "playwright";
+import { launchBrowser } from "../../helpers/setup/e2e-browser.ts";
 import { browserDeadline } from "../../helpers/browser-deadline.ts";
 import { SPEC, createSpecSaveHarness, descriptionPath, savable } from "../../spec-page/spec-save-fixtures.ts";
 
@@ -20,7 +21,7 @@ const { harness } = createSpecSaveHarness("aide-e2e-depends-on-save-");
 let browser: Browser;
 
 beforeAll(async () => {
-  browser = await chromium.launch();
+  browser = await launchBrowser();
 });
 
 afterAll(async () => {

@@ -5,7 +5,8 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { chromium, type Browser } from "playwright";
+import type { Browser } from "playwright";
+import { launchBrowser } from "../../helpers/setup/e2e-browser.ts";
 import { lookAtPages } from "../../../scripts/look-at-pages.ts";
 import { browserDeadline } from "../../helpers/browser-deadline.ts";
 
@@ -13,7 +14,7 @@ browserDeadline();
 
 let browser: Browser;
 beforeAll(async () => {
-  browser = await chromium.launch();
+  browser = await launchBrowser();
 });
 afterAll(async () => {
   await browser.close();

@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { chromium, type Browser } from "playwright";
+import type { Browser } from "playwright";
+import { launchBrowser } from "../../helpers/setup/e2e-browser.ts";
 import { browserDeadline } from "../../helpers/browser-deadline.ts";
 import { fakeGit } from "../../helpers/fake-git.ts";
 import { queueHarness } from "../../helpers/queue-server.ts";
@@ -9,7 +10,7 @@ const harness = queueHarness("aide-e2e-spec-batches-");
 let browser: Browser;
 let base: string;
 beforeAll(async () => {
-  browser = await chromium.launch();
+  browser = await launchBrowser();
   base = harness.start({ extra: { specCachePollMs: 0, gitRun: fakeGit({}).run }, alsoSpecs: Array.from({ length: 165 }, (_, i) => `${200 + i}-batch`) }).base;
 });
 afterAll(async () => { await browser.close(); harness.cleanup(); });
