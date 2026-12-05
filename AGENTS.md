@@ -18,6 +18,61 @@ for the code it changes before changing it:
 
 ---
 
+## Four ways to break the live board
+
+The board on the serving host runs the specs of every project while you
+work. These four mistakes break the board, or the work that it runs:
+
+1. **Killing a process by name or pattern.** Never use `pkill`,
+   `killall`, or `kill` on a PID that you found by matching a name or a
+   path. The serving host also runs the board, the steps that it starts
+   and other sessions, and the pattern matches them too. Kill only a PID
+   that you started. Signal a process group as
+   `dashboard/.claude/rules/process-groups.md` says.
+2. **Changing the board's own data by hand.** `~/.aide/dashboard/` holds
+   the queue, the worktrees of the steps and the project checkouts. Read
+   it, but do not edit or delete anything in it. Change it through the
+   board or the `aide` command.
+3. **Going past Merge.** A session never merges into `main` and never
+   pushes `main`. It pushes its working branch and runs
+   `aide merge aide <branch>`, as `core/rules/git.md` says. The only
+   exception is in `dashboard/AGENTS.md`, "When a session's own change has
+   taken the board down".
+4. **Restarting the board by hand.** Deploy on the board installs the
+   board and restarts it. A restart without Deploy goes through launchd
+   (`launchctl kickstart -k`). A process that you start by hand with
+   `bun run` is not the service.
+
+---
+
+## Every place a change has to reach
+
+A change can work where it was tested and still be missing in another
+place that needs it. Before you report a change as done, go through this list,
+and say in the report which entries applied:
+
+- **Bash and TypeScript.** `core/scripts/aide-run-spec` and the dashboard
+  make some decisions twice. `dashboard/docs/bash-typescript-decisions.md`
+  lists them. Change both sides.
+- **What a step writes and what reads it.** The runner and the board read
+  some lines that a step writes, for example the `**Findings:**` line of
+  the plan review. A change to such a line changes its reader too.
+- **The five AI tools.** A change to what Aide installs needs a decision
+  for each tool in `core/implementations/`, also when the decision is
+  "not supported". A change in `core/rules/` rebuilds `core/AGENTS.md`
+  with `core/scripts/build-agents-md.sh`.
+- **The languages.** A new text on the board is written in all five
+  languages: the files in `dashboard/src/i18n/`, and the entry in
+  `dashboard/src/messages/catalog.ts` for a board message.
+- **The documentation.** The page in "Reading the documentation" below
+  that describes the changed behaviour.
+
+This list is for the person or the session that makes the change. A
+review compares the change with what the spec or the request asks for. An
+entry on this list is not a reason to make a change larger.
+
+---
+
 ## Important: Two roles — keep them apart
 
 **Role 1 — Development environment:** This repo is worked on with Claude
@@ -82,8 +137,7 @@ The dashboard on the serving host runs as a launchd job
 there until it is installed: that is what `dashboard/deploy/install-after-merge.sh`
 does (`AIDE_INSTALL_CMD`), and Deploy on the board runs it, then restarts. An
 `archive` merge in Aide installs nothing, so the runner and the served page
-change together. Restart it through launchd (`launchctl kickstart -k`), since a
-process started by hand with `pkill` + `bun run` is not the service.
+change together.
 
 ---
 
@@ -158,6 +212,10 @@ for create, analyze, implement, archive, close and reopen live in
 `core/scripts/lib/steps/` and are read by the runner; a person starts a step
 from the board or with `aide <step>`. `core/scripts/` holds the helper
 scripts (`aide-*`) the steps and the runner call.
+
+**A change to what a step writes is measured before its Merge.**
+`docs/REPLAY.md`, "When a change is measured", says which change and with
+which tool.
 
 The sections below hold the installation overview, the layout gotchas and
 how to add new functionality. The `/ai-tools-reference` skill holds

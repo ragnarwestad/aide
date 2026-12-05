@@ -3,6 +3,7 @@
 ## Table of contents
 
 - [What a replay is](#what-a-replay-is)
+- [When a change is measured](#when-a-change-is-measured)
 - [What it measures](#what-it-measures)
 - [Running a round](#running-a-round)
   - [The login](#the-login)
@@ -47,6 +48,28 @@ the rest of the machine, so replay only specs and Aide commits you trust.
 
 The script's own help (`python3 scripts/replay_specs --help`, and the docstring in
 `scripts/replay_specs/__main__.py`) lists every option.
+
+---
+
+## When a change is measured
+
+A step works from its `SKILL.md` and its `references/`, and implement's
+review works from `core/scripts/lib/run-spec/turn/review-prompts.sh`. A
+change to that text is measured before its Merge when it changes what the
+step writes or finds. Measure it with the tool for that step:
+
+- **analyze:** `scripts/plan_eval`. Make a `run` on the Aide commit before
+  the change and one on the commit with it, then `compare` the two. An
+  earlier run with the same cases, judge and repeat count can be the first
+  run. See [Measuring the analysis and the plan](#measuring-the-analysis-and-the-plan).
+- **implement:** a round of `scripts/replay_specs` with implement, on the
+  commit before the change and on the commit with it.
+- **the review and its verification:** `scripts/review_eval`. See
+  [Measuring the review](#measuring-the-review).
+
+The session runs the measurement and reports the comparison before it
+sends the branch to Merge. A change that only corrects a path, a name, a
+link or a typing error is not measured.
 
 ---
 
