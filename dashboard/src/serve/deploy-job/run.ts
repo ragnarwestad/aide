@@ -121,6 +121,8 @@ function claimLock<T>(run: DeployRun, root: string, fn: () => Promise<T>): Promi
 async function fetchAndInstall(run: DeployRun, installed: { commit?: string }): Promise<boolean | "retry" | void> {
   const { deps, jobId, root } = run;
   if (!run.active()) return false;
+  // Holding the lock: from here on the deploy changes the checkout.
+  run.hold(false);
   if (deployWaitsFor(deps.queue.list(), jobId).length) return "retry";
   const base = await deps.branchStatus.defaultBranch(root);
   if (!base) return run.fail({ key: "landing.deployNoDefaultBranch", values: { root } });
@@ -167,6 +169,9 @@ function deployPreparer(run: DeployRun): () => Promise<boolean> {
         run.send({ type: "FETCH" });
       }
       if (!run.active()) return false;
+      // Held, and so cancellable, while it waits its turn at the lock: a
+      // Merge ahead of it may take the lock first and run its tests.
+      run.hold(true);
       const prepared = await claimLock(run, root, () => fetchAndInstall(run, installed));
       if (prepared !== "retry") return prepared === true;
     }

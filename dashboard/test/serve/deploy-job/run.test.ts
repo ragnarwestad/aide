@@ -11,6 +11,7 @@ import type { Sentence } from "../../../src/messages/types.ts";
 import { runDeploy, type DeployRunDeps } from "../../../src/serve/deploy-job/run.ts";
 import type { DeployFailure } from "../../../src/serve/state.ts";
 import { createRootLock } from "../../../src/serve/serve-helpers";
+import { canCancelDeploy } from "../../../src/queue/job-rules/activity.ts";
 import { cleanupHarness, dir, enqueue, resetHarness, store } from "../../queue/runner/runner-fixtures.ts";
 
 beforeEach(resetHarness);
@@ -253,13 +254,14 @@ describe("a deploy waits for a landing before its fetch", () => {
 describe("a deploy whose service can be restarted", () => {
   /** A restart that waits for a landing for three polls, then clears and fires. */
   function restarting() {
-    const snap: { during?: ReturnType<typeof store.get>; after?: ReturnType<typeof store.get> } = {};
-    const own = { id: "" };
+    const snap: { during?: ReturnType<typeof store.get>; after?: ReturnType<typeof store.get>; writesBefore?: number } = {};
+    const own = { id: "", writes: () => 0 };
     let fired = 0;
     const s = setup({
       restartRegistered: async () => true,
       restartWhenSettled: async (h) => {
         fired += 1;
+        snap.writesBefore = own.writes();
         for (let i = 0; i < 3; i++) h.onWait(["aide:81-queue-and-runner"]);
         snap.during = store.get(own.id);
         h.onWait([]);
@@ -269,6 +271,7 @@ describe("a deploy whose service can be restarted", () => {
       },
     });
     own.id = s.id;
+    own.writes = s.writes;
     return { s, snap, fired: () => fired };
   }
 
@@ -281,7 +284,7 @@ describe("a deploy whose service can be restarted", () => {
     expect(snap.after?.error).toBeUndefined();
     expect(snap.after?.errorReason).toBeUndefined();
     // Once when the wait starts, once when it ends — not on every poll.
-    expect(s.writes()).toBe(2);
+    expect(s.writes() - snap.writesBefore!).toBe(2);
   });
 
   test("records the restart in the job before the process goes, marks the wait started, and writes no result itself", async () => {
@@ -411,4 +414,25 @@ test("Cancel while the deploy waits for the merge lock ends the run without a fa
   await running;
   expect(s.result()).toBeUndefined();
   expect(s.failures.filter(Boolean)).toEqual([]);
+});
+
+test("a deploy waiting for the merge lock can still be cancelled, and one that has begun its fetch cannot", async () => {
+  let release = () => {};
+  const lock = { ...createRootLock(), roots: () => [], tryRun: () => undefined, onRelease: (fn: () => void) => { release = fn; return () => {}; } };
+  const waiting = setup({ mergeLock: lock as never });
+  waiting.deps.queue = { ...waiting.deps.queue, waiting: store.waiting };
+  const held = runDeploy(waiting.deps, waiting.id, join(dir, `${waiting.id}.json`));
+  await wait(20);
+  expect(canCancelDeploy(store.get(waiting.id)!)).toBe(true);
+  store.transition(waiting.id, "cancel", { finishedAt: new Date().toISOString() });
+  release();
+  await held;
+
+  let installed = () => {};
+  const installing = setup({ installCheckout: () => new Promise((r) => { installed = () => r({ ok: true }); }) });
+  const running = runDeploy(installing.deps, installing.id, join(dir, `${installing.id}.json`));
+  await wait(20);
+  expect(canCancelDeploy(store.get(installing.id)!)).toBe(false);
+  installed();
+  await running;
 });
