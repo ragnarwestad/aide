@@ -104,6 +104,7 @@ the dashboard's docs pages to 550; they are written to be searched. Where to loo
 | Writing a spec, the four phases, what stops one           | `dashboard/docs/spec-lifecycle.md`            | Using the board   |
 | How each move between phases is decided and recorded      | `dashboard/docs/spec-transitions.md`          | Changing the code |
 | How a step's branch is merged, conflicts, unmerged work   | `dashboard/docs/landing.md`                   | Changing the code |
+| The TLA+ model of the merge lock, and running it          | `dashboard/docs/merge-lock-model.md`          | Changing the code |
 | The one rule every error the board shows follows          | `dashboard/docs/error-sentences.md`           | Changing the code |
 | Tokens, components and the CSS class vocabulary           | `dashboard/docs/design-system.md`             | Changing the code |
 | Every HTTP route: method, read or action, what it takes   | `dashboard/docs/http-routes.md`               | Changing the code |
