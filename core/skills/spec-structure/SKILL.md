@@ -164,6 +164,11 @@ and no `## Plan review` section.
   section has one row per `AC-n`, and archiving waits until every row is
   ticked. A new round on a held-back or reopened spec has its own rules
   (the analyze step's `spec-files.md`, section "4-status: Acceptance criteria")
+- **`## Decisions and risks`** is the implement step's, directly above
+  `## Notation`: what implement settled that the description and the plan
+  left open, and the risks its code leaves, one line each, or `None.`
+  It holds no table, so it never counts towards progress. Keep it as it
+  stands when rewriting the file in another step
 
 ---
 
@@ -187,6 +192,7 @@ and no `## Plan review` section.
 | Testing strategy                                               | 3-solution.md    |
 | Progress                                                       | 4-status.md      |
 | Acceptance criteria — tick checklist (AC-tagged, optional)     | 4-status.md      |
+| Decisions and risks left by implement                          | 4-status.md      |
 
 ---
 

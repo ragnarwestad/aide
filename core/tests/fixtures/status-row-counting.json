@@ -109,6 +109,12 @@
       "total": 3
     },
     {
+      "name": "a-decisions-and-risks-section-is-not-a-phase-section",
+      "body": "## Phase 4: VERIFY\n\n| Task | Status | Notes |\n|------|--------|-------|\n| Run linting | ✅ | |\n\n## Decisions and risks\n\n| Entry | Status | Notes |\n|-------|--------|-------|\n| Kept the old route | ⬜ | |\n- **Risk:** a long title is cut; left for a later spec.\n",
+      "done": 1,
+      "total": 1
+    },
+    {
       "name": "a-task-with-an-escaped-pipe-is-still-a-row",
       "body": "## Acceptance criteria\n\n| Criterion | Status | Notes |\n|-----------|--------|-------|\n| AC-1: `a \\| b` is parsed | ⬜ | |\n| AC-2: plain | ✅ | |\n",
       "done": 1,

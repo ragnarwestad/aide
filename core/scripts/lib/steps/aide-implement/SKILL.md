@@ -233,10 +233,35 @@ decides nothing.
    passes. Leave "Run the full test suite" as it is: the runner ticks it.
    Write the result with `aide-write-spec --file 4-status.md` (never
    Write/Edit)
-8. Before reporting anything: confirm every row in this step's own table
+8. Write the `## Decisions and risks` section of `4-status.md` (see
+   "Decisions and risks" below), in the same write as the ticks or the
+   next one
+9. Before reporting anything: confirm every row in this step's own table
    reads ✅, the full-suite row apart. This is a separate, required
    write, the last one this step makes.
-9. Show a summary
+10. Show a summary
+
+**Decisions and risks.** `4-status.md` has one `## Decisions and risks`
+section, directly above `## Notation`; add it there when it is missing.
+It tells the person who ticks the acceptance criteria what this step
+settled on its own, so they need not read the code to find it. One line
+per entry, written so it can be read without the spec open. A decision
+says what the description and the plan left open, what was chosen, and
+what it would take to choose otherwise. A risk says a case the change
+may still get wrong or does not cover, and why it was left:
+
+```markdown
+- **Decision:** The description does not say where an empty list goes; it is shown last, and showing it first is a one-line change in the sort.
+- **Risk:** A title over 200 characters is cut without an ellipsis; no page shows one that long today.
+```
+
+A choice the description or the plan already made is not a decision
+here, and a risk `3-solution.md`'s risk analysis already names is listed
+only when the code leaves it open. With nothing to list, the section
+holds the single line `None.` Rewrite the section whenever a later turn
+of this step, or a later round, changes what it says: it describes the
+code as the branch holds it now. No table goes in it, and no mark from
+the Notation.
 
 **Find a table in `4-status.md` by its HEADING TEXT, never by its
 number.** This skill's RED, GREEN and VERIFY are its Steps 2-4;
