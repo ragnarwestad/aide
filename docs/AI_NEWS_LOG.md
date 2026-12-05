@@ -85,8 +85,9 @@ them.
 
 The changelog and news sources the skill fetches from (since the last review). The OpenAI developer blog shows no
 dates on its listing, so a post is opened to see when it was published. Artificial Analysis' Coding Agent
-Index compares coding agents by score, cost and time per task; its tables are drawn in the browser, so a fetch
-sees only placeholders, and what is worth noting there is whether its comparison of the tools themselves has come. The
+Index compares coding agents by score, cost and time per task, and its Harness Comparisons section runs the same
+model through each coding agent at maximum reasoning effort. Its charts are drawn in the browser, so a fetch sees
+the text and the methodology but only placeholders for the numbers; no score or ranking is read from a fetch. The
 generative AI tag on martinfowler.com lists articles out of date order, each with its date.
 
 | Tool               | Changelog                                                                                          | News                                                                                                         |

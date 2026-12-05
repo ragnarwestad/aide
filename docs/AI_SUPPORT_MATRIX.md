@@ -242,6 +242,11 @@ a local review also follows a `REVIEW.md` in each folder above a committed chang
   `PermissionRequest` hook answers `allow` (verified 2.1.331). Aide
   installs no such hook. From 2.1.335 an `Interrupt` hook fires when a
   turn is interrupted, and says who stopped it; Aide installs none.
+- **Auto mode in a headless run (2.1.337):** a `claude -p` run in auto
+  mode ends with `is_error: true` and exit 1 when auto mode could not
+  check an action. No board run starts in auto mode. The details are in
+  the `ai-tools-reference` skill, "Unchecked actions, background skills
+  and hook metadata".
 - **Remote MCP servers as connectors (2.1.335):** `claude mcp add --web`
   adds one as a claude.ai connector, on paid plans. A step on the board
   does not load claude.ai connectors (`ENABLE_CLAUDEAI_MCP_SERVERS=false`).
@@ -314,6 +319,8 @@ Aide installs its skills in `~/.agents/skills/`, which Copilot reads, so nothing
   the `ai-tools-reference` skill, "Sandbox, approvals and `-p`". From
   1.0.120 it no longer exits before the final reply when a background
   agent finishes, and `-p --silent` prints only the main agent's reply.
+  From 1.0.121 it reports a background agent's failure before exiting,
+  and Ctrl+C or SIGTERM during startup exits 130 or 143 instead of 1.
 - **No child processes:** from 1.0.118, `COPILOT_ALLOW_PROCESS_SPAWN=0`
   stops Copilot from launching shell commands, Git or any other process.
   Aide does not set it.
@@ -565,6 +572,28 @@ runner reads none of the renamed or removed names (checked 2026-12-03):
   itself by setting `event.response`, and versioned MCP skills run
   without asking by default. Aide installs no OpenCode plugin or MCP
   server.
+
+### Changes in 2.4.5
+
+[Source](https://github.com/anomalyco/opencode/releases/tag/v2.4.5):
+
+- With no default model configured, `opencode run` without `--model`
+  uses the model of the most recent session, and a session keeps the
+  model it last ran on. A step runs on OpenCode only through a model
+  choice that names a model, and the runner and the merge's repair
+  session pass `--model` on every OpenCode turn (checked 2026-12-05).
+- An MCP server's tools stay listed when its connection drops, and the
+  next call reconnects. A new session starts from each server's saved
+  tool list instead of waiting for the server. A server that is gone (a
+  missing command, or a URL answering 404 or 410) is dropped instead of
+  retried. The `mcp_resilience` flag is removed. Aide installs no
+  OpenCode MCP server.
+- `compatibility.requireSignature` decides whether thinking streamed
+  without a signature, from Anthropic-compatible endpoints such as GLM
+  and DeepSeek, is kept across turns. Aide sets it nowhere.
+- A `.opencode` folder inside the global config folder
+  (`~/.config/opencode/.opencode`) is now loaded. Aide installs nothing
+  there.
 
 ---
 

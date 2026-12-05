@@ -169,6 +169,11 @@ definition, and a replay that builds the same behaviour under other names or in 
 places fails some of them. A fair comparison on that criterion needs the current model
 replayed on the same specs as well, as its own round.
 
+An outside benchmark can suggest which tool and model to replay, but it does not decide
+a step. [Artificial Analysis' Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents)
+runs the same model through each coding agent at maximum reasoning effort, in its Harness
+Comparisons section. Its numbers are drawn in the browser and are read there.
+
 ---
 
 ## What the rounds found

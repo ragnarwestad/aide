@@ -232,6 +232,28 @@ fi
 `onFailure: "block"` does not apply to `Stop`: a `Stop` hook that crashes
 lets Claude stop, so the check's own failure must come out as exit 2.
 
+`ConfigChange` fires when a settings file, a managed policy file or a
+skill file changes during a session. Its blocking decision (exit 2 or
+`"decision": "block"`) stops only the reload that follows the change.
+The file on disk keeps the change; undoing it takes an edit on disk and
+a restart of each running session. On top of that:
+
+- A `policy_settings` change cannot be blocked. The hook still fires, so
+  it can log the change, but the decision is ignored.
+- Server-managed settings that arrive or refresh do not run the hook.
+- A blocked change shows no message to the person or to Claude, whether
+  the reason came as `reason` or as stderr. Only the debug log has a
+  line.
+
+Aide installs no `ConfigChange` hook.
+
+From v2.1.337 the MCP server details a hook receives carry `built_in`,
+which Claude Desktop sets on its own servers. It says where a server
+comes from, not what it may do: some built-in servers run commands or
+control the computer. A hook that lets a call through because its
+server is built in lets those through too. Aide installs no hook that
+reads it.
+
 Code Mode and refused calls (v2.1.328):
 
 - Code Mode no longer runs `UserPromptSubmit` hooks on a script's
@@ -404,6 +426,23 @@ Auto mode and v2.1.304 to v2.1.309, against a `-p` run:
   and a resumed conversation no longer loses its last messages after a
   crash or kill in sessions with telemetry off.
 
+### Unchecked actions, background skills and hook metadata (v2.1.337)
+
+- A `claude -p` or SDK run in auto mode now ends with `is_error: true`
+  and exit 1 when auto mode could not check an action.
+  `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` turns that off. No
+  board run starts in auto mode: every step turn, the merge's repair
+  session and the scheduled jobs pass `--permission-mode`
+  (`bypassPermissions` or `acceptEdits`, from `queue-config.json`). The
+  board's own `claude -p /usage` and `/model` can start in auto mode on a
+  host whose settings say `"auto"`, but they call no tool, so there is
+  no action to check (checked 2026-12-05).
+- A running skill can be sent to the background with "Run in background"
+  in Desktop, cloud and Remote Control sessions, but not on third-party
+  providers. `background: false` in the skill's frontmatter keeps it in
+  the conversation. See "Skill/Agent frontmatter".
+- `built_in` in the MCP server details a hook receives; see "Hooks".
+
 ### Permission rules and the sandbox (best-practices page, 2026-12-03)
 
 A `Read(...)` deny rule blocks the Read tool, and Claude Code applies it
@@ -480,12 +519,15 @@ Skills and agents support these frontmatter fields:
 | `disallowedTools` | Tools the agent does not have access to              |
 | `initialPrompt`   | Auto-submit first turn                               |
 | `paths`           | YAML list of globs for path-specific activation      |
+| `background`      | `false` keeps a skill out of "Run in background"     |
 
 A skill's `model` setting applies to that skill's own calls only
 (v2.1.330): subagents, forks, compaction and `/recap` stay on the
 session's model. A `context: fork` skill is the exception and runs wholly
 on its model. The skills in `core/skills/` cannot set `model`: the
 frontmatter allowlist in `test_core_skills.py` does not permit it.
+Nor can they set `background`: it changes behaviour in Claude Code alone
+(v2.1.337, Desktop, cloud and Remote Control sessions).
 
 ---
 
@@ -562,6 +604,16 @@ the custom-agent docs before writing one.
   the repository or directory. When the model ends tool work with an
   empty answer, a non-interactive run asks it once for a summary. The
   runner does not run Copilot, so nothing in Aide reads that output.
+- **`-p` in v1.0.121:** `copilot -p` reports a background agent's failure
+  before it exits, and waits for the replies of background tasks that
+  have finished. Ctrl+C or SIGTERM while `copilot -p` is starting exits
+  130 or 143, not 1 with "Failed to load package index". Nothing in Aide
+  reads Copilot's exit status, since the runner does not run Copilot.
+- **Approvals in v1.0.121:** a saved approval for an MCP server's tools
+  no longer counts as approval of that server's sampling requests: the
+  CLI asks first, and Autopilot declines. Commands that create, change or
+  delete Git branches or tags follow the normal shell approval rules
+  instead of counting as read-only.
 - **Assisted Permissions (v1.0.119):** an action that matches an
   enterprise `permissions.ask` rule always needs a person's approval.
 - **Exit code:** a non-interactive run exits 0 when a session write fails
