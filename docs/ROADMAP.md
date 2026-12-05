@@ -317,28 +317,22 @@ Ideas 13 and 14 are what a profile could later carry: a flow for the kind of tas
 From Andrej Karpathy's [post](https://x.com/karpathy/status/2105819303471976479) on making what an AI writes easier
 to understand, and a colleague's plans written with as many diagrams as possible. `2-analysis.md` and
 `3-solution.md` are where the AI writes the long passages a person has to read and understand, so that is where it
-would help most. Two ways, which can be taken together:
+would help most.
 
-- **Simplified technical English:** ASD-STE100, the controlled English of aerospace maintenance manuals, about 80%
-  of the way to the full standard.
-- **Diagrams:** a small Mermaid diagram in the analysis and the plan, such as the files a change touches or a flow
-  before and after. Mermaid is plain text in the Markdown, so the files read as well for an AI as they do today.
+The analyze step already writes them by the writing rules of Simplified Technical English (ASD-STE100), without its
+dictionary: the section "How the analysis and the plan are written" in its instructions. What is left is diagrams: a
+small Mermaid diagram in the analysis and the plan, such as the files a change touches or a flow before and after.
+Mermaid is plain text in the Markdown, so the files read as well for an AI as they do today.
 
 What it could take:
 
-- **The writing rules, not the dictionary:** short sentences (at most 20 words in an instruction, 25 in a
-  description), the active voice, one word for one thing, and one topic in each sentence. The approved dictionary of
-  about 900 words is left out, since words like branch, worktree and merging would have to be declared as technical
-  names one by one.
-- **The analyze step first:** the rules added to what the analyze step writes, and a few specs compared before and
-  after, before they are used anywhere else.
-- **Diagrams drawn on the spec page:** the analyze step asks for one where a picture says more than the text, and
-  the spec page draws Mermaid, which it shows as a code block today.
+- **The analyze step asks for one** where a picture says more than the text.
+- **The spec page draws Mermaid**, which it shows as a code block today.
 
 Open questions:
 
-- Whether the board's error sentences (`dashboard/docs/error-sentences.md`) and the documentation take the same
-  rules afterwards; both already follow some of them.
+- Whether the board's error sentences (`dashboard/docs/error-sentences.md`) and the rest of the documentation take
+  the same writing rules; `dashboard/docs/tests-in-a-spec.md` already follows them.
 
 ### 23. An agent that tries the criteria in a browser before a person ticks them
 
