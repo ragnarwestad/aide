@@ -61,6 +61,7 @@ but the two copies still have to be edited by hand together.
 | A top-level manifest scalar — read without a trailing comment (a `#` after a space or a tab) and, when quoted as a whole, without its quotes                                                                                                       | `aide_manifest_get` in `core/scripts/_aide-spec-lib.sh`                                                    | `parseManifest` in `dashboard/src/project/parse-manifest.ts`                                                     | `dashboard/test/project/parse-manifest.test.ts`, which runs both on the same lines                                                   |
 | The lock every move of a shared checkout takes — the directory `<checkout>/.git/aide-run-spec-worktree.lock`, made with `mkdir`, holding its taker's pid, and taken over from a pid that is gone | `checkout_lock_path`, `checkout_lock_take` and `checkout_lock_release` in `core/scripts/lib/checkout-lock.sh` | `checkoutLockPath` and `withCheckoutLock` in `dashboard/src/git/checkout-lock/index.ts` | `dashboard/test/git/checkout-lock/checkout-lock.test.ts`, which runs both on one checkout |
 | The runner's and the merge's own git run no hooks — `-c core.hooksPath=/dev/null` on every git they start themselves, never in the environment of what they start                                                                                | `git()` in `core/scripts/lib/run-spec/setup/git-hooks.sh`                                                  | `NO_GIT_HOOKS` in `dashboard/src/integrations/no-git-hooks.ts`                                                   | `dashboard/test/integrations/no-git-hooks.test.ts`, which reads the bash side's source text                                          |
+| A spec's phase from its `4-status.json` — the `closed` stamp first, then `archived`, then `implement` or `analyze` anywhere in `completedPhases` | `current_phase_from` in `core/scripts/lib/spec-transitions.sh` | `phaseFromState` in `dashboard/src/queue/spec-transitions.ts` | `dashboard/test/queue/spec-transitions/spec-phase-bash-agrees.test.ts`, which runs both on generated status files |
 
 <!-- markdownlint-enable MD060 -->
 
@@ -188,6 +189,10 @@ condition it needs — read by both:
 - `dashboard/src/queue/spec-transitions.ts` — `isLegalMove`, read-only,
   used in `job-actions.ts` to refuse a backward move (`analyze` requested
   on a spec that has already implemented) before it reaches the queue.
+
+Which phase a spec is in before the move is not in the table: each side
+reads it from `4-status.json` on its own, and that pair is in the table
+above.
 
 No other code writes a phase-changing stamp or
 `completedPhases` entry; a guard test greps for the stamp patterns
