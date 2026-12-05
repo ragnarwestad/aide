@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[8]
 CHECKOUTS = ROOT / "core/scripts/lib/run-spec/checkout/checkouts.sh"
+OWNED_PROCESS = ROOT / "core/scripts/lib/run-spec/checkout/owned-process.sh"
 STEP_TESTS = ROOT / "core/scripts/lib/run-spec/turn/step-tests.sh"
 
 
@@ -17,8 +18,7 @@ def _function(source: str, name: str) -> str:
 
 
 def _cleanup_harness(body: str) -> subprocess.CompletedProcess[str]:
-    source = CHECKOUTS.read_text()
-    script = "set -u\n" + _function(source, "kill_group") + _function(source, "cleanup_owned_process") + body
+    script = f'set -u\nsource "{OWNED_PROCESS}"\n' + body
     return subprocess.run(["bash", "-c", script], text=True, capture_output=True, timeout=10)
 
 
@@ -115,9 +115,9 @@ def _step_tests_harness(tmp_path: Path, body: str) -> subprocess.CompletedProces
     """The runner's own cleanup and test-log functions, with the stream
     file a step writes beside its worktree."""
     checkouts, tests = CHECKOUTS.read_text(), STEP_TESTS.read_text()
-    script = "set -u\n" + "".join(
+    script = f'set -u\nsource "{OWNED_PROCESS}"\n' + "".join(
         _function(source, name) for source, name in (
-            (checkouts, "kill_group"), (checkouts, "cleanup_owned_process"), (checkouts, "on_signal"),
+            (checkouts, "on_signal"),
             (tests, "preserve_step_test_log"), (tests, "run_red_files_again"),
         )
     ) + f"""
