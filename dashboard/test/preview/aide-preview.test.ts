@@ -28,13 +28,13 @@ const git = (cwd: string, ...args: string[]): string => {
  *  throwaway directory, never the home directory's own. */
 const previewDir = (): string => mkdtempSync(join(tmpdir(), "aide-preview-wt-"));
 
-function checkout(setup?: string): { dir: string; cleanup: () => void } {
+function checkout(setup?: string, links = "node_modules"): { dir: string; cleanup: () => void } {
   const dir = mkdtempSync(join(tmpdir(), "aide-preview-repo-"));
   git(dir, "init", "-q", "-b", "main");
   git(dir, "config", "user.email", "test@example.com");
   git(dir, "config", "user.name", "Test");
   mkdirSync(join(dir, ".aide"), { recursive: true });
-  writeFileSync(join(dir, ".aide", "project.yaml"), `name: demo\nworktreeLinks: node_modules\n${setup ? `worktreeSetup: ${setup}\n` : ""}`);
+  writeFileSync(join(dir, ".aide", "project.yaml"), `name: demo\nworktreeLinks: ${links}\n${setup ? `worktreeSetup: ${setup}\n` : ""}`);
   writeFileSync(join(dir, ".gitignore"), "node_modules\n");
   writeFileSync(join(dir, "README.md"), "main\n");
   git(dir, "add", "-A");
@@ -58,16 +58,34 @@ async function freePort(): Promise<number> {
  *  served process writes into a reader that has gone away the moment
  *  this script exits, and dies of it — which is the test harness, not
  *  the script. */
-function runPreview(dir: string, port: number, cmd: string, timeout = "20") {
+/** `leader` starts the script at the head of a process group of its own,
+ *  as the dashboard's detached spawn does; `env` adds to its environment. */
+interface RunOptions { leader?: boolean; env?: Record<string, string> }
+
+function runPreview(dir: string, port: number, cmd: string, timeout = "20", opts: RunOptions = {}) {
   const log = join(mkdtempSync(join(tmpdir(), "aide-preview-log-")), "board.log");
   const where = previewDir();
+  const lead = opts.leader ? ["python3", "-c", "import os, sys; os.setpgrp(); os.execvp(sys.argv[1], sys.argv[1:])"] : [];
   // Both streams through ONE open file, as the dashboard's spawn gives
   // them: two opens of the same path write over each other's lines.
   const res = Bun.spawnSync(
-    ["bash", "-c", 'exec "$@" >"$PREVIEW_LOG" 2>&1', "bash", SCRIPT, dir, "--branch", "aide/1-demo", "--port", String(port), "--cmd", cmd, "--timeout", timeout],
-    { env: { ...process.env, AIDE_PREVIEW_DIR: where, PREVIEW_LOG: log } },
+    ["bash", "-c", 'exec "$@" >"$PREVIEW_LOG" 2>&1', "bash", ...lead, SCRIPT, dir, "--branch", "aide/1-demo", "--port", String(port), "--cmd", cmd, "--timeout", timeout],
+    { env: { ...process.env, AIDE_PREVIEW_DIR: where, PREVIEW_LOG: log, ...opts.env } },
   );
   return { code: res.exitCode, log: readFileSync(log, "utf-8"), where };
+}
+
+/** Whether a process whose command line contains `marker` is running. */
+const running = (marker: string): boolean => Bun.spawnSync(["pgrep", "-f", marker]).stdout.toString().trim() !== "";
+
+/** Holds the checkout's lock the way a live run does: the lock directory,
+ *  with the pid of a process that is still running. */
+function holdLock(dir: string): { release: () => void } {
+  const holder = Bun.spawn(["sleep", "60"]);
+  const lock = join(dir, ".git", "aide-run-spec-worktree.lock");
+  mkdirSync(lock);
+  writeFileSync(join(lock, "pid"), `${holder.pid}\n`);
+  return { release: () => { rmSync(lock, { recursive: true, force: true }); holder.kill(); } };
 }
 
 describe("aide-preview serves one branch", () => {
@@ -217,6 +235,142 @@ describe("aide-preview runs the project's worktree setup first", () => {
     try {
       const result = runPreview(dir, port, "exit 3");
       expect(result.log).not.toContain("worktree setup");
+    } finally {
+      cleanup();
+    }
+  });
+});
+
+describe("aide-preview stops what it started when no board comes up", () => {
+  // Each sleep has a duration nothing else on the machine sleeps for.
+  const quick = { AIDE_PREVIEW_STOP_GRACE: "1" };
+
+  test("a descendant that ignores TERM is stopped within the grace, and an unrelated process is not", async () => {
+    const { dir, cleanup } = checkout();
+    const port = await freePort();
+    const unrelated = Bun.spawn(["sleep", "43.1"]);
+    try {
+      const result = runPreview(dir, port, `(trap "" TERM; exec sleep 41.3) & sleep 41.9; true`, "2", { leader: true, env: quick });
+      expect(result.log).toContain("nothing answered");
+      expect(running("sleep 41.3")).toBe(false);
+      expect(running("sleep 43.1")).toBe(true);
+    } finally {
+      unrelated.kill();
+      cleanup();
+    }
+  });
+
+  test("a command that exits leaves nothing it started behind", async () => {
+    const { dir, cleanup } = checkout();
+    const port = await freePort();
+    try {
+      const result = runPreview(dir, port, "sleep 42.7 & exit 3", "20", { leader: true, env: quick });
+      expect(result.log).toContain("exited with code 3 before anything answered");
+      expect(running("sleep 42.7")).toBe(false);
+    } finally {
+      cleanup();
+    }
+  });
+});
+
+describe("aide-preview moves the shared checkout only under its lock", () => {
+  const shortWait = { AIDE_WORKTREE_LOCK_WAIT_SECONDS: "2" };
+
+  test("while another owner holds the lock, the branch is neither fetched nor moved", async () => {
+    const { dir: origin, cleanup } = checkout();
+    const clone = mkdtempSync(join(tmpdir(), "aide-preview-clone-"));
+    git(clone, "clone", "-q", origin, ".");
+    git(clone, "branch", "aide/1-demo", "origin/aide/1-demo");
+    git(origin, "checkout", "-q", "aide/1-demo");
+    git(origin, "commit", "-q", "--allow-empty", "-m", "newer");
+    const before = git(clone, "for-each-ref", "refs/heads/aide/1-demo", "refs/remotes/origin/aide/1-demo");
+    const held = holdLock(clone);
+    try {
+      const result = runPreview(clone, await freePort(), "exit 3", "20", { env: shortWait });
+      expect(result.log).toContain("timed out waiting for the worktree lock");
+      expect(git(clone, "for-each-ref", "refs/heads/aide/1-demo", "refs/remotes/origin/aide/1-demo")).toBe(before);
+    } finally {
+      held.release();
+      rmSync(clone, { recursive: true, force: true });
+      cleanup();
+    }
+  });
+
+  test("a failed preview whose lock is held keeps its worktree and says why", async () => {
+    const { dir, cleanup } = checkout();
+    const port = await freePort();
+    const lock = join(dir, ".git", "aide-run-spec-worktree.lock");
+    const holder = Bun.spawn(["sleep", "60"]);
+    try {
+      // The command takes the lock itself, for a process that stays alive.
+      const result = runPreview(dir, port, `mkdir '${lock}' && echo ${holder.pid} > '${lock}/pid'; exit 3`, "20", { env: shortWait });
+      expect(result.log).toContain("exited with code 3 before anything answered");
+      expect(result.log).toContain("the worktree is left");
+      expect(git(dir, "worktree", "list").trim().split("\n")).toHaveLength(2);
+    } finally {
+      rmSync(lock, { recursive: true, force: true });
+      holder.kill();
+      cleanup();
+    }
+  });
+
+  test("the worktree of a board that ends is removed only once the lock is free", async () => {
+    const { dir, cleanup } = checkout();
+    const port = await freePort();
+    const result = runPreview(dir, port, `python3 -m http.server $PORT --bind 127.0.0.1`, "20", { env: { AIDE_WORKTREE_LOCK_WAIT_SECONDS: "20" } });
+    const pid = Number(/board up: pid (\d+)/.exec(result.log)![1]);
+    const held = holdLock(dir);
+    const worktrees = () => git(dir, "worktree", "list").trim().split("\n").length;
+    try {
+      process.kill(pid, "SIGTERM");
+      await new Promise((r) => setTimeout(r, 3_000));
+      expect(worktrees()).toBe(2);
+      held.release();
+      const deadline = Date.now() + 10_000;
+      while (worktrees() === 2 && Date.now() < deadline) await new Promise((r) => setTimeout(r, 200));
+      expect(worktrees()).toBe(1);
+    } finally {
+      held.release();
+      cleanup();
+    }
+  });
+  test("the watcher of a checkout that has gone ends at once rather than wait for its lock", async () => {
+    const { dir, cleanup } = checkout();
+    const port = await freePort();
+    const result = runPreview(dir, port, `python3 -m http.server $PORT --bind 127.0.0.1`);
+    const pid = Number(/board up: pid (\d+)/.exec(result.log)![1]);
+    cleanup();
+    process.kill(pid, "SIGTERM");
+    const deadline = Date.now() + 6_000;
+    while (running(dir) && Date.now() < deadline) await new Promise((r) => setTimeout(r, 200));
+    expect(running(dir)).toBe(false);
+  });
+});
+
+describe("aide-preview reads worktreeLinks as the runner does", () => {
+  test("a quoted entry with a comment after it is linked by its name", async () => {
+    const { dir, cleanup } = checkout(undefined, `"node_modules" # dependencies`);
+    const port = await freePort();
+    const result = runPreview(dir, port, `python3 -m http.server $PORT --bind 127.0.0.1`);
+    try {
+      const pid = Number(/board up: pid (\d+)/.exec(result.log)![1]);
+      expect(await (await fetch(`http://127.0.0.1:${port}/node_modules/marker`)).text()).toBe("installed\n");
+      process.kill(pid, "SIGTERM");
+    } finally {
+      cleanup();
+    }
+  });
+
+  test("a build output the runner refuses to link is not linked", async () => {
+    const { dir, cleanup } = checkout(undefined, "node_modules dist");
+    mkdirSync(join(dir, "dist"));
+    writeFileSync(join(dir, "dist", "out.js"), "built\n");
+    const port = await freePort();
+    const result = runPreview(dir, port, `python3 -m http.server $PORT --bind 127.0.0.1`);
+    try {
+      const pid = Number(/board up: pid (\d+)/.exec(result.log)![1]);
+      expect((await fetch(`http://127.0.0.1:${port}/dist/out.js`)).status).toBe(404);
+      process.kill(pid, "SIGTERM");
     } finally {
       cleanup();
     }

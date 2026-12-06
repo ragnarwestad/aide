@@ -75,6 +75,19 @@ describe("letting go of the lock", () => {
   });
 });
 
+describe("whose name the lock is held in", () => {
+  test("checkout_lock_take writes the pid it is given, for a subshell that outlives the script", () => {
+    const root = checkout();
+    const result = Bun.spawnSync({
+      cmd: ["bash", "-c", 'source "$1"; checkout_lock_take "$2" 1 4242', "_", LIB, root],
+      stdout: "pipe",
+      stderr: "pipe",
+    });
+    expect(result.exitCode).toBe(0);
+    expect(readFileSync(join(checkoutLockPath(root), "pid"), "utf-8").trim()).toBe("4242");
+  });
+});
+
 describe("the dashboard waits for the runner", () => {
   test("a move waits while a bash process holds the lock, and runs once it lets go (AC-1)", async () => {
     const root = checkout();

@@ -14,9 +14,11 @@ checkout_lock_path() {
   printf '%s/.git/aide-run-spec-worktree.lock\n' "$1"
 }
 
-# $1 = a checkout, $2 = how many seconds to wait. Takes the lock and
-# returns 0, or returns 1 when the wait ran out. Sets $checkout_lock_owner
-# to the pid that held it last, for the sentence a caller writes.
+# $1 = a checkout, $2 = how many seconds to wait, $3 = the pid the lock
+# is held for: this shell's own ($$) unless a subshell that outlives it
+# names itself. Takes the lock and returns 0, or returns 1 when the wait
+# ran out. Sets $checkout_lock_owner to the pid that held it last, for the
+# sentence a caller writes.
 checkout_lock_take() {
   local lock deadline
   lock="$(checkout_lock_path "$1")"
@@ -31,7 +33,7 @@ checkout_lock_take() {
     [ "$(date +%s)" -ge "$deadline" ] && return 1
     sleep 0.2
   done
-  echo $$ > "$lock/pid" 2>/dev/null || true
+  echo "${3:-$$}" > "$lock/pid" 2>/dev/null || true
   return 0
 }
 

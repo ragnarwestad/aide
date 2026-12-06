@@ -45,6 +45,34 @@ while [ $# -gt 0 ]; do
 done
 [ -n "$BRANCH" ] && [ -n "$PORT" ] && [ -n "$CMD" ] || usage
 
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+# shellcheck source=/dev/null
+source "$SCRIPT_DIR/lib/checkout-lock.sh"
+# shellcheck source=/dev/null
+source "$SCRIPT_DIR/_aide-spec-lib.sh"
+LOCK_WAIT="${AIDE_WORKTREE_LOCK_WAIT_SECONDS:-120}"
+# How long what the command started has to stop on TERM before it is killed.
+STOP_GRACE="${AIDE_PREVIEW_STOP_GRACE:-5}"
+
+# One directory per project and port, under the dashboard's own area —
+# overridable so a test never writes into the home directory it is run
+# from.
+PREVIEW_DIR="${AIDE_PREVIEW_DIR:-$HOME/.aide/dashboard/previews}"
+WT="$PREVIEW_DIR/$(basename "$(dirname "$ROOT")")-$PORT"
+mkdir -p "$(dirname "$WT")"
+
+# Every move of the shared checkout — the fetch, the branch, the worktree
+# add, and later its removal — runs under the lock file `aide-run-spec`
+# takes (acquire_worktree_lock, run-spec/setup/gates.sh): runs of one
+# project share this checkout, and a git command that moves it outside the
+# lock loses a ref lock while a run is in its own section.
+lock_or_say() {  # <what is left undone>
+  checkout_lock_take "$ROOT" "$LOCK_WAIT" && return 0
+  echo "timed out waiting for the worktree lock on $ROOT (pid ${checkout_lock_owner:-unknown} may be stuck)$1" >&2
+  return 1
+}
+lock_or_say "" || exit 1
+
 # The branch as origin has it, exactly as the round does it: a branch
 # pushed by a run this checkout has not fetched is not "no such branch",
 # and a local copy left behind by an earlier preview is not the truth.
@@ -56,27 +84,10 @@ if git -C "$ROOT" show-ref --verify --quiet "refs/remotes/origin/$BRANCH"; then
   git -C "$ROOT" branch -q -f "$BRANCH" "origin/$BRANCH" 2>/dev/null ||
     git -C "$ROOT" branch -q "$BRANCH" "origin/$BRANCH" 2>/dev/null || true
 fi
-git -C "$ROOT" show-ref --verify --quiet "refs/heads/$BRANCH" || {
+if ! git -C "$ROOT" show-ref --verify --quiet "refs/heads/$BRANCH"; then
+  checkout_lock_release "$ROOT"
   echo "no such branch: $BRANCH in $ROOT or its origin" >&2
   exit 2
-}
-
-# One directory per project and port, under the dashboard's own area —
-# overridable so a test never writes into the home directory it is run
-# from.
-PREVIEW_DIR="${AIDE_PREVIEW_DIR:-$HOME/.aide/dashboard/previews}"
-WT="$PREVIEW_DIR/$(basename "$(dirname "$ROOT")")-$PORT"
-mkdir -p "$(dirname "$WT")"
-
-# The same lock file `aide-run-spec` takes around every move of a shared
-# checkout (acquire_worktree_lock, run-spec/setup/gates.sh): runs of one
-# project share this checkout, and a `git worktree add` outside the lock
-# loses a ref lock while a run is in its own section.
-# shellcheck source=/dev/null
-source "$(cd "$(dirname "$0")" && pwd)/lib/checkout-lock.sh"
-if ! checkout_lock_take "$ROOT" 120; then
-  echo "timed out waiting for the worktree lock on $ROOT (pid ${checkout_lock_owner:-unknown} may be stuck)" >&2
-  exit 1
 fi
 git -C "$ROOT" worktree remove --force "$WT" >/dev/null 2>&1 || true
 ADD_ERROR="$(git -C "$ROOT" worktree add --detach "$WT" "$BRANCH" 2>&1)"
@@ -87,34 +98,99 @@ if [ "$ADD_CODE" -ne 0 ]; then
   exit 1
 fi
 
+# The processes the command started that are still alive: everything under
+# its shell and, when this script leads its own process group as the
+# dashboard starts it, every other member of that group — a server that
+# daemonized has left the tree but not the group. Zombies are over, and
+# this script's own short-lived children are not the command's. Written to
+# stdout from the current shell, so the `ps` is this script's child.
+# shellcheck disable=SC2329  # reached through on_exit
+owned_pids() {
+  ps -axo pid=,ppid=,pgid=,stat= > "$PS_LIST" 2>/dev/null
+  awk -v me="$$" -v server="$SERVER" '
+    $4 ~ /^Z/ { next }
+    { n++; pid[n] = $1; ppid[$1] = $2; pgid[$1] = $3 }
+    END {
+      for (i = 1; i <= n; i++) {
+        p = pid[i]
+        if (p == me) continue
+        own = (pgid[me] == me && pgid[p] == me && (ppid[p] != me || p == server))
+        for (q = p; !own && q > 1 && (q in ppid); q = ppid[q]) if (q == server) own = 1
+        if (own) print p
+      }
+    }' "$PS_LIST"
+}
+
+# Of the given pids, the ones still running.
+# shellcheck disable=SC2329  # reached through on_exit
+alive_of() {
+  [ "$#" -gt 0 ] || return 0
+  ps -o pid=,stat= -p "$(IFS=,; echo "$*")" 2>/dev/null | awk '$2 !~ /^Z/ { print $1 }'
+}
+
+# TERM to everything the command started, then KILL to whatever is left
+# after STOP_GRACE: a dev server left behind holds the port the next
+# board is given. Every pid seen once is kept, since a process whose
+# parent died has left the tree.
+# shellcheck disable=SC2329  # reached through on_exit
+stop_owned() {
+  [ -n "${SERVER:-}" ] || return 0
+  local listing known alive deadline
+  PS_LIST="$(mktemp "${TMPDIR:-/tmp}/aide-preview-ps.XXXXXX")"
+  listing="$(mktemp "${TMPDIR:-/tmp}/aide-preview-owned.XXXXXX")"
+  owned_pids > "$listing"
+  known="$(tr '\n' ' ' < "$listing")"
+  # shellcheck disable=SC2086  # a list of pids
+  [ -n "${known// /}" ] && kill -TERM $known 2>/dev/null
+  deadline=$(( $(date +%s) + STOP_GRACE ))
+  while :; do
+    owned_pids > "$listing"
+    known="$known $(tr '\n' ' ' < "$listing")"
+    # shellcheck disable=SC2086
+    alive="$(alive_of $known | tr '\n' ' ')"
+    [ -z "${alive// /}" ] && break
+    # shellcheck disable=SC2086
+    [ "$(date +%s)" -ge "$deadline" ] && { kill -KILL $alive 2>/dev/null; break; }
+    sleep 0.2
+  done
+  wait "$SERVER" 2>/dev/null
+  rm -f "$PS_LIST" "$listing"
+  return 0
+}
+
 # From here the worktree is ours to take back on every way out but one:
 # a board that came up keeps it, and the watcher below removes it when
 # the served process ends. A command that failed or never answered
-# left it holding the branch until the next attempt on the same port.
+# leaves nothing running and no worktree holding the branch — unless the
+# lock cannot be had, and then the worktree stays rather than moving the
+# checkout outside the lock.
 BOARD_UP=no
 # shellcheck disable=SC2329  # invoked through the EXIT trap below
-remove_worktree() {
+on_exit() {
   [ "$BOARD_UP" = yes ] && return 0
+  stop_owned
+  lock_or_say "; the worktree is left at $WT" || return 0
   git -C "$ROOT" worktree remove --force "$WT" >/dev/null 2>&1 || rm -rf "$WT"
   git -C "$ROOT" worktree prune >/dev/null 2>&1 || true
+  checkout_lock_release "$ROOT"
 }
-trap remove_worktree EXIT
+trap on_exit EXIT
 
 # A worktree carries TRACKED files only, so the gitignored paths the
 # project's own command needs — its dependencies, its local settings —
-# are linked in, the same list `aide-run-spec` reads (the manifest
-# alone). A link that cannot be made is not fatal here: the command
-# below says what it is missing far better than a guess from this script
-# would.
-links_of() {
-  local key="$1" file="$2"
-  [ -f "$file" ] || return 0
-  sed -n "s/^${key}:[[:space:]]*//p" "$file" | head -1 | sed 's/[[:space:]]*$//'
-}
-LINKS="$(links_of worktreeLinks "$ROOT/.aide/project.yaml")"
+# are linked in, read as `aide-run-spec` reads them (the manifest alone,
+# through aide_manifest_get, less the build outputs the shared denylist
+# names). A link that cannot be made, or names a path that is not there,
+# is not fatal here: the command below says what it is missing far better
+# than a guess from this script would.
+DENIED="$(jq -r '.deniedLinkNames | join(" ")' "$SCRIPT_DIR/lib/worktree-link-denylist.json" 2>/dev/null)"
+LINKS="$(aide_manifest_get worktreeLinks "$ROOT")"
 for entry in $LINKS; do
   case "$entry" in
     /*|*..*) continue ;;
+  esac
+  case " $DENIED " in
+    *" ${entry##*/} "*) continue ;;
   esac
   [ -e "$ROOT/$entry" ] || continue
   [ -e "$WT/$entry" ] && continue
@@ -126,7 +202,7 @@ done
 # manifest's `worktreeSetup` before the command starts. The setup writes
 # its own lines and output to this log, its failure line last, which is
 # what the dashboard reads as the reason the board did not come up.
-SETUP="$("$(cd "$(dirname "$0")" && pwd)/aide-worktree-setup" --dir "$WT" --manifest-dir "$ROOT" | tail -1)"
+SETUP="$("$SCRIPT_DIR/aide-worktree-setup" --dir "$WT" --manifest-dir "$ROOT" | tail -1)"
 [ "$(jq -r '.ok // false' <<<"$SETUP" 2>/dev/null)" = true ] || exit 1
 
 BASE="http://127.0.0.1:$PORT"
@@ -154,10 +230,17 @@ while [ "$WAITED" -lt "$TIMEOUT" ]; do
     echo "board up: pid $SERVER, $BASE — serving $BRANCH"
     # The worktree outlives this script and goes when the served process
     # does — the same disowned watcher the round leaves behind. Nothing
-    # else knows when a preview ends.
+    # else knows when a preview ends. It holds the lock in its own name:
+    # this script's pid, which `$$` still is in a subshell, is gone by
+    # then, and a lock naming a gone pid is taken over by the next waiter.
+    # A checkout that has gone has no worktree left to remove.
     ( while kill -0 "$SERVER" 2>/dev/null; do sleep 2; done
+      [ -d "$ROOT/.git" ] || exit 0
+      watcher="$(sh -c 'echo $PPID')"
+      checkout_lock_take "$ROOT" "$LOCK_WAIT" "$watcher" || exit 0
       git -C "$ROOT" worktree remove --force "$WT" >/dev/null 2>&1 || true
       git -C "$ROOT" worktree prune >/dev/null 2>&1 || true
+      checkout_lock_release "$ROOT"
     ) >/dev/null 2>&1 &
     disown 2>/dev/null || true
     exit 0
@@ -166,9 +249,4 @@ while [ "$WAITED" -lt "$TIMEOUT" ]; do
   WAITED=$(( WAITED + 1 ))
 done
 echo "nothing answered on $BASE within ${TIMEOUT}s — is the command serving on \$PORT?" >&2
-# The shell the command runs in, and what it started: a dev server left
-# behind would hold the port the next board is given.
-pkill -TERM -P "$SERVER" 2>/dev/null
-kill "$SERVER" 2>/dev/null
-wait "$SERVER" 2>/dev/null
 exit 1
