@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-06](#2026-12-06)
   - [2026-12-05](#2026-12-05)
   - [2026-12-04](#2026-12-04)
   - [2026-12-03](#2026-12-03)
@@ -52,7 +53,6 @@
   - [2026-10-23](#2026-10-23)
   - [2026-10-19](#2026-10-19)
   - [2026-10-12](#2026-10-12)
-  - [2026-10-05](#2026-10-05)
 
 ---
 
@@ -173,6 +173,63 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-06
+
+Review period: December 5–6, 2026.
+
+**Claude Code (review period):**
+
+| Date    | Version   | News                                                                                                                                    | Source                                                                |
+| ------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Dec 5–6 | —         | No stable CLI release. X identifies a unified vendor changelog; latest entry there is Dec 4.                                            | [Source](https://claude.com/changelog)                                |
+| Dec 5   | statement | Anthropic and OpenAI report cryptographic weaknesses and accelerate their own post-quantum migration; no affected algorithms disclosed. | [Source](https://www.anthropic.com/news/joint-statement-cryptography) |
+
+**GitHub Copilot CLI (review period):**
+
+| Date    | Version | News                                                                 | Source                                                   |
+| ------- | ------- | -------------------------------------------------------------------- | -------------------------------------------------------- |
+| Dec 5–6 | —       | No in-period CLI release or newer Copilot blog/changelog item found. | [Source](https://github.com/github/copilot-cli/releases) |
+
+**OpenAI Codex CLI (review period):**
+
+| Date               | Version                           | News                                                                                                                                | Source                                             |
+| ------------------ | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Dec 5–6            | 0.176.0-alpha.13–23 (pre-release) | Preview releases only; alpha.13–15 overlap the prior review. No stable release or stable follow-up inferred.                        | [Source](https://github.com/openai/codex/releases) |
+| Dec 5 (discovered) | developer demo                    | mcpfs exposes MCP resources, skills and tools through Linux filesystems; explicitly not production ready. No installation proposed. | [Source](https://github.com/openai/mcpfs)          |
+
+**OpenCode (review period):**
+
+| Date    | Version | News                                                                                   | Source                                                   |
+| ------- | ------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Dec 5–6 | —       | No new release; website still describes the previously reviewed MCP reconnect changes. | [Source](https://github.com/anomalyco/opencode/releases) |
+
+**Across tools (review period):**
+
+| Date             | Version      | News                                                                                                                                                                                    | Source                                                                                                   |
+| ---------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Dec 6 (observed) | watched page | agents.md changed example-repository counters only; no recommendation changed.                                                                                                          | [Source](https://agents.md)                                                                              |
+| Dec 5            | video        | Agent Shapes: From Long-Horizon to Open-Ended — Yacine Mahdid: preserve traces with meaningful outcomes; separate verification from agent-editable work; parallelize independent tasks. | [Source](https://www.youtube.com/watch?v=QMtY2ZVLyUY)                                                    |
+| Dec 5            | video        | Judgement Is the Last Job — Ishaan Dey, Google DeepMind: revisit assumptions as models improve; faster production still needs human product judgment.                                   | [Source](https://www.youtube.com/watch?v=JNcLmpm7Gds)                                                    |
+| Dec 5            | video        | 28 Life-Changing Concepts to Use in Claude in 2027 — Simon Scrapes: concrete inputs, explicit checks, approval boundaries and reusable commands; sponsored and anecdotal.               | [Source](https://www.youtube.com/watch?v=_QZPcKw8eRo)                                                    |
+| Dec 5            | X / skill    | Writing-for-agents distinguishes always-loaded pointers from conditional reference and demands checkable, exhaustive completion criteria.                                               | [Source](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md) |
+| Dec 5            | X / article  | Harrison Chase describes tickets as communication for task scope, approvals and durable long-horizon state; consistent with the board.                                                  | [Source](https://x.com/hwchase17/status/2129260263098679585)                                             |
+
+**Relevance for aide:**
+
+- ⭐ Add the unified Claude changelog to the news-check source list in a session. The announcement was discovered on X; the primary page confirms a cross-product changelog, not a new CLI release. [Source](https://x.com/addyosmani/status/2129109534765703570)
+- ⭐ Assess skill-writing guidance against core/skills/ and core/rules/: make conditional references explicit and measure removal of deterministic prose through existing replay/evaluation tools. Do not adopt blanket instruction deletion. [Source](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md)
+- ⚠️ The joint cryptography statement warrants a bounded inventory of the board’s transport/authentication dependencies before choosing changes. It identifies no specific affected algorithm or immediate public threat; an automatic migration is not justified. [Source](https://www.anthropic.com/news/joint-statement-cryptography)
+- ⭐ Video — Agent Shapes: retain run traces alongside actual outcomes and protect independent verification; extend existing replay evaluation only where these signals are missing. Research percentages and benchmark anecdotes were not independently reproduced. [Source](https://www.youtube.com/watch?v=QMtY2ZVLyUY)
+- ⭐ Video — Judgement Is the Last Job: test assumptions in step instructions against stronger models and protect human priority decisions; compare a smaller instruction set using docs/REPLAY.md rather than relaxing constraints without measurement. [Source](https://www.youtube.com/watch?v=JNcLmpm7Gds)
+- ✅ Video — 28 Life-Changing Concepts to Use in Claude in 2027: explicit acceptance checks and permission boundaries match current rules. Consider adding its input-and-check examples to user guidance; /ship is already documented and must not replace board Merge. Desktop features do not establish headless capabilities. [Source](https://www.youtube.com/watch?v=_QZPcKw8eRo)
+- ✅ Harrison Chase’s ticketing article supports the board’s existing task records and visible approvals; it establishes no missing feature by itself. [Source](https://x.com/hwchase17/status/2129260263098679585)
+- ✅ The primary Gemini deep-research skill confirms primary-source checks, bounded searches and reporting gaps. The X claim of over 90% evaluation wins was not verified; no installer change follows. [Source](https://raw.githubusercontent.com/google-gemini/demolab/main/skills/deep-research/SKILL.md)
+- ℹ mcpfs is a Linux developer demo, not a replacement for the installed MCP setup. Cua’s own guide confirms third-party Antigravity integration; the claim that Google released that guide is not established. [Source](https://github.com/openai/mcpfs)
+- ℹ No in-period vendor coding-practice article, cookbook recipe or Fowler article found. OpenAI’s newest developer post is dated Nov 24. Artificial Analysis numbers remain browser placeholders. Anthropic’s landing-page current date does not redate the Nov 9 Fable/Mythos announcement. [Source](https://developers.openai.com/blog)
+- ℹ All watched guidance is unchanged; agents.md only changes counters. Model rumors, quota anecdotes, T3 product promotion and unverified benchmark claims do not establish configuration changes. [Source](https://agents.md)
+
+Coverage: all 16 Sources addresses, all 28 watched/followed pages and all 14 YouTube channels fetched successfully. 11 videos listed; three selected, all three captions read; none unassessed. Two listed livestreams are scheduled for December 7–8 and were not selected. MyAI: 268 posts collected; 24 retained for evidence/discovery, covering December 5 at 04:30:57 UTC to December 6 at 04:30:57 UTC only. No configured source unavailable. One guessed supplemental model-announcement URL failed through the web tool; the source listing dates that announcement November 9, so no new release is inferred.
 
 ### 2026-12-05
 
@@ -2962,38 +3019,3 @@ Not read in full: Copilot CLI v1.0.92–1.0.93 (Oct 4–7), the last third of th
 - ✅ Path-scoped rules via Bash reads, hook `onFailure`, subagent `autoCompactWindow`: no action.
 - ⚠️ MCP description limit 4,096; MCP tool names over 128 characters dropped: no Aide MCP server affected.
 - ℹ Copilot sandboxing GA, Codex worktree tools, OpenCode 2 upgrade path.
-
-### 2026-10-05
-
-Short period (Oct 4 – Oct 5). No new release of Claude Code or OpenCode, and no stable Copilot or Codex release. No
-change needed in the support matrix or the reference. Late find: Codex v0.160.0 (Oct 1) was not in the 2026-10-04
-review.
-
-**Claude Code (Oct 4 – Oct 5):**
-
-| Date | Version | News                                                                                                            | Source                                                                |
-|------|---------|-----------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
-| —    | —       | No release since v2.1.289 (Oct 3, already logged); Oct 2 Anthropic news: $100 million to train 10,000 engineers | [GitHub Releases](https://github.com/anthropics/claude-code/releases) |
-
-**GitHub Copilot CLI (Oct 4, v1.0.92-3 → v1.0.92-4):**
-
-| Date  | Version         | News                                                                                                                                                                                                                                        | Source                                                            |
-|-------|-----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------|
-| Oct 4 | v1.0.92-4 (pre) | New `copilot config` subcommands; faster startup; MCP server connections respond faster; canvas actions return images to the model; fixes for legacy HTTP+SSE MCP connections, voice runtime install errors and shell tool output streaming | [GitHub Releases](https://github.com/github/copilot-cli/releases) |
-
-**OpenAI Codex CLI (Oct 1 – Oct 5):**
-
-| Date          | Version                | News                                                                                                                                                                                                                                                                      | Source                                                      |
-|---------------|------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------|
-| Oct 1         | v0.160.0               | "Show more" for older tasks in the agent command center; middle-click paste in fullscreen on Linux X11; sessions outside a project with workspace defaults, saved permissions restored on resume; Guardian review retrieves earlier user instructions and handoff context | [Changelog](https://learn.chatgpt.com/docs/changelog)       |
-| Oct 4 – Oct 5 | v0.162.0-alpha.12 … 14 | Alpha builds with no release notes                                                                                                                                                                                                                                        | [GitHub Releases](https://github.com/openai/codex/releases) |
-
-**OpenCode (Oct 4 – Oct 5):**
-
-| Date | Version | News                                               | Source                                                            |
-|------|---------|----------------------------------------------------|-------------------------------------------------------------------|
-| —    | —       | No release since v1.18.34 (Sep 30, already logged) | [GitHub Releases](https://github.com/anomalyco/opencode/releases) |
-
-**Relevance for Aide:**
-
-- ℹ Codex v0.160.0, Copilot v1.0.92-4 pre-release and the Anthropic training investment — no Aide action.
