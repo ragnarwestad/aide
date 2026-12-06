@@ -25,8 +25,10 @@ e2eBrowser(harness, (launched) => {
 test("a route set right after the page loads still sees its requests once a service worker could have taken over", async () => {
   const page = await browser.newPage();
   await withBrowser(page.goto(`${base}/specs`), "page.goto(/specs)");
+  // Only the request this test sends: the page fetches the same address
+  // on its own, and how often depends on how busy the machine is.
   const seen: string[] = [];
-  await page.route("**/api/deploy-mark", async (route) => {
+  await page.route((url) => url.pathname === "/api/deploy-mark" && url.searchParams.has("probe"), async (route) => {
     seen.push(route.request().url());
     await route.continue();
   });
@@ -34,7 +36,7 @@ test("a route set right after the page loads still sees its requests once a serv
   await page
     .waitForFunction(() => navigator.serviceWorker?.controller != null, null, { timeout: 3_000 })
     .catch(() => {});
-  await page.evaluate(() => fetch("/api/deploy-mark").then(() => undefined));
+  await page.evaluate(() => fetch("/api/deploy-mark?probe=1").then(() => undefined));
   expect(seen).toHaveLength(1);
   await page.close();
 });
