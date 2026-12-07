@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-07](#2026-12-07)
   - [2026-12-06](#2026-12-06)
   - [2026-12-05](#2026-12-05)
   - [2026-12-04](#2026-12-04)
@@ -173,6 +174,56 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-07
+
+**Claude Code (Dec 6–7):**
+
+| Date    | Version | News                                                       | Source                                                       |
+| ------- | ------- | ---------------------------------------------------------- | ------------------------------------------------------------ |
+| Dec 6–7 | —       | No stable CLI release or new dated official article found. | [Source](https://github.com/anthropics/claude-code/releases) |
+
+**GitHub Copilot CLI (Dec 6–7):**
+
+| Date    | Version | News                                                       | Source                                                   |
+| ------- | ------- | ---------------------------------------------------------- | -------------------------------------------------------- |
+| Dec 6–7 | —       | No CLI release or newer Copilot blog/changelog item found. | [Source](https://github.com/github/copilot-cli/releases) |
+
+**OpenAI Codex CLI (Dec 6–7):**
+
+| Date    | Version                           | News                                                                               | Source                                             |
+| ------- | --------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Dec 6–7 | 0.176.0-alpha.22–30 (pre-release) | Preview releases only; alpha.22–23 overlap the previous review. No stable release. | [Source](https://github.com/openai/codex/releases) |
+
+**OpenCode (Dec 6–7):**
+
+| Date    | Version | News                                                                                | Source                                                   |
+| ------- | ------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Dec 6–7 | —       | No new release. Website still leads with previously reviewed MCP reconnect changes. | [Source](https://github.com/anomalyco/opencode/releases) |
+
+**Across tools (Dec 6–7):**
+
+| Date             | Version      | News                                                                                                                                                            | Source                                                            |
+| ---------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Dec 7 (observed) | watched page | agents.md changed its example-repository counter from 4870 to 4871; no advice changed.                                                                          | [Source](https://agents.md)                                       |
+| Dec 6            | video        | Machine Trust: bound autonomy with human-set ceilings, review finished sessions against policy, and revoke unused access.                                       | [Source](https://www.youtube.com/watch?v=_uyN-ie7L9g)             |
+| Dec 6            | video        | Inference Engineering for Coding Agents: compare success and total task cost over repeated runs; consider cache affinity before switching models or compacting. | [Source](https://www.youtube.com/watch?v=u-Gy1PQ4dYw)             |
+| Dec 6            | X / research | Freehand reports benefits from minimal scaffolding on frontier models, with the opposite result for weaker models; alpha has no sandbox.                        | [Source](https://github.com/microsoft/FreeHand)                   |
+| Dec 6            | X / article  | Anatomy of an AI Software Factory: checkable criteria, isolated worktrees, independent inspection and serial merge checks.                                      | [Source](https://x.com/akshay_pachaar/status/2129640314420052121) |
+| Dec 6            | X            | Ben Holmes connects PR risk assessment with explicit software rules and verification.                                                                           | [Source](https://x.com/BHolmesDev/status/2129674759722127383)     |
+
+**Relevance for aide:**
+
+- ⭐ Machine Trust touches the runner and its permission configuration: assess a separate post-run policy review and human-set access ceilings. This is a design recommendation, not a newly available CLI setting. The linked Anthropic cookbook confirms that completed-session review is distinct from enforcement. [Source](https://www.youtube.com/watch?v=_uyN-ie7L9g)
+- ✅ Inference Engineering for Coding Agents supports the repeated runs, outcomes and step costs already recorded by replay. Keep total task cost and cache effects in model comparisons; no immediate implementation change. [Source](https://www.youtube.com/watch?v=u-Gy1PQ4dYw)
+- ✅ Freehand is relevant research for prompt and harness comparisons, not a replacement recommendation. Its own README limits the gains to frontier models and explicitly supplies no sandbox. The X counterexample used different models and benchmarks; do not combine the scores. [Source](https://github.com/microsoft/FreeHand)
+- ✅ The software-factory article and Ben Holmes reinforce checkable criteria, independent verification, isolated worktrees and serialized merge checks already used here. No new installer or rule change follows. [Source](https://x.com/akshay_pachaar/status/2129640314420052121)
+- ℹ All 16 source addresses and all 14 channels were fetched successfully. All watched pages and discovered matching links were fetched; only the agents.md counter changed. No recommendation changed. [Source](https://agents.md)
+- ℹ Two supplementary X-linked articles could not be assessed: The Case for AI Systems Engineering and earn-your-tokens both returned curl HTTP 403. Claims about drastic instruction reduction are not treated as verified advice. [Source](https://latent.space/p/aisys/)
+
+X coverage: 2026-12-06T04:30:56+00:00 to 2026-12-07T04:30:56+00:00, complete; 228 posts collected, 8 retained for assessment. This covers 24 hours, not the whole review period. Both selected videos had captions read; all 14 channels were listed, yielding 7 videos. No selected video was left without captions.
+
+---
 
 ### 2026-12-06
 
