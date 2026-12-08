@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-08](#2026-12-08)
   - [2026-12-07](#2026-12-07)
   - [2026-12-06](#2026-12-06)
   - [2026-12-05](#2026-12-05)
@@ -174,6 +175,72 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-08
+
+Review period: December 7–8, 2026.
+
+**Claude Code (Dec 7–8):**
+
+| Date  | Version | News                                                                                                                                                                                                    | Source                                                                                             |
+| ----- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Dec 7 | 2.1.339 | Auto-mode safety-check transition warnings; HTTP hook proxy/sandbox host requirements; ahead-of-time binaries and new runtime limits. Worktree preservation, Stop hook output and headless retry fixes. | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.339)                          |
+| Dec 7 | article | Production-agent playbook: agree acceptance criteria, evaluate real cases, keep a held-out set, convert corrections to cases and maintain ownership.                                                    | [Source](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) |
+
+**GitHub Copilot CLI (Dec 7–8):**
+
+| Date    | Version                   | News                                                                                                                                                            | Source                                                                |
+| ------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Dec 7   | 1.0.122                   | Stable: organizations can require sandbox enforcement for allow-all; workspace-independent local MCP servers; managed-policy, OAuth and headless/session fixes. | [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.122) |
+| Dec 7–8 | 1.0.123-0–2 (pre-release) | Preview releases only; changes deferred until a stable release.                                                                                                 | [Source](https://github.com/github/copilot-cli/releases)              |
+
+**OpenAI Codex CLI (Dec 7–8):**
+
+| Date    | Version                           | News                                                                                             | Source                                             |
+| ------- | --------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
+| Dec 7–8 | 0.176.0-alpha.28–39 (pre-release) | Preview releases only; alpha.28–30 overlap the previous review. No new stable CLI release found. | [Source](https://github.com/openai/codex/releases) |
+
+**OpenCode (Dec 7–8):**
+
+| Date    | Version | News                                                                                                  | Source                                                   |
+| ------- | ------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Dec 7–8 | —       | No release since the last review; website still leads with previously reviewed MCP reconnect changes. | [Source](https://github.com/anomalyco/opencode/releases) |
+
+**Across tools (Dec 7–8):**
+
+| Date             | Version            | News                                                                                                                                                       | Source                                                         |
+| ---------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Dec 8 (observed) | watched page       | agents.md example counters changed: 762 to 763 and 4871 to 4875; no advice changed.                                                                        | [Source](https://agents.md)                                    |
+| Dec 7            | video              | Measure harness token efficiency and task cost; retest tool and prompt overhead when the model changes.                                                    | [Source](https://www.youtube.com/watch?v=AnUH-wLTizU)          |
+| Dec 7            | video              | Finish migrations with a banned-pattern check, shrinking ignore list, temporary migration skill and explicit public-API constraints.                       | [Source](https://www.youtube.com/watch?v=BLXKd0IUqM8)          |
+| Dec 7            | video / livestream | Preserve feedback traces and intent separately from model-specific prompts; externalize raw documents and measure cache effects.                           | [Source](https://www.youtube.com/watch?v=foA3Iio0Uzs)          |
+| Dec 7            | video              | Reusable correctness properties should sit outside the coding agent’s own tests; enforce them through types and APIs.                                      | [Source](https://www.youtube.com/watch?v=fbse-wWIjGQ)          |
+| Dec 7            | video              | Use agents to author workflows; execute known sequences with code, explicit failure handling and recorded runs.                                            | [Source](https://www.youtube.com/watch?v=UZsgAXhuc6Y)          |
+| Dec 7            | X / research       | Freehand ChatGPT sign-in confirmed by its README; independent Bug Hunt results use different models, benchmarks and an older Codex than the latest stable. | [Source](https://x.com/PawelHuryn/status/2129898387810009333)  |
+| Dec 7            | X / initiative     | Interoperable Context pledges reusable instructions, skills and artifacts; no new technical specification or migration requirement.                        | [Source](https://interoperable-context.org/letter)             |
+| Dec 7            | X / advice         | Lauren Tan recommends deterministic code checks before rules and skills, and evaluating the remaining agent judgment.                                      | [Source](https://x.com/poteto/status/2130046873268334977)      |
+| Dec 7            | Antigravity / X    | Official account announces optional context-window visibility in advanced appearance settings; no installer change follows.                                | [Source](https://x.com/antigravity/status/2130104762607484967) |
+
+**Relevance for aide:**
+
+- ⚠️ Claude Code 2.1.339 changes the auto-mode safety-check path and warns about hooks that edit tool input. Review the reference and interactive auto-mode guidance; the existing reference says board jobs explicitly choose bypassPermissions or acceptEdits, so this is not evidence that board jobs use auto mode. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.339)
+- ⭐ Claude Code 2.1.339 requires HTTP-hook hosts in sandbox.network.allowedDomains behind a company proxy with Bash sandboxing. Document this conditional requirement and inspect installed hook configuration before changing any allowlist. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.339)
+- ⚠️ Claude Code 2.1.339 binaries are ahead-of-time compiled, ignore BUN_INSPECT and most BUN_OPTIONS, require a stack limit of at least 540 KB on Linux/macOS, and add Linux memory-limit constraints. Check installer/preflight assumptions and document the limits. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.339)
+- ⭐ Copilot 1.0.122 adds workspaceIndependent for eligible local MCP servers and organization-enforced sandboxing for allow-all. Update the configuration reference and matrix mechanisms after verifying the detailed configuration; do not enable either globally from release notes alone. [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.122)
+- ⭐ Anthropic’s agent-build playbook touches plan/review/replay evaluation: keep a held-out set and make each real correction a new case. Existing replay already measures repeated outcomes and step costs; explicitly define an untouched evaluation split and correction intake rather than replacing the current process. [Source](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)
+- ⭐ Philipp Schmid’s talk bears on step prompts and replay: compare a smaller tool/prompt setup on the same tasks, recording outcomes, tokens, cost and cache behavior. His approximately 350-task comparison ran each task once, so its cost finding is a reason to test, not proof of universal gains. [Source](https://www.youtube.com/watch?v=AnUH-wLTizU)
+- ⭐ Justin Poehnelt’s talk bears on migration analysis and implementation: pair a temporary migration skill with fast checks for the old pattern and a shrinking exception list; protect public interfaces and remove the temporary skill at completion. [Source](https://www.youtube.com/watch?v=BLXKd0IUqM8)
+- ⭐ The Sydney livestream bears on skill maintenance and evaluation: Drew Breunig distinguishes intent and feedback traces from prompt implementations, so retain the correction behind a rule when testing it on a new model. Tanya Dixit warns that aggressive summaries lose facts and within-turn context rewriting can break caching; her enterprise-Q&A numbers are not coding-agent benchmarks. [Source](https://www.youtube.com/watch?v=foA3Iio0Uzs)
+- ✅ Shadaj Laddad’s talk supports reusable invariants independent of agent-written tests. Aide already has a merge-lock TLA+ model and code-health checks; consider those existing mechanisms before adopting a new distributed framework. [Source](https://www.youtube.com/watch?v=fbse-wWIjGQ)
+- ✅ Marcio Klepacz’s talk supports Aide’s scripted Merge/Deploy and news collectors: deterministic sequences belong in code, with models used for judgment. The speaker did not know Claude Code hooks in the Q&A; no claim that DAGs replace hooks is inferred. [Source](https://www.youtube.com/watch?v=UZsgAXhuc6Y)
+- ✅ The fresh Freehand posts correct subscription sign-in information; Microsoft’s README confirms ChatGPT Plus/Pro login and also says the alpha has no sandbox. The independent benchmark reports Codex 0.166.0 and three runs, not a comparison with current 0.174.0. No tool switch follows. [Source](https://github.com/microsoft/FreeHand)
+- ✅ Lauren Tan’s first-hand advice reinforces Aide’s existing type checks, code-health checks and measured prompt changes. It does not justify replacing all checks with more prose. [Source](https://x.com/poteto/status/2130046873268334977)
+- ℹ Interoperable Context supports the shared-standards direction already used by the installers; it supplies no new settings or implementation contract. [Source](https://interoperable-context.org/letter)
+- ℹ All 16 source addresses, 19 watched-page roots plus 9 matching pages, and all 14 YouTube channels were fetched successfully. Only agents.md counters changed. Artificial Analysis chart scores are not available in the fetched text; no ranking is inferred. [Source](https://artificialanalysis.ai/agents/coding-agents)
+
+X coverage: 2026-12-07T04:30:34+00:00 to 2026-12-08T04:30:34+00:00, complete; 340 posts collected, 9 retained for assessment. This covers 24 hours, not the full review period. All 14 YouTube channels were listed, yielding 10 videos; all five selected videos had captions read. No channel or selected-caption fetch failed, and no selected video is unassessed. No unavailable source was reported by the collectors.
+
+---
 
 ### 2026-12-07
 
