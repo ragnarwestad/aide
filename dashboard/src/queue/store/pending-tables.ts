@@ -1,9 +1,7 @@
-// The choices a reader made for a spec before any job exists, on disk: the
-// model and provider picked per step, and the phases ticked. They follow
-// the queue file's rules: a missing file is a first start; one that cannot
-// be read or parsed is reported and not written for the life of the
-// process; a save that fails is reported and refused, so the caller keeps
-// memory as it was.
+// The pending choices on disk (`PendingFile`). They follow the queue file's
+// rules: a missing file is a first start; one that cannot be read or parsed
+// is reported and not written for the life of the process; a save that
+// fails is reported and refused, so the caller keeps memory as it was.
 
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -21,8 +19,11 @@ import {
 
 type Table = Record<string, Record<string, string>>;
 
-/** One pending-choice file. A failed read of it, or of a file read on its
- *  behalf, locks it: every later save is refused and nothing is written. */
+/** One pending-choice file: choices a reader made for a spec before any job
+ *  exists — the pending models and providers (`pending-models.json`), or the
+ *  pending steps, the phases ticked (`pending-steps.json`). A failed read of
+ *  it, or of a file read on its behalf, locks it: every later save is
+ *  refused and nothing is written. */
 export class PendingFile {
   private lock?: StorageFault;
 

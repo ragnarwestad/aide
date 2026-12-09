@@ -1,10 +1,9 @@
-// The file contract between a scheduled job's prompt and the board. A run may
-// leave a list of proposed specs beside its report; when the run ends green
-// the board queues a Create job for each one that passes. This module holds
-// what both sides have to agree on and every decision that needs no queue: the
-// two file names, reading the list, judging one proposal against what already
-// exists, the source block a description ends with, and the record of what
-// happened that the run's page reads.
+// The file contract between a scheduled job's prompt and the board about
+// proposed specs (`Proposal`). This module holds what both sides have to
+// agree on and every decision that needs no queue: the two file names,
+// reading the list, judging one proposal against what already exists, the
+// source block a description ends with, and the record of what happened
+// that the run's page reads.
 //
 // No git, no render and no queue mutation live here (`propose-specs.ts` does
 // the queuing), so the queue layer imports nothing from the pages.
@@ -19,6 +18,9 @@ export const PROPOSALS_FILE = "proposed-specs.json";
 /** What the board writes beside it once it has acted on the list. */
 export const PROPOSALS_RESULT_FILE = "proposed-specs-result.json";
 
+/** A proposed spec: a spec a scheduled run proposes in the list it leaves
+ *  beside its report (`PROPOSALS_FILE`). When the run ends green the board
+ *  queues a Create job for each one that passes `checkProposal`. */
 export interface Proposal {
   title: string;
   description: string;

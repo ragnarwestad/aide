@@ -1,10 +1,14 @@
-// The queue editor's lease, as one XState machine. Opening the editor pauses
-// the queue for one tab; renewing keeps it; Save, Cancel or the time limit
-// running out give it up. Opening it again from the same tab is allowed, and
-// from another tab is refused while it is held.
+// The queue editor's lease, as one XState machine. Opening the editor takes
+// it; renewing keeps it; Save, Cancel or the time limit running out give it
+// up. Opening it again from the same tab is allowed, and from another tab is
+// refused while it is held.
 
 import { getNextSnapshot, setup } from "xstate";
 
+/** The queue editor's lease: the one tab with the editor open holds it, and
+ *  the queue is paused while it is held.
+ *  - free: no tab holds it; the queue runs.
+ *  - leased: one tab holds it, until it saves, cancels or runs out of time. */
 export type LeaseState = "free" | "leased";
 
 export type LeaseEvent =

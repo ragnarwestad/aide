@@ -1,6 +1,5 @@
-// The identity of a server: whether it is an ordinary board or a test
-// one, and if so which spec/branch it serves. Fixed for the server's whole
-// life, from the CLI flag that started it (`ServerOptions.testBoardSpec`).
+// The identity of a server, fixed for its whole life from the CLI flag
+// that started it (`ServerOptions.testBoardSpec`).
 //
 // Each server holds its own (`boardInfoOf`), so two servers in one process
 // never answer for each other. The routes read it from their server's
@@ -11,8 +10,16 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { isSpecFolder, specBranch } from "../../project/spec-names.ts";
 
+/** The identity of a test board: a dashboard server `test/round/run`
+ *  starts on a throwaway project with repositories of its own, where a
+ *  stand-in model (`test/round/claude-stub`) does each step in place of a
+ *  real one, so pressing anything there costs nothing. An ordinary board has
+ *  none. */
 export interface BoardInfo {
+  /** What the board was told to serve: a spec's numbered folder, or the
+   *  name of the checkout a round board serves from. */
   specFolder: string;
+  /** The spec branch named after `specFolder`. */
   branch: string;
 }
 

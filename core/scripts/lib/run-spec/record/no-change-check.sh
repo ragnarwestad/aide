@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# run-spec/record/no-change-check.sh — a completed analyze may record that
-# what the spec asks for already holds. The runner accepts that, and sets
-# `no_change_json` ({check, why}) for the result line (run-spec/publish/
-# result.sh), only when all of these hold:
+# run-spec/record/no-change-check.sh — whether a completed analyze's "no
+# change needed" is accepted. The runner accepts it, and sets
+# `no_change_json` for the result line (run-spec/publish/result.sh), only
+# when all of these hold:
 #
 #   - the description's Tracking info reads `- **Completion without changes:** allowed`;
 #   - the newest round of 2-analysis.md has `### No change needed` with a
@@ -18,6 +18,9 @@
 # files when the field is set. Reads lib/tracking-info.sh and
 # lib/files-to-change.sh.
 
+# "No change needed": a completed analyze's record that what the spec asks
+# for already holds, so there is nothing to implement — the check it ran and
+# why it passed, as {check, why}. Empty unless the runner accepted it.
 no_change_json=""
 
 # The value after `- **<label>:**` in the lines on stdin, backticks dropped,

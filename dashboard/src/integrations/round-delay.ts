@@ -1,12 +1,14 @@
-// How long a test board's stand-in model waits before each step, so a
-// row stays in each state long enough to be watched. The value is a bare
-// number of seconds in a file `test/round/run` names in
-// `AIDE_ROUND_DELAY_FILE`; `test/round/claude-stub` reads it at the start
-// of every step, so a press takes effect at the next step.
+// The round delay (`DELAY_CHOICES`), kept as a bare number of seconds in a
+// file `test/round/run` names in `AIDE_ROUND_DELAY_FILE`;
+// `test/round/claude-stub` reads it at the start of every step, so a press
+// takes effect at the next step.
 
 import { readFileSync, writeFileSync } from "node:fs";
 
-/** Off, then the waits a press steps through, in order. */
+/** The choices of round delay: how long a test board's stand-in model
+ *  waits before each step, so a row stays in each state long enough to be
+ *  watched. Off, then the waits a press steps through, in order, in
+ *  seconds. */
 export const DELAY_CHOICES = [0, 10, 30, 60] as const;
 
 /** The file the stand-in reads, or none on a board the round did not start. */

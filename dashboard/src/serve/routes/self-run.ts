@@ -1,18 +1,15 @@
 // The test board's own Run control: put the round's fixture specs
 // through again, on this same board, without starting a new server.
 //
-// The board owns the round: it sends every fixture spec through
-// `/api/queue/create`, reads the final folder and queues that spec's own
-// steps, and `test/round/run` is a thin shell around it. Before
-// the fixtures go in again the board is put back where the round left
-// it at the start: every live job is cancelled and the project's jobs
-// dropped, and the two throwaway repositories (the fixture project and
-// its specs) are brought back to their first commit — history and all,
-// with a force-push, and the dashboard's own clones of them set to the
-// same point. Not a new commit on top: a spec's phases are read from
-// the runner's own commits in the specs repository's history, so a
-// history that still held "Run /aide-implement for 01" would have the
-// board refuse to analyze the 01 the next round creates.
+// Before the fixtures go in again the board is put back where the round
+// left it at the start: every live job is cancelled and the project's jobs
+// dropped, and the two throwaway repositories (the fixture project and its
+// specs) are brought back to their first commit — history and all, with a
+// force-push, and the dashboard's own clones of them set to the same point.
+// Not a new commit on top: a spec's phases are read from the runner's own
+// commits in the specs repository's history, so a history that still held
+// "Run /aide-implement for 01" would have the board refuse to analyze the
+// 01 the next round creates.
 //
 // Not scoped to a project/specFolder, like `self-stop.ts`: a test board
 // serves exactly one project, the round's own.
@@ -89,6 +86,10 @@ export interface RoundExpect {
   stepReason?: { step: string; terminalReason: string };
 }
 
+/** One fixture spec of a round, and how far it has got. A round is a test
+ *  board's pass over its fixture specs (`test/round/specs/`): the board
+ *  creates each through `/api/queue/create` and queues its own steps, with
+ *  `test/round/run` a thin shell around it. */
 export interface RoundSpec {
   slug: string;
   title: string;
@@ -114,14 +115,14 @@ export interface RoundSpec {
   createFailed?: boolean;
 }
 
+/** Where a test board's round is, and its fixture specs. */
 export interface RoundState {
-  /** `idle` until the first press; `resetting` while the board is being
-   *  put back; `queueing` while the fixtures go in one by one; `running`
-   *  once every spec's own steps are in the queue and until the queue
-   *  has drained — the round's checkouts follow origin meanwhile, the
-   *  way the specs cron does on the serving host; `done` after that;
-   *  `failed` with `error` when a step of this route's own could not be
-   *  done. */
+  /** `idle` until the first press; `resetting` while the board is being put
+   *  back; `queueing` while the fixtures go in one by one; `running` once
+   *  every spec's own steps are in the queue and until the queue has
+   *  drained — the round's checkouts follow origin meanwhile, the way the
+   *  specs cron does on the serving host; `done` after that; `failed` with
+   *  `error` when a step of this route's own could not be done. */
   stage: "idle" | "resetting" | "queueing" | "running" | "done" | "failed";
   startedAt?: string;
   error?: string;

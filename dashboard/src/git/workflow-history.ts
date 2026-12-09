@@ -1,25 +1,15 @@
-// Which steps a spec has HAD, read off the runner's own
-// commits.
+// Which steps a spec has HAD, read off the runner's own commits rather
+// than `4-status.md`. A step killed by its time limit before the file is
+// written, or a folder copied from a sibling spec, leaves the file wrong.
+// A commit cannot be copied into existence, and `aide-run-spec` makes it
+// whatever the step's outcome was, so the commits are the record and the
+// file is a warning when it disagrees.
 //
-// It used to be read off one line of `4-status.md`, written by the
-// model that ran the step — and on 2026-08-21 that line was wrong in
-// both directions on the same day. One spec's implement finished RED
-// and GREEN and was killed by the step's time limit before the model
-// reached the part that writes the file, so the row said "implement not
-// run" about a spec whose code was already committed on its branch.
-// Another spec's four files were copied from a sibling whose analyze had
-// landed, so a folder minutes old claimed three steps it had never had.
-//
-// A commit cannot be copied into existence and does not depend on the
-// model getting as far as the last instruction: `aide-run-spec` makes it
-// in the section that runs whatever the step's outcome was. So the
-// commits are the record, and the file is a warning when it disagrees.
-//
-// Asked of git the way `description-freshness.ts` already asks it, with
-// two differences that matter: every step rather than just `analyze`,
-// and every ref rather than just `HEAD` — `implement` deliberately
-// lands nothing until `archive` runs, so its commit sits on
-// `aide/<spec-folder>` for as long as the spec takes.
+// Asked of git the way `description-freshness.ts` asks it, with two
+// differences: every step rather than just `analyze`, and every ref
+// rather than just `HEAD` — `implement` merges nothing until `archive`
+// runs, so its commit sits on `aide/<spec-folder>` for as long as the
+// spec takes.
 
 import type { GitRunner } from "./process/index.ts";
 import { specCopy, type BranchFileStepsChecker, type FileStepsAnswer } from "./branch-file-steps.ts";

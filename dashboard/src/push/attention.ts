@@ -29,7 +29,14 @@ export const seenOf = (job: Job): Seen => ({
   createFailed: createEndedWithoutSpec(job),
 });
 
+/** A change in a job that earns a push notification, and what it says. */
 export interface Attention {
+  /** What happened:
+   *  - `failed`: a spec's job entered a state that waits for a person;
+   *  - `archive-held-back`: an archive ended the job `done` with nothing
+   *    archived, because acceptance criteria are still unticked;
+   *  - `create-failed`: a create ended without a spec;
+   *  - `schedule-run`: a scheduled run ended, when its entry asks to hear. */
   kind: "failed" | "archive-held-back" | "create-failed" | "schedule-run";
   step: string;
   reason?: StopReason;

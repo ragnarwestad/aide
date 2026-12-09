@@ -1,8 +1,6 @@
-// The record of a create that ended without a spec: what was
-// typed, and why it failed, so the Specs list can offer "Try again" long
-// after the queue has forgotten the job. One JSON file, written to a temp
-// name and renamed, read like every sibling file — a missing or corrupt
-// one is empty, never an error, and a write that fails is dropped.
+// Failed creates, kept in one JSON file, written to a temp name and
+// renamed, read like every sibling file — a missing or corrupt one is
+// empty, never an error, and a write that fails is dropped.
 
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
@@ -11,6 +9,9 @@ import type { Sentence } from "../messages/types.ts";
 import { createFailureReason } from "../queue/create-failure.ts";
 import type { Job } from "../queue/queue.ts";
 
+/** A failed create: the record of a create that ended without a spec —
+ *  what was typed, and why it failed — kept so the Specs list can offer
+ *  "Try again" long after the queue has forgotten the job. */
 export interface FailedCreate {
   /** The failed job's id. */
   id: string;

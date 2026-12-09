@@ -1,6 +1,5 @@
-// How far one spec has got — the phases it has completed and whether its
-// acceptance is still open — read by one rule for every reader: the specs
-// list, the runner's holds and the Run route. The copy that answers is
+// One spec's progress, read by one rule for every reader: the specs list,
+// the runner's holds and the Run route. The copy that answers is
 // `specCopy`'s, its phases are `completedPhasesOf`'s, and its acceptance is
 // that same copy's state file rows. Memory and disk only, never git: the
 // schedule keeps the caches fed.
@@ -13,6 +12,9 @@ import { readSpecState } from "../../project/parse-spec-state.ts";
 import { proseSteps } from "../../project/discover/spec-files.ts";
 import { failedCount, notVerifiedCount } from "../../project/parse-status";
 
+/** Spec progress: how far one spec has got — the phases it has completed
+ *  and whether its acceptance is still open — as the copy of its folder
+ *  that answers (on its branch or on main) and the git history record it. */
 export interface SpecProgress {
   /** The phases the answering copy and the git history record. */
   completedPhases: string[];

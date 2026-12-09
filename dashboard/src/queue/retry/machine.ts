@@ -1,15 +1,27 @@
-// A step's automatic retry, as one XState machine. One press gets a first
-// attempt and one automatic retry. A failure the board may retry sends the
-// first attempt to a retry: at once, or after a pause when the model was at
-// capacity. A second attempt that fails again is exhausted. The attempt is
-// read off the job's `retry` record (`attemptOf`); nothing else is stored.
+// A step's automatic retry, as one XState machine. A failure the board may
+// retry sends the first attempt to a retry: at once, or after a pause when
+// the model was at capacity. The attempt is read off the job's `retry`
+// record (`attemptOf`); nothing else is stored.
 
 import { getNextSnapshot, setup } from "xstate";
 
 /** How many attempts one press gets: the first and one automatic retry. */
 export const MAX_ATTEMPTS = 2;
 
-export const RETRY_STATES = ["first-attempt", "retry-due", "retry-ready", "second-attempt", "exhausted"] as const;
+/** Where one press of a step stands between its first attempt and its one
+ *  automatic retry. */
+export const RETRY_STATES = [
+  /** The run the press started. */
+  "first-attempt",
+  /** The first attempt failed on a model at capacity; the retry waits for a pause to pass. */
+  "retry-due",
+  /** The retry may start. */
+  "retry-ready",
+  /** The automatic retry is running. */
+  "second-attempt",
+  /** The retry failed too: the board retries no more. */
+  "exhausted",
+] as const;
 export type RetryState = typeof RETRY_STATES[number];
 
 export type RetryEvent =

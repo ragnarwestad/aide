@@ -3,15 +3,20 @@
 // reads the provider's state off its jobs (`holdState`) and asks the machine
 // where that tick's event takes it, and `usage-limit.ts` does what the answer
 // says. The jobs stay the one record, so a restart keeps the hold.
-//
-// - free: none of the provider's steps waits for a reset.
-// - held-known / held-unknown: a step waits for a reset, with or without a
-//   reset time the AI named.
-// - probing: one step was sent ahead to find out whether the limit reset.
 
 import { getNextSnapshot, setup } from "xstate";
 
-export const HOLD_STATES = ["free", "held-known", "held-unknown", "probing"] as const;
+/** Whether a provider's steps wait for its used-up usage limit to reset. */
+export const HOLD_STATES = [
+  /** None of the provider's steps waits for a reset. */
+  "free",
+  /** A step waits for a reset at a time the AI named. */
+  "held-known",
+  /** A step waits for a reset with no time named. */
+  "held-unknown",
+  /** One step was sent ahead to find out whether the limit reset. */
+  "probing",
+] as const;
 export type HoldState = typeof HOLD_STATES[number];
 
 export type HoldEvent =

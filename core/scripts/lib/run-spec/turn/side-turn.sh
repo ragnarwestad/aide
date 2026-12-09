@@ -1,9 +1,5 @@
 #!/usr/bin/env bash
-# run-spec/turn/side-turn.sh — a turn in a fresh session of its own beside
-# the step's: implement's review and the verification of what it found
-# (run-spec/turn/review.sh), and an analyze's plan review
-# (run-spec/turn/plan-review.sh). Each may run on another model than the
-# step, on any supported AI (--review-tool, --verify-tool, --plan-review-tool).
+# run-spec/turn/side-turn.sh — the side turn (`side_turn`).
 #
 # The step's complete result is retained as one value and put back afterwards:
 # its outcome, session, tokens, model id and limits stay the step's,
@@ -35,7 +31,12 @@ side_argv_for() {  # <tool> <model> <name> [<bin>]
   side_opencode_config="$built_opencode_config"
 }
 
-# Run <prompt-file> through $side_argv as <tool>, and put the step's own
+# A side turn: one turn in a fresh, read-only session of its own beside the
+# step's — implement's review and the verification of what it found
+# (run-spec/turn/review.sh), and an analyze's plan review
+# (run-spec/turn/plan-review.sh). It may run on another model than the
+# step, on any supported AI (--review-tool, --verify-tool, --plan-review-tool).
+# Runs <prompt-file> through $side_argv as <tool>, and puts the step's own
 # globals back afterwards.
 side_turn() {  # <tool> <prompt-file> <claude-config-dir> <codex-home>
   local saved_tool="$tool" main_result side_result \

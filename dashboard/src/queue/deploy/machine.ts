@@ -1,7 +1,7 @@
-// Where a Deploy job's run stands, kept on its job as `deploy.stage`, and
-// the one machine every change of it goes through. The stage outlives the
-// process that fires the restart: the process that starts after it reads
-// `fired` and finishes the job (`serve/deploy-job/after-restart.ts`).
+// The one machine every change of a Deploy job's stage (`DeployStage`) goes
+// through. The stage outlives the process that fires the restart: the
+// process that starts after it reads `fired` and finishes the job
+// (`serve/deploy-job/after-restart.ts`).
 //
 // A Deploy fetches the board's checkout and installs it, waiting first for
 // merges in flight and the merge lock, then restarts the service once no
@@ -11,8 +11,23 @@
 
 import { getNextSnapshot, setup } from "xstate";
 
+/** The stage a Deploy job's run is in, kept on its job as `deploy.stage`. */
 export const DEPLOY_STAGES = [
-  "waiting", "fetching", "installing", "restarting", "fired", "fired-again", "checking", "ended",
+  /** Merges in flight or the merge lock hold the fetch back. */
+  "waiting",
+  /** The board's checkout is fetched, first or again. */
+  "fetching",
+  "installing",
+  /** Installed; the restart waits for merges in flight to settle. */
+  "restarting",
+  /** The restart was fired; this process waits to be replaced. */
+  "fired",
+  /** The new process served an older commit and fired the restart once more. */
+  "fired-again",
+  /** The commit the service runs is checked. */
+  "checking",
+  /** The run ended, done or failed. */
+  "ended",
 ] as const;
 
 export type DeployStage = typeof DEPLOY_STAGES[number];

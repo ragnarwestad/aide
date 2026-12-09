@@ -1,5 +1,5 @@
-// The layout of `pending-models.json`: the model and provider picked per
-// step for a spec that has no job yet, in one file so a pair is written
+// The layout of `pending-models.json`: the pending choices
+// (`PendingChoices`) in one file, so a model and its provider are written
 // in one rename. The older layout, models only with the providers in
 // `pending-providers.json` beside it, is still read.
 
@@ -9,8 +9,13 @@ import { PICK_PARTS } from "../providers/side-tools.ts";
 
 type Table = Record<string, Record<string, string>>;
 
+/** The pending choices: the model and provider a reader picked per step
+ *  for a spec that has no job yet, keyed by `<project>/<specFolder>` and
+ *  then by step. */
 export interface PendingChoices {
+  /** The pending models: the model picked per step. */
   models: Table;
+  /** The pending providers: the provider picked beside a model, where one was. */
   providers: Table;
   /** The file has the older layout, so its providers are in the file beside it. */
   legacy: boolean;

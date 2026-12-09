@@ -1,19 +1,36 @@
-// Where a finished step's merge stands, kept on its job as `landing`, and
-// the one machine every change of it goes through. A job with no `landing`
-// has no merge in flight.
+// The one machine every change of a finished step's merge stage goes
+// through (`LandingState`).
 //
 // The step's work is handed over when the step ends, may wait for a running
 // Deploy, then waits for the repository's merge lock, merges, tests and
 // pushes, one repository at a time. Cancel is kept on the job like every
 // other stage, so a restart cannot lose it, and an event that arrives after
-// it cannot overwrite it: the merge sees it at its next check and ends the
-// job cancelled. A merge in flight when the server stopped is read back as
-// `cut` and run again at boot.
+// it cannot overwrite it.
 
 import { getNextSnapshot, setup } from "xstate";
 
+/** The stage a finished step's merge is in, kept on its job as `landing`;
+ *  a job with no `landing` has no merge in flight. "Landing" is the code's
+ *  word for what the board calls Merge. */
 export const LANDING_STATES = [
-  "handed", "deploy-wait", "lock-wait", "merging", "testing", "pushing", "pushed", "cancel-requested", "cut",
+  /** The step ended and handed its work over to be merged. */
+  "handed",
+  /** A running Deploy holds the merge back. */
+  "deploy-wait",
+  /** Waits for a repository's merge lock. */
+  "lock-wait",
+  "merging",
+  /** The project's tests run on the merged result. */
+  "testing",
+  /** The merge is pushed and its branch deleted; a Cancel no longer stops it. */
+  "pushing",
+  /** A repository's merge is on its default branch and the next one's follows. */
+  "pushed",
+  /** A person pressed Cancel: the merge sees it at its next check, or boot
+   *  after a restart, and ends the job cancelled. */
+  "cancel-requested",
+  /** In flight when the server stopped; run again at boot. */
+  "cut",
 ] as const;
 
 export type LandingState = typeof LANDING_STATES[number];

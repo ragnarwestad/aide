@@ -1,9 +1,8 @@
 // The approaches a spec's analysis weighed, as `3-solution.md` names them
 // when the spec asked to choose between them ("Let me choose the
-// approach"): each approach's bold lead ends in one of three marks, and
-// the board writes the person's pick as a line of its own under the
-// Approaches heading. The one reader of that format — the runner reads
-// none of it, and the analyze skill reads the file as text.
+// approach"), and the person's pick, which the board writes as a line of
+// its own under the Approaches heading. The one reader of that format —
+// the runner reads none of it, and the analyze skill reads the file as text.
 //
 //   **Chosen approach:** Approach B
 //
@@ -18,15 +17,23 @@
 import { chooseApproachIn, specFileText } from "./discover";
 import { DESCRIPTION_FILE, SOLUTION_FILE } from "./spec-names.ts";
 
+/** The marks that end an approach's bold lead, in parentheses: how the
+ *  analysis weighed that approach.
+ *  - `recommended`: the one the analysis would take;
+ *  - `real alternative`: one it would also stand behind, offered as a choice;
+ *  - `considered and rejected`: weighed and turned down, never offered. */
 export const APPROACH_MARKS = ["recommended", "real alternative", "considered and rejected"] as const;
 export type ApproachMark = (typeof APPROACH_MARKS)[number];
 
+/** One approach the analysis weighed, read off its bold lead. */
 export interface Approach {
   letter: string;
   title: string;
   mark: ApproachMark;
 }
 
+/** The approach choice: the newest round's marked approaches, and which of
+ *  them the person picked, for a spec that asked to choose. */
 export interface ApproachChoice {
   approaches: Approach[];
   /** The letter of the chosen line, when the newest round has one. */

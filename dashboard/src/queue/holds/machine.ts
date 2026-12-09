@@ -1,12 +1,19 @@
 // Why a queued job does not start, as one XState machine per job. Each pass
-// of the runner finds the first hold that applies (`runner/holds.ts`): one
-// with a sentence holds the job with that sentence on its row; one without
-// waits quietly; none leaves it free to start. The state is read off the job:
-// a `held-back` sentence on it, or none.
+// of the runner finds the first hold that applies (`runner/holds.ts`). The
+// state is read off the job: a `held-back` sentence on it, or none.
 
 import { getNextSnapshot, setup } from "xstate";
 
-export const HOLD_STATES = ["free", "held-quietly", "held"] as const;
+/** Whether a hold keeps a queued job from starting on this pass of the
+ *  runner, and whether its row says why. */
+export const HOLD_STATES = [
+  /** No hold applies: the job is free to start. */
+  "free",
+  /** A hold with no sentence applies: the job waits, its row says nothing. */
+  "held-quietly",
+  /** A hold with a sentence applies: the job waits with that sentence on its row. */
+  "held",
+] as const;
 export type HoldState = typeof HOLD_STATES[number];
 
 export type HoldEvent =

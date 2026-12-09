@@ -10,12 +10,11 @@
 // serializes the dashboard against ITSELF; nothing serializes it against
 // a person's own git client, and nothing can.
 //
-// So the machinery gets clones nobody else touches, under
-// `<base>/<project>/{code,specs}`, made the first time they are needed
-// and reused for ever after. The person's checkout stays exactly where
-// it was and is never written to again — the dashboard reads it for
-// display, and reads two things out of it here: which origin to clone
-// from, and the personal `.aide/config` a clone can never bring along.
+// So the machinery gets a checkout of its own (`DashboardCheckout`). The
+// person's checkout stays exactly where it was and is never written to
+// again — the dashboard reads it for display, and reads two things out of
+// it here: which origin to clone from, and the personal `.aide/config` a
+// clone can never bring along.
 //
 // Three properties are the whole of it, and each has a test:
 //
@@ -52,9 +51,14 @@ export function dashboardProjectsRoot(base: string): string {
   return join(dirname(base), "projects");
 }
 
-/** The two roots a project's machinery works in. `specsRepo` is the
- *  repository `specs` sits in — the same one when the specs live in the
- *  project's own repo, a clone of its own when they do not. */
+/** The dashboard's own checkout of a project: clones nobody else touches,
+ *  under `<base>/<project>/{code,specs}`, that runs, merges and saves work
+ *  in instead of the checkout a person edits. Made once, by a press (Add
+ *  or a Settings save, `mayClone`), and reused for ever after.
+ *
+ *  These are the two roots a project's machinery works in. `specsRepo` is
+ *  the repository `specs` sits in — the same one when the specs live in
+ *  the project's own repo, a clone of its own when they do not. */
 export interface DashboardCheckout {
   code: string;
   specs: string;

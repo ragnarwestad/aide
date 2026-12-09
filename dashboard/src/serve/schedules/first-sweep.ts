@@ -1,7 +1,10 @@
-// Whether a specs sweep has read every listed spec since the board started.
-// Until then nothing says what a spec has done: its history is unread, and an
-// unread history reads the same as one with no steps in it.
+// The first-sweep mark, and the work that waits for it.
 
+/** Whether the board's first specs sweep has read every listed spec since
+ *  the board started. A specs sweep is the schedule's pass that reads each
+ *  listed spec's history and branches from git into the caches the pages
+ *  and the runner read. Until the first one has, nothing says what a spec
+ *  has done: an unread history reads the same as one with no steps in it. */
 export interface FirstSweepMark {
   /** Whether the mark is set. */
   scanned: () => boolean;

@@ -1,17 +1,23 @@
-// The waiting queue as two XState machines.
-//
-// A job's place: where a job stands in the queue, read off the job each time
-// the queue is refreshed (`entryState`). A queued job is listed; a queued
-// group Archive waits to be checked for open acceptance criteria first; a
-// started job keeps its place until it ends; anything else has none.
-//
-// A claim on the merge lock (`dispatch.ts`): pending until the queue admits
-// it and the lock is free, or rejected when its work was cancelled. A
-// paused queue, a refusal or a busy lock leave it pending.
+// The waiting queue as two XState machines: a job's place in it
+// (`EntryState`), and a claim on the merge lock (`dispatch.ts`). A claim is
+// pending until the queue admits it and the lock is free, or rejected when
+// its work was cancelled. A paused queue, a refusal or a busy lock leave it
+// pending.
 
 import { getNextSnapshot, setup } from "xstate";
 
-export const ENTRY_STATES = ["unlisted", "unchecked", "listed", "started"] as const;
+/** Where a job stands in the waiting queue, read off the job each time the
+ *  queue is refreshed (`entryState`). */
+export const ENTRY_STATES = [
+  /** No place: the job is neither queued nor running, or its merge is under way. */
+  "unlisted",
+  /** A queued group Archive, checked for open acceptance criteria before it is listed. */
+  "unchecked",
+  /** Queued, or held aside, with a place in the order. */
+  "listed",
+  /** Running; it keeps its place until it ends. */
+  "started",
+] as const;
 export type EntryState = typeof ENTRY_STATES[number];
 
 export type EntryEvent =
