@@ -41,6 +41,19 @@ def test_dry_run_prints_the_argv_it_would_use_and_spawns_nothing(runner, workspa
     assert "headless" in out["prompt"].lower()
     assert not fake_claude.calls.exists(), "a dry run must not invoke claude"
 
+@pytest.mark.parametrize("command", ["implement", "analyze", "create"])
+def test_the_prompt_states_the_step_time_limit(runner, workspace, fake_claude, command):
+    """The runner stops a step at its time limit, so the step is told the
+    limit and can plan its work around it."""
+    claude = fake_claude("exit 1")
+    rc, out, _ = run(
+        runner, workspace, claude,
+        command=command, timeout_sec="1200",
+        permission_mode="bypassPermissions", dry_run=True,
+    )
+    assert rc == 0, out
+    assert "20-minute" in out["prompt"], out["prompt"]
+
 def test_a_dirty_project_tree_does_not_stop_the_run(runner, workspace, fake_claude):
     """The run works in a worktree cut from origin's default
     branch, so nothing in the main checkout reaches it — dirty or not.

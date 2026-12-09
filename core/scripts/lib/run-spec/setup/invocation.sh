@@ -212,6 +212,11 @@ test suite in the foreground and finish the step in this same turn.)"
 [ "$sandbox" = "no" ] || headless_note="$headless_note
 
 $sandbox_note"
+# The limit the runner stops the step at, said to the model so it can plan
+# its work around it. Only in the step's own prompt: the review, the
+# verification and the plan review are sessions of their own.
+time_limit_note="This step has a $(time_limit_words "${timeout_sec%.*}") time limit. Only your own turns count, not the
+runner's test runs. At the limit, the runner stops the step and commits the work so far."
 # The skill's own numbered steps, marked in the log. The instruction is in
 # each skill, beside every step heading, and a headless run skipped it:
 # the prompt is what the model reads first, so it is said here as well.
@@ -257,7 +262,9 @@ if [ "$command_name" = "schedule" ]; then
     }')
   prompt="$prompt_text
 $schedule_step_note
-$headless_note"
+$headless_note
+
+$time_limit_note"
 elif [ -n "$spec_folder" ]; then
   # Stated to the skill the same way depends_line
   # is — a CLI flag alone is invisible to the skill's own reasoning, and
@@ -301,7 +308,9 @@ A short analysis is allowed for this spec, per Step 3: grade $SHORT_ANALYSIS_GRA
 The plan review runs in a session of its own on ${plan_review_tool:-$tool} ${plan_review_model:-(its own default model)}, per Step 8. When Step 8 runs, write its started mark, end your reply with the line \`plan review: handed over\` and end your turn — the one exception to the headless note below: the runner resumes this session with the three reviewers' findings. When Step 8 is skipped, finish the step as usual."
   prompt="$(step_call "aide-$command_name" "$spec_id")$criteria_line$approach_line$short_line$plan_review_line$reason_line
 $step_log_note
-$headless_note"
+$headless_note
+
+$time_limit_note"
 else
   # The create skill is called with no argument. The title and the
   # description are each in a tag of their own, after a sentence saying
@@ -352,7 +361,9 @@ $description
 </description>
 $depends_line$accept_line$folder_line
 $step_log_note
-$headless_note"
+$headless_note
+
+$time_limit_note"
 fi
 # Read by turn/step-tests.sh, sourced later into this same shell: an
 # implement handed a red landing's failed tests runs the whole suite.

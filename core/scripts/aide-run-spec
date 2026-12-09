@@ -305,6 +305,8 @@ source "$SCRIPT_DIR/lib/run-spec/setup/srt.sh"
 # shellcheck source=/dev/null
 source "$SCRIPT_DIR/lib/run-spec/setup/safety-flags.sh"
 # shellcheck source=/dev/null
+source "$SCRIPT_DIR/lib/run-spec/turn/time-limit.sh"
+# shellcheck source=/dev/null
 source "$SCRIPT_DIR/lib/run-spec/setup/invocation.sh"
 
 # --- the throwaway checkout each run works in ---
@@ -329,8 +331,6 @@ source "$SCRIPT_DIR/lib/run-spec/turn/provider-limit.sh"
 source "$SCRIPT_DIR/lib/run-spec/turn/provider-error.sh"
 # shellcheck source=/dev/null
 source "$SCRIPT_DIR/lib/run-spec/turn/context-use.sh"
-# shellcheck source=/dev/null
-source "$SCRIPT_DIR/lib/run-spec/turn/time-limit.sh"
 # shellcheck source=/dev/null
 source "$SCRIPT_DIR/lib/run-spec/turn/model-marks.sh"
 # shellcheck source=/dev/null
