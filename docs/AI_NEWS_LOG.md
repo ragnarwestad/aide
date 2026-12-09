@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-09](#2026-12-09)
   - [2026-12-08](#2026-12-08)
   - [2026-12-07](#2026-12-07)
   - [2026-12-06](#2026-12-06)
@@ -175,6 +176,81 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-09
+
+Review period: December 8–9, 2026.
+
+**Claude Code (Dec 8–9):**
+
+| Date  | Version    | News                                                                                                                                                        | Source                                                                    |
+| ----- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Dec 8 | 2.1.340    | Managed lockedEffortLevel; acceptEdits now prompts for every mv, including headless runs; plugin/frontmatter limits and runner, hook, MCP and resume fixes. | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.340) |
+| Dec 8 | article    | Unhobbling agent harnesses: measure and remove redundant checks, mandatory delegation and obsolete process rules; expose real resource limits.              | [Source](https://claude.dev/blog/unhobbling-agent-harnesses/)             |
+| Dec 8 | article    | Outcome-calibrated code review and risk-based approval policies, held-out evaluation data and monitoring after merge.                                       | [Source](https://claude.dev/blog/our-prs-doubled-every-45-days/)          |
+| Dec 8 | WAG / beta | OAuth-based, short-lived per-agent credentials for Claude Tag and Managed Agents; not a new local CLI authentication requirement.                           | [Source](https://claude.com/blog/workload-authorization-grant)            |
+
+**GitHub Copilot CLI (Dec 8–9):**
+
+| Date    | Version                              | News                                                                                                                                                         | Source                                                                |
+| ------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| Dec 8   | 1.0.123                              | Skill-budget truncation warnings and SKILL_CHAR_BUDGET; opt-in programmatic tool calling; instruction retention, headless output and host reliability fixes. | [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.123) |
+| Dec 8–9 | 1.0.123-2; 1.0.124-0–2 (pre-release) | Preview releases only; assess changes when stable.                                                                                                           | [Source](https://github.com/github/copilot-cli/releases)              |
+
+**OpenAI Codex CLI (Dec 8–9):**
+
+| Date    | Version                                                                | News                                                                                                                             | Source                                                               |
+| ------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Dec 9   | 0.175.0                                                                | codex exec --cloud; plugin.json hook declarations; -c/--config deprecated and limited to legacy keys; codex cloud/apply removed. | [Source](https://github.com/openai/codex/releases/tag/rust-v0.175.0) |
+| Dec 8–9 | 0.175.0-alpha.28.1; 0.176.0-alpha.38–45; 0.177.0-alpha.1 (pre-release) | Preview releases only; alpha.38–39 overlap the previous review.                                                                  | [Source](https://github.com/openai/codex/releases)                   |
+
+**OpenCode (Dec 8–9):**
+
+| Date  | Version                                 | News                                                                                                                                     | Source                                                              |
+| ----- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Dec 8 | 2.4.6                                   | Gemini-native audio/video reads and media recovery; remote-pairing managed policy; targeted automation models; /speed and /fast removed. | [Source](https://github.com/anomalyco/opencode/releases/tag/v2.4.6) |
+| Dec 8 | cli-rs-v0.1.0-preview.1–3 (pre-release) | Rust terminal client preview only; no stable-client migration proposed.                                                                  | [Source](https://github.com/anomalyco/opencode/releases)            |
+
+**Across tools (Dec 8–9):**
+
+| Date             | Version          | News                                                                                                                                                              | Source                                                              |
+| ---------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Dec 9 (observed) | watched pages    | dontAsk wording softened; cryptography refusal guidance added to Fable 5.2 and Opus 5.5. GitHub navigation and agents.md counters changed without advice changes. | [Source](https://code.claude.com/docs/en/best-practices)            |
+| Dec 8            | X / advice       | Grade completed traces on separate criteria and sample runs; compare configuration changes on fixed tasks, including human correction cost.                       | [Source](https://x.com/zachlloydtweets/status/2130381209163170159)  |
+| Dec 8            | X / architecture | Persistent-agent design separates harness, durable runtime, execution environment and deterministic authorization.                                                | [Source](https://www.langchain.com/blog/building-persistent-agents) |
+| Dec 8            | video            | Vercel eve: keep credentials outside generated-code sandboxes, enforce approval in code and evaluate tool/skill changes.                                          | [Source](https://www.youtube.com/watch?v=8ySD9XA19_Y)               |
+| Dec 8            | video            | Databricks: isolated branches need working data, files and memory; consolidate conflicting shared notes.                                                          | [Source](https://www.youtube.com/watch?v=1KedACPCONk)               |
+| Dec 8            | video            | Skills teach procedures; subagents isolate context, permissions or parallel work. Avoid a specialist worker for every job.                                        | [Source](https://www.youtube.com/watch?v=bE-s1DQzh1E)               |
+| Dec 8            | video            | Sierra demonstrates browser verification with a scenario matrix for 80 permissions; customer-reported productivity is not a controlled benchmark.                 | [Source](https://www.youtube.com/watch?v=xs5EmF0Wg_g)               |
+| Dec 8            | video / short    | Sierra short repeats the two-day, 100-PR story; no independent measurement or additional technique.                                                               | [Source](https://www.youtube.com/watch?v=jMTZpXBFiaw)               |
+
+**Relevance for aide:**
+
+- ⚠️ Claude Code 2.1.340 makes every mv ask in acceptEdits, so unattended runs need an explicit allow rule. Update the permission reference and inspect the runner policy; do not grant a blanket permission from release notes alone. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.340)
+- ⭐ Document lockedEffortLevel, the 64 KB frontmatter loading ceiling and the self-hosted-runner provider/sign-in change in the reference. These are release-note claims, not live probes of managed installations. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.340)
+- ⚠️ Codex 0.175.0 deprecates -c/--config and rejects non-legacy keys, removes cloud/apply, adds exec --cloud and plugin-declared hooks. Update the reference and matrix capabilities; inspect actual invocations before changing the runner. [Source](https://github.com/openai/codex/releases/tag/rust-v0.175.0)
+- ⭐ Copilot 1.0.123 adds skill-budget diagnostics and opt-in programmatic tool calling. Document the controls and restart requirement; no global opt-in is justified. [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.123)
+- ⭐ OpenCode 2.4.6 adds media reading on Gemini native routes, remote-pairing managed policy and per-automation model selection; removes experimental speed controls. Update the capability reference without changing the provider-neutral installer. [Source](https://github.com/anomalyco/opencode/releases/tag/v2.4.6)
+- ⭐ Anthropic’s harness article bears on step instructions, rules and replay: compare removing repeated review rituals, mandatory delegation and stale process rules while retaining completion criteria and enforced boundaries. Its support-desk experiments are illustrative, not proof that coding checks should be removed. [Source](https://claude.dev/blog/unhobbling-agent-harnesses/)
+- ⭐ Anthropic’s review article bears on review evaluation and Merge: calibrate findings against incidents, reverts and fix-forwards on held-out cases, then monitor production outcomes. Aide already has replay/review evaluation; assess that gap before adding approval automation. [Source](https://claude.dev/blog/our-prs-doubled-every-45-days/)
+- ⚠️ The watched best-practices page changed dontAsk from refusing anything else to refusing most other calls that would prompt. Recheck any blanket headless-permission guarantee in the reference; do not infer a precise exception list from this wording. [Source](https://code.claude.com/docs/en/best-practices)
+- ⚠️ Fable 5.2 and Opus 5.5 prompting pages add a narrow cryptography-research refusal safeguard that cyber verification does not lift. Record that limit in model/refusal guidance; ordinary cryptography use in software is not described as prohibited. [Source](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2)
+- ⭐ The fresh Warp article bears on replay and run records: score sampled completed traces for separate criteria, check the judges against human assessments and benchmark proposed instruction changes before adoption. Warp documentation confirms the method; no Warp migration follows. [Source](https://x.com/zachlloydtweets/status/2130381209163170159)
+- ✅ The persistent-agent paper supports Aide’s separation of queue/runtime from tool-specific execution, schedules and deterministic boundaries. No immediate framework change follows; read through the web tool after direct fetch returned HTTP 403. [Source](https://www.langchain.com/blog/building-persistent-agents)
+- ⭐ Owen Kephart’s captions bear on runner sandbox setup and evaluation: audit which credentials generated shell code can reach, keep authorization outside model control and test approval/tool flows. This is an architecture review proposal, not evidence of a credential exposure. [Source](https://www.youtube.com/watch?v=8ySD9XA19_Y)
+- ⭐ Ankit Mathur’s captions bear on worktree isolation and realistic tests: audit shared mutable databases, files and memory outside the worktree before expanding parallel runs. His suggestion to move verification post-merge is not adopted: Aide verifies the combined result before updating main. [Source](https://www.youtube.com/watch?v=1KedACPCONk)
+- ✅ Simon Scrapes’ captions reinforce Aide’s shared skills and thin installers: use subagents for context isolation, distinct permissions or independent parallel work, not one mandatory worker per domain. Cross-checked against Anthropic’s subagent and research-system documentation. [Source](https://www.youtube.com/watch?v=bE-s1DQzh1E)
+- ✅ Sierra’s full video supports explicit scenario-based browser verification. Compare Aide’s existing acceptance-criteria evidence with the demonstrated scenario matrix; the linked case study is dated December 4, while this video is new on December 8. [Source](https://www.youtube.com/watch?v=xs5EmF0Wg_g)
+- ✅ Sierra’s short adds no independent result to the full video. It bears on the same plan/delegate/verify approach already used by Aide and needs no separate implementation. [Source](https://www.youtube.com/watch?v=jMTZpXBFiaw)
+- ℹ WAG is beta for hosted agent products, not a new authentication requirement for the installed CLIs. Claude Tag and QuickBooks announcements do not require an installer change. [Source](https://claude.com/blog/workload-authorization-grant)
+- ℹ All 16 Sources addresses, 19 watched roots and 9 followed pages were fetched successfully; all 14 YouTube channels listed 11 videos. Five selected captions were read, with no selected video unassessed. GitHub page additions are navigation-only and agents.md changed example counters. Artificial Analysis exposes no chart scores in fetched text; no ranking is inferred. [Source](https://artificialanalysis.ai/agents/coding-agents)
+- ℹ No new dated cookbook commits or developer-blog/GitHub advice articles were found in the period. Social benchmark and model-quality anecdotes were not promoted to established facts. [Source](https://github.com/anthropics/claude-cookbooks/commits/main/)
+
+X coverage: 2026-12-08T04:30:49+00:00 to 2026-12-09T04:30:49+00:00, complete; 428 posts collected and 6 retained for assessment. The interval is exactly 24 hours, not the full review period. All collected text and supplied quote/article data were considered. All 14 YouTube channels were listed, yielding 11 videos; all five selected videos had captions read. No channel or selected-caption fetch failed; no selected video is unassessed.
+
+Supplementary fetch gaps: the guessed Claude Tag article URL https://claude.com/blog/claude-tag returned HTTP 404 and was not read. Direct LangChain and Warp documentation fetches returned HTTP 403, but both were read successfully through the web tool (WebFetch fallback). No address in the Sources or Watched pages tables was unavailable. Browser-rendered Artificial Analysis chart values remain unavailable from text.
+
+---
 
 ### 2026-12-08
 
