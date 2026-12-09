@@ -247,6 +247,13 @@ a local review also follows a `REVIEW.md` in each folder above a committed chang
   check an action. No board run starts in auto mode. The details are in
   the `ai-tools-reference` skill, "Unchecked actions, background skills
   and hook metadata".
+- **`mv` in accept edits mode (2.1.340):** `acceptEdits` asks before every
+  `mv`, so a `-p` run in that mode has it denied without an allow rule
+  such as `Bash(mv *)`. No step prompt asks for `mv`, and a step on
+  `bypassPermissions` is not affected. The details, with the compiled
+  binaries of 2.1.339 and the 64 KB frontmatter limit, are in the
+  `ai-tools-reference` skill, "`mv` in acceptEdits, compiled binaries and
+  auto mode".
 - **Remote MCP servers as connectors (2.1.335):** `claude mcp add --web`
   adds one as a claude.ai connector, on paid plans. A step on the board
   does not load claude.ai connectors (`ENABLE_CLAUDEAI_MCP_SERVERS=false`).
@@ -321,6 +328,9 @@ Aide installs its skills in `~/.agents/skills/`, which Copilot reads, so nothing
   agent finishes, and `-p --silent` prints only the main agent's reply.
   From 1.0.121 it reports a background agent's failure before exiting,
   and Ctrl+C or SIGTERM during startup exits 130 or 143 instead of 1.
+- **Skill budget:** from 1.0.123 Copilot warns when skill information is
+  shortened to fit the prompt budget; `SKILL_CHAR_BUDGET` raises it.
+  Whether Aide's skills reach it has not been checked.
 - **No child processes:** from 1.0.118, `COPILOT_ALLOW_PROCESS_SPAWN=0`
   stops Copilot from launching shell commands, Git or any other process.
   Aide does not set it.
@@ -393,6 +403,9 @@ core/implementations/copilot/
   the approval policy in `config.toml`, and a resumed or forked thread
   keeps the one it was saved with. The bypass flag every step passes
   skips approvals, so no policy reaches a step.
+- **`-c` and `--config`:** from 0.175.0 they are deprecated and take only
+  legacy keys, and `codex cloud` and `codex apply` are removed. Aide
+  passes neither flag and calls neither command.
 
 ### Implementation
 
@@ -594,6 +607,21 @@ runner reads none of the renamed or removed names (checked 2026-12-03):
 - A `.opencode` folder inside the global config folder
   (`~/.config/opencode/.opencode`) is now loaded. Aide installs nothing
   there.
+
+### Changes in 2.4.6
+
+[Source](https://github.com/anomalyco/opencode/releases/tag/v2.4.6):
+
+- A subagent prompt automation can name its own `model`. Every turn the
+  runner starts turns automations off (`"automations": false`).
+- The managed policy action `experimental.server.pair` turns off pairing
+  links, paired sessions, requests from outside the machine and remote
+  tunnels. Aide sets no managed policy, and every turn runs with
+  `--standalone`.
+- The experimental `model_speeds` flag, `/speed`, `/fast` and the speed
+  selector are removed. Aide used none of them (checked 2026-12-09).
+- The `read` tool reads audio and video files on Gemini's native APIs.
+  No step reads audio or video.
 
 ---
 

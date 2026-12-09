@@ -443,6 +443,44 @@ Auto mode and v2.1.304 to v2.1.309, against a `-p` run:
   the conversation. See "Skill/Agent frontmatter".
 - `built_in` in the MCP server details a hook receives; see "Hooks".
 
+### `mv` in acceptEdits, compiled binaries and auto mode (v2.1.339, v2.1.340)
+
+- **`mv` asks in `acceptEdits` (v2.1.340).** Accept edits mode now asks
+  before every `mv`, so a `-p` run in that mode has it denied unless an
+  allow rule such as `Bash(mv *)` covers it. The notes say nothing of
+  `git mv`. `acceptEdits` is the code's default for every board step but
+  implement, unless `queue-config.json` names the step. No step prompt or
+  skill asks for `mv` (checked 2026-12-09), so the runner adds no allow
+  rule. A step on `bypassPermissions` is not affected.
+- **Compiled binaries (v2.1.339).** The binaries are compiled ahead of
+  time. They ignore `BUN_INSPECT` and most `BUN_OPTIONS`, and on macOS
+  and Linux need a stack limit of at least 540 KB. Aide sets neither
+  variable nor a stack limit, and launchd's default stack limit on the
+  serving host is 8 MB (checked 2026-12-09).
+- **Frontmatter over 64 KB (v2.1.340).** A skill, command or agent from a
+  project or plugin does not load when the frontmatter at the top of its
+  file is over 64 KB; `/status` names the file. The largest frontmatter
+  in Aide's skills is under 1 KB.
+- **Auto mode.** Its built-in safety check is ending for sessions that
+  connect to Anthropic directly or through a gateway, and v2.1.339 warns
+  about that and about what changes for hooks that edit tool input. When
+  the check cannot run, auto mode now asks instead of refusing. From
+  v2.1.340 it blocks browser and simulator actions from MCP servers, such
+  as Playwright clicks, that the check flags, even when a rule allows
+  them. No board run starts in auto mode (see v2.1.337 above), and Aide
+  installs no hook that edits tool input.
+- **HTTP hooks behind a company proxy (v2.1.339).** With the Bash sandbox
+  on, each HTTP hook's host must be listed in
+  `sandbox.network.allowedDomains`. Aide installs no HTTP hook.
+- **`lockedEffortLevel` (v2.1.340)** in managed settings locks the effort
+  level for an organisation. Aide sets no managed settings.
+- **`dontAsk` (best-practices page, 2026-12-09).** The page now says
+  `--permission-mode dontAsk` refuses "most other calls" that would have
+  prompted, where it said "anything else". It names no exception. No
+  board run uses `dontAsk`.
+- The self-hosted runner's breaking changes in both releases do not
+  touch Aide, which does not use the self-hosted runner.
+
 ### Permission rules and the sandbox (best-practices page, 2026-12-03)
 
 A `Read(...)` deny rule blocks the Read tool, and Claude Code applies it
@@ -614,6 +652,22 @@ the custom-agent docs before writing one.
   CLI asks first, and Autopilot declines. Commands that create, change or
   delete Git branches or tags follow the normal shell approval rules
   instead of counting as read-only.
+- **Allow-all with a sandbox (v1.0.122):** an organisation can permit
+  allow-all mode only with the sandbox enforced, while external tools
+  stay authorised on their own. Aide sets no organisation policy.
+- **`workspaceIndependent` (v1.0.122):** `workspaceIndependent: true` in
+  the MCP configuration makes the tools of an eligible local MCP server
+  available sooner across workspaces. Aide installs no Copilot MCP
+  configuration.
+- **Skill budget (v1.0.123):** Copilot warns when skill information is
+  shortened or left out because it is over the prompt budget, and names
+  `SKILL_CHAR_BUDGET` as the setting that raises it. Skills listed in
+  `disabledSkills` are left out of the warning. Aide's skills in
+  `~/.agents/skills/` count towards the budget; whether they reach it has
+  not been checked.
+- **Programmatic tool calling (v1.0.123)** is turned on in `/settings`.
+  It is off by default and takes effect after a restart. Aide does not
+  turn it on.
 - **Assisted Permissions (v1.0.119):** an action that matches an
   enterprise `permissions.ask` rule always needs a person's approval.
 - **Exit code:** a non-interactive run exits 0 when a session write fails
@@ -741,6 +795,17 @@ From v0.173 ([source](https://github.com/openai/codex/releases/tag/rust-v0.173.0
 - With `config_server.oauth` left out, Codex finds the OAuth endpoints a
   config server publishes. Aide configures no config server.
 
+From v0.175 ([source](https://github.com/openai/codex/releases/tag/rust-v0.175.0)):
+
+- `-c` and `--config` are deprecated and take only legacy configuration
+  keys; anything else goes in `config.toml` or a dedicated flag. Neither
+  `aide-run-spec` nor the dashboard passes either to Codex (checked
+  2026-12-09).
+- `codex cloud` and `codex apply` are removed; `codex exec --cloud` runs
+  a Cloud task from a script. Aide calls none of them.
+- A plugin can declare hooks in its `plugin.json`, through the same
+  approval as other hooks. Aide ships no Codex plugin.
+
 **Turning skills off** ([source](https://learn.chatgpt.com/docs/build-skills),
 2026-11-03). A skill is disabled without being deleted by a
 `[[skills.config]]` entry in `~/.codex/config.toml`. Each entry takes
@@ -772,7 +837,8 @@ server instead of a local one; Aide does not use it.
 nor `--add-dir` (verified on 0.154.0). From v0.172 a resumed thread
 keeps the sandbox, working directory and workspace roots it started with
 unless overridden, and `-c sandbox_mode="<mode>"` overrides the sandbox
-(verified on 0.172.0, 2026-11-24). `aide-run-spec` does not use it: every
+(verified on 0.172.0, 2026-11-24; from v0.175 `-c` takes only legacy
+keys, see "config.toml"). `aide-run-spec` does not use it: every
 Codex turn, resumed or not, runs inside srt with
 `--dangerously-bypass-approvals-and-sandbox` (the runner's
 `safety-flags.sh`).
