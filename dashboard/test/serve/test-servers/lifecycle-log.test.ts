@@ -1,7 +1,7 @@
 // The board's own log says what a start spawned and why one did not
-// come up (2026-09-10). Four presses of the start link had left four
-// empty work directories and nothing in the log to tell which of them
-// failed where, or whether the round was ever spawned at all.
+// come up. Without it, repeated presses of the start link leave empty
+// work directories and nothing to tell which of them failed where, or
+// whether the round was ever spawned at all.
 import { afterEach, beforeEach, describe, expect, spyOn, test } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -105,9 +105,9 @@ describe("the board log says what a start did", () => {
 
 });
 
-// A stop says who asked and what was signalled, before the signal goes
-// (2026-09-14): a board that died with nothing in the log to say why
-// had cost hours of guessing.
+// A stop says who asked and what was signalled, before the signal goes:
+// a board that dies with nothing in the log to say why leaves only
+// guessing.
 describe("the board log says why a board was stopped", () => {
   test("a stop names the board, the reason and the group it signals", async () => {
     const ctx = makeCtx();

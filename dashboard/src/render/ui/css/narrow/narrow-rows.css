@@ -5,8 +5,8 @@
      the state starts once the row is open (the same sum as that grid's
      first column, below), so the state does not move when the fold
      opens. Written AFTER the head row's generic cell rules above (auto
-     width, no side padding), since it overrides both. The pips are back on a phone since 2026-09-11: alone at the
-     left of its line the badge read as a stray, and the pips say at a
+     width, no side padding), since it overrides both. The pips are drawn on a phone: alone at the
+     left of its line the badge reads as a stray, and the pips say at a
      glance what the phase lines under a shut row cannot. */
   /* The pips and the badge are two cells of the flex line now, in that
      order, so nothing here places them: the grid this rule used to build
@@ -46,17 +46,14 @@
   table.speclist[data-list="specs"] tr.specstate > td[data-col="actions"] { order: 1; flex: 0 0 auto; }
   table.speclist[data-list="specs"] tr.specstate > td[data-col="actions"] > .row { display: flex; flex-wrap: nowrap; }
   table.speclist[data-list="specs"] tr.specstate > td[data-col="state"] { order: 2; }
-  /* No "· " separator before the cost (removed 2026-08-24): it read
-     fine while date and cost sat side by side, and as a stray leading
-     dot every time the cost wrapped alone or the date showed the
-     checking bar. The flex gap already separates the two. */
+  /* No "· " separator before the cost: it reads as a stray leading dot
+     every time the cost wraps alone or the date shows the checking bar.
+     The flex gap already separates the two. */
 
-  /* .spec-name/.spec-title carry a desktop alignment width (27rem
-     each), and it MUST be overridden here — width: auto, put back
-     2026-08-24 after being dropped in an earlier round: the 27rem
-     (432px) held below ~480px viewports and pushed the pips out of the
-     right edge. It looked fine at the window width it happened to be
-     tested at, which is how the regression slipped through. */
+  /* .spec-name/.spec-title may carry a desktop width (.spec-title a
+     27rem cap), and it MUST be overridden here: 27rem (432px) held below
+     ~480px viewports pushes the pips out of the right edge, and looks
+     fine at whatever wider window width it happens to be tested at. */
   .spec-name, .spec-title { width: auto; max-width: none; box-sizing: border-box; }
 
   /* A long name gets two lines before it clamps to an ellipsis, instead
@@ -69,10 +66,9 @@
      kept its own intrinsic width and wrapped a line early, leaving the
      space the auto-margin before the pips was not using empty instead
      of given to the name. */
-  /* The name box stays a box. It was dissolved until 2026-09-22, so the
-     pips inside it could reach the row's second line — the title has a
-     row of its own now (head-row.ts) and the pips a cell of their own, so
-     dissolving it only put the title on the line under its own chevron. */
+  /* The name box stays a box: the title has a row of its own
+     (head-row.ts) and the pips a cell of their own, so dissolving it
+     would only put the title on the line under its own chevron. */
 
   /* No sortable column headings on mobile: "Spec/State/Started/Cost"
      headed a column layout that is gone at this width (Started and
@@ -80,13 +76,12 @@
      the mock draws no heading row here at all. */
   table.list thead, #jobrows .listhead { display: none; }
 
-  /* The fold control (design handoff, mobile-spec-row), second attempt
-     (2026-08-24). The first attempt toggled .modelcell between
-     display:block and table-cell depending on the checkbox, and that
-     was the bug: a table computes ONE column layout from ALL its rows,
-     so rows disagreeing about their display type scattered the
-     selects and tick boxes into the wrong columns. This version never
-     lets the table's column layout see these rows at all: EVERY subrow
+  /* The fold control (design handoff, mobile-spec-row). A table
+     computes ONE column layout from ALL its rows, so rows disagreeing
+     about their display type (.modelcell toggled between display:block
+     and table-cell by the checkbox) scatter the selects and tick boxes
+     into the wrong columns. So the table's column layout never sees
+     these rows at all: EVERY subrow
      is a flex line, identically, open or shut — the same technique
      tr.spechead above uses, where it holds up. Per-row state changes
      inside a flex container affect only that row.
@@ -94,10 +89,9 @@
      [name] [tick box] [status] [AI/model box] on one line — the name
      column fixed at --phase-w so the box and status start at the same
      x on all four lines (the number is argued at the top of this
-     block). The pair used to sit
-     behind a chevron per phase line; against the 418px floor it fits
-     beside the rest, and a control whose whole job was to hide two
-     fields that fit is a control to explain for nothing.
+     block). No chevron per phase line hides the pair: against the
+     418px floor it fits beside the rest, and a control whose whole job
+     is to hide two fields that fit is a control to explain for nothing.
 
      display:contents on .modelcell and its .row lifts the box and
      .aimodel up to be flex items of the row itself; selectors like
@@ -147,7 +141,7 @@
   /* The "Phase | AI Model Select" caption row heads a desktop column
      layout that does not exist at this width; the mock draws no such
      row on mobile at all. */
-  /* The caption line is drawn here too (asked for 2026-09-10), as a
+  /* The caption line is drawn here too, as a
      flex line like the phase lines under it, each caption over its own
      column in THIS layout's order — name, AI/model box, tick, state —
      and the row's action button where the state stands. The AI and
@@ -258,8 +252,8 @@
 @media (max-width: 40rem) {
   /* The sub-400px default: 3.125rem, 12px less than the 3.875rem that
      held "Sonnet" bare. The room goes to the phase line's
-     own fold control, which every line reserves here since 2026-09-22
-     so the names read down one edge; the button's own text ellipsis-
+     own fold control, which every line reserves here so the names
+     read down one edge; the button's own text ellipsis-
      clips a word earlier, and its full name is a tap away. The block
      below overrides it wider again from 440px. */
   table.list { --aimodel-w: 3.125rem; }
@@ -327,13 +321,13 @@
    fixture): at 8rem, the button wraps Time onto a second line up to
    412-416px and fits cleanly from 413-417px on — close enough to the
    400px (25rem) start of this whole band that ONE step, from 400px,
-   was not safe, contrary to this file's first guess. 27.5rem (440px) is
+   is not safe. 27.5rem (440px) is
    the inner cutoff instead, with room under that measured edge; below
    it the compact button applies (the pair does not fit yet, so the button stays the
    sub-400px default, unchanged) and this block does not apply at all.
-   It moved out from 27rem on 2026-09-22, when the phase line began
-   reserving its fold control's width: at 432px the Norwegian labels
-   and the full button no longer shared the line. */
+   Not 27rem: with the phase line reserving its fold control's width,
+   at 432px the Norwegian labels and the full button do not share the
+   line. */
 @media (min-width: 27.5rem) and (max-width: 40rem) {
   table.list { --aimodel-w: 8rem; }
 }

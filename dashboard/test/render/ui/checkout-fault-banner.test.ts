@@ -1,11 +1,11 @@
 // A checkout the dashboard will not touch is said at the top of every
 // page, not only in a log file.
 //
-// On 2026-09-21 woodstack's own checkout went missing. The queue said so
-// once, at 09:03, in `~/Library/Logs/aide-dashboard/serve.log`; what the
-// board showed was four rows with no spec number and the wrong state,
-// and nothing anywhere said why. The board's own state belongs beside
-// the install warning and the tool faults, where every visit sees it.
+// A project's checkout that goes missing is otherwise said once, in
+// `~/Library/Logs/aide-dashboard/serve.log`, while the board shows rows
+// with no spec number and the wrong state, and nothing anywhere says
+// why. The board's own state belongs beside the install warning and the
+// tool faults, where every visit sees it.
 
 import { beforeEach, describe, expect, spyOn, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";

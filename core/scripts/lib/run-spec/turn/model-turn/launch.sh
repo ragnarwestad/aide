@@ -18,7 +18,6 @@ turn_launch() {
   # read, unless it believes it runs over SSH: then it keeps it in
   # ~/.gemini/antigravity-cli/antigravity-oauth-token, the one file of it a
   # turn is given (setup/srt.sh). The board signs in the same way.
-  # Verified with agy 1.5.23, 2026-12-03.
   if [ "$tool" = "antigravity" ]; then
     export AGY_CLI_DISABLE_AUTO_UPDATE=true SSH_CONNECTION="${SSH_CONNECTION:-127.0.0.1 0 127.0.0.1 0}"
   fi

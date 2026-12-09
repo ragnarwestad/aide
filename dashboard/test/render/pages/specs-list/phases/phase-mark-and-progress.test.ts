@@ -87,7 +87,7 @@ describe("a running implement says which third it is in", () => {
   const rows = openRowsAt("2026-08-23T12:00:00Z");
   const subRow = (html: string, phase: string) =>
     html.match(new RegExp(`<tr class="subrow[^"]*"[^>]*data-step="${phase}">.*?</tr>`))?.[0] ?? "";
-/** The pips came off the specs list on 2026-09-07: what a running
+/** The specs list draws no pips: what a running
    *  third says in WORDS is on the phase line, and the pips themselves
    *  — thirds included, from the same phase data — are drawn and tested
    *  on the spec page's own Overview

@@ -77,14 +77,11 @@ function checkAddRequest(req: AddProjectRequest): { name: string; gitUrl: string
   const name = req.name?.trim() ?? "";
   const nameError = projectNameError(name);
   if (nameError) return fail("name", nameError);
-  // The one way in. A project used to be addable by naming a directory
-  // already on the host, and the two layouts that left behind are what
-  // made a delete in `ensureDashboardCheckout` destroy woodstack on
-  // 2026-09-21: for a cloned project the entry under the projects root
-  // IS the dashboard's own checkout, for a registered one it was the
-  // person's, and one line could not be right about both. One layout
-  // now: every project is cloned, and the entry is always the
-  // dashboard's own.
+  // The one way in: every project is cloned, so the entry under the
+  // projects root is always the dashboard's own checkout. A directory
+  // already on the host is never registered — with two layouts the
+  // entry is the dashboard's in one and the person's in the other, and
+  // code that acts on it cannot be right about both.
   if (!gitUrl) {
     return fail("name", "say where the project comes from: its git address, which the dashboard clones");
   }

@@ -192,23 +192,17 @@ export function helpPopover(what: string, body: string, id?: string): string {
 // --- back link -------------------------------------------------------------------
 
 /** The one back-navigation control every subpage carries, top-left,
- *  labelled "← Back" — replacing the three different
- *  treatments this dashboard drew for it (a bare `<a>` inside `.intro`,
- *  a `.btn` anchor with no wrapper, a `.btn` "Cancel" beside the primary
- *  action) with one. `.intro` is reused rather than invented: it is
- *  already the spacing rule `tabbedBody()` relies on for exactly this
- *  line.
+ *  labelled "← Back" — one treatment for every page. `.intro` is reused
+ *  rather than invented: it is already the spacing rule `tabbedBody()`
+ *  relies on for exactly this line.
  *
- *  `.backlink`, not `.btn`: it shared the boxed button look until
- *  2026-08-27, which made a real navigation link indistinguishable from
- *  the buttons beside it that submit a form.
+ *  `.backlink`, not `.btn`: the boxed button look would make a real
+ *  navigation link indistinguishable from the buttons beside it that
+ *  submit a form.
  *
  *  A given `title` draws the page's own `<h1>` beside the
- *  link instead of below it, in a `.backhead` flex row — replacing
- *  `pageShell()`'s separate `<div class="pagehead">` or a page's own
- *  hand-written `<h1>` after `backLink()`, either of which left the
- *  title on a line of its own. Omitted, the markup is exactly what it
- *  was before `title` existed. */
+ *  link instead of below it, in a `.backhead` flex row, rather than on
+ *  a line of its own. Omitted, the link stands alone. */
 export function backLink(
   href: string, title?: string | { html: string }, trailing = "",
   /** On a page with tabs: the page script keeps this Back while the
@@ -272,9 +266,8 @@ export function resolveBackHref(
 // --- progress pips -------------------------------------------------------------------
 
 /** The whole workflow in six millimetres, on the line you are already
- *  reading. Shared by the list and the job page, which computed the
- *  same three-way answer independently until this existed. */
-// `waiting` and `refused` (2026-09-11): the pip on a phase line takes
+ *  reading. Shared by the list and the job page. */
+// `waiting` and `refused`: the pip on a phase line takes
 // the colour of the badge beside it, so the two never say a phase's
 // state in two colours — amber for held back/stopped, red for failed.
 export type PipKind = "past" | "now" | "queued" | "todo" | "waiting" | "refused";

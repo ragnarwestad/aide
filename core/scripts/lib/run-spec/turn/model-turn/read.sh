@@ -158,9 +158,8 @@ model_turn_read_opencode() {
   # last one alone would report the final step's numbers as the whole
   # run's. A turn that failed says so in an `error` event instead, and
   # that event wins: it is the only place a message to show the reader
-  # exists. Verified 2026-09-16 against opencode 1.18.31, whose error
-  # event carries `.error.name` with the human sentence under
-  # `.error.data.message`; opencode 2.2.6 carries `.error.type` with the
+  # exists. opencode 1.18.31's error event carries `.error.name` with the
+  # human sentence under `.error.data.message`; opencode 2.2.6 carries `.error.type` with the
   # sentence under `.error.message`.
   error_json="$(tail -c +"$turn_from" "$transcript" 2>/dev/null \
     | jq -Rc 'fromjson? | select(type == "object" and .type == "error")' 2>/dev/null | tail -n 1)"
@@ -225,7 +224,7 @@ model_turn_read_antigravity() {
   # `step_update` carrying that call's own usage, so this turn's tokens are
   # the sum over the calls in its own bytes. Thinking is billed as output,
   # and counted there for the reason codex's reasoning is. agy names no
-  # dollar figure. Verified against agy 1.5.23, 2026-12-03.
+  # dollar figure.
   local turn_bytes
   error_json=""
   turn_bytes="$(tail -c +"$turn_from" "$transcript" 2>/dev/null)"
@@ -276,12 +275,9 @@ model_turn_read_claude() {
   fi
   # `status: rejected` alone is NOT a stop: it says the subscription
   # window is spent, and the very same event says whether purchased
-  # credit is carrying the request anyway. Measured 2026-08-25, when
-  # every run for two days was reported stopped while finishing its
-  # work — the seven-day window was spent, `overageStatus: allowed`
-  # and `isUsingOverage: true` covered every call, and the branch that
-  # wins below is ahead of the one that reads the successful result.
-  # A real stop has the credit refused beside it
+  # credit is carrying the request anyway (`overageStatus: allowed`,
+  # `isUsingOverage: true`), and read as a stop it would win over the
+  # successful result read below. A real stop has the credit refused beside it
   # (`overageStatus: rejected`, `overageDisabledReason: out_of_credits`,
   # `isUsingOverage: false`), so the credit in use is what tells the two
   # apart. Absent means false: an older CLI emitted neither field. A model

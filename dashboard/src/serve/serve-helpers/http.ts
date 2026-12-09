@@ -52,11 +52,10 @@ export function cookieValue(header: string | null, name: string): string | null 
 /** Which column the list is sorted by, and which way.
  *
  *  It lives in the query string, so a link can carry it to someone
- *  else. That alone was not enough to keep it: the Specs tab is a plain
- *  `/`, so is the redirect after Create, and so is a bookmark or the
- *  installed app's own launch — every one of them threw the reader's
- *  choice away and went back to the default (asked for 2026-08-23,
- *  "jeg klikker på Started for å få det rett og så er det endret igjen").
+ *  else. That alone does not keep it: the Specs tab is a plain `/`, so
+ *  is the redirect after Create, and so is a bookmark or the installed
+ *  app's own launch — every one of them would throw the reader's choice
+ *  away and go back to the default.
  *
  *  So the choice is remembered in a cookie, the way the theme and the
  *  unit are remembered in storage: an explicit `?sort=` still wins and

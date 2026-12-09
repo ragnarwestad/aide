@@ -18,14 +18,6 @@
      (min-width: auto), so a long spec name forced the whole row — and
      with it the table — wider than the viewport instead of letting the
      label's own ellipsis do its job. */
-  /* The first cell and the name box inside it are dissolved (2026-09-07,
-     the 360px round): the title has line 1 to itself, and the pips —
-     which live INSIDE the name box, where a desktop wants them — have
-     to reach line 2 to stand beside the button and the badge. A cell
-     cannot wrap around another cell's boundary and a child cannot
-     leave its parent's box, so both boxes go and their contents become
-     items of the row itself. The same technique the phase lines use for
-     `.modelcell`. */
   /* The pips' cell keeps the room the phase lines' own name, box and
      tick take up, so the badge after it starts where a phase's state
      starts once the row is open — the same sum the caption line's grid
@@ -58,12 +50,11 @@
      why a row with a summary wrapped and an archived one (which has
      none) did not. */
   table.list tr.spechead .spec-title { order: 4; flex: 0 0 100%; }
-  /* The header line starts further left than the phase lines under it
-     (asked for 2026-08-24): the fold+name is the row's MAJOR line, and
-     the base cell padding (var(--sp-3)) put it flush with the minor
-     detail lines an open row shows. The cell itself is dissolved above,
-     so the padding it used to carry is gone with it; the subrows keep
-     theirs and so read as indented under this line. */
+  /* The header line starts further left than the phase lines under it:
+     the fold+name is the row's MAJOR line, and the base cell padding
+     (var(--sp-3)) would put it flush with the minor detail lines an
+     open row shows. The subrows keep theirs and so read as indented
+     under this line. */
 
   table.list tr.specstate > td:not(:first-child) { flex: 0 0 auto; min-width: 0; }
   /* The chevron's COLUMN is gone at this width (its width is 0 in
@@ -123,9 +114,9 @@
   /* What IS reserved on this line is the badge's SLOT — or the action
      button after it starts wherever the state's wording happens to
      end, in a different place on every row. On the holder, never the
-     badge itself: a min-width on the pill stretched its coloured
-     background (2026-08-24). Sized for the longest label it can carry
-     now that the resting texts are one word ("ready"/"done"):
+     badge itself: a min-width on the pill stretches its coloured
+     background. Sized for the longest label it can carry, the resting
+     texts being one word ("ready"/"done"):
      "implementing queued", 19 characters of fs-s plus dot and padding. */
   /* The badge takes its own text's width here. The 9rem it reserved
      was sized for the longest label there is ("implementing queued")
@@ -135,9 +126,9 @@
      144px of reserved width and wrapped the state onto a third line. */
   table.list tr.specstate .badgeslot { width: auto; margin-left: 0; }
   /* The desktop's one-width badges (7.5rem, status-badge.css) do not
-     fit a phone line: every badge wrapped onto a line of its own and
-     pushed the button off the row (2026-09-10). Each badge is its own
-     word's width here, as it was. */
+     fit a phone line: every badge would wrap onto a line of its own and
+     push the button off the row. Each badge is its own word's width
+     here. */
   table.list td[data-col="state"] .badge { min-width: 0; }
   /* No side padding on a phone: a phase line is name, box, tick and
      state on ONE line down to 360px, and 24px a side was what tipped

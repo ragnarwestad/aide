@@ -1,9 +1,6 @@
 // The restart a landing asks for: it waits for every landing elsewhere
 // to clear first, it is asked for rather than fired from inside the
-// merge loop, and install-after-merge.sh no longer fires one itself.
-//
-// Split out of landing-window-and-repo-lock.test.ts 2026-09-04; the
-// tests are unchanged and keep their names.
+// merge loop, and install-after-merge.sh fires none itself.
 
 import { afterEach, describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";

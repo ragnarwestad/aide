@@ -83,10 +83,10 @@ export function modelFields(opts: ScheduleFormOptions, lang: Language = "en", fo
   // The two side by side in ONE grid item, not one per column track.
   // `.scheduleform` is a two-column grid whose tracks are sized by Cron
   // and Prompt file path, so a field dropped straight into it lands
-  // under one of those — which put the AI at the far left and the model
-  // an input's width away from it. They belong together, in the order
-  // they are read, the way the phase lines and the New-spec form already
-  // have them (2026-08-31).
+  // under one of those — the AI at the far left and the model an
+  // input's width away from it. They belong together, in the order
+  // they are read, the way the phase lines and the New-spec form have
+  // them.
   return (
     `<span class="row">` +
     (aiSelect ? field(t(lang, "schedule.ai"), aiSelect) : "") +

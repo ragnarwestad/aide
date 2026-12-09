@@ -54,10 +54,10 @@ export function runNowForm(project: string, name: string, lang: Language = "en")
   });
 }
 
-// Delete, at the far right of the row it deletes (asked for
-// 2026-08-31). It was on the entry's own Edit page, which is the one
-// place a reader goes to CHANGE an entry — reaching it meant opening
-// the thing you had decided to be rid of.
+// Delete, at the far right of the row it deletes, not on the entry's
+// own Edit page: that is the one place a reader goes to CHANGE an
+// entry, and reaching it would mean opening the thing you had decided
+// to be rid of.
 //
 // The control is a plain button, script-only (no confirm page
 // behind it). Its click opens the board's one confirmation
@@ -67,8 +67,7 @@ export function runNowForm(project: string, name: string, lang: Language = "en")
 // the entry's own, which is gone once the entry is.
 //
 // What it asks is the question itself, in the heading, with the two
-// answers under it. It asked for the entry's exact name, typed back,
-// until 2026-09-08.
+// answers under it — no name typed back.
 export function deleteControl(
   project: string, name: string, o: { done?: string } = {}, lang: Language = "en",
 ): string {

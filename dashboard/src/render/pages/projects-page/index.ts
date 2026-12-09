@@ -3,7 +3,7 @@
 //
 // The listing (`projects-page/overview-list.ts`) is served, not
 // generated — adding a project is a mutating action, which needs a
-// server behind it. Add follows the New-spec pattern (2026-08-19): a real
+// server behind it. Add follows the New-spec pattern: a real
 // button at the top right of the list that opens a page of its own with
 // Save and Cancel. Remove is on the project's own row of the list.
 //
@@ -138,10 +138,8 @@ export function renderProjectsPage(
     (opts.error ? rowMessage("failed", opts.error, { hook: "refusal", tag: "p" }) + "\n" : "") +
     // One line above the list: the counts on the left, Add on the right
     // — the same shape the spec list's filter row has, where its own
-    // count sits beside New spec. Add used to stand alone here, between
-    // an <h1> and an <h2> that both said "Projects", and read as
-    // floating between two titles rather than sitting on the list
-    // (2026-08-21).
+    // count sits beside New spec. Standing alone between two titles,
+    // Add would read as floating rather than sitting on the list.
     `<div class="listtop">${projectSummary(projects, lang)}` +
     `${btnLink({ href: ADD_PROJECT_ROUTE, label: t(lang, "project.add"), variant: "primary" })}</div>\n` +
     // Remove is on each removable project's own row.
@@ -305,8 +303,7 @@ function addAboutRow(lang: Language): string {
   );
 }
 
-// The Add form, on a page of its own (asked for 2026-08-19, New spec as
-// the pattern): Save adds the project and goes to its Config tab, Cancel
+// The Add form, on a page of its own (New spec as the pattern): Save adds the project and goes to its Config tab, Cancel
 // returns having done nothing.
 export function renderAddProjectPage(
   entries: NavEntry[],

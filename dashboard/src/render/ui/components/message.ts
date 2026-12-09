@@ -87,7 +87,7 @@ export function rowMessageParts(
       : esc(capitalizeFirst(p.text));
   // What a part unfolds (`after`) goes INSIDE its own box, under the
   // words: the message grows to hold it, rather than the unfolded list
-  // hanging below a box it belongs to (2026-09-25).
+  // hanging below a box it belongs to.
   const box = (v: MessageVariant, body: string, lead = "", hook = o.hook, after = ""): string =>
     `<${tag} class="${[hook, "rowmsg", v].filter(Boolean).join(" ")}">${lead}${MESSAGE_ICON[v]}<span>${body}</span>${after}</${tag}>`;
   // `end` is trusted markup drawn inside the last box, after its words: a

@@ -2,8 +2,7 @@ import { cancelLanding } from "../../../src/serve/land-branch/cancel-landing.ts"
 import { createRootLock } from "../../../src/serve/serve-helpers/config.ts";
 import { WaitingQueue } from "../../../src/queue/waiting";
 import { waitForDeploy } from "../../../src/serve/deploy-job/landing-hold.ts";
-// The one line the landing gained (2026-09-09): a merge whose branch
-// delete succeeded takes that branch out of the cached open set for the
+// A merge whose branch delete succeeded takes that branch out of the cached open set for the
 // root it just changed. Without it, `peekOpenSpecBranches` — which the
 // archived row reads — goes on naming a branch this process has already
 // deleted, and the row says "its branch is still on origin — re-run

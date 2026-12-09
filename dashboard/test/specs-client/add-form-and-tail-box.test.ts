@@ -9,9 +9,8 @@ import {
 //
 // The answer the server worked out — whether a run can start in the
 // project just added, and every reason it cannot — must reach the
-// reader. It was thrown away once (Skjer, 2026-08-20: added, looked
-// added, and the reasons it could not run were in a response body
-// nobody ever saw). The page goes to the new project's Config tab, which
+// reader: left in a response body nobody sees, the project looks added
+// and the reasons it cannot run are lost. The page goes to the new project's Config tab, which
 // the server draws with that answer in full; staying left Save live
 // under a line saying it worked, offering to add the same project again.
 describe("a successful Add goes to the new project's Config tab", () => {

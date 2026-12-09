@@ -107,9 +107,9 @@ describe("finding a test server again", () => {
   });
 
   // The Deploy tab's own test server serves the serving
-  // checkout's branch from a DETACHED worktree, and a restart forgot it:
-  // the next press then failed to start a second one on a port the
-  // first still held (2026-09-13).
+  // checkout's branch from a DETACHED worktree, and a restart must not
+  // forget it: the next press would then fail to start a second one on
+  // a port the first still holds.
   test("a detached round worktree is the main board, serving the checkout's own branch", async () => {
     const work = roundWorkDir();
     const store = new TestServerStore();

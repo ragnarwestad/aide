@@ -72,18 +72,18 @@ export const phaseWordCell = (
         // so the full text has to stay reachable through the title.
         showsAttemptCount(attempts) ? `${w.badge.label} (${attempts}) — ${attempts} attempts` : w.badge.label,
       )
-    // A dash, the same one Created and Cost draw for "nothing here"
-    // (2026-09-08): the sentence "not run yet" said in words what an
-    // empty state cell says by being empty, in the column where every
-    // other row carries one word.
+    // A dash, the same one Created and Cost draw for "nothing here": a
+    // sentence such as "not run yet" would say in words what an empty
+    // state cell says by being empty, in the column where every other
+    // row carries one word.
     // A phase CAN have attempts behind it and still read as nothing:
     // the FILES decide the word, and two failed runs leave them saying
     // nothing happened. The count rides on the dash then, the same way
     // it rides in the badge above.
     // `data-none` is what the stylesheet indents it by: a badge carries
-    // its own padding, so a bare dash left at the cell's edge sat four
-    // characters left of every word under it and read as stuck to the
-    // column's left edge.
+    // its own padding, so a bare dash left at the cell's edge would sit
+    // four characters left of every word under it and read as stuck to
+    // the column's left edge.
     : `<span class="muted small" data-none${showsAttemptCount(attempts) ? ` title="${attempts} attempts"` : ""}>` +
       `–${showsAttemptCount(attempts) ? ` (${attempts})` : ""}</span>`);
 

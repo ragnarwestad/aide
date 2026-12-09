@@ -400,8 +400,8 @@ describe("saveSpecFiles", () => {
   });
 
   // Both files are staged from the SPEC folder, where a bare filename
-  // means something — the mistake that left the first real save
-  // uncommitted in the shared checkout (2026-08-21).
+  // means something — staged from anywhere else, the save is left
+  // uncommitted in the shared checkout.
   test("every file is staged, and the staged question is asked where the bare names mean something", async () => {
     const { root, dir } = twoFileCheckout();
     const git = twoFileGit(root);

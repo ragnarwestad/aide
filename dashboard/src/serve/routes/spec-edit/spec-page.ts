@@ -1,7 +1,5 @@
 // the spec page itself, its Update, and the Save that writes one of the spec's files. One of the three families `handleSpecEditRoutes` asks in
-// turn (split 2026-09-04: the file had reached 567 lines). Every
-// check is the one it was, in the order it was in, and answers
-// `null` for a path that is not its own.
+// turn. Every check answers `null` for a path that is not its own.
 import { refreshTestServerStatus, startTestServer } from "../../test-servers/lifecycle.ts";
 import { testServerFailedPage, testServerUrlFor, waitingForTestServerPage } from "./test-server-waiting.ts";
 import { writeSpecFile } from "./shared.ts";
@@ -67,9 +65,8 @@ function specInRow(
 // what is wanted, and this is the moment there is one to ask for.
 // ONE attempt per spec, whatever happens next. The waiting page
 // reloads onto this same URL, so anything that starts a board
-// here starts one every few seconds — 1821 of them on
-// 2026-09-07, each dying on a branch the first had already
-// checked out. An entry of ANY kind means the attempt was made:
+// here starts one every few seconds, each dying on a branch the
+// first has already checked out. An entry of ANY kind means the attempt was made:
 // running goes to it, failed says so, starting waits.
 // Set only by the failed page's own "Try
 // again" link — the one thing that tells a deliberate press apart

@@ -1,7 +1,7 @@
 // A specs root has to be a full path. The server reads a relative one
-// from its own working directory — the dashboard's own checkout — so on
-// 2026-09-24 `aide-specs/claude-plattform`, saved on a project's page,
-// made a folder inside that checkout and set the project up to clone the
+// from its own working directory — the dashboard's own checkout — so a
+// path like `aide-specs/<name>`, saved on a project's page, makes a
+// folder inside that checkout and sets the project up to clone the
 // dashboard's own repository as its specs. Refused where it is typed, on
 // Add and on a save, before anything is written or cloned.
 

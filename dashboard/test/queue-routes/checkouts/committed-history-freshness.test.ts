@@ -15,15 +15,15 @@ afterEach(() => harness.cleanup());
 
 // The runner owns the record of what has run.
 //
-// Two incidents on 2026-08-21, in opposite directions. One implement
-// had RED and GREEN done and every test green, and was killed by the
-// step's own time limit before the model reached the part that writes
-// `4-status.md` — so the row read "implement not run" about a spec
-// whose code was committed on its branch. The other's four files were copied
-// from a sibling whose analyze had landed, so a brand-new spec claimed
-// three steps and the row offered implement first.
+// The file's line can be wrong in either direction. An implement with
+// RED and GREEN done and every test green can be killed by the step's
+// own time limit before the model reaches the part that writes
+// `4-status.md` — and the row would read "implement not run" about a
+// spec whose code is committed on its branch. A brand-new spec whose four
+// files are copied from a sibling whose analyze has landed would claim
+// three steps, and the row would offer implement first.
 //
-// The commits are the record now. The file's line is a claim, and a
+// The commits are the record. The file's line is a claim, and a
 // claim the history does not support is said out loud on the row.
 describe("what has run is what has been committed", () => {
   const specDir = (dir: string) => join(dir, "root", "aide", "specs", "81-queue-and-runner");

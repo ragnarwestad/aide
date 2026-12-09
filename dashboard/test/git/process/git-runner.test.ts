@@ -4,13 +4,12 @@
 // spawns nothing, and that stays true — this is the wrapper underneath
 // the thing it fakes.
 //
-// "ENOENT ... posix_spawn 'git'" arrived on a page that had been
-// working (2026-08-23). The branch check walks every project's specs
-// root, two projects on this host have never had one, and `cwd` on a
-// missing directory fails inside the spawn. The error names the
-// command, so it reads as a machine with no git rather than a path
-// with no directory — and it was thrown, not returned, so it took the
-// page with it.
+// The branch check walks every project's specs root, a project may
+// have none, and `cwd` on a missing directory fails inside the spawn
+// with "ENOENT ... posix_spawn 'git'". The error names the command, so
+// it reads as a machine with no git rather than a path with no
+// directory — and thrown rather than returned, it takes the page with
+// it.
 import { describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -36,10 +35,10 @@ describe("a directory that is not there is an answer, not a crash", () => {
 });
 
 // A clone is not a question. Four seconds is right for "is this branch
-// merged"; the specs repository took 4.3 s to clone on 2026-08-23 and
-// was killed at 4.0, leaving a `.git` with `objects` and no `HEAD`.
-// Every run then refused: the checkout it needed was a directory that
-// was not a repository.
+// merged"; a specs repository can take longer than that to clone, and
+// a clone killed part-way leaves a `.git` with `objects` and no `HEAD`.
+// Every run then refuses: the checkout it needs is a directory that is
+// not a repository.
 describe("one call can ask for longer than the default", () => {
   // Emit output before waiting long enough for the default timeout to fire.
   // Both calls use the same finite workload; only their timeout differs.

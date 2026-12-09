@@ -27,9 +27,9 @@ describe("create is the first phase line", () => {
   const subRow = (html: string, phase: string) =>
     html.match(new RegExp(`<tr class="subrow[^"]*"[^>]*data-step="${phase}">.*?</tr>`))?.[0] ?? "";
   const order = (html: string) => [...html.matchAll(/data-step="([^"]+)"/g)].map((m) => m[1]);
-  /** The pips came off the specs list on 2026-09-07; each phase's own
-   *  state is read on its LINE here, and the pips are tested where they
-   *  still are, on the spec page's Overview. */
+  /** The specs list draws no pips: each phase's own state is read on
+   *  its LINE here, and the pips are tested where they are, on the spec
+   *  page's Overview. */
 
   // --- Five lines, create first ---------------------------------
 
@@ -88,25 +88,20 @@ describe("create is the first phase line", () => {
     expect(analyze.match(/<select[\s\S]*?<\/select>/g)?.every((select) => !/^<select[^>]* disabled/.test(select))).toBe(true);
   });
 
-  // --- A fifth pip, past because the spec exists ----------------
+  // --- Create, past because the spec exists ----------------------
   //
-  // Create once had no pip: the glance was about
-  // the four phases a reader can still run. The hole made create read as
-  // a different kind of thing rather than as the phase already behind
-  // you — the same reason the phase LINE got a box on 2026-08-21 — so it
-  // is a pip like the other four now.
+  // Create is a phase like the other four, the one already behind you,
+  // not a different kind of thing.
   //
-  // It cannot simply be un-filtered. `done` comes from the git history,
+  // `done` cannot answer it alone. `done` comes from the git history,
   // which counts only `Run /aide-<step> for <folder>` commits, and a
   // spec written by hand has no create commit — every one of those would
-  // show a grey pip. The rule is the box's rule: a spec that exists was
-  // created, so the pip is past unless a create job is running right
-  // now.
+  // read as never created. The rule is: a spec that exists was created,
+  // so create is past unless a create job is running right now.
 
-  // Read on the PHASE LINE since 2026-09-07: the pips came off the specs
-  // list, and the rule they showed — a spec that exists was created — is
-  // the phase line's own word. The pips still draw it from the same
-  // data on the spec page's Overview.
+  // Read on the PHASE LINE: the rule — a spec that exists was created —
+  // is the phase line's own word. The pips on the spec page's Overview
+  // draw it from the same data.
   test("create reads done once the spec exists, with or without a create commit", () => {
     const withJob = rows(
       [createJob("116-landed")],
@@ -170,7 +165,7 @@ describe("create is the first phase line", () => {
     expect(runLine(withCreate)).toContain(">Implement</button>");
     expect(runLine(withoutCreate)).toContain(">Implement</button>");
     // And with everything built it names archive — never "create", and
-    // never the again-variant that went 2026-08-19.
+    // never a "Run again" variant.
     const allBuilt = rows([analyzed], [target("116-status", { done: ["analyze", "implement"] })]);
     expect(runLine(allBuilt)).not.toContain("Run again");
     expect(runLine(allBuilt)).toContain(">Archive</button>");
@@ -198,7 +193,7 @@ describe("create is the first phase line", () => {
 describe("a step still landing reads busy, not ready", () => {
   const target = specTarget;
   // Open: these read the row's one control, which rides the caption
-  // line the fold opens (2026-09-08). The head line they also read is
+  // line the fold opens. The head line they also read is
   // drawn the same way either way.
   const rows = openRowsAt("2026-08-26T12:00:00Z");
   const head = (html: string, folder: string) =>
@@ -245,12 +240,12 @@ describe("a step still landing reads busy, not ready", () => {
     expect(cell).not.toContain(">Cancel</button>");
   });
 
-  // The shape that used to hide the landing completely: the job has
-  // already stepped on to its NEXT step while the last one's branch is
-  // still merging, so `state` reads `queued` and the row drew
-  // "implementing 2/2" over a spec whose ANALYZE was landing — the one
-  // reason nothing in the queue could start (2026-09-04). The step named
-  // is the landing's own, the one just finished.
+  // The shape that can hide the landing completely: the job has already
+  // stepped on to its NEXT step while the last one's branch is still
+  // merging, so `state` reads `queued`, and a row reading it alone draws
+  // "implementing 2/2" over a spec whose ANALYZE is landing — the one
+  // reason nothing in the queue can start. The step named is the
+  // landing's own, the one just finished.
   test("a job queued on its next step while the last one lands says so", () => {
     const html = rows(
       [row({
@@ -364,7 +359,7 @@ describe("an unlanded archive failure names itself, not an unrelated phase", () 
 // so a three-step job waiting for its merge drew all three pips as
 // running at once: the row said three phases were live when none was.
 describe("a landing marks only the step being landed, not every finished step", () => {
-  // The compact header pips came off the list on 2026-09-07, so every
+  // The list draws no compact header pips, so every
   // assertion here reads the phase LINE's own badge — which only exists
   // once the row is OPEN, hence `openRows` below.
   const openRows = (list: QueueRowView[], done: string[] = []) =>

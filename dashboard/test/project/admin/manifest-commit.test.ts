@@ -1,7 +1,7 @@
 // A Settings save's manifest keys are committed and pushed in the
 // dashboard's own checkout, never left on disk. Left there, the next
 // pull into that checkout — every tick on every spec of the project —
-// was refused over "uncommitted changes" (paceup, 2026-09-18).
+// is refused over "uncommitted changes".
 //
 // Real git, a real bare origin: the rule is about what origin holds and
 // whether the checkout is clean afterwards, and a fake git can answer

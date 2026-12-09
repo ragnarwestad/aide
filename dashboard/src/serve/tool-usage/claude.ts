@@ -1,6 +1,6 @@
 // Claude Code's usage, read from what `claude -p /usage` prints. The
 // command answers from the account and runs no model (0 turns, $0,
-// checked 2026-10-02 on Claude Code 2.1.288). Its text is for a
+// Claude Code 2.1.288). Its text is for a
 // terminal, not a contract, so what cannot be read as windows is kept as
 // the tool printed it rather than guessed at.
 

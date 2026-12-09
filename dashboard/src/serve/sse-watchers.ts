@@ -73,9 +73,8 @@ export function notifyDeployWaiting(ctx: SseWatchersContext): void {
 // The two callers above are both the queue's own: a job moving, and
 // `POST /api/aide-run`. A spec created any other way — a `git pull`,
 // a hand-run `/aide-create`, a headless run's commit landing — writes
-// a directory and touches no job at all, so nothing was told and the
-// page stayed as it was until somebody reloaded it. Four specs added
-// on 2026-08-23 spent the day invisible that way.
+// a directory and touches no job at all, so without a watch nothing is
+// told and the page stays as it is until somebody reloads it.
 //
 // Each allowed project's specs root, and nothing wider: a recursive
 // watch on the projects root would fire on every `.git` internal,

@@ -1,4 +1,4 @@
-// The test board's own Run control (2026-09-11): `POST /api/self-run`
+// The test board's own Run control: `POST /api/self-run`
 // puts the board back to its start — live jobs cancelled, the project's
 // jobs dropped, the two throwaway repositories back to their first
 // commit as a new commit on main — and sends the round's fixtures
@@ -59,8 +59,8 @@ function repoWithHistory(dir: string, origin: string, tag: boolean): void {
   // `.gitignore`), which is what lets the config outlive a reset to the
   // first commit. Without this line the file is only kept out of the
   // commits below by a GLOBAL git ignore — which this machine has and a
-  // clean one (CI) does not, where `add -A` then committed it and the
-  // reset removed it as a tracked file (2026-09-13).
+  // clean one (CI) does not, where `add -A` then commits it and the
+  // reset removes it as a tracked file.
   writeFileSync(join(dir, ".gitignore"), ".aide/config\n");
   git(dir, "add", "fact.txt", ".gitignore");
   git(dir, "commit", "-q", "-m", "start");
@@ -87,7 +87,7 @@ describe("POST /api/self-run", () => {
   // that spec and is never re-run: no Run there, whatever is sent.
   // The round script seeds a branch board's fixtures through this route
   // when the board comes up; without that first press the board shows
-  // no specs at all (2026-09-12). What a branch board never gets is a
+  // no specs at all. What a branch board never gets is a
   // SECOND round: no Run button is drawn, and a press by hand is refused.
   test("on a board started from a spec's branch, the first press seeds the round and a second is refused", async () => {
     const { base, dir } = harness.start({

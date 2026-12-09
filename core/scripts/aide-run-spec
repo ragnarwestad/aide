@@ -179,7 +179,7 @@ early_refusal() {   # $1 = the refusal as one JSON line
 
 command -v jq >/dev/null 2>&1 || early_refusal '{"ok":false,"exitCode":2,"terminalReason":"refused","error":"jq is required"}'
 
-# Each phase of this run is a file beside the script (split 2026-09-04).
+# Each phase of this run is a file beside the script.
 # A missing one is an installation that did not finish, and it says so:
 # `source` on its own would die under `set -e` with no JSON at all, and
 # a caller reading the result file would see nothing but an exit code.
@@ -219,20 +219,18 @@ source "$SCRIPT_DIR/lib/spec-state.sh"
 # (aide-archive-spec) that never shares this gate's resolver functions.
 # shellcheck source=/dev/null
 source "$SCRIPT_DIR/lib/spec-transitions.sh"
-# The step's own clock, started before anything it does (2026-09-08).
-# It began beside the AI session and therefore measured the session
-# alone: the checkout, the worktree, the branch, the archive pre-check
-# and the reading of what came back were all outside it, and the figure
-# the phase file stamped was a part of the step presented as the whole.
-# The one thing it cannot cover is the commit and push that carry the
-# stamp itself — a number cannot include the writing of its own file.
+# The step's own clock, started before anything it does, so the figure
+# the phase file stamps covers the checkout, the worktree, the branch,
+# the archive pre-check and the reading of what came back, not the AI
+# session alone. The one thing it cannot cover is the commit and push
+# that carry the stamp itself — a number cannot include the writing of
+# its own file.
 step_started_at="$(date +%s)"
 
 # The run's own timeline, in its log: the clock and the seconds since
 # the start at each stage that can wait on something outside the run —
-# the checkout's lock, origin, the worktree, the model. A create step
-# stood still for seven minutes before its model started, and nothing
-# said where (2026-09-19).
+# the checkout's lock, origin, the worktree, the model — so a step that
+# stands still before its model starts says where it waited.
 # shellcheck disable=SC2329  # called from the lib/ files sourced below
 stage() {
   # The step's first line opens Aide's own first part (see aide_part_open).

@@ -41,7 +41,7 @@ const opts = (extra: Record<string, unknown> = {}) => ({
   ...extra,
 });
 
-// Claude Code 2.1.288, 2026-10-02, trimmed.
+// Claude Code 2.1.288, trimmed.
 const CLAUDE_SAMPLE = [
   "You are currently using your subscription to power your Claude Code usage",
   "",
@@ -56,7 +56,7 @@ const CLAUDE_SAMPLE = [
   "",
 ].join("\n");
 
-// codex-cli 0.159.3, 2026-10-02, trimmed.
+// codex-cli 0.159.3, trimmed.
 const CODEX_ANSWER = {
   id: 2,
   result: {

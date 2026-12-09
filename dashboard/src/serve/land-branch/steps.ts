@@ -122,9 +122,9 @@ export async function landStoppedStepBranch(
  *  The same argument as `landNewSpec`, at the other end of a spec's
  *  life: the list reads the main checkout, so a folder moved into
  *  `archive/` on a branch is still in the ACTIVE list here, and the row
- *  asks to be merged. That made the closing step end by handing back a
- *  task — 133 was archived twice on 2026-08-20 because the first run
- *  looked like it had failed.
+ *  asks to be merged. Left there, the closing step would end by handing
+ *  back a task, and a run that looks like it failed invites archiving
+ *  the spec twice.
  *
  *  Safe to do unpressed for a reason `implement` cannot claim: a
  *  headless archive writes two markdown changes in the specs repo and

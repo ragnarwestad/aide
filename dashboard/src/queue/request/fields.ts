@@ -67,7 +67,7 @@ export function lookUpModel(defaults: QueueDefaults, name: string): { name: stri
  *
  *  A description holds a problem, a solution and a table of acceptance
  *  criteria, and 2,000 characters cut a spec of eleven criteria off in
- *  the middle (2026-09-20). */
+ *  the middle. */
 export const TITLE_MAX = 120;
 export { DESCRIPTION_MAX };
 /** A Close reason's bound: its own, so the description's can move without it. */
@@ -208,9 +208,9 @@ export function jobModels(r: Record<string, unknown>, steps: WorkflowStep[], def
       // A phase left on "default" posts nothing to apply. Skipped, not
       // refused: the config's own per-step choice is the answer.
       if (name === undefined || name === null || name === "") continue;
-      // Skipped, not refused: since the phase lines' selects are always
-      // pre-filled (2026-08-19), every Run posts a name for all five
-      // steps, whichever are ticked. Only the ticked ones apply.
+      // Skipped, not refused: the phase lines' selects are always
+      // pre-filled, so every Run posts a name for all five steps,
+      // whichever are ticked. Only the ticked ones apply.
       if (!steps.includes(step as WorkflowStep) && !(PICK_PARTS as readonly string[]).includes(step)) continue;
       if (typeof name !== "string" || !NAME_RE.test(name)) return { ok: false, ...invalidRequest(`invalid model for ${step}`) };
       const found = lookUpModel(defaults, name);

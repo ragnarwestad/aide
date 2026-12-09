@@ -17,9 +17,8 @@ RESULT_OK = {
 }
 
 
-# What a real result event carries beside the cost, read off an actual
-# transcript on this machine (2026-08-19, `claude` 2.1.x): `modelUsage`
-# is the SESSION's total, keyed by model and named in camelCase, while
+# What a real result event carries beside the cost (`claude` 2.1.x):
+# `modelUsage` is the SESSION's total, keyed by model and named in camelCase, while
 # the flat `usage` block is the last turn's alone. Two models here on
 # purpose — a run that switched model mid-session has a block each, and
 # reading only the first would under-report every one of them.
@@ -52,10 +51,9 @@ FLAT_USAGE = {
 # stdout the way `claude -p --output-format stream-json` does, but the
 # events are a different shape: a `thread.started` carrying Codex's own
 # thread id, `item.*` events for what it did, and a closing
-# `turn.completed` carrying the usage block. Every field below was read
-# off the installed CLI (`codex-cli 0.147.0`, 2026-08-20) rather than
-# assumed — the event names and the four `usage` keys are in the
-# binary's own strings.
+# `turn.completed` carrying the usage block. Every field below is the
+# CLI's own (`codex-cli 0.147.0`), not assumed — the event names and the
+# four `usage` keys are in the binary's own strings.
 CODEX_USAGE = {
     "input_tokens": 4210,
     "cached_input_tokens": 3900,

@@ -68,17 +68,13 @@ export function foldControl(
 // Stopping a run is the one thing this form does. There is no stop
 // between steps, so there is nothing to release and nothing to approve.
 //
-// It says "Cancel" and nothing else. It named the step it would stop
-// until 2026-08-21 — "Cancel implement" — on the argument that it
-// should read like the Run button beside it; but a row has only ever
-// one thing to cancel, the State column beside it already says which
-// step is running, and the name added a word without adding an answer.
+// It says "Cancel" and nothing else, not the step it would stop: a row
+// has only ever one thing to cancel, the State column beside it already
+// says which step is running, and the step's name would add a word
+// without adding an answer.
 //
-// Drawn only when there IS something to cancel. It used to be in the
-// markup whatever the state, greyed out, so the width of the action
-// column could not change from row to row; that column is
-// gone, and a row draws exactly one control now — an inert Cancel
-// beside a live Run is the "two controls" this spec removes.
+// Drawn only when there IS something to cancel: a row draws exactly one
+// control, and an inert Cancel beside a live Run would be two.
 //
 // A button, and the confirmation it opens over the row: the
 // reader never leaves the row they are watching. The dialog's OK is the
@@ -198,7 +194,7 @@ function primaryAction(g: SpecGroup, lang: Language, busy: boolean, action: Retu
 // table, which would push every other column sideways: a row has just
 // the one.
 //
-// Only an OPEN row draws it (2026-09-08): the action rides the caption
+// Only an OPEN row draws it: the action rides the caption
 // line, which is part of the detail the fold opens. A shut row is
 // information and nothing else, and the press to act on it is one click
 // further in.

@@ -174,13 +174,12 @@ async function saveInCheckout(
   // Asked from `dir`, NOT from `root`. `file` is a bare filename —
   // `1-description.md` — which names the file from the spec's own
   // folder and names NOTHING from the repository root. Asked there it
-  // matched an empty pathspec, git answered "no difference" with exit
-  // 0, and every save took this branch: the text was written and
-  // staged, the commit and the push never ran, and the page reported
-  // success. What it left behind was the reader's edit sitting
+  // matches an empty pathspec, git answers "no difference" with exit
+  // 0, and every save takes this branch: the text is written and
+  // staged, the commit and the push never run, and the page reports
+  // success. What that leaves behind is the reader's edit sitting
   // uncommitted in the shared checkout — which is exactly what the
-  // next pull, this button's or the cron's, refuses (2026-08-21, the
-  // first real save anyone made).
+  // next pull, this button's or the cron's, refuses.
   const staged = await run(dir, ["diff", "--cached", "--quiet", "HEAD", "--", ...edits.map((e) => e.file)]);
   if (staged.code === 0) {
     return { ok: true, note: `${subject} is unchanged — nothing was saved`, committed: false };

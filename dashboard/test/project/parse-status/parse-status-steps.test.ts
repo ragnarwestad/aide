@@ -1,11 +1,6 @@
 // The line that says which workflow steps a spec has had, and the model
 // each step ran on.
 //
-// Split out of parse-status-fields.test.ts 2026-09-04; the tests are
-// unchanged and keep their names.
-
-// Split out of parse-status.test.ts by theme.
-//
 // Every observed progress-line variant parses (fixtures
 // are copies of REAL status files from aide-specs and paceup); a file
 // without a recognizable line yields unknown progress; the phase is
@@ -15,13 +10,11 @@ import { describe, expect, test } from "bun:test";
 import { parseStatus } from "../../../src/project/parse-status";
 
 
-// Until now the dashboard GUESSED which workflow steps a spec had had,
-// from the size of 2-analysis.md, a heading in 3-solution.md and the
-// percentage in 4-status.md. All three are proxies for the question,
-// and the first of them broke on 2026-08-20: an untouched
-// analysis template is 693 bytes, so it read as analysed before any
-// analyze had run. The steps now SAY so, on one line of 4-status.md,
-// and this parses it.
+// The steps a spec has had SAY so, on one line of 4-status.md, and this
+// parses it. The size of 2-analysis.md, a heading in 3-solution.md and
+// the percentage in 4-status.md are only proxies for the question: an
+// untouched analysis template is 693 bytes, so by size it reads as
+// analysed before any analyze has run.
 describe("workflow steps completed", () => {
   const withField = (value: string) =>
     ["# 139 - Status", "", "## Tracking info", "", `- **Workflow steps completed:** ${value}`, ""].join("\n");

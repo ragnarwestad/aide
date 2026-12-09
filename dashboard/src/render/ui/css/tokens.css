@@ -95,9 +95,8 @@
    light foreground, which is why --danger is a pale peach here and the
    darkest bar tone in light. Not a typo — the same inversion every
    other pair makes. */
-/* --accent moved toward the brand mark's brown-red end in both themes
-   (asked 2026-08-31: the old value read as too sharp, especially in
-   light mode outdoors on a phone). Light uses the mark's own
+/* --accent sits toward the brand mark's brown-red end in both themes,
+   so it does not read as sharp in light mode outdoors on a phone. Light uses the mark's own
    second-darkest bar exactly. Dark could not do the same: its
    second-darkest bar is too dark for the existing
    `--on-accent` (dark text) to stay readable on — contrast dropped to
@@ -107,15 +106,14 @@
    --accent-strong (hover/pressed) is a computed step darker in light,
    not the darkest bar itself: that value is already --danger, and
    reusing it would make a plain button's hover state read as an error
-   color. Dark keeps borrowing the OLD --accent value for its lighter
+   color. Dark's --accent-strong is a lighter red-orange for its
    hover direction — no such collision there, and it already holds
    good contrast against dark text (~5.6:1). */
 /* The dark mark is hidden by default and shown by the theme blocks
    below. This rule has to come BEFORE them: it has the same specificity
-   as the media query's "display: block", and the later rule wins — with
-   it written after the blocks (as it was until 2026-08-21) a machine set
-   to dark, with no explicit choice, hid both marks and showed the word
-   alone. */
+   as the media query's "display: block", and the later rule wins —
+   written after the blocks, a machine set to dark with no explicit
+   choice would hide both marks and show the word alone. */
 .brand .mark-d { display: none; }
 @media (prefers-color-scheme: dark) {
 :root {

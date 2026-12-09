@@ -109,8 +109,7 @@ remove_worktrees() {
 # waiting for branch_already_landed's check at the START of some future
 # run to find it — a check that needs origin reachable at that exact
 # moment, and that only ever runs if a later run for the same spec
-# happens to come along at all. Three runs were refused on 2026-08-23
-# over leftovers of their own making, in two repositories each.
+# happens to come along at all.
 # An `analyze` step commits nothing in the project, so the branch
 # it cuts there is empty by design and left behind on every single run.
 #

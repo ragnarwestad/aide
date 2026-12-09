@@ -328,12 +328,11 @@ describe("adding a checkout that is already on the host", () => {
     expect(existsSync(join(projectsRoot, "nochoice"))).toBe(false);
   });
 
-  // 2026-09-21: a git address is the only way in. A project used to be
-  // addable by naming a directory already on the host, which left the
-  // dashboard with two layouts — for a cloned project the entry under
-  // the projects root IS its own checkout, for a registered one it was
-  // the person's — and a delete in `ensureDashboardCheckout` that was
-  // right about one of them removed woodstack.
+  // A git address is the only way in. A project added by naming a
+  // directory already on the host would give the dashboard two layouts —
+  // for a cloned project the entry under the projects root IS its own
+  // checkout, for a registered one it is the person's — and code that is
+  // right about one of them can delete the other.
   test("a name with no git address is refused, because there is nothing to clone", async () => {
     const result = await addProject(fakeGit({}).run, root(), { name: "urlless" });
     expect(result.ok).toBe(false);
@@ -421,9 +420,8 @@ describe("where the project's specs live", () => {
 });
 
 describe("removing a project touches the allowlist and nothing else", () => {
-  // At the level below HTTP: the mechanic itself. The
-  // name had to be typed back here until 2026-09-08 — the page asks the
-  // question in a sentence now, and the press is the answer.
+  // At the level below HTTP: the mechanic itself. The page asks the
+  // question in a sentence, and the press is the answer.
   test("the press takes it off the allowlist, and touches nothing else", () => {
     const allowed = new Set(["aide", "atlasaurus"]);
     const result = removeProject(allowed, { name: "atlasaurus" });

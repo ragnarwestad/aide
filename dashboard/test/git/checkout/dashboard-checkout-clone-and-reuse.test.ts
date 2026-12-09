@@ -1,11 +1,9 @@
-// Split out of dashboard-checkout.test.ts by theme.
-//
 // The dashboard works in checkouts of its own.
 //
-// A run used to be cut from the same checkout a person edits, and the
-// two collided: on 2026-08-23 three specs were archived with their code
-// stranded on a branch because edits made in that checkout met what two
-// runs were landing from it. The machinery gets its own clone here, and
+// A run cut from the same checkout a person edits collides with those
+// edits: what runs land from it meets what the person changed there, and
+// specs are archived with their code stranded on a branch. The
+// machinery gets its own clone here, and
 // these tests are about the four things that clone has to get right —
 // it is cloned from the person's `origin`, it is cloned ONCE, it
 // carries the personal `.aide/config` a clone can never bring with it,

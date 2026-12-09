@@ -159,8 +159,8 @@ export function onVisibility(): void {
   }
   // Coming BACK: the rows first, then the connection. A phone coming
   // back from the lock screen takes seconds to get its stream up again,
-  // and the page used to wait for `open` before redrawing — long enough
-  // to read a list that had moved on minutes ago (2026-09-20). The first
+  // and waiting for `open` before redrawing is long enough to read a
+  // list that moved on minutes ago. The first
   // paint is not this: the server has just drawn the page.
   if (wasHidden && press.inFlight === 0) {
     document.dispatchEvent(new Event("aide:queue-changed"));

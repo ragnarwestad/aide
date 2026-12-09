@@ -70,12 +70,11 @@ describe("a branch that exists only on origin", () => {
   });
 });
 
-// 2026-09-08: the fetch used to happen only when the local branch was
-// MISSING, so a second round for the same branch served whatever that
-// checkout happened to hold — an older tip, silently, while the
-// dashboard's own registry said it was serving origin's. Seen twice in
-// one evening: a board came up on the commit before the one just
-// pushed.
+// A fetch only when the local branch is MISSING would let a second
+// round for the same branch serve whatever that checkout happens to
+// hold — an older tip, silently, while the dashboard's own registry
+// says it is serving origin's: a board up on the commit before the one
+// just pushed.
 describe("a branch the checkout already has, moved on since", () => {
   test("is served at origin's tip, not at the older local one", async () => {
     const { originBare, seed } = seededOrigin(tmp);

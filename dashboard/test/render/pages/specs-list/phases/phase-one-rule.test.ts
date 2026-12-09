@@ -8,8 +8,7 @@ import { row, openKeys, specTarget, openRowsAt } from "../../fixtures.ts";
 import { ACCEPTANCE_CRITERIA_UNTICKED_NOTE } from "../../../../../src/project/parse-status";
 
 /** What a phase that has not run draws in the State column: a dash,
- *  the same one Created and Cost use for "nothing here" (2026-09-08).
- *  It said "not run yet" in words until then. */
+ *  the same one Created and Cost use for "nothing here". */
 const PHASE_NOT_RUN = "–";
 
 /** One phase line's State cell. The dash means "nothing here" in four
@@ -40,11 +39,10 @@ describe("one rule per phase", () => {
   /** The row's one panel, which is where every sentence a
    *  phase used to write under its own badge is said instead. */
   const panel = (html: string) => html.match(/<tr class="specnotice"[\s\S]*?<\/tr>/)?.[0] ?? "";
-  // The pips came off the list on 2026-09-07 — the button's own label
-  // says how far a linear workflow has come, and the phase LINES say
-  // each phase's own state in words. Every assertion that read a pip
-  // here reads that line's badge instead; the pips themselves are still
-  // drawn, and still tested, on the spec page's own Overview.
+  // The list draws no pips — the button's own label says how far a
+  // linear workflow has come, and the phase LINES say each phase's own
+  // state in words, so every assertion here reads that line's badge;
+  // the pips are drawn, and tested, on the spec page's own Overview.
   // The two phases that CAN be true from the files, for a spec whose
   // only open question is archive.
   const BUILT = ["analyze", "implement"];
@@ -58,8 +56,7 @@ describe("one rule per phase", () => {
   });
 
   // The only motion on the page marks the one thing that is happening:
-  // it was the `now` pip until 2026-09-07 and is the running badge now
-  // (`badgepulse`). Draw it for a spec with nothing running and the
+  // the running badge (`badgepulse`). Draw it for a spec with nothing running and the
   // closed row says a phase is alive when none is.
   test("a spec with nothing running carries no running mark", () => {
     const html = rows([], [target("108-hand-analysed", { done: ["analyze"] })]);
@@ -162,8 +159,8 @@ describe("one rule per phase", () => {
     );
     const implement = subRow(html, "implement");
     // Green: the step did its work, and the commit proves it. Only a
-    // later step (archive) has anything left to do — amber here read as
-    // a fault in a phase that had none (2026-09-11).
+    // later step (archive) has anything left to do — amber here would
+    // read as a fault in a phase that has none.
     expect(implement).toContain("b-done");
     expect(implement).not.toContain("b-waiting");
     // Never silently hidden — and never on the line either: the row's
@@ -369,8 +366,7 @@ describe("a phase in transition reads as what it is doing", () => {
   // A spec made from New spec runs create → analyze → implement →
   // archive as one job, so the whole chain is a round from create. The
   // analyze that round has already finished is its own, not the one
-  // before it (509, 2026-09-19: a grey Analyze pip under a running
-  // Implement).
+  // before it, so it never reads grey under a running Implement.
   test("a phase the round under way has finished reads as done", () => {
     const round = row({
       id: "round",

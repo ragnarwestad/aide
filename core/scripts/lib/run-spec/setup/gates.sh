@@ -3,9 +3,7 @@
 #
 # Sourced by aide-run-spec at the point this ran when it was part of
 # that file, so the order, and every variable it shares with the rest
-# of the run, are exactly what they were. Split out 2026-09-04: the
-# script had reached 2925 lines, five times the next largest file in
-# the repo, and no reader could hold it.
+# of the run, are exactly what they were.
 # --- refuse while a spec this one depends on is still unmerged ---------------
 # A spec can name the specs it builds on (a "Depends on:" line in its
 # 1-description.md). Every run cuts its branch from origin/$base
@@ -45,11 +43,11 @@ resolve_dependency_folder() {   # sets $dep_folder
 #
 # Best-effort, like every other network call in this script (see --pull):
 # an origin that cannot be reached is not itself a reason to refuse, so
-# the run proceeds exactly as it would have before this guard existed.
+# the run proceeds exactly as it would without this guard.
 # The default branch, not whatever a previous run left checked out. A
 # job that started on the last job's spec branch would pull that branch
 # (whose upstream may be gone after a merge) and base its work on stale
-# code. Measured 2026-08-16: exactly that refused a run.
+# code, or be refused.
 default_branch() {
   local root="$1" ref
   ref="$(git -C "$root" symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null)"

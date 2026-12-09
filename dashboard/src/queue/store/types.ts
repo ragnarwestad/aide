@@ -1,9 +1,7 @@
 // What the queue store answers with, and what it is built from.
 //
-// Split out of store.ts 2026-09-04, where the file had reached 514
-// lines. The types are unchanged and keep their names; the store
-// itself stays one class, because the four methods a split would
-// have moved reach into its own private state, and reaching in from
+// The store itself is one class, because the four methods a split
+// would move reach into its own private state, and reaching in from
 // outside is worse than a long file.
 
 import type { JobState, TransitionEvent } from "../steps.ts";

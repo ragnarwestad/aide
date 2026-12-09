@@ -108,12 +108,9 @@ export function stateFilterLabel(key: string, lang: Language): string {
 }
 
 export const SORTS = ["started", "spec", "state", "cost", "created", "actions"];
-// The default view: the newest spec MADE at the top.
-// Folder order was the default from 2026-08-19 (chosen over "last
-// activity", which put a spec that had just been created at the bottom
-// of the list — under everything that had ever run) until a real
-// Created column made sorting by the date itself possible, rather than
-// by the folder number that used to stand in for it.
+// The default view: the newest spec MADE at the top, by its Created
+// date. "Last activity" would put a spec that has just been created at
+// the bottom of the list — under everything that has ever run.
 export const DEFAULT_SORT = "created";
 // Each column has the direction you almost always want first: newest
 // run, dearest job, but names from A.
@@ -267,17 +264,17 @@ export function sortGroups<T extends SortFacts>(groups: T[], f: SpecsFilter, act
     // The epoch looks like where "unknown" would surprise least. In
     // use it is the opposite:
     // the cell reads "–" because git has not caught up with a folder
-    // that was made moments ago, so the one spec that is certainly
-    // newest was the one sent to the bottom of a newest-first list.
-    // Never a job's own time, as before.
+    // that was made moments ago, so the epoch would send the one spec
+    // that is certainly newest to the bottom of a newest-first list.
+    // Never a job's own time.
     //
     // MAX_SAFE_INTEGER rather than Infinity: two undated specs would
     // subtract to NaN, and a comparator returning NaN orders them by
     // nothing at all — the folder tie-break below never runs, because
     // NaN !== 0.
     //
-    // The other undated case is the opposite end (2026-09-09): an
-    // archived or closed spec git could not date was made before the
+    // The other undated case is the opposite end: an
+    // archived or closed spec git cannot date was made before the
     // board recorded creation dates at all — older than every dated
     // row, so it sorts as the oldest, never as the newest.
     : sort === "created" ? (Date.parse(g.createdAt ?? "") || (isFinishedGroup(g) ? 0 : Number.MAX_SAFE_INTEGER))

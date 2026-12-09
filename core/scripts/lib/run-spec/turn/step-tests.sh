@@ -4,10 +4,10 @@
 # An `implement` that reported success ends on a green test run the
 # runner made ITSELF, never on the session's word. The session is told
 # to run the suite through aide-record-test-run and tick its row off
-# that exit code, and a session that skipped it, ran a narrower command,
-# or misread a red run still reported "completed" — the landing then
-# met the red suite on the merge, with no step left to press (454,
-# 2026-09-14). So the same two scripts the landing's gate calls
+# that exit code, and a session that skips it, runs a narrower command,
+# or misreads a red run still reports "completed", and the landing would
+# meet the red suite on the merge, with no step left to press. So the
+# same two scripts the landing's gate calls
 # (dashboard land-branch/test-gate.ts) run here, on the step's own
 # result in its worktree: aide-resolve-test-cmd says which commands the
 # change calls for, aide-record-test-run runs them and writes the
@@ -40,7 +40,7 @@
 #
 # An `archive` runs nothing here, merged or not: its landing runs the
 # suite once on exactly what main is about to become, and a run here too
-# was the same suite two and three times per archive (2026-09-19).
+# would be the same suite two and three times per archive.
 # The runner's own run of the tests, under its own limit
 # (test_run_limit_sec, run-spec/turn/time-limit.sh), and the time it took
 # added to the step's deadline. A run still going at its limit is stopped
@@ -427,11 +427,10 @@ $step_tests_failing" "if the fault is in the code, press $step_button again; if 
           stage_error "the tests are red — handing them back to the step's session; it states no context figure (round $step_fix_round of $step_fix_rounds)"
         fi
         # The failing tests, then ONE full run: the runner runs the whole
-        # suite again after this turn anyway. "Until it is green" sent
-        # an archive and an implement round and round the full
-        # suite under the load of five jobs, rerunning for timing tests
-        # that passed on their own, until both hit their time limit with
-        # the change long done (2026-09-18).
+        # suite again after this turn anyway. "Until it is green" sends a
+        # session round and round the full suite under the load of other
+        # jobs, rerunning for timing tests that pass on their own, until
+        # it hits its time limit with the change long done.
         step_fix_how="Run the tests that failed, and the tests covering your fix, until they pass. Do not run the whole suite: the runner runs it itself after this turn, and its run is the one that counts. A failing test that has nothing to do with this change and passes on its own is load on the machine, not a fault: say so, and report done."
         step_fix_ask="Fix it — your own tests and any existing test the change broke. $step_fix_how Then report done. Round $step_fix_round of $step_fix_rounds."
         # The failing tests by name when the output named them; the lines

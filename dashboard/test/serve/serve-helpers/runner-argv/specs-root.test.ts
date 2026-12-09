@@ -1,13 +1,13 @@
 // Where a run makes a spec folder is the dashboard's answer, not the
 // script's own.
 //
-// On 2026-09-21 a create wrote its folder at the specs repository's ROOT
-// while the landing looked for it under the project's own directory
-// inside that repository, so the spec could not be given its number and
-// nothing reached main. The two had worked it out separately: the run
-// from `AIDE_SPECS_PATH` in `.aide/config` — a file the dashboard
-// rewrites itself — and the landing from `machinerySpecsRoot`. One
-// answer now, handed over as `--specs-root`.
+// Worked out separately — the run from `AIDE_SPECS_PATH` in
+// `.aide/config`, a file the dashboard rewrites itself, and the landing
+// from `machinerySpecsRoot` — the two can disagree: a create writes its
+// folder at the specs repository's ROOT while the landing looks for it
+// under the project's own directory inside that repository, so the spec
+// cannot be given its number and nothing reaches main. There is one
+// answer, handed over as `--specs-root`.
 
 import { describe, expect, test } from "bun:test";
 import { runnerArgv } from "../../../../src/serve/serve-helpers";

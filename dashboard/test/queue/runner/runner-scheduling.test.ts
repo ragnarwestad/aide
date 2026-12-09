@@ -168,11 +168,11 @@ describe("several jobs at once", () => {
     expect(store.get(b.id)?.state).toBe("running");
   });
 
-  // The sentence on a queued row is the reason RIGHT NOW. It used to be
-  // written once, by whichever gate happened to hold the job, and left
-  // there: a row went on saying "another archive is running in this
-  // project" for minutes after that archive had landed, while the real
-  // reason was a landing in flight (2026-09-04).
+  // The sentence on a queued row is the reason RIGHT NOW. Written once,
+  // by whichever gate happened to hold the job, and left there, a row
+  // would go on saying "another archive is running in this project" for
+  // minutes after that archive had landed, while the real reason is a
+  // landing in flight.
   test("the hold-back sentence goes when the reason does", () => {
     enqueue({ steps: ["analyze"] });
     const b = enqueue({ specFolder: "91-parallel-spec-runs", steps: ["implement"] });

@@ -1,9 +1,6 @@
 // The marks a row can carry beside its state: a pull request, a job the
 // scheduler is holding, a landing that failed, a push that never reached
 // origin — and what happens when a row has more than one.
-//
-// Split out of refusals-and-misc.test.ts 2026-09-04 (642 lines); the
-// tests are unchanged and keep their names.
 
 import { describe, expect, test } from "bun:test";
 import { renderSpecsRows, type QueueRowView, type SpecTarget } from "../../../../../src/render";
@@ -25,9 +22,8 @@ const rowBlock = (html: string, folder: string): string =>
     ),
   )?.[0] ?? "";
 
-// The title cell spans LIST_COLUMNS - 1 since the chevron took a column
-// of its own (2026-09-22) — 5 today, not the "2" of spec+phase merged
-// that it was before the header had a state row of its own.
+// The title cell spans LIST_COLUMNS - 1, since the chevron has a column
+// of its own — 5.
 const specCell = (html: string, folder: string): string =>
   rowBlock(html, folder).match(/<td colspan="5">[\s\S]*?<\/td>/)?.[0] ?? "";
 

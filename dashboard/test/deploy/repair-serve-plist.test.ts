@@ -1,6 +1,6 @@
 // A merge that drops an option from the serve code leaves the installed
 // launchd job passing it, and the board refuses to start at its next
-// restart (2026-09-19: `--token-file`, two minutes down). The install
+// restart. The install
 // after a merge drops such options from the job's plist, and the restart
 // reloads the job from that file.
 import { afterAll, describe, expect, test } from "bun:test";

@@ -49,8 +49,8 @@ function resolveBin(scriptDir?: string): string {
   if (process.env.AIDE_WRITE_SPEC_BIN) return process.env.AIDE_WRITE_SPEC_BIN;
   if (scriptDir) return join(scriptDir, "aide-write-spec");
   // launchd's PATH has no ~/.local/bin, which is where the installer
-  // puts the script: a bare name found nothing on the serving host, and
-  // every tick from the Checks tab was refused (2026-09-02). The same
+  // puts the script: a bare name finds nothing on the serving host, and
+  // every tick from the Checks tab would be refused. The same
   // resolution install-after-merge.sh already hardcodes for bun.
   const installed = join(process.env.HOME || homedir(), ".local", "bin", "aide-write-spec");
   return existsSync(installed) ? installed : "aide-write-spec";

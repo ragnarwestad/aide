@@ -4,9 +4,6 @@ import type { QueueRowView } from "../../render";
 import { summaryJob } from "../list-window";
 import { currentWorkRoundJobs } from "../../queue/steps.ts";
 // what an archived spec's row is built from: when it was archived, which steps ran, on which models, and the rows themselves.
-//
-// Split out of spec-views.ts 2026-09-04, where it had grown to 562
-// lines; every function is unchanged and keeps its name.
 import { specCloseReason, specFileText, type SpecRef } from "../../project/discover";
 import { acceptanceRowsOf, parseStatus } from "../../project/parse-status";
 import { readAcCoverage, withAcCoverage } from "../../project/ac-coverage.ts";

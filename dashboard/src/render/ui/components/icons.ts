@@ -1,8 +1,7 @@
 // The inline SVGs the pages draw, and the one spinner.
 //
-// Split out of components.ts 2026-09-04 (510 lines). Every icon is
-// unchanged and keeps its name; a colour is never the only signal,
-// which is why each state has a SHAPE of its own here.
+// A colour is never the only signal, which is why each state has a
+// SHAPE of its own here.
 
 import type { ProviderTool } from "../../../queue/providers/tools.ts";
 import { t, type Language, type TranslationKey } from "../../../i18n";
@@ -62,7 +61,7 @@ export const ICON_CHEVRON =
   '<path d="M4 6l4 4 4-4"></path></svg>';
 
 /** A magnifying glass, left-aligned inside the specs-search field
- *  (design handoff, 2026-08-25) — same inline-SVG, stroke-only pattern
+ *  — same inline-SVG, stroke-only pattern
  *  as `ICON_CHEVRON`. */
 export const ICON_SEARCH =
   '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" ' +

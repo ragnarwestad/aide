@@ -19,10 +19,10 @@ export function keepsItsStopReason(job: Job | undefined): boolean {
 // `landingError` is the record of ONE step's landing, named by that step
 // a later step's own success leaves it alone, since the two
 // are different facts about the same job. Its own step landing later —
-// a retry, or the step pressed again — is what resolves it. A row once
-// said "could not assign this spec its number — nothing was
-// pushed; run the step again" while the number had been assigned and
-// pushed 27 seconds later (2026-09-20).
+// a retry, or the step pressed again — is what resolves it. Kept past
+// that, a row would say "could not assign this spec its number —
+// nothing was pushed; run the step again" about a number that has
+// since been assigned and pushed.
 
 /** The record to keep when a landing fails: the FIRST one a job hits is
  *  the one worth keeping — a later step's own failure is a

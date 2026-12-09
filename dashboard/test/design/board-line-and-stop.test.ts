@@ -39,9 +39,9 @@ describe("the board line and its Stop control", () => {
     ]);
   }
 
-  // The spec's number on the line, the folder and branch as hover text
-  // (2026-09-10): a "<spec> : <branch>" line spelt the same long name
-  // twice, since the branch is always aide/<folder>.
+  // The spec's number on the line, the folder and branch as hover text:
+  // a "<spec> : <branch>" line would spell the same long name twice,
+  // since the branch is always aide/<folder>.
   test("a test board's header reads '<machine> - Test - <number>', with folder and branch on hover", () => {
     for (const html of render("424-headeren-sier-hvilket-board-du-er-pa-og-testserveren-kan-stoppes-derfra")) {
       expect(html).toContain(`${machine} - Test - 424<`);
@@ -61,7 +61,7 @@ describe("the board line and its Stop control", () => {
     }
   });
 
-  // The Run control (2026-09-11): the round's fixtures through again on
+  // The Run control: the round's fixtures through again on
   // this same board, the server left as it is. Beside Stop, and like
   // Stop nowhere on a prod board.
   test("a round board's header carries a Run form beside Stop; a spec's branch board and a prod board none", () => {

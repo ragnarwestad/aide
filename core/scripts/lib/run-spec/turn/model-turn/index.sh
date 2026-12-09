@@ -62,10 +62,8 @@ model_turn_launch() {
   set -m
   # cd into the project's WORKTREE first. A skill resolves the project from
   # its working directory, so inheriting the caller's cwd (a server's, say)
-  # makes the run analyse the wrong repository — measured on the first
-  # real job, 2026-08-16, which cost $0.45 to discover. The
-  # directory is the throwaway checkout, which is the tree this run will
-  # commit from. `exec` keeps the pid, so $! is still the process group we
+  # makes the run analyse the wrong repository. The directory is the
+  # throwaway checkout, which is the tree this run will commit from. `exec` keeps the pid, so $! is still the process group we
   # later signal.
   # The turn's environment and command line are set in the subshell alone
   # (model-turn/launch.sh), so the step's own test run never sees them.

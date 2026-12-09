@@ -130,9 +130,8 @@ describe("every step lands its own work", () => {
   // `aide-archive-spec` can refuse before any model runs (the spec has
   // not implemented, an acceptance row is unticked). That is ok and the
   // job is done — the row reads "archive held back" from 4-status.md —
-  // but the landing used to run on `ok` and merged implement's code
-  // branch into main with the spec still active (365 and 366,
-  // 2026-09-03).
+  // but a landing that ran on `ok` would merge implement's code branch
+  // into main with the spec still active.
   test("an archive the gate refused is done, and nothing is merged", async () => {
     const dir = own("aide-archive-refused-");
     const paths = repos(dir);

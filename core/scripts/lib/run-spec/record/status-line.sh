@@ -230,7 +230,7 @@ if [ -n "$status_file" ]; then
        [ "$claims_extra_step" = "yes" ]; then
       scope_violation="analyze"
       # Says WHICH check tripped, and for a dirty project tree, what was
-      # dirty: a generic sentence sent a person to guess (2026-09-03).
+      # dirty: a generic sentence sends a person to guess.
       scope_what=""
       [ "$proj_changed" = "yes" ] && scope_what="the project repo changed${proj_committed_list:+ (committed: $proj_committed_list)}${proj_dirty_list:+ (uncommitted: $proj_dirty_list)}"
       [ "$rows_advanced" = "yes" ] && scope_what="${scope_what:+$scope_what; }a Phase-table row was ticked"

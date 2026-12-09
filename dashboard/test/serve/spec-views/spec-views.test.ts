@@ -9,8 +9,8 @@
 import { describe, expect, test } from "bun:test";
 import { sourceWithParts } from "../../helpers/source-with-parts.ts";
 
-// The file and the parts beside it (`spec-views/`), since it was split
-// 2026-09-04: the claim is about the whole of what spec-views is, and a
+// The file and the parts beside it (`spec-views/`): the claim is about
+// the whole of what spec-views is, and a
 // function moving into a part must not quietly stop being checked.
 const SOURCE = sourceWithParts("serve/spec-views");
 

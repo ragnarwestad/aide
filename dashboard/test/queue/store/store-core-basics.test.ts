@@ -351,9 +351,8 @@ describe("branchDeleteErrorFor", () => {
 });
 
 // Two jobs for the same spec and the same step is never what anyone
-// meant: it happened on 2026-08-16 when the same analyze was posted
-// from the API and from the page seconds apart, and the queue took
-// both without a word.
+// means: the same analyze posted from the API and from the page seconds
+// apart is one request, not two.
 describe("the same work is not queued twice", () => {
   const queued = (extra: Record<string, unknown> = {}) => {
     const store = new QueueStore({ mirrorPath, defaults: DEFAULTS, resolve });

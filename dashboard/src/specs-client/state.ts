@@ -22,13 +22,12 @@ export const AWAITING = "awaiting";
  *  `inFlight` is only half the guard: it stops a NEW swap from starting
  *  mid-press, and says nothing about one that was already in the air
  *  when the press began. That one carries the server's answer from
- *  BEFORE the press, and used to write it into #jobrows over the busy
- *  button — or over the refusal banner — whenever it finally resolved.
+ *  BEFORE the press, and would write it into #jobrows over the busy
+ *  button — or over the refusal banner — whenever it finally resolves.
  *  A `/?rows=1` answer waits on `isMerged` for every branch of every
  *  listed job, and a cache miss there costs up to three git calls at
- *  four seconds each, so the window is ten seconds wide and more: it is
- *  the 10-15 seconds of a Merge button sitting unchanged that was
- *  measured on 2026-08-20.
+ *  four seconds each, so the window is ten seconds wide and more — a
+ *  Merge button can sit unchanged for 10-15 seconds.
  *
  *  A shared object rather than two exported `let`s: an importing module
  *  can only read a live binding on an exported `let`, never write it —
@@ -37,28 +36,27 @@ export const AWAITING = "awaiting";
 export const press = { inFlight: 0, pressGen: 0 };
 
 /** Every select on the rows a PERSON has moved, keyed by the form it
- *  names and its own name. Reported 2026-08-20: pick Codex on a row,
- *  and five seconds later the select is back on Claude Code.
+ *  names and its own name. Without it, pick Codex on a row, and five
+ *  seconds later the select is back on Claude Code.
  *
  *  The rows are replaced wholesale on every redraw, and the fresh markup
  *  is the server's answer: every phase select back on the CONFIGURED
  *  model rather than the one just picked. Nothing about that is
  *  visible in the moment it happens. The cost is the press afterwards:
  *  a row asked for Codex, left alone for six seconds and then Run,
- *  started the step on Claude without a word.
+ *  would start the step on Claude without a word.
  *
  *  Only hand-made choices are kept. A select nobody touched belongs to
  *  the server — that is how a phase that has run shows the model it
  *  really ran on — so this map stays empty until somebody changes
- *  something, and the swap behaves exactly as it did before. */
+ *  something, and the swap behaves exactly as it would without it. */
 export const chosen = new Map<string, string>();
 
 export const selectKey = (el: HTMLSelectElement): string => `${el.getAttribute("form") ?? ""}|${el.name}`;
 
-/** The same promise for the row's PHASE BOXES, which the select fix
- *  above left out — and they are the half a press actually runs.
- *  Reported 2026-08-20: tick implement and archive, wait six seconds,
- *  press Run, and the job started whatever the SERVER had ticked. The
+/** The same promise for the row's PHASE BOXES — the half a press
+ *  actually runs. Without it, tick implement and archive, wait six
+ *  seconds, press Run, and the job starts whatever the SERVER ticked. The
  *  server redraws the boxes fresh on every render — from a recorded
  *  choice when one is on record, from the spec's own history otherwise
  *  (`chosenSteps()`, `row-state.ts`) — so a swap does not

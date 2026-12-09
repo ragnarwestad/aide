@@ -206,12 +206,9 @@ describe("summarizeStream on a Codex transcript", () => {
   });
 
   test("an item naming its kind as `type` reads the same as `item_type`", () => {
-    // Measured against codex-cli 0.148.0 on 2026-08-20, from a real
-    // `codex exec --json` turn: the completed item carries
+    // A real `codex exec --json` turn's completed item carries
     // `{"id":"item_0","type":"agent_message","text":"ok"}` — `type`,
-    // not `item_type`. The parser was first written from the binary's
-    // strings, where both names appear, and picked the one this
-    // version does not send, so every Activity line came out empty.
+    // not `item_type`, though the binary's strings hold both names.
     // Both are read, because the field name is the CLI's to change and
     // an old transcript still has to render.
     const asType = codexLine({ type: "item.completed", item: { id: "item_0", type: "agent_message", text: "ok" } });

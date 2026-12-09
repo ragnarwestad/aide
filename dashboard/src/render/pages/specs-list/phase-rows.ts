@@ -157,20 +157,15 @@ function phaseLines(g: SpecGroup, opts: SpecsPageOptions, p: Phase, ctx: { now: 
 }
 
 /** The phase's own name, plain text. */
-// The phase's own name, plain text: a phase line used to open the
-// tab the phase wrote, but the mapping did not hold for
-// every phase — archive writes no file of its own, and a step
-// outside the fixed four pointed at its job page instead, with
-// nothing on the row saying why the destination differed — so the
-// name is text now, and the spec page stays reachable from the
-// spec's own name in the row's header line.
+// The phase's own name, plain text, not a link to the tab the phase
+// wrote: that mapping does not hold for every phase — archive writes
+// no file of its own, and a step outside the fixed four has only its
+// job page — so the spec page stays reachable from the spec's own
+// name in the row's header line.
 //
-// It wore a fold control on mobile until
-// 2026-09-07 — a chevron per phase line, whose only job was to
-// hide the AI/model pair on a narrow screen. The pair fits beside
-// the name at every width this list is drawn for (`narrow.css`
-// states the floor), so there is nothing left to fold and no
-// control to explain.
+// No fold control: the AI/model pair fits beside the name at every
+// width this list is drawn for (`narrow.css` states the floor), so
+// there is nothing to fold.
 function phaseName(step: string, lang: Language | undefined): string {
   return `<span class="phasefold">${esc(stepLabel(step, lang))}</span>`;
 }
@@ -188,7 +183,7 @@ function phaseName(step: string, lang: Language | undefined): string {
 // earliest of them, or once the phase is archived and the queue
 // has nothing left for it at all.
 // A run the archive gates turned away before anything was tried
-// is a guard, not an attempt (2026-09-11) — the same two reasons
+// is a guard, not an attempt — the same two reasons
 // aide-run-spec leaves out of the file's own stamp
 // (run-spec/record/outcome.sh).
 export function attemptCountOf(p: Phase): number {
@@ -313,15 +308,13 @@ function runPhaseChip(g: SpecGroup, opts: SpecsPageOptions, step: string, o: { b
 function phaseBox(g: SpecGroup, opts: SpecsPageOptions, step: string, live: boolean, ctx: { now: number; busy: boolean; locked: boolean; ticked: Set<string>; editable: Set<string>; groupArchive: boolean }): string {
   const { busy, locked, ticked, groupArchive } = ctx;
   const p = { step };
-  // What the last run used is not spelled out in text any more —
-  // it IS the picker's pre-filled value, in the column the caption
-  // calls "Model".
+  // What the last run used is not spelled out in text: it IS the
+  // picker's pre-filled value, in the column the caption calls "Model".
   // `create` gets a box that is ticked and cannot be untucked: the
   // folder being on disk IS its answer, and a spec that exists
-  // cannot be created again. It had no box at all until
-  // 2026-08-21, and the hole where the other four have one made
-  // the line read as a different KIND of thing rather than as the
-  // one phase already behind you. It carries no `name`, so no
+  // cannot be created again. Without a box, the hole where the other
+  // four have one would make the line read as a different KIND of
+  // thing rather than as the one phase already behind you. It carries no `name`, so no
   // press can ever post `steps=create` — a disabled input is not
   // submitted either, and this is the belt as well as the braces.
   return groupArchive ? "" : locked

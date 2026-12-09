@@ -159,11 +159,10 @@ export function lockedDuration(ms: number | undefined): string {
 export function phaseCaptionCells(
   opts: PickerOptions,
   includeListColumns = true,
-  /** The row's one action, drawn in the State column of this line
-   *  (2026-09-08): the head line above says what the spec IS, and this
-   *  line heads what it is set to do — so the press that acts on all of
-   *  it sits at the end of the same line, under the State column it used
-   *  to stand in on the row above. */
+  /** The row's one action, drawn in the State column of this line:
+   *  the head line above says what the spec IS, and this line heads
+   *  what it is set to do — so the press that acts on all of it sits at
+   *  the end of the same line, under the State column. */
   action = "",
   // A genuinely new parameter, not `opts.lang`: `PickerOptions`
   // is narrower than `SpecsPageOptions` and carries no `lang` of its own

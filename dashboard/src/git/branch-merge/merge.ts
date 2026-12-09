@@ -270,9 +270,8 @@ async function catchUpCheckout(l: Landing): Promise<void> {
     await run(root, ["fetch", "-q", "origin", base]);
     //     A gate's own record left dirty here — `test-run.json`, never
     //     committed — blocks a fast-forward with "local changes would
-    //     be overwritten" (356's landing, 2026-09-03). It is a record,
-    //     not work: discarded rather than allowed to strand the
-    //     checkout. Nothing else is touched.
+    //     be overwritten". It is a record, not work: discarded rather
+    //     than allowed to strand the checkout. Nothing else is touched.
     await run(root, ["checkout", "-q", "--", ":(top,glob)**/test-run.json"]);
     return run(root, ["merge", "-q", "--ff-only", `origin/${base}`]);
   }, { wait: l.wait });
@@ -284,10 +283,9 @@ async function catchUpCheckout(l: Landing): Promise<void> {
   }
 }
 
-// 7. A merged branch left on origin is what made the
-//    dependency guard refuse a fully-merged spec three times
-//    (2026-08-18): that guard asks origin directly, and a branch
-//    still there reads as "not merged yet". AFTER the push, never
+// 7. A merged branch left on origin makes the dependency guard
+//    refuse a fully-merged spec: that guard asks origin directly,
+//    and a branch still there reads as "not merged yet". AFTER the push, never
 //    before — the base has to be on origin before the only other
 //    copy of those commits is removed. Never fatal: the merge
 //    already happened, so this follows `installError`'s precedent
@@ -317,9 +315,8 @@ async function deleteOriginBranch(l: Landing): Promise<RepoMergeResult | null> {
 // 8. And this checkout's own copy. The ref outlives the
 //    worktree that made it — `aide-run-spec` throws the worktree
 //    directory away at the end of a run, the branch it created stays
-//    in the shared refs — and nothing removed it until now: 260 had
-//    piled up by 2026-08-23, one of which stopped a spec from
-//    starting when it was reopened. Only reached once the ORIGIN
+//    in the shared refs — and left there they pile up, and a stale
+//    one stops a spec from starting when it is reopened. Only reached once the ORIGIN
 //    delete has also succeeded, so the two copies go together or not
 //    at all. `-d` rather than `-D`: the safe form always succeeds
 //    here, because step 4-5 has just merged the branch into the

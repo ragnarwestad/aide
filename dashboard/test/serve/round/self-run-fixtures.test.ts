@@ -76,7 +76,7 @@ test("a direct-create answer gives a fixture its final folder", () => {
 });
 
 // The round creates its fixtures one at a time, in their own order, each
-// after the one before has its number (2026-09-25) — so a board built
+// after the one before has its number — so a board built
 // twice numbers every fixture the same and ends in the same states.
 describe("the order the round creates its fixtures in", () => {
   const spec = (slug: string, dependsOn: string[] = []) =>

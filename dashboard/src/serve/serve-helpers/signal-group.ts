@@ -3,8 +3,8 @@
 // EVERY process the user owns: the served dashboard, the terminal, the
 // browser, the whole login session. A pid of 1 (or 0, or a value that
 // never was a pid) therefore must never be negated and sent, whatever
-// a caller's record says. Measured twice on 2026-09-12, when a test
-// fixture's `wrapperPid: 1` reached a real kill.
+// a caller's record says: a test fixture's `wrapperPid: 1` is enough
+// to reach a real kill.
 
 /** The smallest pid this server will ever signal a group for: 1 is
  *  launchd, and -1 is everyone. */

@@ -9,8 +9,8 @@
 # An archived spec whose work has to be done again leaves its branch
 # behind in four places — project-local, project-origin, specs-local,
 # specs-origin — and the one that was missed is the one the next run
-# refuses on, with a conflict nobody can see (measured twice, 2026-08-22
-# and 2026-08-23). So `reopen` starts by removing all four.
+# refuses on, with a conflict nobody can see. So `reopen` starts by
+# removing all four.
 #
 # HERE, and not in the skill, for a structural reason rather than a
 # stylistic one: the loop below checks `aide/<folder>` out in a worktree
@@ -129,8 +129,8 @@ specs_wt=""
 # to write outside the project (archive moves the spec's folder in the
 # specs repo; a passenger is edited in its own checkout) is otherwise
 # told "the sandbox only allows the project" and does nothing, while the
-# run reports success. Seen four times on 2026-08-18. So every root the
-# step may write in is handed over explicitly.
+# run reports success. So every root the step may write in is handed
+# over explicitly.
 # The fresh argv an implement falls back to, when its analysis's session
 # cannot be continued, is handed them too. A resumed Codex thread
 # (`codex exec resume <thread> -`) ends at its prompt and takes no

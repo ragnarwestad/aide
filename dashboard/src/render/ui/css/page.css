@@ -49,7 +49,7 @@ nav.tabbar [data-deploy-status="pending"] { color: var(--queued); white-space: n
 }
 /* The two tabs: a real tab bar — the row sits ON the hairline, and the
    current tab is marked by an underline in the accent colour, PaceUp's
-   tab bar being the reference (2026-08-19). Centred deliberately:
+   tab bar being the reference. Centred deliberately:
    once the bar is exactly as wide as header and main (above),
    nothing else would keep the two or three tabs from sitting flush
    against its left edge instead. */
@@ -82,9 +82,8 @@ nav.tabbar [data-job-kind] .kindicon[data-kind="group"] { color: var(--kind-grou
    sideways (narrow.css). */
 header > nav.tabbar { display: none; }
 /* The SAME bar one level in: a spec's own seven tabs, and a job's
-   three. They were filter pills with a caption beside them until
-   2026-08-23 — chips choose among values, tabs move between views, and
-   these are views. Inside main, so the row takes the page's width
+   three. Tabs, not filter pills — chips choose among values, tabs move
+   between views, and these are views. Inside main, so the row takes the page's width
    rather than the frame's, which is why it is a rule of its own and
    not the body-child one above. */
 nav.tabbar.subtabs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4);
@@ -174,7 +173,7 @@ body:has(#jobrows) { height: 100vh; height: 100dvh; overflow: hidden; box-sizing
    same chain). */
 body:has(#jobrows) main { flex: 1 1 auto; min-height: 0;
   display: flex; flex-direction: column; }
-/* Window Controls Overlay (asked 2026-08-31): when Chrome has actually
+/* Window Controls Overlay: when Chrome has actually
    folded the OS title bar into the page — a person has to opt in per
    window, so `display_override` in the manifest is necessary but not
    sufficient — the header stops being page content and becomes the

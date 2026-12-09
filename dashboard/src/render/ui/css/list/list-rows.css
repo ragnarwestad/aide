@@ -4,20 +4,20 @@
 table.list tr.spechead td,
 table.list.testservers tbody td { border-bottom: none; border-top: 2px solid var(--line-strong);
   padding-top: var(--sp-3); }
-/* A spec's header is TWO rows since 2026-09-22 — the title, then its
+/* A spec's header is TWO rows — the title, then its
    state — and the separator divides SPECS, so only the first of the pair
    draws one. */
 table.list tr.specstate td { border-top: none; border-bottom: none; }
 /* An OPEN spec is one thing, not a header and some loose lines under it,
    and what gathers it is a FRAME rather than a ground: the lines keep
    the page's own light background, and a line around them says which
-   group a control belongs to. A ground of its own (used until
-   2026-09-22) greyed the message cards inside it as well, and hid the
-   fold control's hover, which is drawn in the same faint colour. */
+   group a control belongs to. A ground of its own would grey the
+   message cards inside it as well, and hide the fold control's hover,
+   which is drawn in the same faint colour. */
 /* An OPEN spec keeps the page's own light background, as every other
-   row does: the faint ground it had until 2026-09-22 greyed the message
-   cards sitting inside it and hid the fold control's hover, which is
-   drawn in that same colour. */
+   row does: a faint ground would grey the message cards sitting inside
+   it and hide the fold control's hover, which is drawn in that same
+   colour. */
 table.list:not(.speclist) tbody tr.spechead:first-child td,
 table.list.testservers tbody tr:first-child td { border-top: none; }
 /* The subrow that follows the pair reads as indented under it, so the
@@ -159,10 +159,9 @@ table.list tr.subrow .modelcell > .row > .phase[data-phase] {
    `display: contents`, so the selects sit in the row exactly as they
    did before the box existed. Their captions are the ones the caption
    line above the phases already draws. */
-/* One line, always (2026-09-10): as an inline span the pair wrapped —
-   Model under AI — the moment the cell was narrower than the two
-   selects, with the row's own `flex-wrap: nowrap` unable to reach
-   inside it. */
+/* One line, always: as an inline span the pair wraps — Model under
+   AI — the moment the cell is narrower than the two selects, with the
+   row's own `flex-wrap: nowrap` unable to reach inside it. */
 /* The AI and the Model select stand as far apart as one phase line's
    stands from the next (2px + 2px of cell padding), and the "Model"
    caption moves with its select. */
@@ -233,7 +232,7 @@ button.fold { border: 0; padding: 0; background: none; font: inherit; cursor: po
   position: relative; overflow: hidden; }
 .pip.past { background: var(--ok); }
 /* The badge's own colours on the pip beside it: amber for a phase held
-   back or stopped, red for one that failed (2026-09-11). */
+   back or stopped, red for one that failed. */
 .pip.queued, .pip.waiting { background: var(--warn); }
 .pip.refused { background: var(--danger); }
 /* The one moving thing on the page that says a phase is RUNNING.

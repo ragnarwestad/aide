@@ -123,7 +123,7 @@ function modelOptions(chosen: string) {
 function modelSelectClosest(sel: string, self: unknown, live: boolean): unknown {
   return (
     // `.aimodel` is the compact picker a NARROW screen draws around
-    // the pair (2026-09-07). These rows are the wide layout, where
+    // the pair. These rows are the wide layout, where
     // the two selects stand on their own, so the walk up finds none.
     sel.includes("data-ai") || sel.includes('name="steps"') || sel.includes("aimodel")
       ? null

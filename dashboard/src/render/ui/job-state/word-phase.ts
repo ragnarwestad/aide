@@ -176,9 +176,8 @@ function activeWord(ctx: PhaseContext): PhaseWord | undefined {
   // A phase that is running says so, whatever happened the last time it
   // ran. The history's "done" is about a previous attempt; this one is
   // in flight, and a line reading "done · 2 attempts" over a spec the
-  // State column says is archiving is the row saying two things at once
-  // (reported 2026-08-23). Only the pip moved before, and a pip is not
-  // a word.
+  // State column says is archiving is the row saying two things at once.
+  // The pip alone is not enough: a pip is not a word.
   if (attempt && shown && ["queued", "needs-action", "waiting", "testing", "merging"].includes(shown.state) &&
       (!history.step || history.step === attempt.steps[attempt.stepIndex] || !!pending)) {
     return { pip: shown.queued ? "queued" : shown.state === "needs-action" || shown.state === "waiting" ? "waiting" : "now",
@@ -370,7 +369,7 @@ function lastAttemptWord(ctx: PhaseContext): PhaseWord {
       // did its work, and what is left — archiving merges it in — is a
       // later step's, not a reason to colour this one. Amber only when
       // nothing reached the files at all, and the row's own message
-      // says so (2026-09-11).
+      // says so.
       badge: { variant: history.historyDone ? "done" : "waiting", label: capitalizeFirst(stateWord(attempt, lang)) },
       qualifier: {
         key: history.historyDone ? "wordPhase.lastRunDisagreesUnlanded" : "wordPhase.lastRunDisagreesUnwritten",
@@ -416,7 +415,7 @@ function decidePhase(
     noAttemptWord(ctx) ?? lastAttemptWord(ctx);
 }
 
-/** The pip takes the badge's colour (2026-09-11): a phase held back or
+/** The pip takes the badge's colour: a phase held back or
  *  stopped reads amber on both, a failed one red on both, so the row
  *  never says one phase's state in two colours. `past` and `now` are
  *  decided above and stay; only a `todo` pip beside a coloured badge

@@ -6,7 +6,7 @@ paths:
 
 # The dashboard's design rules
 
-Five things a change under `src/render/` has to keep. No test reads the
+Six things a change under `src/render/` and `src/specs-client/` has to keep. No test reads the
 markup or the stylesheet for most of them (`core/rules/testing.md`, "No
 layout tests"), so they hold only as long as each change keeps them.
 `docs/design-system.md` says why, and holds the full component list and
@@ -39,7 +39,9 @@ Before reporting the change as finished, compare it with the named
 reference in the browser, in the surrounding page, at desktop and phone
 widths. For a reported layout bug, also check the reported width and both
 sides of every breakpoint that affects the layout. Include the intermediate
-widths between phone and desktop. Check its appearance and its opening,
+widths between phone and desktop, and the narrowest width the layout is
+drawn for (`narrow.css` says which): a fixed width that fits the window
+the change was tried in can push a row off a small phone. Check its appearance and its opening,
 closing and keyboard behaviour. Passing functional tests does not
 replace this comparison.
 If browser verification is unavailable, report the missing check and do
@@ -77,3 +79,10 @@ draw (a token, and a different arrow per theme), one `:focus-visible` rule
 in the accent colour, and a disabled look. Each reads as optional polish
 and is not — drop one and the control goes back to being the operating
 system's.
+
+## A live redraw keeps the rows that did not change
+
+A browser delivers a click only when `mousedown` and `mouseup` land on the
+same element. A redraw that replaces a row between the two swallows the
+press with no error, so a live update swaps only the rows whose content
+changed (`src/specs-client/row-swap/`).

@@ -210,8 +210,8 @@ def _effect(rules, action, resource):
 # How many times the plan rules are asked for. `opencode debug agents`
 # (2.4.4) at times answers before it has read OPENCODE_CONFIG_CONTENT, with
 # only its built-in rules: seen when several OpenCodes start at once and when
-# one starts slowly. `opencode run`, what a step runs, kept Aide's rules in
-# 17 plan turns started up to six at a time (2026-12-04).
+# one starts slowly. `opencode run`, what a step runs, keeps Aide's rules
+# with plan turns started up to six at a time.
 PLAN_RULE_ASKS = 3
 
 

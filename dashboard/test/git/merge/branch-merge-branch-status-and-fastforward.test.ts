@@ -248,11 +248,10 @@ describe("fastForwardToOrigin", () => {
 //
 // `git pull --ff-only` with none merges whatever FETCH_HEAD names, and
 // FETCH_HEAD is one file per repository. Two landings sharing a checkout
-// — four analyze steps ending together, 2026-09-03 — leave several
-// branches marked in it, and the pull dies with "Cannot fast-forward to
-// multiple branches". Three analyze landings were lost to it in one
-// afternoon, each leaving its spec unanalysed on main and the implement
-// step behind it refused. Naming origin and the base leaves one merge
+// — several analyze steps ending together — leave several branches
+// marked in it, and the pull dies with "Cannot fast-forward to multiple
+// branches", each lost landing leaving its spec unanalysed on main and
+// the implement step behind it refused. Naming origin and the base leaves one merge
 // candidate whoever else is fetching alongside.
 describe("the base is brought up to date by a NAMED ref, never FETCH_HEAD", () => {
   const pulls = (calls: GitCall[]) => argv(calls).filter((a) => a.startsWith("pull"));

@@ -1,5 +1,5 @@
 /* --- narrow: one screen, one place ------------------------- */
-/* The narrowest screen this block is drawn for is 360px (2026-09-07).
+/* The narrowest screen this block is drawn for is 360px.
    Every fixed width below is chosen against what is left of it inside
    the page's own padding — 328px — and the widest line, a phase line,
    comes to about 285 of them. The number is what the next person adding
@@ -127,12 +127,11 @@
     width: var(--time-w); box-sizing: border-box; text-align: left; padding-left: 0; padding-right: 0; }
 
 
-  /* The spec LIST leaves table layout entirely at this width — found
-     with a 500px iframe walk (2026-08-24): a flex tr inside a table
-     still contributes its one-line max-content width (~458px, the
-     badge + button + date + cost side by side) to the table's minimum,
-     so the table's scroll box grew a scrollbar below ~480px however
-     shrinkable the items were. As stacked blocks the flex rows wrap freely
+  /* The spec LIST leaves table layout entirely at this width: a flex tr
+     inside a table still contributes its one-line max-content width
+     (~458px, the badge + button + date + cost side by side) to the
+     table's minimum, so the table's scroll box grows a scrollbar below
+     ~480px however shrinkable the items are. As stacked blocks the flex rows wrap freely
      and nothing computes a table minimum. Scoped to .speclist: the
      archive page and the settings table share .list and keep real
      table layout. The remaining true-table rows here (the notice

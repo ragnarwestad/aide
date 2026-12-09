@@ -33,10 +33,10 @@ describe("a hand-made tick stops deciding once its own press has gone through", 
 
 // --- The phase boxes survive the swap too --------------------------
 //
-// The 2026-08-20 fix above covered the row's SELECTS. The boxes beside
-// them were left out, and they are what a press actually runs: tick
-// implement and archive, wait six seconds, press Run — and the job
-// started whatever the server had ticked, without a word. The server
+// The row's SELECTS survive the swap, and so must the boxes beside
+// them, since they are what a press actually runs: tick implement and
+// archive, wait six seconds, press Run — and with the boxes overwritten
+// the job would start whatever the server had ticked, without a word. The server
 // re-derives its ticks from the row's history (`preTicked`) on every
 // render, so a swap is not a no-op for them; it is an overwrite.
 describe("a hand-ticked phase box survives the five-second swap", () => {
@@ -52,10 +52,10 @@ describe("a hand-ticked phase box survives the five-second swap", () => {
   // — so the label has to follow them as they are clicked. The server
   // names it from `preTicked`, its own suggestion, which is right for
   // the row as drawn and wrong the moment a reader ticks something
-  // else: on 2026-08-21 a spec, with analyze suggested and only
-  // `archive` ticked by hand, went on offering "Analyze". The press was
-  // correct — an open row posts its boxes and no hidden steps — but the
-  // row said one thing and did another.
+  // else: with analyze suggested and only `archive` ticked by hand, it
+  // would go on offering "Analyze". The press would be correct — an open
+  // row posts its boxes and no hidden steps — but the row would say one
+  // thing and do another.
   test("the button names the first ticked phase as the boxes are clicked", () => {
     const h = harness(() => ({ ok: true }));
     expect(h.runButton.textContent).toBe("Run");
@@ -163,9 +163,8 @@ describe("a hand-ticked phase box survives the five-second swap", () => {
 // The window is wide, not theoretical. Every `/?rows=1` answer waits on
 // `isMerged()` for every branch of every listed job, and a cache miss
 // there costs up to three sequential git calls at four seconds each —
-// which is the 10-15 seconds of a pressed button sitting unchanged that
-// was measured on 2026-08-20 (on the Merge button, which has since been
-// removed; the window it measured belongs to every control alike).
+// 10-15 seconds of a pressed button sitting unchanged, for every control
+// alike.
 describe("a swap older than the press is discarded, not applied", () => {
   /** What the server said BEFORE the press, and what must never reach
    *  the page after it. */

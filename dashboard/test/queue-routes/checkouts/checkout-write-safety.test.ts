@@ -13,9 +13,9 @@ const { git, realProject, recording } = checkoutSafetySuite();
 
 // The dashboard works in checkouts of its own.
 //
-// A run was cut from the same checkout a person edits, and the two
-// collided — on 2026-08-23 three specs were archived with their code
-// stranded on a branch. Everything that MUTATES a checkout now resolves
+// A run cut from the same checkout a person edits collides with those
+// edits, and specs are archived with their code stranded on a branch.
+// Everything that MUTATES a checkout resolves
 // to a clone the dashboard owns; the person's own checkout at
 // `<projectsRoot>/<project>` is what the display reads and nothing else.
 //

@@ -7,8 +7,7 @@ import { t } from "../../../../../src/i18n/index.ts";
 describe("one line per row for what is going on and what is next", () => {
   const target = specTarget;
   // Open: several of these read the button that names the next phase,
-  // and since 2026-09-08 that button rides the caption line the fold
-  // opens. The head line this describe is about is drawn the same way
+  // and that button rides the caption line the fold opens. The head line this describe is about is drawn the same way
   // either way.
   const rows = openRowsAt("2026-08-18T12:00:00Z");
   /** The FIRST line — the badge itself. Once nothing is

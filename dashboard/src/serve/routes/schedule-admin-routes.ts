@@ -138,7 +138,7 @@ async function scheduleDeleteRoute(ctx: RoutesContext, req: Request, _url: URL, 
     if (!ctx.allowed.has(project)) return json({ error: `"${project}" is not a project this dashboard knows` }, 400);
     const sent = await readObjectBody(req);
     if ("refusal" in sent) return sent.refusal;
-    // No typed confirmation (2026-09-08): the dialog asks the question
+    // No typed confirmation: the dialog asks the question
     // in a sentence, and the press is the answer.
     const result = deleteScheduleEntry(ctx.scheduleStore, project, name);
     if (!result.ok) return refusal({ error: result.error });

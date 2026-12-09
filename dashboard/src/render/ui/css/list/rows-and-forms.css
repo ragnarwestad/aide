@@ -28,8 +28,8 @@
    is left over at the end. Both are `width`, not `min-width`: a floor
    still lets the widest row govern the column, which is what made the
    width move with whatever the board happened to be showing. */
-/* No width on the badge: it has a COLUMN of its own since the button
-   left the cell (2026-09-07), and a column is what aligns it. The
+/* No width on the badge: it has a COLUMN of its own, and a column is
+   what aligns it. The
    button keeps one — it sits inside the name box, which has no column
    boundary to align it — sized for the widest label it can carry. */
 .badgeslot { display: inline-flex; align-items: center; gap: var(--sp-2); }
@@ -305,8 +305,8 @@ dialog.about::backdrop { background: var(--backdrop); }
 .usagebars { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .usagebars > .usagebar { flex: 1 1 12rem; }
 
-/* A confirmation asked OVER the list rather than on a page of its own
-   (2026-08-31, the schedule row's Delete), and the progress dialog a
+/* A confirmation asked OVER the list rather than on a page of its own,
+   such as the schedule row's Delete, and the progress dialog a
    running step stands in. The same box the About dialog is — same
    border, surface, shadow and backdrop — because it is the same kind of
    thing: something laid over the page until it is answered. Narrower,

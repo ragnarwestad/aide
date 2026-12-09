@@ -16,9 +16,9 @@ import type { EnsureRequest, EnsureResult } from "./index.ts";
  *  Its OWN runner, with minutes rather than the four seconds every other
  *  git call here gets. That figure is right for a question — "is this
  *  branch merged" — and a clone is not a question: the specs repository
- *  took 4.3 s to clone on 2026-08-23 and was killed at 4.0, leaving a
- *  `.git` holding `objects` and no `HEAD`. Every run then refused,
- *  because the checkout it needed was a directory that was not a
+ *  takes longer than four seconds to clone, and a clone killed partway
+ *  leaves a `.git` holding `objects` and no `HEAD`. Every run then
+ *  refuses, because the checkout it needs is a directory that is not a
  *  repository. And the repository grows with every spec, so the margin
  *  only ever gets worse. */
 const CLONE_TIMEOUT_MS = 10 * 60 * 1000;
@@ -91,9 +91,9 @@ function refusalFor(t: CloneTarget, verdict: Usable | null, mayClone: boolean, c
     };
   }
   // A directory that is here but cannot answer is reported, never
-  // repaired. It used to be deleted and cloned again, on the
-  // assumption that a checkout of the dashboard's own is never anyone's
-  // work — and on 2026-09-21 that delete removed a project. A clone
+  // repaired. Deleting it to clone again assumes a checkout of the
+  // dashboard's own is never anyone's work, and that delete can remove
+  // a project. A clone
   // that cannot say what it is, is a thing to look at: nothing here
   // knows whether it holds work, and a re-clone decided by the board
   // is a repair nobody asked for.
@@ -184,12 +184,10 @@ export function linkWorktreePaths(personDir: string, code: string): void {
 
 /** Bring a checkout of the dashboard's own up to date with origin.
  *
- *  Made once and never touched again was the shape until 2026-08-23: a
- *  spec written in the person's checkout and pushed was listed by the
- *  page — which reads THEIR checkout — and refused by the runner, which
- *  reads this one. "unknown spec: 13-woodstack-26" on a spec the reader
- *  could see. It is not a clone that missed something; nobody asked it
- *  to fetch.
+ *  A checkout made once and never fetched again goes stale: a spec
+ *  written in the person's checkout and pushed is listed by the page —
+ *  which reads THEIR checkout — and refused by the runner, which reads
+ *  this one, with "unknown spec" on a spec the reader can see.
  *
  *  Fast-forward only, and a failure is not fatal: these checkouts stay
  *  on their default branch and nobody commits in them — except

@@ -271,8 +271,8 @@ describe("the bash and TypeScript retry bounds agree", () => {
 describe("a dirty test-run.json in the checkout never blocks the fast-forward", () => {
   test("it is discarded before the checkout catches up, and nothing else is", async () => {
     // A gate's record left dirty in the dashboard's own specs checkout
-    // failed a landing with "cannot fast-forward main" (2026-09-03);
-    // the file is a record, not work, and is thrown away first.
+    // fails a landing with "cannot fast-forward main"; the file is a
+    // record, not work, and is thrown away first.
     const git = fakeGit({
       ...REACHES_STEP_6,
       "ls-remote origin": { code: 0 },

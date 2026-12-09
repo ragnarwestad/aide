@@ -1,10 +1,8 @@
 // the list itself, its redirect, and New spec. One of the three route families `handlePageRoutes`
-// asks in turn (split 2026-09-04: the file had reached 594 lines,
-// a single function with a chain of route checks in it).
+// asks in turn.
 //
-// Every check is the one it was, in the order it was in, and answers
-// `null` for a path that is not its own — which is what lets the
-// three be asked one after another exactly as the chain read before.
+// Every check answers `null` for a path that is not its own — which is
+// what lets the three be asked one after another.
 import { providerPickerOptions } from "../../providers/options.ts";
 import { NEW_SPEC_ROUTE, renderNewSpecPage, renderSpecsPage, resolveBackHref, specPagePath } from "../../../render";
 import { languageChoice, modelChoiceOptions, modelsInUse, specsClientScript } from "../../serve-helpers";

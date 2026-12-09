@@ -1,10 +1,9 @@
 // What the dashboard could not make sense of in a project's own
 // checkout, kept for the line under the header every page shares.
 //
-// The refusal used to reach a log file and nothing else: woodstack's
-// checkout went missing on 2026-09-21, the queue said so once at
-// 09:03, and what a reader saw on the board was four rows with no
-// number and the wrong state. A checkout the dashboard will not touch
+// A refusal that reaches only a log file leaves the reader with rows
+// that have no number and the wrong state, and nothing saying why. A
+// checkout the dashboard will not touch
 // is the board's own state, not a project's, so it belongs at the top
 // of the screen with the install warning and the tool faults.
 //

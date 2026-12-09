@@ -33,9 +33,8 @@ ALLOWED_DASHBOARD_FILES = {
     "dashboard/src/project/spec-names.ts",       # defines the shared file name; never reads or writes it
     "dashboard/src/project/parse-spec-state.ts",  # the one reader
     "dashboard/src/serve/spec-lookup/scan.ts",     # reads it through parse-spec-state.ts
-    # spec-edit relays what aide-write-spec derived; since the file was
-    # split (2026-09-04) the name lives in the small shared file its
-    # families read it from, and the tick's own doc comment says which
+    # spec-edit relays what aide-write-spec derived; the name lives in the
+    # small shared file its families read it from, and the tick's own doc comment says which
     # two files a tick commits together.
     "dashboard/src/serve/routes/spec-edit/shared.ts",
     "dashboard/src/serve/routes/spec-edit/checks.ts",

@@ -272,10 +272,6 @@ export const en = {
   "list.done": "Done",
   "list.stateQueued": "{step} queued",
   "list.stateQueuedPosition": "Queued {n}/{total}",
-  // The bare word, for every stop the SYSTEM made: the badge says the
-  // state and the row's own notice line says why, in full. It named the
-  // step as well ("archiving held back") until 2026-09-08 — the step is
-  // already on the line, and the reason is the half a reader acts on.
   "list.lastRerun": "last re-run {state}",
   "state.queued": "queued",
   "state.waiting": "waiting",

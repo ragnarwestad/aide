@@ -1,5 +1,4 @@
-// Split out of create-and-archive.test.ts by theme; its shared
-// machinery moved to archive-landing-fixtures.ts 2026-09-04.
+// The shared machinery is in archive-landing-fixtures.ts.
 
 import { repoOf } from "./every-step-lands-fixtures.ts";
 import { describe, expect, test } from "bun:test";
@@ -113,8 +112,8 @@ describe("landing an archived spec", () => {
   // lands its own and archive is what finally does. A
   // step that lands AND DELETES its own branch leaves a history that
   // names a branch that is provably gone by the time archive reaches it.
-  // Job 15932abc (2026-08-21) was the first: `ok: true`, archived, and
-  // an error on the row saying "there is nothing left to merge".
+  // Read as a failure, it leaves a job `ok: true`, archived, and an
+  // error on the row saying "there is nothing left to merge".
   test("a code branch already merged and deleted is nothing to land, not a failure", async () => {
     const CODE_REPO = "/repos/aide";
     const git = gitFor({ gone: [CODE_REPO] });

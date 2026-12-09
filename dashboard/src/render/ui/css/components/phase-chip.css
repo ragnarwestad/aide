@@ -44,8 +44,7 @@
 .phase.done { color: var(--muted); }
 .phase.off { opacity: 0.45; cursor: not-allowed; border-style: dashed; }
 /* The lock REPLACES the checkbox, never stands beside it: the mark is
-   checkbox-sized, so the chip keeps its width (asked for repeatedly,
-   last 2026-08-19). The input stays in the markup for the form's sake
+   checkbox-sized, so the chip keeps its width. The input stays in the markup for the form's sake
    — it is disabled and posts nothing. A running phase gets no spinner
    here: that signal is the row's own Progress marker. */
 .phase.off input { display: none; }

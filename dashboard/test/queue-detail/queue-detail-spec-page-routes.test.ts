@@ -160,8 +160,8 @@ describe("GET /specs/<project>/<specFolder>", () => {
     const analysis = `${PATH}?tab=analysis`;
     // Distinctive sentinels, not English words: the stylesheet is
     // inlined into every page, and a comment in it saying "before"
-    // failed this test for a week's worth of head-scratching
-    // (2026-08-24) while the files were being re-read just fine.
+    // would fail this test while the files are being re-read just
+    // fine.
     writeFileSync(join(spec, "2-analysis.md"), "sentinel-first-write\n");
     expect(await (await fetch(`${base}${analysis}`)).text()).toContain("sentinel-first-write");
     writeFileSync(join(spec, "2-analysis.md"), "sentinel-second-write\n");

@@ -30,8 +30,7 @@ def test_dry_run_prints_the_argv_it_would_use_and_spawns_nothing(runner, workspa
     assert argv[0] == str(claude), "the claude path must be resolved, never a bare name"
     assert "-p" in argv
     # stream-json is the only format that emits anything DURING the run,
-    # and print mode refuses it without --verbose (probed against the
-    # real CLI 2026-08-16, version 2.1.233).
+    # and print mode refuses it without --verbose.
     assert argv[argv.index("--output-format") + 1] == "stream-json"
     assert "--verbose" in argv
     assert "--max-budget-usd" not in argv

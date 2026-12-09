@@ -184,9 +184,9 @@ describe("the editor's markdown engine, configured for this repo's convention", 
 });
 
 // What the editor does to markdown it is holding as literal TEXT rather
-// than as parsed markdown — a paste into the WYSIWYG surface, which is
-// how a real description lost its Requirements heading and its
-// REQ-n bullets to `\#\#` and `\-` (2026-09-08). The round-trips above
+// than as parsed markdown — a paste into the WYSIWYG surface, which can
+// turn a description's Requirements heading and its REQ-n bullets into
+// `\#\#` and `\-`. The round-trips above
 // never reach it: everything they feed in is PARSED on the way in, so no
 // text node ever holds a `#` that has to survive.
 describe("markdown typed or pasted as plain text into the WYSIWYG surface", () => {

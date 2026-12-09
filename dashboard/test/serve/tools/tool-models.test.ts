@@ -31,7 +31,7 @@ const opts = (run: Run, configured: string[] = []) => ({
 });
 
 /** What `claude -p --model <m> "/model" --output-format stream-json
- *  --verbose` prints, as Claude Code 2.1.288 printed it on 2026-10-03:
+ *  --verbose` prints, as Claude Code 2.1.288 prints it:
  *  hook events first, then the init event naming the id the model
  *  resolves to, then the result carrying the `/model` text. */
 function claudeStream(id: string, shown: string): string {

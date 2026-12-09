@@ -219,9 +219,9 @@ describe("a branch answer that predates a tick landed on disk", () => {
 // The same for the analyze gate: a chained job's analyze is on the
 // branch the moment the step ends, and its landing can fail (main moved
 // under it) without the analysis being any less done — implement runs
-// from that branch. Read off disk alone, the job sat queued behind
-// "held back: not analyzed yet" with the real reason only in
-// landingError (2026-09-03).
+// from that branch. Read off disk alone, the job would sit queued
+// behind "held back: not analyzed yet" with the real reason only in
+// landingError.
 describe("the queue's analyze gate", () => {
   const queuedImplement = { id: "job-2", project: "aide", specFolder: FOLDER, state: "queued", steps: ["implement"], stepIndex: 0 };
   function ctxFor(root: string, checker: BranchFileStepsChecker, opts: Partial<ScheduleContext> = {}): ScheduleContext {

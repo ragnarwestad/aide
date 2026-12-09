@@ -50,7 +50,7 @@ describe("the row draws one action, on its caption line", () => {
   };
   const headRow = (html: string) => html.match(/<tr class="[^"]*spechead[\s\S]*?<\/tr>\s*<tr class="specstate"[\s\S]*?<\/tr>/)?.[0] ?? "";
   /** The State column of the header, by its column rather than its
-   *  position: the header is two rows since 2026-09-22, and the chevron
+   *  position: the header is two rows, and the chevron
    *  has a cell of its own. The badge is what it holds. */
   const state = (html: string) =>
     headRow(html).match(/<td[^>]*data-col="state"[^>]*>([\s\S]*?)<\/td>/)?.[1] ?? "";

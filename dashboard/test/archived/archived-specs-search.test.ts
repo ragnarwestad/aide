@@ -18,7 +18,7 @@ describe("the search field", () => {
   // haystack.
   test("matches a spec by its project name alone", async () => {
     // The live spec first: git cannot date either, and an undated
-    // ARCHIVED spec sorts as the oldest (2026-09-09), the undated live
+    // ARCHIVED spec sorts as the oldest, the undated live
     // one as the newest.
     expect(order(await specsList(start().base, `${ALL_VIEW}&q=skjer`))).toEqual([
       LIVE_OTHER,

@@ -52,7 +52,7 @@ describe("each phase line picks its own model", () => {
    *  rule of its own, and the render vocabulary is a closed set
    *  (`css-token-guard.test.ts`). */
 
-  // No "default" entry (asked for 2026-08-19): the select holds real
+  // No "default" entry: the select holds real
   // names only, pre-filled with what the configuration would give the
   // step when the phase has not run yet.
   test("the options are the real names, pre-filled with the configured model", () => {
@@ -74,8 +74,7 @@ describe("each phase line picks its own model", () => {
     expect(line).toMatch(/<option value="fable"[^>]*selected/);
   });
 
-  // "last ran: X" is not spelled out any more (asked for 2026-08-19) —
-  // the select's pre-filled value IS the answer.
+  // "last ran: X" is not spelled out — the select's pre-filled value IS the answer.
   test("a phase that has run pre-fills its select with the model it ran on", () => {
     const html = rows(
       [row({ id: "j1", specFolder: "123-picks", steps: ["analyze"], stepIndex: 0, state: "done", model: "fable" })],

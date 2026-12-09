@@ -1,18 +1,15 @@
 // What a spec's steps resolve to when the file and the git history are
 // read together, and what a reopen boundary does to both.
-//
-// Split out of workflow-history.test.ts 2026-09-04; the tests are
-// unchanged and keep their names.
 
 // Which steps a spec has HAD, asked of git rather than of a
 // markdown line somebody's model wrote.
 //
-// Two incidents on 2026-08-21, in opposite directions. One implement
-// finished RED and GREEN and was killed by the step's time limit before
-// the model reached the part that writes `4-status.md`, so the row read
-// "implement not run" about a spec whose code was on the branch. The other's
-// files were copied from a sibling whose analyze had landed, so a
-// brand-new spec claimed three steps it had never had.
+// The markdown line can be wrong in either direction. An implement that
+// finishes RED and GREEN and is killed by the step's time limit before
+// the model reaches the part that writes `4-status.md` leaves a row
+// reading "implement not run" about a spec whose code is on the branch.
+// A brand-new spec whose files are copied from a sibling whose analyze
+// has landed claims three steps it has never had.
 //
 // The subject grammar is the whole rule under test, so most of this
 // file answers from a fake runner — what is asked of git, and what an

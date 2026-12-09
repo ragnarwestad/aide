@@ -82,7 +82,7 @@ describe("clearArchiveHeldBack", () => {
 // An archived spec reopened for another round carries a mark in its own
 // Tracking info, beside the `**Archived:**` stamp it keeps:
 //
-//     - **Reopened:** 2026-08-23 (history before `1d0fe79` does not count)
+//     - **Reopened:** YYYY-MM-DD (history before `1d0fe79` does not count)
 //
 // The mark lives in the FILES and not in the queue for the reason the
 // description gives: the queue holds two hundred jobs on one machine and

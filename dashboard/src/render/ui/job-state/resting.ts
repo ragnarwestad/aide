@@ -30,7 +30,7 @@ export interface RestingState {
 
 /** The SPEC row's own chip: a running job reads as "analyzing",
  *  "implementing" — the phase word IS the state, so the row needs no
- *  second sentence saying which step is on (asked for 2026-08-19). The
+ *  second sentence saying which step is on. The
  *  phase LINES keep the plain "running": their line already names the
  *  phase, and doubling it would say "analyze analyzing".
  *
@@ -38,9 +38,9 @@ export interface RestingState {
  *  the verb for what is happening, or the resting state and what is
  *  next. A bare `queued` would say neither, with the step it is
  *  waiting to run known all along, and a bare `done` would say the
- *  resting state without the half that matters. The order of the resting cases came from the
- *  sentence this badge replaced: a branch to merge outranks a phase to
- *  run, and a held-back archive outranks both. */
+ *  resting state without the half that matters. The order of the
+ *  resting cases: a branch to merge outranks a phase to run, and a
+ *  held-back archive outranks both. */
 /** What a row says when nothing is running on it: the resting state,
  *  and what comes next.
  *
@@ -55,10 +55,10 @@ export interface RestingState {
  *  `readyPhase`, disagree on the very same row
  *  ("not started · Implement"). Sharing this makes them agree by
  *  construction. */
-// One word each since 2026-08-24 ("ready", "done"): the phase the spec
+// One word each ("ready", "done"): the phase the spec
 // is ready FOR is already named by the Run button beside this badge —
 // the same `readyPhase` names both, so they cannot disagree — and
-// "nothing waiting on you" said nothing "done" does not. The colour
+// "nothing waiting on you" would say nothing "done" does not. The colour
 // still tells the two apart at a glance.
 export function restingChip(lang: Language, resting: RestingState = {}): string {
   // Two reasons share this one field (spec-lookup/): a dependency

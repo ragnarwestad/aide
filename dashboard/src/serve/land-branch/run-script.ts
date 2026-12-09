@@ -14,7 +14,7 @@ import { checkLandingCancel, trackLandingProcess, untrackLandingProcess } from "
  *  that same directory are the ones written together with this server's
  *  own code — a test board started from a branch serves that branch's
  *  TypeScript and must call that branch's bash, or a flag the branch
- *  added is "unknown" to the copy installed from main (2026-09-14).
+ *  added is "unknown" to the copy installed from main.
  *  Then the installed copy under ~/.local/bin, then the bare name. An
  *  explicit override (a test's fake) wins over all three. */
 export { scriptFor };

@@ -256,7 +256,7 @@ export function reopenControl(view: SpecActionView, lang: Language = "en"): stri
  *  An icon alone, not the word "PDF" beside it: it opens a
  *  document, so it reads as one — the same `aria-label` says what it
  *  does to a reader who cannot see the icon, on both branches. And no
- *  button frame around it (asked 2026-09-09): the red PDF icon is the
+ *  button frame around it: the red PDF icon is the
  *  control, the way a file icon is. */
 export const PDF_UNAVAILABLE = "md-to-pdf is not installed on this host";
 

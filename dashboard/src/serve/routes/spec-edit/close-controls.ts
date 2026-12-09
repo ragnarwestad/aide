@@ -1,8 +1,7 @@
 // The Close control: the other operation that ends a work
 // round, beside Reset — one of the three families
-// `handleSpecEditRoutes` asks in turn. Split out on its own rather than
-// folded into run-controls.ts, so that file stays the size its own
-// header comment already notes a 2026-09-04 split at. Has no fallback
+// `handleSpecEditRoutes` asks in turn. On its own rather than in
+// run-controls.ts, to keep that file within its line limit. Has no fallback
 // page behind it: the dialog's page script reads the answer.
 import { json, logRefusal, readObjectBody } from "../../serve-helpers";
 

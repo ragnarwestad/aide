@@ -1,8 +1,6 @@
 // What the archive-landing suites share: a git that answers however a
 // test needs it to, a server wired to it, and the temp directories
 // they clean up after themselves.
-//
-// Split out of archive-landing.test.ts 2026-09-04 (777 lines).
 
 import { IMPLEMENTED } from "../../helpers/queue-server.ts";
 import { mergeAnswer, settle as settleFor } from "./every-step-lands-fixtures.ts";

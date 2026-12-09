@@ -1,6 +1,6 @@
 // A step whose own process finished but whose landing did not — a merge
 // conflict, or a suite the landing refused — is that step's failure on
-// its own line, not "done" over a job that says "failed" (2026-09-11).
+// its own line, not "done" over a job that says "failed".
 // The pip beside it then takes the same colour.
 import { describe, expect, test } from "bun:test";
 import { attemptsPerStep } from "../../../../../src/render/pages/specs-list/data-model/phases.ts";

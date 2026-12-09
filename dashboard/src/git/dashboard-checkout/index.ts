@@ -4,9 +4,9 @@
 // the checkout a person edits — `<projectsRoot>/<project>`, the one Add
 // clones into and the one somebody `cd`s to. The runner puts every root
 // it touches onto its default branch before it starts, and a landing
-// merges and pushes from the same directory. On 2026-08-23 three specs
-// were archived with their code stranded on a branch, because edits made
-// in that checkout met what two runs were landing from it. `mergeLock`
+// merges and pushes from the same directory. Edits made in that
+// checkout meet what runs are landing from it, and a spec can be
+// archived with its code stranded on a branch. `mergeLock`
 // serializes the dashboard against ITSELF; nothing serializes it against
 // a person's own git client, and nothing can.
 //
@@ -77,9 +77,9 @@ export interface EnsureRequest {
    *  A clone belongs to a press: Add makes a project's checkout, and
    *  saving a specs root makes the clone of the repository it names.
    *  Between those, a checkout that is not there is something to look
-   *  at: the dashboard used to clone one whenever it noticed the
-   *  absence, which is how it came to delete woodstack's and try to
-   *  clone it back from itself (2026-09-21). */
+   *  at: a clone made whenever the absence is noticed is a repair
+   *  nobody asked for, and can try to clone a project back from
+   *  itself. */
   mayClone?: boolean;
   /** Paces the polls for a checkout's lock; a test passes one that
    *  returns at once. */
@@ -172,10 +172,9 @@ export async function ensureDashboardCheckout(run: GitRunner, req: EnsureRequest
   // `AIDE_SPECS_PATH` is the one key that must NOT survive the copy: it
   // is replaced with the dashboard's own specs checkout, worked out
   // below — and the file is written ONCE, finished, at the end
-  // (`writeCheckoutConfig`). It used to be copied here and rewritten
-  // after the specs repo's clone/fetch, and an `aide-run-spec` starting
-  // for another job in that window read the person's specs path out of
-  // it and ran archive against the wrong checkout (2026-09-03).
+  // (`writeCheckoutConfig`): an `aide-run-spec` starting for another
+  // job between a copy and its rewrite would read the person's specs
+  // path out of it and run archive against the wrong checkout.
   const personConfig = join(req.personDir, ".aide", "config");
   const personConfigText = existsSync(personConfig) ? readFileSync(personConfig, "utf-8") : null;
   await carryManifest(run, { code, personDir: req.personDir, settingsFile: dashboardSettingsFile(req.base, req.project) });
@@ -242,15 +241,14 @@ async function locateSpecs(
  *  person's path.
  *
  *  Two things are said in the log, because this one line decides where a
- *  run makes a spec folder and nothing used to say anything about it at
- *  all (2026-09-21: a spec created at the specs repository's root, a
- *  landing looking for it under the project's own directory, and no
- *  record of how the root got there).
+ *  run makes a spec folder: a spec created at the specs repository's
+ *  root, with a landing looking for it under the project's own
+ *  directory, otherwise leaves no record of how the root got there.
  *
  *  A CHANGED value is said with both sides of it. And a value naming the
  *  specs REPOSITORY's own root, while that repository holds a directory
- *  named after this project, is said every time: it is what the incident
- *  looked like, and the value reproduces itself — the root is derived
+ *  named after this project, is said every time: it is what a wrong
+ *  root looks like, and the value reproduces itself — the root is derived
  *  from the root — so "it changed" would never catch it. Said, not
  *  corrected: a specs repository with one project in it legitimately
  *  keeps its specs at the root, and the board cannot tell the two apart. */

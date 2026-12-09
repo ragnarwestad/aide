@@ -1,7 +1,4 @@
 // the spec page's own view: its files, its phases, and everything one spec's page needs.
-//
-// Split out of spec-views.ts 2026-09-04, where it had grown to 562
-// lines; every function is unchanged and keeps its name.
 import { dirname, join } from "node:path";
 import { parseAcCoverage, readAcCoverage, withAcCoverage } from "../../project/ac-coverage.ts";
 import {

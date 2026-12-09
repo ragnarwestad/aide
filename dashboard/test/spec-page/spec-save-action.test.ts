@@ -1,8 +1,5 @@
 // The Save action: what it writes, what it refuses, what two specs
 // sharing one checkout do to each other, and the editor's own client.
-//
-// Split out of spec-edit-save-and-misc.test.ts 2026-09-04; the tests are
-// unchanged and keep their names.
 
 // Split out of spec-save.test.ts by theme: the edit page's own retired
 // address, the ordinary Save path and its refusals, the description's

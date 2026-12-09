@@ -181,7 +181,7 @@ function mixedLogins(parsed: Record<string, unknown>): string | undefined {
 /** Whether the tool has credentials, asked of the tool itself and never
  *  by looking for a file.
  *
- *  Verified 2026-09-16: `claude auth status` prints JSON with a
+ *  `claude auth status` prints JSON with a
  *  `loggedIn` boolean; `codex login status` prints one line and exits 0
  *  when logged in. OpenCode is asked through its providers instead,
  *  which is the same question one layer out - it reaches a model through

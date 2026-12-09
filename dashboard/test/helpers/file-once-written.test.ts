@@ -1,6 +1,6 @@
 // The helper waits for a line to land, not for the file to appear: a
-// shell `>` makes an empty file first, and a test that read at that
-// moment saw "" (2026-09-13).
+// shell `>` makes an empty file first, and a test that reads at that
+// moment sees "".
 import { expect, test } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

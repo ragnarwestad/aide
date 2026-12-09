@@ -401,8 +401,8 @@ export interface Job {
   /** The raw words behind `landingError` — what the script or git said
    *  when that landing failed. Kept beside it for the same reason it is:
    *  `errorDetail` belongs to what the row is waiting for right now, and
-   *  a job that has moved on has already overwritten it, so the one
-   *  chance to find out why a landing failed was gone (2026-09-20). */
+   *  a job that has moved on has already overwritten it, which would
+   *  take the one chance to find out why a landing failed with it. */
   landingErrorDetail?: string;
   dependencyNotice?: Sentence;
   /** Raw git/tool output behind `error` — never part

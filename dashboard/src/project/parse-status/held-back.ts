@@ -2,10 +2,8 @@
 // back: the note such a run leaves, whether it still means anything,
 // and taking it off again once the rows are ticked.
 //
-// Split out of parse-status.ts 2026-09-04, where it had reached 525
-// lines; every function is unchanged and keeps its name. Parsing a
-// status file stays there — this is what a caller ASKS about an
-// archive, and it needs none of that.
+// Parsing a status file lives in `./index.ts`; this is what a caller
+// ASKS about an archive, and it needs none of that.
 
 import { parseStatusChecks, type StatusCheck } from "./";
 

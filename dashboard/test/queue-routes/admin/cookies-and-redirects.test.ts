@@ -1,7 +1,4 @@
 // The cookies the list keeps, the headerAuth bind rule, and the addresses the page has had over time.
-//
-// Split out of auth-and-navigation.test.ts 2026-09-04 (678 lines); the
-// tests are unchanged and keep their names.
 
 import { afterEach, describe, expect, test } from "bun:test";
 import { rmSync } from "node:fs";

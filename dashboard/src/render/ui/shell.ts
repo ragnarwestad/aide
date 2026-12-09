@@ -97,7 +97,7 @@ export function aboutProse(lang: Language = "en"): string {
   );
 }
 
-// About is a DIALOG, not a page you navigate to (asked for 2026-08-19):
+// About is a DIALOG, not a page you navigate to:
 // the menu item opens it in place, the cross and a click outside close
 // it. The <form method="dialog"> close is the platform's own — no
 // script involved once the box is open; opening it modally is the one
@@ -145,9 +145,9 @@ function boardLine(lang: Language): string {
 
 /** The Stop and Run controls again as the first row of the "…" menu: at phone
  *  width the header keeps the board's name but has no room for the
- *  button beside it — "aide -dashboard" wrapped under it — so the menu
- *  carries the button there and the header's own hides (narrow.css,
- *  2026-09-11). Two Stop forms is fine: neither has an id, and only the
+ *  button beside it — "aide -dashboard" wraps under it — so the menu
+ *  carries the button there and the header's own hides (narrow.css).
+ *  Two Stop forms is fine: neither has an id, and only the
  *  visible one can be pressed. A prod board has no Stop, and no row. */
 function boardRow(lang: Language): string {
   const stop = stopForm(lang);
@@ -161,9 +161,9 @@ function boardTitle(): string {
 }
 
 /** "Prod" is the service on main with the real specs; everything else
- *  is "Test" (2026-09-10) — a board started from a spec's branch names
- *  the spec by number, a board started from a checkout is the round's
- *  own and says so (2026-09-11). */
+ *  is "Test" — a board started from a spec's branch names the spec by
+ *  number, a board started from a checkout is the round's own and says
+ *  so. */
 function boardText(lang: Language): string {
   const board = getBoardInfo();
   const machine = esc(process.env.AIDE_DASH_HOST ?? hostname());
@@ -284,11 +284,10 @@ export function siteTabKeys(
 
 function siteTabs(entries: NavEntry[], currentPath: string, lang: Language, showSearchHelp?: boolean): string {
   // Real tabs, not filter pills: a hairline the row sits on, and the
-  // current tab marked by an underline in the accent colour (asked for
-  // 2026-08-19, with PaceUp's tab bar as the reference).
-  // `data-goto`: these are real page loads, and were the
-  // literal case 1-description.md measured — five seconds from Projects
-  // to Specs with nothing on the screen saying anything had happened.
+  // current tab marked by an underline in the accent colour (PaceUp's
+  // tab bar as the reference).
+  // `data-goto`: these are real page loads, which can take seconds with
+  // nothing on the screen saying anything has happened.
   // `data-nav` stays and is still inert for them: the only listener
   // that reads it is bound to `#jobrows`, and this row sits outside it.
   // `navigate()` would be the wrong fix even if it did reach here —
@@ -431,9 +430,9 @@ export function pageShell(
   entries: NavEntry[],
   currentPath: string,
   body: string,
-  // Kept in the signature for the callers' sake; the stamp itself moved
-  // to the About page (2026-08-19) — an unlabelled ISO timestamp in the
-  // corner of every page read as noise.
+  // Kept in the signature for the callers' sake; the stamp itself is on
+  // the About page — an unlabelled ISO timestamp in the corner of every
+  // page reads as noise.
   _generatedAt: string,
   opts: PageShellOpts = {},
 ): string {

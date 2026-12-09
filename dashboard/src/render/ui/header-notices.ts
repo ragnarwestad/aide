@@ -126,7 +126,7 @@ function scheduleFaultNotices(lang: Language): string {
     .join("");
 }
 
-/** A project whose own checkout the dashboard will not touch (2026-09-21).
+/** A project whose own checkout the dashboard will not touch.
  *  One line per project: two broken checkouts are two different things
  *  to look at, and the line carries what git said, because that is the
  *  whole answer to "why is this project's list wrong". */

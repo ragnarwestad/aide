@@ -4,9 +4,9 @@
 // symlinks; the dashboard holds the path its own configuration names. On
 // macOS a checkout under `$TMPDIR` is `/var/folders/...` to the
 // configuration and `/private/var/folders/...` to git. Compared as
-// strings those are two repositories, and the code root the landing did
-// not recognise got no test gate: a suite that was red on the merge was
-// pushed to main, and the spec archived, in a round on 2026-09-04.
+// strings those are two repositories, and a code root the landing does
+// not recognise gets no test gate: a suite that is red on the merge is
+// pushed to main, and the spec archived.
 
 import { afterEach, describe, expect, test } from "bun:test";
 import { mkdtempSync, mkdirSync, symlinkSync, rmSync, realpathSync } from "node:fs";

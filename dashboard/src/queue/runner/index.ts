@@ -15,8 +15,8 @@ import { mergeWaitsBehind } from "../job-rules/merge-order.ts";
 // Two shapes here are deliberate:
 //
 //   * `aide-run-spec` is spawned DETACHED, in its own process group.
-//     Measured on the mini (2026-08-16): `launchctl bootout` does not
-//     reap such a child — it survives and reparents to pid 1. So a
+//     `launchctl bootout` does not reap such a child — it survives
+//     and reparents to pid 1. So a
 //     redeploy does not kill a run, and "the pid is still alive" is the
 //     COMMON case after a restart, not a rare one.
 //   * a detached child has no pipe home, so **the result file is the
@@ -138,11 +138,11 @@ export class Runner {
     // Every sentence this pass writes, by job id. What is NOT in it is
     // no longer held for anything, and `clearStaleHolds` takes its
     // sentence off the row: a hold-back reason is only ever the reason
-    // RIGHT NOW. Left to the old code, the sentence a gate wrote stayed
-    // until some other gate happened to overwrite it — so a row read
-    // "another archive is running in this project" long after that
-    // archive had landed, and the two whole-queue pauses below wrote
-    // nothing at all on their way out (2026-09-04).
+    // RIGHT NOW. Without it, the sentence a gate wrote would stay until
+    // some other gate happened to overwrite it — a row reading "another
+    // archive is running in this project" long after that archive had
+    // landed — and the two whole-queue pauses below would clear nothing
+    // on their way out.
     dispatchFor(this.o.store.waiting).drain();
     const heldNow = new Set<string>();
     const hold = (job: Job, reason: BoardMessage): void => holdJob(this.o.store, heldNow, job, reason);

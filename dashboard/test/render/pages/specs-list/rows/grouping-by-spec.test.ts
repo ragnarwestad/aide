@@ -5,8 +5,7 @@ import { ACCEPTANCE_CRITERIA_UNTICKED_NOTE } from "../../../../../src/project/pa
 import { row, openKeys } from "../../fixtures.ts";
 
 /** What a phase that has not run draws in the State column: a dash,
- *  the same one Created and Cost use for "nothing here" (2026-09-08).
- *  It said "not run yet" in words until then. */
+ *  the same one Created and Cost use for "nothing here". */
 const PHASE_NOT_RUN = "–";
 
 // --- One row per spec, with its phases beneath ----------------------

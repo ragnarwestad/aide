@@ -11,7 +11,7 @@ import type { QueueDefaults } from "../../../src/queue/types.ts";
 export const AT = "2026-10-03T13:30:00.000Z";
 export const JSON_HEADERS = { "content-type": "application/json", accept: "application/json" };
 
-/** Claude's four families as Claude Code named them on 2026-10-03. */
+/** Claude's four families as Claude Code names them. */
 export const CLAUDE_READING: ToolModels = {
   tool: "claude",
   at: AT,

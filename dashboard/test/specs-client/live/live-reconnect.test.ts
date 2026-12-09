@@ -222,9 +222,9 @@ describe("a job row's › reopens the stream with the address's open", () => {
   });
 });
 
-// A phone coming back from the lock screen took seconds to show a list
-// that had moved on: the page waited for its stream to reopen before it
-// redrew (2026-09-20).
+// A phone coming back from the lock screen shows a list that has moved
+// on, so the page fetches the rows at once rather than waiting seconds
+// for its stream to reopen.
 describe("coming back into focus", () => {
   test("the rows are fetched at once, before the stream is up", async () => {
     const h = fresh();

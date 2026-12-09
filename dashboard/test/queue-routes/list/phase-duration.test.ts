@@ -47,8 +47,8 @@ describe("a phase says how long it took", () => {
       ?.match(/<td data-col="started">(.*?)<\/td>/)?.[1] ?? "";
 
   /** The spec header row's own Started cell. */
-  /** The header's own Time cell, on the second of its two rows since
-   *  2026-09-22: the title has the first to itself. */
+  /** The header's own Time cell, on the second of its two rows: the
+   *  title has the first to itself. */
   const headCell = (html: string, folder: string): string =>
     html
       .match(new RegExp(`<tr class="specstate"[^>]*data-folder="${folder}">.*?</tr>`))?.[0]

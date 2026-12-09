@@ -2,8 +2,8 @@
 // `account/rateLimits/read` answers from the account and runs no model.
 // The server speaks one JSON object per line on stdin and stdout, and
 // answers only while its stdin is open — closing it straight after
-// writing ends the server with no answer at all (codex-cli 0.159.3,
-// 2026-10-02) — so `runProcess()`, which opens no stdin, cannot drive it.
+// writing ends the server with no answer at all (codex-cli 0.159.3)
+// — so `runProcess()`, which opens no stdin, cannot drive it.
 
 import { spawnEnv } from "../tool-path.ts";
 import { scriptArgv } from "../../integrations/script-argv.ts";

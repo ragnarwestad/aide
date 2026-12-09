@@ -19,9 +19,9 @@ describe("a row button posts from the page", () => {
 
   // The five-second tick swaps `#jobrows` from the server. While a press
   // is in flight the server still shows the OLD state, so a swap in that
-  // window put back an untouched label over the pending one the press
-  // had just shown — seen on 2026-08-19: no feedback, then a jump. The
-  // tick waits while anything is in flight.
+  // window would put back an untouched label over the pending one the
+  // press has just shown: no feedback, then a jump. The tick waits while
+  // anything is in flight.
   test("the tick does not swap the rows while a press is in flight", async () => {
     let release: () => void = () => {};
     const held = new Promise<void>((r) => (release = r));
@@ -43,10 +43,9 @@ describe("a row button posts from the page", () => {
     expect(h.requests.filter((r) => r.url.includes("rows=1"))).toHaveLength(2);
   });
 
-  // The reload keeps the reader's view: a press that failed while the
-  // server restarted used to land on a bare `/`, and the sort and
-  // filter they had set were gone (seen 2026-08-19: "Spec ▴" reset to
-  // "Started ▾" with no press of theirs).
+  // The reload keeps the reader's view: a press that fails while the
+  // server restarts reloads the same query, not a bare `/`, so the sort
+  // and filter the reader set stay as they were.
   test("a press that cannot be sent at all reloads rather than lying — and keeps the view (AC-1)", async () => {
     const h = harness(() => ({ ok: false, throws: true }), "actionform", "?sort=spec&dir=asc");
     await h.submit();

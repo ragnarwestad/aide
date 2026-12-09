@@ -163,15 +163,15 @@ table.settingstable tbody:first-of-type tr.settingsgroup th { padding-top: var(-
 /* The six widths are PERCENTAGES of the table, and the comments below
    name the rem each one replaces — 10, 20, 9, 6.5, 6.5, 6.5 of the
    list's own 58.5rem.
-   Rem here made a table that cannot shrink: `table-layout: fixed` sizes
+   Rem here makes a table that cannot shrink: `table-layout: fixed` sizes
    the table to the SUM of the column widths, so anything taking a few
    pixels out of the box (a classic, space-taking vertical scrollbar
    above all, which is what a Mac draws with "Show scroll bars: Always")
-   left the table wider than its room and the box scrolled sideways.
+   leaves the table wider than its room and the box scrolls sideways.
    `width: auto` on one column does NOT fix that: the five fixed columns
    take the whole table between them and the auto one is squeezed to
-   nothing — measured at 7px, with the phase name lying across the
-   pickers beside it (2026-09-09).
+   nothing — 7px, with the phase name lying across the pickers beside
+   it.
    Percentages scale with the table, and the table is 100% of its box.
    So the columns keep these proportions at every width, and the table
    is never wider than the box. Measured with the box 15px narrower:
@@ -322,9 +322,9 @@ thead th { font-size: var(--fs-s); font-weight: 500; color: var(--heading);
   border-bottom: 1px solid var(--line); }
 table.list { background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--r); }
-/* The space between two columns is ONE cell's padding, not two
-   (2026-09-08): 12px on each side of every cell put 24px between every
-   pair, and neither half was meant as the gap. The left one is kept
+/* The space between two columns is ONE cell's padding, not two: 12px
+   on each side of every cell would put 24px between every pair, and
+   neither half is meant as the gap. The left one is kept
    because it is also the indent a phase line reads as — the right one
    is dropped, and the last column's own edge is the table's padding
    below. */
@@ -339,10 +339,10 @@ table.list th:last-child, table.list td:last-child { padding-right: var(--sp-3);
    draws the column — the spec's own line, the caption line and each
    phase line — so the boundary is one line down the table, not the
    button's own margin. */
-/* 12px a side since 2026-09-10, not 24: the badges took one width
-   (7.5rem, status-badge.css), and 24px a side left a 96px content box
-   for a 120px badge, which then overhung to the right of the button
-   above it. 12px a side is exactly the badge's width, centred by the
+/* 12px a side, not 24: the badges take one width (7.5rem,
+   status-badge.css), and 24px a side would leave a 96px content box
+   for a 120px badge, which would then overhang to the right of the
+   button above it. 12px a side is exactly the badge's width, centred by the
    cell itself on every row, holder or not. */
 table.list td[data-col="state"] {
   padding-left: var(--sp-3); padding-right: var(--sp-3); text-align: center; }

@@ -62,13 +62,12 @@ export interface ServerOptions {
    *  at `parseArgs` leaves them with nowhere to write. */
   queueConfigFile?: string;
   /** Ask each AI once, after this server comes up, whether it is usable
-   *  on this machine (2026-09-16). OFF unless set, and set in one place:
+   *  on this machine. OFF unless set, and set in one place:
    *  `cli.ts`, which is the only entry a person actually serves from.
    *
-   *  The default is the whole point. It was "on" for an afternoon, and a
-   *  suite that starts a real server per fixture spawned four real CLIs
-   *  for every one of them — fourteen at once, the machine's load at
-   *  133, and the board this dashboard IS taking two seconds to answer.
+   *  The default is the whole point. A suite that starts a real server
+   *  per fixture would spawn four real CLIs for every one of them, enough
+   *  at once to load the machine and slow the board this dashboard IS.
    *  A test that never mentions these tools must not be able to start
    *  them by accident, and only an explicit yes can.
    *
@@ -267,10 +266,9 @@ export interface ServerOptions {
   /** Whether one of the test-server ports can be bound right now. A
    *  test seam, like `testServersSpawn` — and the one that keeps this suite
    *  off the machine's real ports: the default probe BINDS 8801-8806 to
-   *  find out, so a test server left running on this host made two
-   *  board tests fail, and with them every landing whose merge runs the
-   *  suite (2026-09-09). `findFreePort` has carried the parameter for
-   *  exactly this since it was written; nothing reached it from here. */
+   *  find out, so a test server left running on this host would fail
+   *  board tests, and with them every landing whose merge runs the
+   *  suite. `findFreePort` takes the parameter for exactly this. */
   testServersPortProbe?: PortProbe;
   /** Where the devices that turned push notifications on are kept —
    *  the `push-subscriptions.json` sibling of the queue mirror.

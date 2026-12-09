@@ -147,7 +147,7 @@ export interface SpecsPageOptions {
   /** The configured model per step (plus a "default" key), from the
    *  config's own `model` table. It is what a phase line's select is
    *  pre-filled with when the phase has not run yet — the reader sees
-   *  the real name, never the word "default" (asked for 2026-08-19). */
+   *  the real name, never the word "default". */
   defaultModels?: Record<string, string>;
   /** Each project's own model and AI per step, laid over the two above for its specs (`pickerFor`). */
   projectChoices?: Record<string, { model?: Record<string, string>; provider?: Record<string, string> }>;
@@ -450,9 +450,9 @@ export function renderSpecsPage(
   entries: NavEntry[],
   opts: SpecsPageOptions,
 ): string {
-  // The front page IS the board: the tab says only that — and the
-  // heading said it a second time right under the Specs tab, so it is
-  // gone (2026-08-19). The title still names the page for the shell.
+  // The front page IS the board: the tab says only that, so there is
+  // no heading to say it a second time right under the Specs tab. The
+  // title still names the page for the shell.
   return pageShell(t(opts.lang ?? "en", "shell.tabSpecs"), entries, "/specs", specsPageBody(rows, opts), generatedAt, {
     docTitle: "aide -board",
     showSearchHelp: true,

@@ -55,16 +55,13 @@ const PROGRESS_RE =
 
 // --- The one record of how far a spec has got ---------------------
 
-// The dashboard used to GUESS which workflow steps a spec had had, from
-// three unrelated things: the SIZE of 2-analysis.md, a `## Plan review`
-// heading in 3-solution.md, and the percentage in 4-status.md. Each is
-// a proxy for the question rather than an answer to it, and on
-// 2026-08-20 the first one broke — a spec's untouched analysis
-// template is 693 bytes, so the row read `analyze ✓` before any analyze
-// had run and offered a second pass at the plan instead, which then ran
-// three times against an empty template.
+// Which workflow steps a spec has had is never guessed from a proxy —
+// the SIZE of 2-analysis.md, a `## Plan review` heading in
+// 3-solution.md, the percentage in 4-status.md. A spec's untouched
+// analysis template alone is 693 bytes, so a size reads `analyze ✓`
+// before any analyze has run.
 //
-// The steps say so themselves now, on one line of Tracking info:
+// The steps say so themselves, on one line of Tracking info:
 //
 //     - **Workflow steps completed:** create, analyze
 //
@@ -87,7 +84,7 @@ const WORKFLOW_RE = /^-[ \t]*\*\*workflow steps completed:\*\*(.*)$/gim;
 // line of Tracking info, beside the `**Archived:**` stamp the spec
 // keeps:
 //
-//     - **Reopened:** 2026-08-23 (history before `1d0fe79` does not count)
+//     - **Reopened:** YYYY-MM-DD (history before `1d0fe79` does not count)
 //
 // It lives in the FILES rather than in the queue for the reason
 // `1-description.md` gives: the queue holds two hundred jobs on one

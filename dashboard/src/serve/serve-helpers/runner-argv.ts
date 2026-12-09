@@ -185,8 +185,8 @@ export interface RunnerArgvOptions {
    *  the dashboard's own answer (`machinerySpecsRoot`), handed over so
    *  the run makes a folder in the place the LANDING looks for it.
    *  Left out, `aide-run-spec` works it out from `.aide/config`, which
-   *  is a file the dashboard writes itself: the two derivations
-   *  disagreed on 2026-09-21 and a created spec fell between them.
+   *  is a file the dashboard writes itself: two derivations can
+   *  disagree, and a created spec then falls between them.
    *  Undefined for a project whose specs the dashboard cannot resolve,
    *  where the script's own answer is still the best one available. */
   specsRoot?: string;

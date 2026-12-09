@@ -1,7 +1,7 @@
 // serve depends on queue, render, git, project and i18n — never the
-// reverse (architecture review, 2026-09-09). Nothing enforced that
-// direction before this test: a stray `from "../serve/..."` in one of
-// these layers would compile and pass every other test.
+// reverse. Nothing else enforces that direction: a stray
+// `from "../serve/..."` in one of these layers would compile and pass
+// every other test.
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { dirname, join, normalize } from "node:path";

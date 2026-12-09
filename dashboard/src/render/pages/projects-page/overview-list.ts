@@ -85,7 +85,7 @@ function overviewRow(
  *  the screen before anything the reader came for; it is documentation,
  *  and documentation has its own page in the menu.
  *
- *  Separate from the list since 2026-08-21: it rides on the list's own
+ *  Separate from the list: it rides on the list's own
  *  top line beside the Add button, the way the spec list's count and
  *  its New spec link share the filter row. The list itself then starts
  *  with a row, and the word "Projects" is said once — in the tab. */
@@ -113,9 +113,8 @@ export function projectListBody(
   projects: ProjectView[],
   opts: {
     /** Where a project's NAME goes: the page the server serves for it,
-     *  which is the one carrying the settings and the readiness answer
-     *  There is no other project page to link — the
-     *  generated per-project files went on 2026-08-22. */
+     *  which is the one carrying the settings and the readiness answer.
+     *  There is no other project page to link. */
     pageHref: (name: string) => string;
     /** What to say on a project's row about its checkout, if
      *  anything. A callback, because `ProjectView` is a pure disk scan

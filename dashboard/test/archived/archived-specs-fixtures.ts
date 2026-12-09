@@ -205,7 +205,7 @@ export const order = (html: string): string[] =>
 export const rowFor = (html: string, folder: string): string => {
   const rows = html.split('<tr class="spechead').filter((r) => r.slice(0, r.indexOf(">")).includes(`data-folder="${folder}"`));
   expect(rows.length).toBe(1);
-  // The header is TWO rows since 2026-09-22 — the title, then its state —
+  // The header is TWO rows — the title, then its state —
   // so it runs to the end of the second, which is where the cells are.
   const row = rows[0]!;
   const state = row.indexOf('<tr class="specstate"');
@@ -271,8 +271,8 @@ export const modelChoicesWith = (extra: Record<string, { }>) => ({
  *  itself. The same bounded loop `projects-route.test.ts` uses. */
 /** Poll the archived list until `text` shows, and THROW when it never
  *  does — see `queue-routes/fixtures.ts`'s twin for what returning the
- *  last page instead cost on 2026-09-05: a wait that gave up silently,
- *  and an assertion blamed for it. */
+ *  last page instead costs: a wait that gives up silently, and an
+ *  assertion blamed for it. */
 export const listUntil = async (base: string, text: string, query = "", budgetMs = 10_000): Promise<string> => {
   const deadline = Date.now() + budgetMs;
   let html = "";

@@ -251,8 +251,8 @@ export function searchForm(
   return (
     `<form class="specsearch" method="get" action="${o.action}">` +
     // No caption over the field: the button beside it says Search, and
-    // the same word twice made the field taller than the button it
-    // stands next to (2026-08-23).
+    // the same word twice would make the field taller than the button
+    // it stands next to.
     //
     // The clear control sits inside the field, so getting
     // back to the whole list is one press rather than select-all and
@@ -383,9 +383,9 @@ export function sortHead(
     // only place a table can be told one whether or not a row currently
     // draws a cell there. The second column belongs to the phase lines
     // alone and this head row spans across it, so a width stated on
-    // cells left it 0 wide with every row shut and 300-odd wide with one
-    // open, moving every column to its right (2026-09-04).
-    // "fold" is the chevron's own, first and narrow (2026-09-22): the
+    // cells would leave it 0 wide with every row shut and 300-odd wide
+    // with one open, moving every column to its right.
+    // "fold" is the chevron's own, first and narrow: the
     // control opens and shuts the row and is the one thing on it that is
     // not information, so it stands outside the title rather than inside
     // it — which also gives it a cell's worth of height to be hit in,

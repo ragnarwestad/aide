@@ -26,20 +26,18 @@ afterEach(() => {
 
 // --- Whether a run can actually start there -------------------------
 //
-// Adding a project answered "added" and nothing else. Skjer was added on
-// 2026-08-20 and looked added: it was on the allowlist, its checkout was
-// where the form said, and a minimal manifest had been written for it.
-// A run there refused before it started — the checkout stood on a
-// feature branch whose upstream was gone, no specs root had been named,
-// and no worktree links were configured, so the project's own test command
-// would have failed for a reason that had nothing to do with the change.
-// (Its untracked `.aide/` was a fourth refusal then; the runner no longer
-// refuses on it, and neither does this preflight.)
+// A project can be on the allowlist, with its checkout where the form
+// said and a minimal manifest written, and still have every run refused
+// before it starts: the checkout stands on a feature branch whose
+// upstream is gone, no specs root is named, or no worktree links are
+// configured, so the project's own test command would fail for a reason
+// that has nothing to do with the change. An untracked `.aide/` is not a
+// refusal, for the runner or for this preflight.
 //
-// None of that was visible until Run was pressed. So the answer now says
-// both things: registration completed, AND whether `aide-run-spec` would
-// start. The rules mirrored here are the runner's own, read-only: nothing
-// below switches a branch, commits a file or creates a directory.
+// So adding a project answers both things: registration completed, AND
+// whether `aide-run-spec` would start. The rules mirrored here are the
+// runner's own, read-only: nothing below switches a branch, commits a
+// file or creates a directory.
 describe("whether a run could start there", () => {
   /** A git that answers the readiness questions the way a clean checkout
    *  on its default branch would. Keyed by argv prefix like `fakeGit`,
@@ -252,8 +250,8 @@ describe("whether a run could start there", () => {
 
   test("a project listed through a symlink to its checkout is its own git root", async () => {
     // The serving host's projects root is a directory of links to the
-    // dashboard's own checkouts (2026-09-03); git answers with the real
-    // path, and comparing that to the link's path read every project as
+    // dashboard's own checkouts; git answers with the real path, and
+    // comparing that to the link's path reads every project as
     // "inside another repository". Add makes exactly that layout: the
     // clone goes to `<base>/<name>/code` and the projects root gets a
     // link to it.

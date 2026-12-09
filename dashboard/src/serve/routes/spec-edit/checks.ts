@@ -1,7 +1,5 @@
 // the Status tab's tick: one box, committed onto the branch the spec is being worked on. One of the three families `handleSpecEditRoutes` asks in
-// turn (split 2026-09-04: the file had reached 567 lines). Every
-// check is the one it was, in the order it was in, and answers
-// `null` for a path that is not its own.
+// turn. Every check answers `null` for a path that is not its own.
 import { saveSpecFiles } from "../../../git/specs-pull/index.ts";
 import { readStatusFromBranch, resolveOpenBranchTarget, writeStatusToBranch } from "../../../git/branch-file.ts";
 import { lastCommitOf } from "../../../git/description-freshness.ts";

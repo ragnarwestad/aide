@@ -110,10 +110,9 @@ export function tabBar<T extends string>(
 ): string {
   // A real tab bar, the same one the site's own two tabs are: the row
   // sits ON a hairline and the open tab is marked by an underline in
-  // the accent colour, PaceUp's tab bar being the reference. It was a
-  // row of filter pills with a caption — "Spec" — beside it until
-  // 2026-08-23: these are pages, not a filter over one page, and a
-  // caption saying which kind of thing you are already looking at said
+  // the accent colour, PaceUp's tab bar being the reference. Not filter
+  // pills: these are pages, not a filter over one page, and no caption:
+  // one saying which kind of thing you are already looking at says
   // nothing. Chips are for choosing among values; tabs are for moving
   // between views, and the page has both.
   //
@@ -197,9 +196,8 @@ export function tabbedBody(
   headTrailing = "",
   lang: Language = "en",
 ): string {
-  // One wrapper, one right edge: the head line's buttons used to sit at
-  // the frame's width while the open tab's text stopped well short of
-  // it (2026-08-23).
+  // One wrapper, one right edge: at the frame's width the head line's
+  // buttons would sit well clear of where the open tab's text stops.
   return (
     // Both spellings written out rather than built by hand, so each
     // class name stands in the source as the literal the attribute holds.

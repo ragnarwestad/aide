@@ -1,7 +1,4 @@
 // one job's own page: its steps, its stream, and what the run cost.
-//
-// Split out of spec-views.ts 2026-09-04, where it had grown to 562
-// lines; every function is unchanged and keeps its name.
 import type { JobDetailView, JobStepResultView } from "../../render";
 import { withModelId } from "../../render/ui/components/model-label.ts";
 import type { Job } from "../../queue/queue.ts";

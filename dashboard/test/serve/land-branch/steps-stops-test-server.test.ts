@@ -3,11 +3,11 @@
 // never before.
 //
 // The merge is REAL here, driven by a git that runs no git
-// (`landing-fixtures.ts`). It used to be a `mock.module` on
+// (`landing-fixtures.ts`), not a `mock.module` on
 // `land-branch/merge.ts`, which reads as file-local and is not: a
 // `mock.module` is registered for the whole `bun test` run, so every
-// other file's test of the real `landBranch` was handed the fake and
-// proved nothing (2026-09-09).
+// other file's test of the real `landBranch` would be handed the fake
+// and prove nothing.
 
 import { afterEach, beforeEach, describe, expect, spyOn, test } from "bun:test";
 import { landArchivedSpec } from "../../../src/serve/land-branch";

@@ -63,9 +63,9 @@ export async function mergeRepo(run: LandingRun, repo: BranchRef): Promise<RepoS
     // landing. An archive looks back through every
     // branch the spec's steps pushed, and a
     // `resolve` lands AND DELETES its own — so by the time archive
-    // gets here, that branch is provably gone. Job 15932abc
-    // (2026-08-21) was the first: archived, `ok: true`, and an
-    // error on the row saying there was nothing left to merge.
+    // gets here, that branch is provably gone. Counted as a failure,
+    // it would leave an archived job, `ok: true`, with an error on
+    // the row saying there was nothing left to merge.
     //
     // The refusal also disproves the cached answer from the other
     // side: the branch is not on origin at all.

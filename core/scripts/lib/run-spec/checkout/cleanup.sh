@@ -3,9 +3,7 @@
 #
 # Sourced by aide-run-spec at the point this ran when it was part of
 # that file, so the order, and every variable it shares with the rest
-# of the run, are exactly what they were. Split out 2026-09-04: the
-# script had reached 2925 lines, five times the next largest file in
-# the repo, and no reader could hold it.
+# of the run, are exactly what they were.
 # --- leaving the machine usable ----------------------------------------------
 # Whatever the step managed to write is committed, with the reason in the
 # message. Leaving it uncommitted is not the safe option it looks like:

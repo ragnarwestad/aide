@@ -176,11 +176,10 @@ describe("BranchFileStepsChecker", () => {
     expect(git.calls.length).toBeGreaterThan(before);
   });
 
-  // The last answer STAYS until the re-read replaces it (425,
-  // 2026-09-09): dropped, the row answered from the default branch's
-  // copy meanwhile — the copy from before implement ran — and said the
-  // files disagree, right after a tick that changed nothing about which
-  // steps had run.
+  // The last answer STAYS until the re-read replaces it: dropped, the row
+  // would answer from the default branch's copy meanwhile — the copy from
+  // before implement ran — and say the files disagree, right after a tick
+  // that changed nothing about which steps had run.
   test("a forgotten spec keeps answering from its last read until the re-read lands", async () => {
     const git = fake(branchFile(["analyze", "implement"]));
     const checker = new BranchFileStepsChecker({ run: git.run, now: () => 0 });

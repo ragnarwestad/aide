@@ -17,8 +17,8 @@ const noticeCellHtml = (html: string, folder: string): string =>
 
 // The create exception ends where the archive begins: a create job keeps
 // its group on the page while its spec has not landed, but once the
-// folder is in archive/ that same exception kept a ghost row with
-// nonsense statuses — seen with 111 and 112 on 2026-08-19.
+// folder is in archive/ that same exception would keep a ghost row with
+// nonsense statuses.
 describe("an archived spec's create job is not a row", () => {
   const createJob = (folder: string): QueueRowView => ({
     id: "c1",
@@ -42,12 +42,11 @@ describe("an archived spec's create job is not a row", () => {
 
 // Being archived is the proof the phases ran, so an archived spec's row
 // has nothing left to argue about — including when the job that made it
-// is not a `create`. The check above lived on the create branch alone,
-// and a project with no OTHER live target reached the group through the
-// "we are not entitled to judge this project" branch instead: every
-// phase read "not run yet" under a job reporting done, which the row
-// then worded as "the files disagree". Seen on 129 the day it was
-// archived (2026-08-20).
+// is not a `create`. The check comes before every other branch: a
+// project with no OTHER live target reaches the group through the "we
+// are not entitled to judge this project" branch, where every phase
+// would read "not run yet" under a job reporting done, and the row
+// would word that as "the files disagree".
 describe("an archived spec's non-create job is not a row either", () => {
   const analyzeJob = (folder: string): QueueRowView => ({
     id: "a1",
@@ -346,8 +345,8 @@ describe("archived specs on the spec list", () => {
     expect(open).not.toContain(">Reopen</button>");
   });
 
-  // 659 on 2026-10-22: the row ignored the archive running on it, and
-  // said Archived, offered Archive and asked for a re-run while it ran.
+  // The archive running on the row is what it says: not Archived, no
+  // Archive offered, and no ask for a re-run while it runs.
   test("whose archive is running reads as running, offers Cancel and asks for no re-run", () => {
     const running = row({
       id: "j-659", specFolder: "50-archived", steps: ["archive"], stepIndex: 0, state: "running",
@@ -422,9 +421,9 @@ describe("archived specs on the spec list", () => {
 
 // A create cancelled before it made a folder is not a row — also on a
 // project whose every spec is archived. The "not entitled to judge this
-// project" branch used to fire on such a project, since it looked at
-// active specs alone, and the cancelled create stood on the list with
-// an Analyze button for a spec that does not exist (2026-09-15).
+// project" branch counts archived specs too; read from active specs
+// alone, it would leave the cancelled create on the list with an
+// Analyze button for a spec that does not exist.
 describe("a cancelled create is not a row on a project with only archived specs", () => {
   const cancelledCreate: QueueRowView = {
     id: "c9",

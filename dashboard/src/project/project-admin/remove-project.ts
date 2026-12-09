@@ -16,11 +16,10 @@ export function removeProject(
   allowed: Set<string>,
   req: { name: string },
 ): ProjectAdminResult {
-  // The typed name is gone (2026-09-08): the Remove page asks the
-  // question in a sentence, and the press is the answer. The step
-  // itself stays in the result — every caller reads the list of steps,
-  // and a removal that reports one fewer of them than it used to would
-  // read as a removal that skipped something.
+  // No typed name: the Remove page asks the question in a sentence, and
+  // the press is the answer. The step itself stays in the result —
+  // every caller reads the list of steps, and a removal that reports
+  // one fewer of them would read as a removal that skipped something.
   const steps: ProjectStep[] = [{ step: "confirm", ok: true }];
   if (!allowed.has(req.name)) {
     steps.push({ step: "allowlist", ok: false, error: `"${req.name}" is not on the allowlist` });

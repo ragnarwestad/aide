@@ -238,8 +238,8 @@ describe("the rows are redrawn on a push, not on a timer", () => {
     h.visibility("visible");
     expect(h.sources).toHaveLength(2);
     expect(h.live()).not.toBeNull();
-    // Coming back fetches at once, without waiting for the stream
-    // (2026-09-20), and the fresh connection's own `open` resyncs after
+    // Coming back fetches at once, without waiting for the stream,
+    // and the fresh connection's own `open` resyncs after
     // it — two fetches, the rows drawn from the first of them.
     await flush();
     expect(rowFetches(h)).toHaveLength(1);
@@ -292,16 +292,15 @@ describe("?live=0 declines the live connection", () => {
 
 // --- A redraw never takes a press with it -------------------------
 //
-// Reported 2026-08-23: come back to the tab, click a row, and nothing
-// opens — the third press works. Coming back reconnects, the reconnect
-// redraws, and the redraw used to replace every `<tr>` in `#jobrows` in
-// one step. A browser only synthesizes `click` when `mousedown` and
-// `mouseup` land on the SAME element, so a row torn out between the two
-// swallows the press whole.
+// Coming back to the tab reconnects, and the reconnect redraws. A
+// browser only synthesizes `click` when `mousedown` and `mouseup` land
+// on the SAME element, so a redraw that replaces every `<tr>` in
+// `#jobrows` in one step tears the row out between the two and swallows
+// the press whole: click a row, and nothing opens.
 //
 // What is asserted here is therefore node identity, not markup: a row
 // the redraw had no reason to touch must be the same object afterwards.
-// That is the fix, and everything else about it is scaffolding.
+// That is the rule, and everything else here is scaffolding.
 describe("a redraw touches only the specs that changed", () => {
   /** The shape the server actually sends: a filter bar, one table, and
    *  one `<tr class="spechead" id="spec-...">` per spec with its own

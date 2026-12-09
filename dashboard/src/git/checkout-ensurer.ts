@@ -14,15 +14,13 @@ import type { DashboardCheckout } from "./dashboard-checkout/index.ts";
  *  One `git fetch` per project at a time is the right shape for almost
  *  everything here: a page read, the boot-time warm and a Settings save
  *  all want a checkout that is roughly current, and two fetches into one
- *  directory buy nothing. That is `get`, and it is what this whole area
- *  did before this class existed.
+ *  directory buy nothing. That is `get`.
  *
  *  The runner needs a different sentence. A fetch that began before a
  *  push answers with the picture from before it, so a job queued after
  *  the push and started off that answer runs against a checkout that
- *  does not have it — `unknown spec:
- *  215-a-run-leaves-no-branch-that-blocks-the-next-run`, on a spec that
- *  was on origin (2026-08-23). With several projects going, something is
+ *  does not have it, and refuses with `unknown spec` on a spec that is
+ *  on origin. With several projects going, something is
  *  usually in flight, so this is not a narrow window.
  *
  *  `fresh` is that second sentence: no answer older than the moment I
@@ -30,8 +28,8 @@ import type { DashboardCheckout } from "./dashboard-checkout/index.ts";
  *  Every `fresh` caller that piles up while it waits shares that one
  *  follow-up, so the extra cost is one run per overlap, not one per
  *  caller — and a project with nothing in flight pays nothing at all,
- *  which is what keeps an idle project fetching exactly as often as it
- *  did before.
+ *  which is what keeps an idle project fetching no more often than
+ *  `get` alone would.
  *
  *  `tickRunner` and the `fetch-specs` route are the callers that need `fresh`.
  *  Reaching for `get` there — it is the shorter name, and both compile — puts the race

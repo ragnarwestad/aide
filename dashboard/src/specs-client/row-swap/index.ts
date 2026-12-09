@@ -25,11 +25,11 @@ import { holdOpenFilterMenu } from "../filter-menu-hold.ts";
  *
  *  The server names the button from `actionState()` (`row-state.ts`),
  *  its own suggestion. That is right for the row as drawn and
- *  wrong the instant a reader ticks something else: on 2026-08-21 a spec
- *  whose analyze was suggested, with only `archive` ticked by hand, went
- *  on offering "Analyze". The press was correct — an open row posts its
- *  boxes and no hidden steps — but the row said one thing and did
- *  another, which is the whole thing naming the button was for.
+ *  wrong the instant a reader ticks something else: a spec whose analyze
+ *  is suggested, with only `archive` ticked by hand, would go on
+ *  offering "Analyze". The press would be correct — an open row posts
+ *  its boxes and no hidden steps — but the row would say one thing and
+ *  do another, which is the whole thing naming the button is for.
  *
  *  It is named by `runButton()` (`data-model/phase.ts`), the rule
  *  `actionState()` names it by on the server, from the phases the button
@@ -135,11 +135,10 @@ export function restoreChosen(body: Element): void {
 
 // --- A redraw never takes a press with it ------------------------
 //
-// Reported 2026-08-23: come back to the tab, click a row, nothing
-// opens; the third press works. Coming back reconnects, the reconnect
-// redraws, and the redraw used to be `body.innerHTML = html` — every
-// `<tr>` on the page destroyed and rebuilt in one step, whether it had
-// changed or not.
+// Coming back to the tab reconnects, and the reconnect redraws. A
+// redraw that is `body.innerHTML = html` — every `<tr>` on the page
+// destroyed and rebuilt in one step, whether it changed or not — loses
+// the click on a row made while it lands.
 //
 // A press is two events with human time between them. The browser
 // synthesizes `click` only when `mousedown` and `mouseup` land on the
@@ -149,7 +148,7 @@ export function restoreChosen(body: Element): void {
 // a press that has ALREADY fired, and there is no event at all for one
 // that has begun.
 //
-// So the fix is to stop tearing out rows that did not change. A row
+// So rows that did not change are never torn out. A row
 // this never touches cannot lose a click to it, however the timing
 // falls.
 

@@ -28,8 +28,8 @@ const tmp = roundTemps();
  *  serve` invocation it also tries to bind `--port`, which fails fast
  *  against the decoy already holding it. `run` execs it, and macOS checks
  *  a new executable the first time it starts — for minutes on a busy
- *  machine, past this file's own timeout, which is what stopped a
- *  landing (2026-09-19). So it lives at a fixed path and is rewritten only
+ *  machine, past this file's own timeout. So it lives at a fixed path
+ *  and is rewritten only
  *  when its text changes: the check is paid once on a machine. */
 const FAKE_BUN =
   `#!/usr/bin/env bash\n` +
@@ -156,7 +156,7 @@ describe("run passes --test-board to its serve.ts serve invocation", () => {
     for (const line of lines) expect(line).not.toContain("--test-board");
   });
 
-  // Every board the round starts is a test board (2026-09-10): with no
+  // Every board the round starts is a test board: with no
   // --branch the checkout's own folder name is the label, which the
   // header shows as just "Test".
   test("with no --branch, the invocation carries --test-board <checkout folder>", async () => {

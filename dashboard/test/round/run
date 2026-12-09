@@ -37,11 +37,11 @@ done
 # checkout) is not "does not exist", so it is fetched
 # and tracked locally before the refusal is decided.
 #
-# ALWAYS fetched, and the local branch moved to what origin has
-# (2026-09-08). It used to fetch only when the local branch was missing,
-# so a second round for the same branch served whatever that checkout
-# happened to hold — an older tip, silently, while the dashboard's own
-# registry said it was serving origin's. `-f` is refused while the
+# ALWAYS fetched, and the local branch moved to what origin has.
+# Fetched only when the local branch is missing, a second round for the
+# same branch would serve whatever that checkout happens to hold — an
+# older tip, silently, while the dashboard's own registry says it is
+# serving origin's. `-f` is refused while the
 # branch is checked out in a worktree, and that is the one case where
 # the local copy is the right one: a board is already running on it.
 if [ -n "$BRANCH" ]; then
@@ -118,7 +118,7 @@ SPEC_FOLDER="${BRANCH#aide/}"
 # argument". So the flag goes only where the branch's argument parser
 # names it; an older branch gets the board it always got, without the
 # header line and the Stop button.
-# Every board the round starts is a TEST board (2026-09-10): it serves
+# Every board the round starts is a TEST board: it serves
 # the round's own fixture specs and a stub model, whatever checkout it
 # runs from. A branch names its spec; a plain checkout is named by its
 # folder, which the header shows as just "Test".
@@ -246,16 +246,15 @@ stop() {
       # that same kill happens, whenever that turns out to be.
       ( while kill -0 "$SERVER" 2>/dev/null; do sleep 2; done
         # The board is gone; its log says how, so it is kept before the
-        # rest is removed — a board that died unexplained on 2026-09-13
-        # had taken its own log with it.
+        # rest is removed — otherwise a board that dies takes the only
+        # account of why with it.
         mkdir -p "$KEPT_LOGS" && cp "$WORK/serve.log" "$KEPT_LOGS/$(kept_log_name).died.serve.log" 2>/dev/null || true
         git -C "$AIDE" worktree remove --force "$WT" >/dev/null 2>&1 || true
         git -C "$AIDE" worktree prune >/dev/null 2>&1 || true
-        # And the board's own files with it (2026-09-08): the queue, the
-        # jobs and the log are of no use once the server they
-        # belong to is gone, and a --keep'd round used to leave the whole
-        # directory behind — 1900 of them had piled up in the machine's
-        # temp by then.
+        # And the board's own files with it: the queue, the jobs and the
+        # log are of no use once the server they belong to is gone, and
+        # a --keep'd round would otherwise leave the whole directory
+        # behind, to pile up in the machine's temp.
         rm -rf "$WORK"
       ) >/dev/null 2>&1 &
       disown 2>/dev/null || true
@@ -306,10 +305,9 @@ fi
 api() { curl -s -m 60 -X POST "$BASE$1" -H "content-type: application/json" -H "accept: application/json" -d "$2"; }
 
 echo "== queue the specs, each through create"
-# The board owns the round since 2026-09-11: `POST /api/self-run` puts
-# the board back to its start and sends every fixture through create,
-# waits for the folder each becomes, and queues that spec's own steps —
-# the loop this script used to run itself. The Run button in the
+# The board owns the round: `POST /api/self-run` puts the board back
+# to its start and sends every fixture through create, waits for the
+# folder each becomes, and queues that spec's own steps. The Run button in the
 # board's header presses the same endpoint, so a kept board can run the
 # round again without a terminal. `GET /api/self-run` says how far the
 # queueing has come and which folder each fixture became.
@@ -498,8 +496,8 @@ fi
 
 # A round that missed keeps its evidence: WORK is removed on exit (the
 # trap above), so a mismatch's own log would be gone before anyone could
-# read it — which is how one archived-instead-of-failed round on
-# 2026-09-12 went unexplained. Copied to a place that outlives the
+# read it, and a round that archived instead of failing would go
+# unexplained. Copied to a place that outlives the
 # round, one file per round, oldest first to delete by hand.
 if [ "$fails" -gt 0 ]; then
   mkdir -p "$KEPT_LOGS"

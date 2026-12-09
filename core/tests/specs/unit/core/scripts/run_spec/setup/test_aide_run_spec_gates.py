@@ -303,7 +303,7 @@ def test_runner_refuses_when_the_workflow_steps_file_is_missing(runner, workspac
     (tmp_path / "_aide-spec-lib.sh").write_bytes(
         (pathlib.Path(runner).parent / "_aide-spec-lib.sh").read_bytes()
     )
-    # The run's own phases live beside the script too (split 2026-09-04)
+    # The run's own phases live beside the script too
     # and are refused for by name a few lines earlier — give the stand-in
     # those as well, so `lib/workflow-steps.json` is again the only thing
     # missing and this test still asks what it was written to ask.

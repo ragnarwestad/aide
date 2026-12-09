@@ -27,7 +27,7 @@ const WITH_CLOSED = {
 };
 
 // The spec that built Close names the stamp in its own status table;
-// that mention is not the stamp, and the spec was archived (2026-09-13).
+// that mention is not the stamp, and the spec is archived.
 const MENTIONS_FOLDER = "71-a-spec-about-closing";
 const WITH_A_MENTION = {
   ...ARCHIVED,

@@ -1,7 +1,7 @@
 // A landing whose tests are red twice runs them once more on the default
 // branch alone, without the spec. Red there too, the failure is main's, and
-// the sentence says so: a browser test broken on main stopped an archive
-// as if the spec had broken it (2026-09-27).
+// the sentence says so, rather than stop an archive as if the spec had
+// broken a browser test that is broken on main.
 import { expect, test } from "bun:test";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

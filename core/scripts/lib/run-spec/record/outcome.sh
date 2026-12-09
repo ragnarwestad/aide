@@ -43,7 +43,7 @@ if [ -n "$phase_file" ]; then
       result_line="$result_line — $summary"
     fi
   fi
-  # The STEP's own span, not the AI session's (2026-09-08): the checkout,
+  # The STEP's own span, not the AI session's: the checkout,
   # the worktree, the branch, the archive pre-check and the reading of
   # what came back all belong to the time this phase took. Only the
   # commit and push that carry this very line fall outside it — a number

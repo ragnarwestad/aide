@@ -226,10 +226,10 @@ describe("one picker per phase", () => {
 });
 
 // A phase that has run shows what it ran on, whatever the choices are
-// called today. Renaming the entries in queue-config.json (2026-09-15)
-// made every finished phase on an active row fall back to the default,
-// because the job's choice name no longer matched an entry — while the
-// phase's own file still named the model.
+// called today. After a rename of the entries in queue-config.json, the
+// job's choice name matches no entry, and read alone it would put every
+// finished phase on an active row back on the default — while the
+// phase's own file still names the model.
 import { resolveChosenModel } from "../../../../../src/render/ui/ai-model";
 describe("a phase that has run keeps what it ran on across a rename of the choices", () => {
   const models = [

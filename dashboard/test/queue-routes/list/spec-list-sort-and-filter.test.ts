@@ -40,8 +40,8 @@ describe("the job list sorts and filters", () => {
   const specOrder = (html: string): (string | undefined)[] =>
     [...html.matchAll(/<tr class="[^"]*spechead[^"]*"[^>]*data-folder="([^"]+)"/g)].map((m) => m[1]);
 
-  /** One spec's own Started cell, on the second of the header's two rows
-   *  since 2026-09-22: the title has the first to itself. */
+  /** One spec's own Started cell, on the second of the header's two rows:
+   *  the title has the first to itself. */
   const startedCell = (html: string, folder: string): string =>
     html
       .match(new RegExp(`<tr class="specstate"[^>]*data-folder="${folder}">.*?</tr>`))?.[0]
@@ -93,13 +93,12 @@ describe("the job list sorts and filters", () => {
   });
 
   // The default view is the newest spec MADE at the
-  // top — by its own creation date, not by folder number (which was the
-  // default from 2026-08-19 until this changed it: activity order put a
-  // spec that had just been created at the bottom, under everything
-  // that had ever run; folder order sorted the same way for as long as
-  // numbers kept increasing, until a spec's folder was renumbered on
-  // reopen and the two stopped agreeing). Folder order is still one
-  // click away on the Spec column.
+  // top — by its own creation date, not by activity or folder number.
+  // Activity order puts a spec that has just been created at the bottom,
+  // under everything that has ever run; folder order sorts the same way
+  // only for as long as numbers keep increasing, and a spec's folder is
+  // renumbered on reopen. Folder order is one click away on the Spec
+  // column.
   test("newest CREATED spec first is the default order", () => {
     const html = page([], undefined, [
       target("104-first", { createdAt: "2026-08-10T09:00:00Z" }),

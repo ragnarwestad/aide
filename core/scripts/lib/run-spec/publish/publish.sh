@@ -3,9 +3,7 @@
 #
 # Sourced by aide-run-spec at the point this ran when it was part of
 # that file, so the order, and every variable it shares with the rest
-# of the run, are exactly what they were. Split out 2026-09-04: the
-# script had reached 2925 lines, five times the next largest file in
-# the repo, and no reader could hold it.
+# of the run, are exactly what they were.
 # --- committing and publishing the work, confirmed against origin
 # The commit loop and the push loop below both used to run exactly once.
 # Now they run as `commit_and_push_roots`, callable more than once in the

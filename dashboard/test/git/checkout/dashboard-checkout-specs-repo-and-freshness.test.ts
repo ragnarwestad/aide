@@ -144,11 +144,10 @@ describe("ensureDashboardCheckout", () => {
   });
 });
 
-// Made once and never touched again: a spec written in the person's
-// checkout and pushed was listed by the page — which reads THEIR
-// checkout — and refused by the runner, which reads this one.
-// "unknown spec: 13-woodstack-26" on a spec the reader could see
-// (2026-08-23).
+// Made once and never touched again, the checkout falls behind: a spec
+// written in the person's checkout and pushed is listed by the page —
+// which reads THEIR checkout — and refused by the runner, which reads
+// this one, with "unknown spec" on a spec the reader can see.
 describe("the dashboard's checkout keeps up with origin", () => {
   test("a commit pushed after the clone is there on the next call", async () => {
     const where = tmp("aide-checkout-");
@@ -222,12 +221,12 @@ describe("the dashboard's checkout keeps up with origin", () => {
   });
 });
 
-// The checkout's `.aide/config` used to be the person's file copied in
-// first and its `AIDE_SPECS_PATH` rewritten after the specs repo's
-// clone/fetch. An `aide-run-spec` starting for another job in that
-// window read the person's specs path and ran archive against the
-// wrong checkout (2026-09-03). The file is now written once, finished,
-// through a rename — so a reader polling it never sees the person's path.
+// The checkout's `.aide/config` is written once, finished, through a
+// rename. Copied in first and rewritten after the specs repo's
+// clone/fetch, it would name the person's specs path in between, and an
+// `aide-run-spec` starting for another job in that window would run
+// archive against the wrong checkout. Through the rename, a reader
+// polling it never sees the person's path.
 describe("the checkout's config never names the person's specs path", () => {
   test("a reader polling .aide/config throughout ensureDashboardCheckout sees only the dashboard's path", async () => {
     const where = tmp("aide-checkout-atomic-");

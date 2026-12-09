@@ -46,9 +46,8 @@ afterEach(() => {
 describe("stopTestServer", () => {
   // `kill(-1)` is every process the user owns. An entry whose wrapper
   // pid is 1 (or 0, or absent) is dropped from the registry without
-  // any signal at all — measured twice on 2026-09-12, when a fixture's
-  // `wrapperPid: 1` reached a real kill and took the login session with
-  // it.
+  // any signal at all — a fixture's `wrapperPid: 1` that reaches a real
+  // kill takes the login session with it.
   test("an entry whose wrapper pid is 1 is dropped without any signal", () => {
     const store = new TestServerStore();
     store.set("aide", "spec-1", entry({ wrapperPid: 1 }));
@@ -96,9 +95,9 @@ describe("stopTestServer", () => {
   });
 });
 
-// The log this server wrote for the round goes with the board
-// (2026-09-08). Nothing reads it once the entry is gone, and a directory
-// per start had piled up in the machine's temp — 1900 of them.
+// The log this server wrote for the round goes with the board. Nothing
+// reads it once the entry is gone, and a directory per start would
+// otherwise pile up in the machine's temp.
 describe("stopping a board takes its own files with it", () => {
   test("the work directory is removed", () => {
     const dir = mkdtempSync(join(tmpdir(), "aide-board-stop-"));

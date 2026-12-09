@@ -1,7 +1,7 @@
 // A create job that was cancelled before its spec landed leaves nothing
-// on disk and nothing to press — its row goes with it (2026-09-10). Until
-// then the row outlived the spec it named, and the only way to clear it
-// was to cut the job out of the queue file by hand. A create that ENDED
+// on disk and nothing to press — its row goes with it. A row that
+// outlived the spec it named could only be cleared by cutting the job out
+// of the queue file by hand. A create that ENDED
 // without a spec (failed, stopped, interrupted, or its own merge failed)
 // has no row either, in any project: the Specs list draws a message for
 // it (`failed-create-notices.ts`).

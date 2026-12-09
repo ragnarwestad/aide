@@ -43,8 +43,7 @@ export function specsClientScript(): Promise<string | undefined> {
 // but no `"types"` CONDITION inside its own `"exports"` map — and
 // Bun's bundler resolves the bare specifier to that top-level `.d.ts`
 // file instead of the `"import"`/`"require"` entry `"exports"` actually
-// names (confirmed with `bun -e` and `Bun.build` directly, 2026-08-31:
-// `require.resolve("@toast-ui/editor")` itself returns
+// names (`require.resolve("@toast-ui/editor")` itself returns
 // `types/index.d.ts`). The `.d.ts` file's own type-only imports
 // (`./editor`, `./toastmark`, …) then fail to resolve as real modules,
 // and the whole build throws. `package.json` alone resolves correctly

@@ -180,12 +180,11 @@ async function enqueueOther(base: string): Promise<string> {
 
 // --- A spec is a folder, and a folder changes no job --------------
 //
-// Four specs added to a project on 2026-08-23 stayed invisible until
-// somebody reloaded the page by hand. The queue's own writes are told
-// to every open page; a `git pull`, a hand-run `/aide-create` or a
-// headless run's own commit writes a folder and touches no job at all,
-// so nothing was told. Each allowed project's specs root is watched for
-// exactly that.
+// The queue's own writes are told to every open page; a `git pull`, a
+// hand-run `/aide-create` or a headless run's own commit writes a
+// folder and touches no job at all, so nothing is told, and the new
+// spec stays invisible until somebody reloads the page by hand. Each
+// allowed project's specs root is watched for exactly that.
 describe("a spec created outside the dashboard reaches an open page", () => {
   // The OS is left out: when macOS delivers an event is its own business,
   // and under load it came too late for any bound a test could hold. The

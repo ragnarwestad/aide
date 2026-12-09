@@ -1,6 +1,6 @@
-// The pip on a phase line takes the colour of the badge beside it
-// (2026-09-11): a phase held back or stopped is amber on both, a failed
-// one red on both, a finished one green on both — the row never says a
+// The pip on a phase line takes the colour of the badge beside it: a
+// phase held back or cancelled is amber on both, a stopped or failed one
+// red on both, a finished one green on both — the row never says a
 // phase's state in two colours.
 import { formatSentence } from "../../../../src/messages/format.ts";
 import { describe, expect, test } from "bun:test";
@@ -26,7 +26,7 @@ describe("the pip follows the badge", () => {
   });
 
   // A step somebody cancelled was started and did not finish: amber like
-  // stopped, never the grey of a step that never ran (2026-09-13).
+  // held back, never the grey of a step that never ran.
   test("cancelled: amber on both, not the grey of never-ran", () => {
     const attempt = { state: "cancelled", stopReason: undefined } as never;
     const w = wordPhase(false, undefined, attempt, {});

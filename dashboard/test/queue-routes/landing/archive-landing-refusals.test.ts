@@ -1,9 +1,6 @@
 // What a landing refuses, and what it says when it does: code before
 // specs for archive, a branch left behind after a successful merge, and
 // one error naming one path for one checkout.
-//
-// Split out of archive-landing.test.ts 2026-09-04 (777 lines); the
-// tests are unchanged and keep their names.
 
 import { repoOf } from "./every-step-lands-fixtures.ts";
 import { describe, expect, test } from "bun:test";

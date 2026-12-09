@@ -25,8 +25,7 @@ export interface AiModelOptions {
   defaultProviders?: Record<string, string>;
 }
 
-// The select is PRE-FILLED, never a "default" entry (asked for
-// 2026-08-19: "vi trenger jo bare å fylle inn den som er brukt"): a
+// The select is PRE-FILLED, never a "default" entry: a
 // phase that has run shows the model it last ran on, one that has not
 // shows what the configuration would give it. What is posted is always
 // a real name — the queue skips names for steps a job does not run.

@@ -6,8 +6,7 @@ import { row, openKeys } from "../../fixtures.ts";
 const noFold = (html: string): string => html.replace(/<a class="fold[^>]*>[\s\S]*?<\/a>/, "");
 
 /** What a phase that has not run draws in the State column: a dash,
- *  the same one Created and Cost use for "nothing here" (2026-09-08).
- *  It said "not run yet" in words until then. */
+ *  the same one Created and Cost use for "nothing here". */
 const PHASE_NOT_RUN = "–";
 
 // Split out of grouping.test.ts by theme.
@@ -198,7 +197,7 @@ describe("every spec is a row", () => {
     expect(line).toContain('name="steps" value="analyze"');
     expect(line).toContain(">Analyze</button>");
     // Nothing an idle row can act on is disabled. `create`'s box is,
-    // always and by construction (2026-08-21), so the claim is made
+    // always and by construction, so the claim is made
     // about the three runnable phases rather than the whole row.
     for (const step of ["analyze", "implement", "archive"]) {
       expect(subRow(html, step)).not.toContain("disabled");

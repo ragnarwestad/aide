@@ -2,9 +2,6 @@ import { dashboardSettingsFile } from "../../../src/git/dashboard-checkout/index
 import { tmpdir } from "node:os";
 // Writing .aide/config: what a save accepts, what it refuses, and what
 // it leaves alone.
-//
-// Split out of readiness-and-config.test.ts 2026-09-04; the tests are
-// unchanged and keep their names.
 
 import { afterEach, describe, expect, test } from "bun:test";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -27,20 +24,18 @@ afterEach(() => {
 
 // --- Whether a run can actually start there -------------------------
 //
-// Adding a project answered "added" and nothing else. Skjer was added on
-// 2026-08-20 and looked added: it was on the allowlist, its checkout was
-// where the form said, and a minimal manifest had been written for it.
-// A run there refused before it started — the checkout stood on a
-// feature branch whose upstream was gone, no specs root had been named,
-// and no worktree links were configured, so the project's own test command
-// would have failed for a reason that had nothing to do with the change.
-// (Its untracked `.aide/` was a fourth refusal then; the runner no longer
-// refuses on it, and neither does this preflight.)
+// A project can be on the allowlist, with its checkout where the form
+// said and a minimal manifest written, and still have every run refused
+// before it starts: the checkout stands on a feature branch whose
+// upstream is gone, no specs root is named, or no worktree links are
+// configured, so the project's own test command would fail for a reason
+// that has nothing to do with the change. An untracked `.aide/` is not a
+// refusal, for the runner or for this preflight.
 //
-// None of that was visible until Run was pressed. So the answer now says
-// both things: registration completed, AND whether `aide-run-spec` would
-// start. The rules mirrored here are the runner's own, read-only: nothing
-// below switches a branch, commits a file or creates a directory.
+// So adding a project answers both things: registration completed, AND
+// whether `aide-run-spec` would start. The rules mirrored here are the
+// runner's own, read-only: nothing below switches a branch, commits a
+// file or creates a directory.
 
 // Both fields land in the same personal file, and neither
 // may take the other — or a hand-written key, or a comment — with it.

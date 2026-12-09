@@ -3,9 +3,7 @@
 #
 # Sourced by aide-run-spec at the point this ran when it was part of
 # that file, so the order, and every variable it shares with the rest
-# of the run, are exactly what they were. Split out 2026-09-04: the
-# script had reached 2925 lines, five times the next largest file in
-# the repo, and no reader could hold it.
+# of the run, are exactly what they were.
 # --- pointing the step at the specs worktree ---------------------------------
 # Where the specs root stands FOR THIS RUN — the same path a skill inside
 # the step resolves. Kept by repoint_specs_path below, in each of the
@@ -173,12 +171,11 @@ Work there, not in $root."
   i=$(( i + 1 ))
 done
 
-# A create is told the one path it may write its folder under. The
-# session picks the value it hands aide-create-spec, and the six runs
-# before 2026-09-24 picked four different ones — the full path, "specs",
-# "$SPECS_ROOT" and ".", the last of them the specs repository's top
-# level, one directory above where the landing looks. Now a fact the
-# prompt states, like the folder's name above it.
+# A create is told the one path it may write its folder under. Left to
+# pick the value it hands aide-create-spec, a session picks any of the
+# full path, "specs", "$SPECS_ROOT" and ".", the last of them the specs
+# repository's top level, one directory above where the landing looks.
+# So it is a fact the prompt states, like the folder's name above it.
 if [ "$command_name" = "create" ]; then
   prompt="$prompt
 Create it under this specs root and nowhere else: pass --specs-root \"$specs_root_wt\" to aide-create-spec in Step 4."

@@ -267,6 +267,25 @@ a local review also follows a `REVIEW.md` in each folder above a committed chang
   and failing checks. Aide does not use it: Merge on the board tests and
   merges a branch itself.
 
+### Output and commands Aide reads
+
+Each was read off the tool's own output, at the version named.
+
+- `claude -p --output-format stream-json` is refused without `--verbose`;
+  `--output-format json` prints one object, at the end (2.1.233).
+- `--name` sets the session's display name, written into its session
+  file, and `claude --resume <name>` finds the session by it, in `-p`
+  stream-json mode too (2.1.308).
+- The result event's `modelUsage` is the session's total, keyed by model,
+  in camelCase; the flat `usage` block is the last turn's alone (2.1.x).
+- `claude -p /model` and `claude -p /usage` answer from Claude Code and
+  the account and run no model (0 turns, $0). For `/model`, the stream
+  starts with hook events, then the `system`/`init` event whose `model`
+  is the id the model resolves to, then the `result` naming it as Claude
+  Code shows it; an unknown model is answered with the asked string
+  (2.1.288).
+- `claude auth status` prints JSON with a `loggedIn` boolean.
+
 ### Implementation
 
 ```text
@@ -407,6 +426,26 @@ core/implementations/copilot/
   legacy keys, and `codex cloud` and `codex apply` are removed. Aide
   passes neither flag and calls neither command.
 
+### Output and commands Aide reads
+
+Each was read off the tool's own output, at the version named.
+
+- `codex exec --json` prints `thread.started` (with the thread id), then
+  `item.*` events, then a closing `turn.completed` with the usage block.
+  An item names its kind in `type` (`{"id":"item_0","type":"agent_message","text":"ok"}`);
+  `item_type` also appears in the binary's strings but not in the output
+  (0.147.0–0.148.0).
+- `codex exec` accepts `--sandbox read-only|workspace-write|danger-full-access`
+  and `--dangerously-bypass-approvals-and-sandbox`; `--ask-for-approval`
+  belongs to the interactive command only (0.147.0).
+- `codex login status` prints one line and exits 0 when logged in.
+- `codex debug models` prints one JSON object whose `models[]` carry
+  `slug`, `display_name` and `visibility` (`list` or `hide`) (0.160.0).
+- `codex app-server` speaks JSON-RPC, one object per line on stdin and
+  stdout, and answers `account/rateLimits/read` from the account without
+  running a model. It answers only while its stdin is open: closing stdin
+  straight after writing ends it with no answer (0.159.3).
+
 ### Implementation
 
 ```text
@@ -533,6 +572,13 @@ reads the prompt from stdin and prints one JSON event per line; OpenCode
   runner and the merge's repair session pass it on every OpenCode turn.
 - `--auto` — additionally answers what it would otherwise ask about.
 - `--session <id>` — continues a session.
+
+The `error` event carries the error's name in `.error.name` and its
+sentence in `.error.data.message` on 1.18.31, and `.error.type` and
+`.error.message` on 2.2.6; the runner reads both. `opencode run` kept
+Aide's rules in 17 plan turns started up to six at a time, while
+`opencode debug agents` at times answered before reading
+`OPENCODE_CONFIG_CONTENT` (2.4.4).
 
 MCP elicitation: `opencode run` does not tell a server it accepts
 elicitation (its `initialize` sends only `roots`), so a server that

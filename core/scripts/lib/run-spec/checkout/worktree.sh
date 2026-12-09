@@ -60,11 +60,9 @@ base_ref_for() {   # sets $base_ref
 
 # The branch already exists, because the previous step for this spec made
 # it — and that reuse is deliberate: analyze and implement
-# build on each other's work. But the default branch has moved on since,
-# and a branch left over from the morning made the step read the
-# morning's code. Measured 2026-08-16, while review-plan was still a
-# separate step (since folded into analyze): it reviewed a file
-# whose bug had been fixed hours earlier.
+# build on each other's work. But the default branch may have moved on
+# since, and a branch left as it was would have the step read, and
+# review, code whose bugs main has already fixed.
 #
 # One step is the exception, and it is the exception on purpose: an
 # `archive` run is the step that LANDS the branch, so a conflict with the
@@ -79,11 +77,8 @@ base_ref_for() {   # sets $base_ref
 # The branch is a shared thing, and this checkout holds one copy of it.
 # A resolve done anywhere else — another machine, or by hand and pushed
 # — leaves this ref at the old tip, and the reuse above then runs the
-# step against the code the conflict was already resolved away from.
-# Measured on 2026-08-21: two Runs refused for a conflict
-# that had been fixed and pushed an hour earlier, because the serving
-# host's own ref had never moved. The refusal even recommended the thing
-# that produces this ("merge it by hand").
+# step against the code the conflict was already resolved away from,
+# and refuses it for a conflict that is fixed and pushed.
 #
 # Fast-forward only, and by name when it cannot: a local ref carrying
 # commits origin has not got is work this machine has not pushed, and

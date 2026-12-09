@@ -33,8 +33,8 @@ export function setupQueueRoutesHarness(prefix = "aide-queue-routes-", defaultSt
 }
 
 /** One spec's header row: what the spec IS, and the only line of it a
- *  collapsed row leaves in the page. Its Run control moved onto the
- *  caption line the fold opens (2026-09-08). */
+ *  collapsed row leaves in the page. Its Run control is on the caption
+ *  line the fold opens. */
 export const specHead = (html: string, folder: string): string =>
   html.match(new RegExp(`<tr class="[^"]*spechead[^"]*"[^>]*data-folder="${folder}"[^>]*>.*?</tr>\\s*<tr class="specstate".*?</tr>`))?.[0] ?? "";
 
@@ -94,13 +94,13 @@ export const OPEN_81 = openQuery("aide/81-queue-and-runner");
  *  It asks the Running tab, since that is the page whose open row draws the
  *  phase lines every caller reads: the Specs list's open row is the spec alone.
  *
- *  It used to return the last page instead. A budget that ran out on a
- *  loaded host then handed the caller a page that had never reached the
- *  state it was waiting for, and the assertion after it failed on that
- *  page — so the report named the assertion, and the wait that actually
- *  gave up was invisible. That is what stopped a landing on 2026-09-05:
- *  the row still carried "disagree about whether" because
- *  `dated` had never come true, and the failure read as a broken row.
+ *  It throws rather than return the last page: a budget that runs out on
+ *  a loaded host would otherwise hand the caller a page that never
+ *  reached the state it was waiting for, and the assertion after it
+ *  would fail on that page — the report naming the assertion, and the
+ *  wait that actually gave up invisible. A row still carrying "disagree
+ *  about whether" because `dated` never came true would read as a
+ *  broken row.
  *
  *  `what` names the condition in that error. The budget is generous
  *  because it costs nothing when the condition holds — the loop returns

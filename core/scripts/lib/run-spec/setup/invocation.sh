@@ -3,9 +3,7 @@
 #
 # Sourced by aide-run-spec at the point this ran when it was part of
 # that file, so the order, and every variable it shares with the rest
-# of the run, are exactly what they were. Split out 2026-09-04: the
-# script had reached 2925 lines, five times the next largest file in
-# the repo, and no reader could hold it.
+# of the run, are exactly what they were.
 # --- the invocation ----------------------------------------------------------
 # One resolution shape, one tool per run. Only the CHOSEN tool has to be
 # on the machine: a host with no codex installed must still run every
@@ -200,12 +198,8 @@ step_call() {
 }
 
 # The prompt SAYS the run is headless. AIDE_HEADLESS is still exported
-# (a shell step can read it), but the environment turned out to be the
-# wrong place to put a fact the model has to act on: it has to remember
-# to go and look. Measured 2026-08-17 — an archive run grepped the repo
-# for AIDE_HEADLESS while analysing the spec that introduced it, never
-# checked its own, stopped to ask a question nobody could answer, and
-# reported success. Put it where the model is already reading.
+# (a shell step can read it), but a fact the model has to act on goes
+# where the model is already reading, not where it would have to look.
 headless_note="(This run is headless: no one is at a keyboard and no question can be
 answered. Never stop to ask for confirmation — decide, or write down
 what you would have asked, and finish the step. Never run tests or any
@@ -407,8 +401,8 @@ if [ "$tool" = "codex" ]; then
   invocation_bin="$codex_bin"
 elif [ "$tool" = "opencode" ]; then
   # `opencode run --format json` is the same idea a third CLI over: one
-  # JSON event per line on stdout, the prompt read from stdin (verified
-  # 2026-09-16). No `--dir`: the turn is already started with the
+  # JSON event per line on stdout, the prompt read from stdin. No
+  # `--dir`: the turn is already started with the
   # worktree as its working directory (`run_model_turn`), exactly as
   # claude and codex are, and naming it here would resolve a variable
   # this file runs before. No session
@@ -428,13 +422,11 @@ else
   # one event per line as it happens, and its last result event is the
   # same object this script already reads. In print mode the CLI REFUSES
   # stream-json without --verbose ("When using --print,
-  # --output-format=stream-json requires --verbose") — verified
-  # 2026-08-16, version 2.1.233.
+  # --output-format=stream-json requires --verbose").
   invocation_bin="$claude_bin"
   # `--name` sets the session's display name: Claude Code writes it into
   # the session's file and `claude --resume <name>` finds the session by
-  # it. Verified 2026-10-22 on 2.1.308 in -p stream-json mode. Codex and
-  # opencode get none: `codex exec` has no way to name a session.
+  # it, in -p stream-json mode too. Codex and opencode get none: `codex exec` has no way to name a session.
 fi
 
 if ! invocation_build "$tool" "$invocation_bin" "$permission_mode" "$model" "$effort" \
@@ -470,8 +462,8 @@ if [ "$dry_run" = "yes" ]; then
 fi
 
 # EVERY root goes on the branch, not just the project. An `analyze`
-# step changes only the specs repo, and branching just the project left
-# that work committed on main and pushed there — the one thing `push
-# branch` exists to prevent. Measured 2026-08-16.
+# step changes only the specs repo, and branching just the project would
+# leave that work committed on main and pushed there — the one thing
+# `push branch` exists to prevent.
 branch="${branch_arg:-$(aide_spec_branch "$spec_label")}"
 

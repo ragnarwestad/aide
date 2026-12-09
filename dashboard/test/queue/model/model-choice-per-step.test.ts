@@ -1,8 +1,5 @@
 // A model chosen for one step rather than the whole job, and editing
 // that choice while the job is running.
-//
-// Split out of model-choice.test.ts 2026-09-04; the tests are
-// unchanged and keep their names.
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -56,7 +53,7 @@ describe("per-step model choice", () => {
     expect(r.job.modelChoice).toBeUndefined();
   });
 
-  // Skipped, not refused (2026-08-19): the phase lines' selects are
+  // Skipped, not refused: the phase lines' selects are
   // always pre-filled, so every Run posts a name for all four steps —
   // only the ticked ones may apply.
   test("a step outside this job's own steps is skipped, and the job runs", () => {

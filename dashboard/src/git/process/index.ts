@@ -15,10 +15,10 @@ export type GitRunner = (
   dir: string,
   args: string[],
   /** Longer than the default for the rare call that is not a question.
-   *  A clone is the case: the specs repository took 4.3 s on 2026-08-23
-   *  and the 4 s default killed it, leaving a `.git` with `objects` and
-   *  no `HEAD` — every run then refused, because the checkout it needed
-   *  was a directory that was not a repository. Passed per call rather
+   *  A clone is the case: the specs repository takes longer than the
+   *  4 s default, and a clone killed partway leaves a `.git` with
+   *  `objects` and no `HEAD` — every run then refuses, because the
+   *  checkout it needs is a directory that is not a repository. Passed per call rather
    *  than by building a second runner, so an injected fake still sees
    *  every call the code makes. */
   timeoutMs?: number,
@@ -51,9 +51,9 @@ export function createGitRunner(timeoutMs = DEFAULT_TIMEOUT_MS): GitRunner {
     // A directory that is not there is an ANSWER, not a crash. `cwd` on
     // a missing path fails inside posix_spawn, and the error names the
     // command — "ENOENT ... posix_spawn 'git'" — so it reads as a
-    // machine with no git rather than a path with no directory. Two
-    // projects on this host have no specs root at all, and the branch
-    // check walks every project's roots: the page threw (2026-08-23).
+    // machine with no git rather than a path with no directory. A
+    // project can have no specs root at all, and the branch check walks
+    // every project's roots, so a throw here takes the page down.
     let proc;
     try {
       proc = Bun.spawn({

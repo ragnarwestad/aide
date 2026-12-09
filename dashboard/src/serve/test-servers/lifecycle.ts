@@ -61,10 +61,10 @@ export interface TestServersContext {
    *  for the port `findFreePort` (above) just picked. */
   portExposed: (port: number) => Promise<boolean | undefined>;
   /** The board's own log line — what a start spawned, and why one did
-   *  not come up. Four presses of the start link left four empty work
-   *  directories and no trace of what happened (2026-09-09), and the
-   *  page's own "could not start" said only what the LAST attempt's
-   *  round log had said. Optional so a test context need not supply
+   *  not come up. Without it, presses of the start link leave empty
+   *  work directories and no trace of what happened, and the page's own
+   *  "could not start" says only what the LAST attempt's round log
+   *  said. Optional so a test context need not supply
    *  one; the server passes `console.log`. */
   log?: (line: string) => void;
   /** Whatever process listens on a port, asked when a board's log says
@@ -325,16 +325,16 @@ export function stopTestServer(ctx: TestServersContext, project: string, specFol
   const entry = ctx.store.get(project, specFolder);
   if (!entry) return;
   // Said before the signal goes, with who asked and what is signalled:
-  // a board that died with nothing in the log to say why has cost
-  // hours of guessing (2026-09-14).
+  // a board that dies with nothing in the log to say why costs hours
+  // of guessing.
   ctx.log?.(
     `boards: stopping ${entry.branch} on :${entry.port} — ${reason} — ` +
       `SIGTERM to ${entry.recovered ? "pid" : "group"} ${entry.wrapperPid}`,
   );
-  // The log this server made for the round goes with the board
-  // (2026-09-08). Nothing reads it once the entry is gone — the page
-  // shows what it said while the board was starting, and that is over —
-  // and a directory per start had piled up in the machine's temp.
+  // The log this server made for the round goes with the board.
+  // Nothing reads it once the entry is gone — the page shows what it
+  // said while the board was starting, and that is over — and kept, a
+  // directory per start piles up in the machine's temp.
   try {
     rmSync(entry.workDir, { recursive: true, force: true });
   } catch {

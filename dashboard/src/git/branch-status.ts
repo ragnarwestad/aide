@@ -385,7 +385,7 @@ export class BranchStatusChecker {
    *  loop is over: between the specs root's merge and that call, the
    *  scan already lists the folder as archived while this cache still
    *  lists its branch, and the row says a landing that succeeded
-   *  failed (2026-09-09).
+   *  failed.
    *
    *  `checkedAt` is deliberately left where it was: origin has not been
    *  asked again, and the archive row's own "checked N ago" label

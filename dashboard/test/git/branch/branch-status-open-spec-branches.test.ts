@@ -222,7 +222,7 @@ describe("BranchStatusChecker.openSpecBranches in-flight de-duplication", () => 
 // spec that was just archived as "its branch is still on origin — re-run
 // archive". The landing's own `fresh` re-check corrects it, but not until
 // the whole merge loop is over; this closes the window at the delete
-// itself (2026-09-09).
+// itself.
 describe("BranchStatusChecker.forgetOpenSpecBranch", () => {
   const LISTED_TWO =
     "a3f9c21deadbeef0000000000000000000000000\trefs/heads/aide/191-one-answer\n" +

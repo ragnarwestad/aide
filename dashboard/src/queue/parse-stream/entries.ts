@@ -97,9 +97,8 @@ function codexEntry(item: Record<string, unknown>): { text: string; kind: Stream
 
 function codexEntryText(item: Record<string, unknown>): string {
   const str = (k: string) => (typeof item[k] === "string" ? (item[k] as string) : "");
-  // Both names for the same field. codex-cli 0.148.0 sends `type`
-  // (measured from a real turn, 2026-08-20); `item_type` also appears
-  // in the binary's strings and is what an older reader used. Which one a
+  // Both names for the same field. codex-cli 0.148.0 sends `type`;
+  // `item_type` also appears in the binary's strings. Which one a
   // version sends is the CLI's to change, so neither is dropped.
   const kind = str("item_type") || str("type");
   switch (kind) {

@@ -108,8 +108,7 @@ for (const r of rows) {
 // disk is not recoverable by a filter.
 // A project the scan has ANY spec of, active or archived: a project
 // whose specs are all archived is still one this list knows, and a
-// create cancelled before it made a folder has no row there either
-// (seen on aide with every spec archived, 2026-09-15).
+// create cancelled before it made a folder has no row there either.
 function judgeableProjects(targets: SpecTarget[], archived?: string[], archivedSpecs?: ArchivedSpecView[]): Set<string> {
   return new Set([
     ...targets.map((t) => t.project),
@@ -150,10 +149,8 @@ function showsJobRow(
     // reader just started would render nothing at all.
     (known.has(key) || !judgeable.has(all[0]!.project) ||
       // …unless every job the row would stand for was CANCELLED and
-      // the folder never landed (2026-09-10): there is nothing on
-      // disk, nothing to press, and the row outlived the spec it
-      // named — the one such row had to be cut out of the queue file
-      // by hand.
+      // the folder never landed: there is nothing on disk, nothing to
+      // press, and the row would outlive the spec it named.
       (all.some(isCreate) && !all.every((r) => r.state === "cancelled")))
   );
 }

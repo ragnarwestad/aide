@@ -1,8 +1,8 @@
 // The landing's test gate runs the suite in a throwaway worktree of the
 // merge commit, never in the live checkout: a run's own git and a
-// fast-forward of main moved that checkout under a running suite once
-// (2026-09-03), and tests on disk changed while the code they import was
-// already loaded. The worktree carries the project's worktreeLinks and
+// fast-forward of main can move that checkout under a running suite, and
+// tests on disk change while the code they import is already loaded.
+// The worktree carries the project's worktreeLinks and
 // its .aide/config, and is gone when the gate is over.
 
 import { describe, expect, test } from "bun:test";

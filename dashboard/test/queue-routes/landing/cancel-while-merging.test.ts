@@ -1,9 +1,8 @@
 // Cancel always works. A job whose step has ended reads `done` while its
 // work is merged into the default branch and the project's tests run on
-// the merge, and Cancel refused it — "the job is already done" — with a
-// suite that had already gone red once running on to its end (498,
-// 2026-09-19). Now Cancel stops that run, nothing is pushed, and the
-// job ends cancelled.
+// the merge. Cancel then stops that run rather than leave a suite that
+// has already gone red once running on to its end: nothing is pushed,
+// and the job ends cancelled.
 
 import { describe, expect, test } from "bun:test";
 import { join } from "node:path";

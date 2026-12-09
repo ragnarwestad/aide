@@ -159,8 +159,8 @@ export const QUEUE_CONCURRENCY_MAX = 8;
 /** The 1-8 rule as a yes or no: the file reader falls back on a no,
  *  Settings' save refuses it. */
 export function isQueueConcurrency(raw: unknown): raw is number {
-  // 1..8: six is what the serving host runs now that a landing runs the
-  // suite once and the timing tests tolerate a busy host (2026-09-03).
+  // 1..8: six is what the serving host runs, since a landing runs the
+  // suite once and the timing tests tolerate a busy host.
   return typeof raw === "number" && Number.isInteger(raw) &&
     raw >= QUEUE_CONCURRENCY_MIN && raw <= QUEUE_CONCURRENCY_MAX;
 }

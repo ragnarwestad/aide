@@ -1,6 +1,5 @@
 // A kept transcript, turned into something a person can read at a
-// glance. Split into a directory 2026-09-17; every function
-// keeps its name and its home is named after what it reads.
+// glance. Each function's home is named after what it reads.
 export {
   keepsEntry,
   type LogFilter,

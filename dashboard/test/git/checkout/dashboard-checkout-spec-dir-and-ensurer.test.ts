@@ -46,15 +46,14 @@ describe("dashboardSpecDir", () => {
 
 // A run starts from a checkout that is current.
 //
-// `ensureCheckout` handed a second caller the fetch already in flight
-// for that project. A fetch that began before a push answers with the
-// picture from before it, so a job queued after the push was started
-// against a checkout that did not have it — `unknown spec:
-// 215-a-run-leaves-no-branch-that-blocks-the-next-run`, on a spec that
-// was on origin (2026-08-23).
+// A fetch that began before a push answers with the picture from before
+// it, so handing a second caller the fetch already in flight for that
+// project starts a job queued after the push against a checkout that
+// does not have it — `unknown spec: <folder>` on a spec that is on
+// origin.
 //
-// The sentence the old code made true was "some fetch for this project
-// completed at some point". `fresh` is the second sentence: no answer
+// `get` makes one sentence true: "some fetch for this project completed
+// at some point". `fresh` is the second sentence: no answer
 // older than the moment I asked. `get` keeps the first, because every
 // other caller — a page read, the boot-time warm, a Settings save — is
 // happy with it and must go on being.

@@ -279,7 +279,7 @@ describe("the Deploy tab of the board's own project", () => {
   // A landing installs but never restarts (the person presses Deploy),
   // so the common case after one is exactly this: level with origin,
   // and a served process older than the checkout. A disabled button
-  // there left no way to deploy at all (2026-09-03).
+  // there would leave no way to deploy at all.
   test("level with origin but serving older code, the Deploy ask button is live", async () => {
     const root = projectsRoot({ aide: INSTALLS });
     const level = behindBy(root, "aide", 0);
@@ -444,13 +444,9 @@ describe('the "Serving" line on a project\'s own page', () => {
 // Specs list. A project is reached
 // from the Projects page, which lists every one of them with its
 // counts, its warnings and its controls — so naming them in the tab bar
-// as well put each project there twice, and the bar grew with the
-// machine's project count. The GENERATED site keeps them: it has no
-// server, and its nav is the only way between its pages.
-// A tab per project came from the days this was a generated site with
-// a page per project and no server. Both went
-// on 2026-08-22: a project is reached from the Projects page, which
-// lists every one with its counts, its warnings and its controls.
+// as well would put each project there twice, and the bar would grow
+// with the machine's project count. The GENERATED site keeps them: it
+// has no server, and its nav is the only way between its pages.
 describe("the nav does not name the projects", () => {
 
   test("a server started with --root builds a nav with no project in it", () => {

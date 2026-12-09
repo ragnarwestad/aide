@@ -1,17 +1,16 @@
-// The one line in this codebase that removed a project's files is gone.
-// On 2026-09-21 woodstack's checkout was deleted and could not be cloned
-// back: every row for the project lost its spec folder and showed a bare
-// title with the wrong state.
+// Nothing in this codebase removes a project's files. A deleted checkout
+// cannot always be cloned back, and then every row for the project loses
+// its spec folder and shows a bare title with the wrong state.
 //
-// The delete assumed "nothing here is anyone's work — it is a clone, and
-// what it was a clone of is still on origin". On a host whose projects
+// A delete would assume "nothing here is anyone's work — it is a clone,
+// and what it was a clone of is still on origin". On a host whose projects
 // root is the dashboard's own directory of links that is false:
 // `cloneDestination` (`project-admin/add-project.ts`) clones into
 // `checkouts/<project>/code` and links the projects root to it, so the
 // person's checkout and the dashboard's are one directory. Deleting it
-// took the `origin` url with it.
+// takes the `origin` url with it.
 //
-// The rule now: the dashboard clones only into a directory that is not
+// The rule: the dashboard clones only into a directory that is not
 // there. Anything else is reported and left alone — a checkout git
 // cannot answer for is a thing to look at, not a thing to repair on the
 // board's own initiative.

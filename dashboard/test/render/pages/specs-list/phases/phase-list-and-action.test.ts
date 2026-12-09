@@ -31,17 +31,12 @@ describe("one phase list, and one action beside the state", () => {
           `(?=<tr class="[^"]*spechead|</tbody>|$)`,
       ),
     )?.[0] ?? "";
-  /** Where a row's one button is: the State cell of the CAPTION line
-   *  since 2026-09-08 — the head line says what the spec is, and the
-   *  line that heads what it is set to do carries the press. A shut row
-   *  has no caption line, and therefore no action at all.
-   *
-   *  It has moved four times before: a column of its own at the front
-   *  of the table, which put every button in the page's left
-   *  gutter and pushed the whole table sideways; the spec column's own
-   *  spanning cell (2026-08-19); the head row's State cell beside the
-   *  badge; and the end of the name box, where the pips had
-   *  been (2026-09-07). */
+  /** Where a row's one button is: the State cell of the CAPTION line —
+   *  the head line says what the spec is, and the line that heads what
+   *  it is set to do carries the press. A shut row has no caption line,
+   *  and therefore no action at all. Not a column of its own at the
+   *  front of the table: that puts every button in the page's left
+   *  gutter and pushes the whole table sideways. */
   const actionCell = (chunk: string): string => {
     return (chunk.match(/<span class="actionslot">([\s\S]*?)<\/span><\/span><\/td>/)?.[1] ?? "");
   };

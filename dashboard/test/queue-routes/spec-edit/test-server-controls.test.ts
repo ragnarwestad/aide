@@ -109,9 +109,8 @@ describe("the board start/stop routes", () => {
     // (`testServersPortProbe`, queue-server.ts): its default says the pool is
     // free, and `probed` below pins that the option is what decides. The
     // day that seam stops being wired, this test goes back to BINDING
-    // 8801-8803 — which is what let one leftover test server on the host
-    // fail it, and with it every landing whose merge runs this suite
-    // (2026-09-09).
+    // 8801-8803 — which lets one leftover test server on the host fail
+    // it, and with it every landing whose merge runs this suite.
     const probed: number[] = [];
     const { base, dir } = start({
       testServersAvailable: true,

@@ -7,11 +7,10 @@ afterEach(() => {
   harness.cleanup();
 });
 
-// The sort lived in the query string alone, and every plain link to
-// `/` there is threw it away: the Specs tab, the redirect after
-// Create, a bookmark, the installed app's launch. The reader picked
-// Started, went to a spec, came back, and was on the default again
-// (asked for 2026-08-23).
+// A sort kept in the query string alone is thrown away by every plain
+// link to `/` there is: the Specs tab, the redirect after Create, a
+// bookmark, the installed app's launch. The reader would pick Started,
+// go to a spec, come back, and be on the default again.
 describe("the column the reader sorted by is remembered", () => {
   /** The `Set-Cookie` this route writes for the sort, if any. */
   const sortCookie = (res: Response, port: number | undefined): string =>

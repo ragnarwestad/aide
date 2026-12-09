@@ -1,9 +1,8 @@
 // The line in `.aide/config` that decides where a run makes a spec
-// folder is rewritten by the board itself, on every ensure, and nothing
-// used to say anything about it. On 2026-09-21 a create wrote its folder
-// at the specs repository's root while the landing looked for it under
-// the project's own directory, and how the root got into that file could
-// not be answered at all.
+// folder is rewritten by the board itself, on every ensure. When a
+// create writes its folder at the specs repository's root while the
+// landing looks for it under the project's own directory, this log is
+// what says how the root got into that file.
 //
 // Two lines, for the two shapes worth reading: a value that CHANGED, and
 // a value naming the specs repository's own root while that repository

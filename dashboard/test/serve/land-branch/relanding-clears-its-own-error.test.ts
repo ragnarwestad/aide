@@ -1,9 +1,8 @@
 // The other half of the rule. A landing failure is the record of
 // the step it names, and that step's own successful landing resolves it:
-// A row once said "could not assign this spec its number —
-// nothing was pushed; run the step again" while the number had been
-// assigned and pushed since (2026-09-20). A LATER step's success still
-// leaves the record alone.
+// a row must not go on saying "could not assign this spec its number —
+// nothing was pushed; run the step again" once the number has been
+// assigned and pushed. A LATER step's success leaves the record alone.
 
 import { describe, expect, test } from "bun:test";
 import { landAnalyzeWhile } from "./landing-fixtures.ts";

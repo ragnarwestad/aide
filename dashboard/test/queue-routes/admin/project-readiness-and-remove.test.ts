@@ -171,9 +171,8 @@ describe("POST /api/queue/projects/<name>/remove", () => {
     expect(html).not.toContain('href="/projects/aide"');
   });
 
-  // The name had to be typed back until 2026-09-08 — the Remove page
-  // asks the question in a sentence now, and the press is the answer.
-  // A name that is not on the allowlist is still refused, which is what
+  // The Remove page asks the question in a sentence, and the press is
+  // the answer. A name that is not on the allowlist is refused, which is what
   // stands between a stray request and a removal.
   test("a project that is not on the allowlist is refused and changes nothing", async () => {
     const { base } = start();

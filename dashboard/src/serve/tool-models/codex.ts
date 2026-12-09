@@ -1,6 +1,6 @@
 // Codex's models, from `codex debug models`: one JSON object whose
 // `models[]` each carry a `slug`, Codex's own `display_name` and a
-// `visibility` of `list` or `hide` (codex-cli 0.160.0, 2026-10-03). The
+// `visibility` of `list` or `hide` (codex-cli 0.160.0). The
 // hidden ones are Codex's own and never offered.
 
 import type { runProcess } from "../process";

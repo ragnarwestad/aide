@@ -10,8 +10,7 @@
 # OpenCode. Codex's own sandbox cannot start inside srt (macOS refuses a
 # second sandbox, and every command then fails while Codex still exits 0),
 # so Codex always runs with its own sandbox off and srt sets what the
-# permission mode allows it to write. Verified with srt 0.0.83, codex-cli
-# and OpenCode 2.3.2 on the serving host, 2026-11-23.
+# permission mode allows it to write.
 
 # The version the installer declares (`_install-bin.sh`). srt refuses a
 # settings file its schema does not accept, so it is not upgraded blindly.

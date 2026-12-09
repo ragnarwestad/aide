@@ -63,8 +63,8 @@ export function fakeGit(answers: Record<string, Answer | Answer[]>) {
  *  settings file, `.aide/config` — writes into it.
  *
  *  Reached for because a project is added by its git address and nothing
- *  else (2026-09-21): registering a directory already on the host is
- *  gone, so the tests that used it as a shortcut clone instead.
+ *  else: no directory already on the host can be registered, so a test
+ *  that needs a project clones one.
  *
  *  `clone <url> <name>` is answered with `cwd` as the parent, which is
  *  how `addProject` and `ensureDashboardCheckout` both call it. */

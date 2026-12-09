@@ -1,6 +1,6 @@
 // Claude Code's models, asked one at a time with `/model`, which answers
-// from Claude Code itself and runs no model (0 turns, $0, checked
-// 2026-10-03 on Claude Code 2.1.288). The stream's init event names the id
+// from Claude Code itself and runs no model (0 turns, $0, Claude Code
+// 2.1.288). The stream's init event names the id
 // the model resolves to; the result's text names it as Claude Code shows
 // it, and an unknown model is answered with the asked string itself.
 

@@ -35,15 +35,14 @@ import { firstSpecActionLabel, PDF_UNAVAILABLE, pdfControl, specActions, type Sp
 // spec's progress is said — and a line with nothing to say says nothing.
 function specSummary(g: SpecGroup): string {
   const bits: string[] = [];
-  // NOT the title, and NOT the phase (2026-08-21), and NOT the
-  // percentage. The folder name above IS the title — in slug
+  // NOT the title, and NOT the phase, and NOT the
+  // percentage. The name above IS the title — in slug
   // form once landed, in the form's own words while it is not
-  // (`specHeadRow`'s `spec` constant) — and said it twice; the
+  // (`specHeadRow`'s `spec` constant) — and would say it twice; the
   // phase is what the pips and the State column are for. The percentage
-  // counted the checkbox rows the implement step ticks, and implement is
-  // ONE step — so it read 0 until implement finished and 90-something
-  // after, never anything between. Two specs on the same day both read
-  // "0% done", one with 21 task rows behind it and one with 4. What is
+  // counts the checkbox rows the implement step ticks, and implement is
+  // ONE step — so it reads 0 until implement finishes and 90-something
+  // after, never anything between. What is
   // left is what neither the pips nor the badge carries.
   if (g.dependsOn.length) bits.push(`Depends on: ${g.dependsOn.map((d) => esc(specReference(g.project, d))).join(", ")}`);
   return bits.join(" · ");
@@ -97,24 +96,19 @@ export function specHeadRow(
 
 // The spec name is the way IN, and it opens the SPEC —
 // all four of its files as they stand — rather than whichever job
-// happened to run last. Which means EVERY spec has somewhere to point:
-// the old branch here said "a spec that has never run has no job page
-// to point at, so the name is text", and that is the sentence the spec
-// page invalidates. The phase lines below still link to jobs, because
-// a phase's page is that phase's own run.
-// The diff link sits beside it rather than replacing it — nothing a
-// reader uses today disappears.
-// `.label` so the name clamps to two lines with an ellipsis
-// (src/render/css.ts `.spec-name > .label`, reworked 2026-08-26): a
-// one-line clamp hid most of a long folder name behind a click.
-// `<project>:<folder>` since 2026-08-21. The project used to open the
-// line under the name, beside the title; it belongs to the NAME — a
-// folder number is only unique within its project — and the line
-// under it now carries what nothing else says.
+// happened to run last. Which means EVERY spec has somewhere to point,
+// one that has never run included. The phase lines below still link to
+// jobs, because a phase's page is that phase's own run.
+// `.label` so the name keeps to one line, cut with an ellipsis
+// (`.spec-name > .label` in list-spec-head.css); the whole of it is on
+// the spec's own page and in the tooltip.
+// `<project>:<folder>`: the project belongs to the NAME — a folder
+// number is only unique within its project — and the line under it
+// carries what nothing else says.
 // `data-goto`: a real navigation to a different document,
 // which no script can swap in — so the click is MARKED and the
-// browser is left to get on with it. Without it the reader saw the
-// old page, unchanged, for however long `specPageView` took, and a
+// browser is left to get on with it. Without it the reader sees the
+// old page, unchanged, for however long `specPageView` takes, and a
 // click that changes nothing reads as a click that did not register.
 // A create job's spec has no folder yet, so
 // the row names itself after the title given on the New spec form.
@@ -191,25 +185,21 @@ function specTitleRow(
     `<tr class="${SPEC_HEAD_CLASS}" id="${esc(rowAnchorId(g))}" data-run="${runState}"` +
     (g.group ? ` data-spec-group-member="${esc(`${g.project}\n${g.group.name}`)}"` : "") +
     ` data-folder="${esc(g.specFolder)}">` +
-    // The whole row wide, since 2026-09-22. It spanned the Spec and
-    // Phase columns until then, and a long project name ate the line: a
-    // spec on `woodstack-climate` started its title nearly halfway
-    // across the cell and wrapped after a handful of words, while the
-    // three figures to the right sat on a line of their own anyway.
-    // Nothing else stands on this line, so there is nothing for the
-    // title to share it with.
-    // The row's own button rides with the name, at the end of the name
-    // box — where the pips were until 2026-09-07. The workflow is
-    // LINEAR, so the button's label says how far the spec has come:
-    // "Implement" means create and analyze are behind it. The pips drew
+    // The whole row wide: spanning only some columns, a long project
+    // name eats the line, and the title starts far across the cell and
+    // wraps after a handful of words. Nothing else stands on this line,
+    // so there is nothing for the title to share it with.
+    // No pips beside the name: the workflow is LINEAR, so the label of
+    // the row's one button says how far the spec has come — "Implement"
+    // means create and analyze are behind it — and pips here would draw
     // that same fact a second time, in the widest column on the row.
     //
-    // The badge is left alone in the State cell by the same move, which
-    // is what lets the table align the two by column instead of by two
-    // hand-set widths inside one cell.
+    // The badge stands alone in the State cell, which is what lets the
+    // table align it by column instead of by two hand-set widths inside
+    // one cell.
     // The chevron spans BOTH of the header's lines and is centred in
     // them: it opens the whole spec, not the title line, and a control
-    // one line tall was hard to hit (asked for 2026-09-22). Out here it
+    // one line tall is hard to hit. Out here it
     // also gives the title and the pips below it the same left edge for
     // nothing — they both start where this cell ends.
     `<td class="foldcell" rowspan="2" data-col="fold">${foldControl(g, opts.filter ?? {}, opened, lang, opts.listPath, !!opts.openSpec)}</td>` +
@@ -261,8 +251,8 @@ function specStateRow(
     // nothing else.
     // `.badgeslot` mirrors `.actionslot`: an invisible holder that can
     // reserve a width (mobile does) without stretching the pill inside
-    // it — a min-width on the badge itself widened the coloured pill
-    // (2026-08-24).
+    // it — a min-width on the badge itself would widen the coloured
+    // pill.
     // The pips ride in front of the badge for a PHONE only (narrow.css
     // lays the two out on the row's second line, the pips at the left
     // and the badge over the phases' own state column). A desktop hides

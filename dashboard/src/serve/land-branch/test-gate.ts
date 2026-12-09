@@ -26,9 +26,8 @@ export { stepLogLine };
 /** Resolve the command(s) the merged change calls for, run them through
  *  aide-record-test-run (which keeps the run's output), and say green
  *  or red. The record it writes goes
- *  to a throwaway specs root: the archive no longer reads it, and a
- *  record left in the dashboard's own specs checkout blocked a landing
- *  once (2026-09-03). */
+ *  to a throwaway specs root: the archive does not read it, and a
+ *  record left in the dashboard's own specs checkout blocks a landing. */
 /** The lines that name what failed, out of a whole suite's output.
  *
  *  A blind tail of the two streams gave the command line and the
@@ -96,10 +95,10 @@ export async function runProjectSuiteBeforePush(
   opts: GateOpts,
 ): Promise<GateVerdict> {
   // The suite runs in a throwaway worktree of the merge commit, never in
-  // the live checkout: a run's own git and a fast-forward of main moved
-  // that checkout under a running suite once (2026-09-03), so the tests
-  // on disk changed while the code they import was already loaded, and
-  // five tests failed that had nothing to do with the merge.
+  // the live checkout: a run's own git and a fast-forward of main can
+  // move that checkout under a running suite, so the tests on disk
+  // change while the code they import is already loaded, and tests
+  // fail that have nothing to do with the merge.
   const setup = setupFor(job, opts);
   const tree = await checkoutForGate(root, "HEAD", setup);
   try {

@@ -1,12 +1,8 @@
-/* Up to two lines, then an ellipsis (asked for again 2026-08-26): one
-   clamped line hid most of a long folder name behind a click. The
-   2026-08-19 regression this replaces was the wrapped second line
-   landing at the same height as the marks beside it — align-items was
-   "center" then, so a badge floated between the name's two lines and
-   read as one more mark in the list. Fixed here by aligning the row to
-   its own top instead, so a mark or the pips sit against the name's
-   FIRST line only, never the second. The full name is still in the
-   title, for anything past two lines. */
+/* The spec name keeps to one line, cut with an ellipsis
+   (`.spec-name > .label` below), and its row aligns to its own top
+   (`align-items: flex-start`), so a mark beside it sits against the
+   name rather than floating where it reads as one more mark in the
+   list. The full name is in the title. */
 /* Hard against the end of the fixed-width name line, so every row's
    pips start at the same x whatever its name is. `align-self: center`
    overrides `.spec-name`'s own `align-items: flex-start` — the name
@@ -61,13 +57,10 @@ table.list tr.spechead > td { padding-bottom: 0; border-bottom: 0; }
 table.list tr.specstate > td { padding-top: var(--sp-2); }
 .spec-name { font-weight: 600; font-family: var(--mono), monospace; font-size: var(--fs-m);
   display: flex; align-items: flex-start; gap: var(--sp-2); min-width: 0;
-  /* The cell's own width, since 2026-09-08. It was a fixed 27rem from
-     2026-08-22, and that number was about the PIPS: they sat at the end
-     of this box, and a box that changed width with the name would have
-     stepped them in and out down the column. The pips are off the list
-     now, and what sits at the end is the button — whose column is the
-     cell's own edge, one fixed width to the right. The box holding a
-     width of its own only left 28px of nothing between the two. */
+  /* The cell's own width, not a fixed one: nothing at the end of this
+     box needs to line up down the column, and a box holding a width of
+     its own only leaves a gap of nothing between the name and what
+     stands at the cell's own edge. */
   width: auto; }
 /* The label is a row of two: the project ("aide:") and the name. The
    name keeps to one line and is cut with an ellipsis where it does not
@@ -94,8 +87,8 @@ table.list tr.specstate > td { padding-top: var(--sp-2); }
 .spec-name .kindicon[data-kind="group"] { color: var(--kind-group); }
 /* The summary wraps at a sensible measure instead of dragging the
    whole column wide: the phase lines start where this column ends, so
-   an un-capped line of text put a hand's width of nothing between the
-   buttons and the phases (2026-08-19). */
+   an un-capped line of text would put a hand's width of nothing
+   between the buttons and the phases. */
 .spec-title { color: var(--muted); font-size: var(--fs-s); margin-top: 2px;
   max-width: 27rem; }
 /* The archive's Description column. A spec's Description
@@ -107,15 +100,13 @@ table.list tr.specstate > td { padding-top: var(--sp-2); }
    missing from the markup. -webkit- prefixed as well as plain: the
    prefixed trio is what every browser actually implements today. */
 /* Twice the width a search box gets by default, and no caption over it:
-   the button beside it says what it is, and the caption made the field
-   the taller of the two (2026-08-23). type="search" carries its own
+   the button beside it says what it is, and a caption would make the
+   field the taller of the two. type="search" carries its own
    native chrome (a platform-drawn rounded box, sometimes its own
    magnifying glass and clear button) that border-radius and border only
    partially override left alone — appearance: none hands the whole box
    to this CSS instead, the same trade .field select already makes for
-   its own native chevron (found 2026-08-25, when a rounder radius and
-   left padding made the mismatch between native chrome and this rule's
-   border visible for the first time). */
+   its own native chevron. */
 .archive-q { width: 26rem; max-width: 100%; height: 28px;
   appearance: none; -webkit-appearance: none;
   border: 1px solid var(--line-strong); background: var(--surface);
@@ -185,8 +176,7 @@ table.list tr.specstate > td { padding-top: var(--sp-2); }
    file's own note above. */
 :where(#jobrows) .searchfield { width: auto; flex: 1 1 8rem; min-width: 8rem; max-width: 26rem; }
 /* Rounder than the shared ".field input" rule gives it (var(--r-s), 4px)
-   — the same one-field exception ".field.wide" already makes for width
-   (design handoff, 2026-08-25). */
+   — the same one-field exception ".field.wide" already makes for width. */
 .searchfield > .archive-q { width: 100%; box-sizing: border-box; border-radius: var(--r);
   padding-left: 28px; padding-right: var(--sp-5); }
 /* The icon sits inside the input via the input's own left padding above,

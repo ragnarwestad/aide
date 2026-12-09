@@ -163,9 +163,9 @@ function harnessServerOptions(dir: string, root: string): Parameters<typeof crea
     landingGate: async () => ({ ok: true }),
     // The default probe BINDS 8801-8806 to find out whether they are
     // free, so a test server left running on this machine — or a
-    // developer's own `make serve-local` board — decided the board
-    // tests, and with them every landing whose merge runs this suite
-    // (2026-09-09). Answered here instead: the pool is always free,
+    // developer's own `make serve-local` board — would decide the board
+    // tests, and with them every landing whose merge runs this suite.
+    // Answered here instead: the pool is always free,
     // and a test that cares about a taken port says so through
     // `extra` below.
     testServersPortProbe: () => true,

@@ -333,9 +333,9 @@ def analyze_claude_renaming_the_header(fake_claude, workspace):
 
 # --- a step writes only its own spec folder in the specs repo ---------------
 #
-# An implement once created two specs beside its own and deleted them again
-# on its branch; the creations landed, other runs built on them, and the
-# deletion landed on top of that work (2026-09-03). Under the specs root,
+# Another spec's folder created or deleted on a step's branch lands on
+# main with the step's own work, and other runs build on it or lose work
+# to it. Under the specs root,
 # nothing but the spec's own folder (and its archive/ twin) may change;
 # foreign changes are discarded before the commit and the step is a
 # scope violation naming them.

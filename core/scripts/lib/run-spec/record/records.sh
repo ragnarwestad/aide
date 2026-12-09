@@ -101,7 +101,7 @@ date_field_for() {
 # repository but what counts. The mark is one line of the spec's own
 # `4-status.md`, beside the `**Archived:**` stamp it keeps:
 #
-#     - **Reopened:** 2026-08-23 (history before `1d0fe79` does not count)
+#     - **Reopened:** YYYY-MM-DD (history before `1d0fe79` does not count)
 #
 # One grammar, four readers: this, `parse-status.ts`,
 # `workflow-history.ts` and `description-freshness.ts`. The LAST mark

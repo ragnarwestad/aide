@@ -3,9 +3,7 @@
 #
 # Sourced by aide-run-spec at the point this ran when it was part of
 # that file, so the order, and every variable it shares with the rest
-# of the run, are exactly what they were. Split out 2026-09-04: the
-# script had reached 2925 lines, five times the next largest file in
-# the repo, and no reader could hold it.
+# of the run, are exactly what they were.
 # --- how this project lands its code ----------------------------------------
 # `codeLanding: pr` in the committed manifest says the project's code is
 # reviewed before it reaches the default branch. It forces
@@ -184,9 +182,9 @@ spec_reference="$(aide_spec_reference "$project_name" "$spec_label")"
 
 # `reopen` exists to bring a spec back OUT of archive/ — a spec the
 # resolver above found active is not its target, only a stale board row
-# or a run started by hand against the wrong spec (this is
-# what let a running round's files get reset and its branch deleted on
-# 2026-08-27). Checked here, before anything below touches a worktree or
+# or a run started by hand against the wrong spec, and reopening it
+# would reset a running round's files and delete its branch. Checked
+# here, before anything below touches a worktree or
 # a branch — in particular before the branch-deletion block a few
 # hundred lines down, which `refuse`'s own `exit 2` never lets the run
 # reach.

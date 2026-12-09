@@ -18,7 +18,7 @@ export const isQueuePath = (path: string) =>
   // GENERATED `projects.html` stays outside the guard, as every
   // generated page does: it is a redirect and carries nothing.
   path === PROJECTS_ROUTE ||
-  // The Add and Remove pages carry real forms too (2026-08-19).
+  // The Add and Remove pages carry real forms too.
   path.startsWith("/projects/") ||
   // And the New-spec form's own page, for the same
   // reason: it carries a real form.
@@ -53,7 +53,7 @@ export const isQueuePath = (path: string) =>
   // The test board's own Stop control — a POST with
   // real consequences, guarded exactly like every other queue route.
   path === "/api/self-stop" ||
-  // And its Run control (2026-09-11), on the same terms.
+  // And its Run control, on the same terms.
   path === "/api/self-run" ||
   // And its Delay control.
   path === "/api/self-run/delay";

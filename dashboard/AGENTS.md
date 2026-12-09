@@ -192,6 +192,31 @@ moved first through the queue editor (`POST /api/queue/waiting/open`,
 then `save`). Red tests, a refused Merge or a long queue are not this
 case.
 
+## What a step is told, and what the board reads back
+
+- **A fact a step has to act on goes in its prompt.** The model acts on
+  what it reads; it does not go and look up an environment variable it
+  was never told about. `AIDE_HEADLESS` is exported for shell steps, and
+  the prompt says the run is headless (`run-spec/setup/invocation.sh`).
+- **What a step did is read from a record it writes, never guessed from a
+  stand-in.** A file's size, a heading being present or a percentage
+  says nothing: an untouched template already has a size. The runner's
+  commits and `4-status.json` are the records (`src/git/workflow-history.ts`).
+- **A parser for an AI tool's output is written from a captured run of
+  that tool, not from the strings in its binary.** The binary names
+  fields the output does not use. The output shapes Aide reads are in
+  `docs/AI_SUPPORT_MATRIX.md`, with the version they were read from.
+
+## Tests
+
+- **`mock.module` in bun replaces the module for the whole `bun test`
+  run, not only the file that calls it.** Every later file then tests the
+  fake. Pass the code a fake through a parameter (a git runner that runs
+  no git) instead.
+- **A test holds on a clean machine.** It does not lean on this machine's
+  global git config, such as a global gitignore keeping `.aide/config`
+  out of `git add -A`; a fixture repository writes its own `.gitignore`.
+
 ## Code health
 
 The repository's rules for file length, folder size, splitting a module

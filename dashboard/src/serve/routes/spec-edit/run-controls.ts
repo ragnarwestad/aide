@@ -1,8 +1,6 @@
 // the controls a run is steered with: the model a step runs at, picked
 // before any job exists. One of the families `handleSpecEditRoutes` asks
-// in turn (split 2026-09-04: the file had reached 567 lines). Every
-// check is the one it was, in the order it was in, and answers
-// `null` for a path that is not its own.
+// in turn. Every check answers `null` for a path that is not its own.
 import { ARCHIVED_REFUSAL, json, logRefusal, readObjectBody } from "../../serve-helpers";
 
 import { activeGroupForSpec, waitingGroupJob } from "../../../queue/execution-groups";

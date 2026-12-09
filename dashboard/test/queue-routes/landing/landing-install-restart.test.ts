@@ -1,9 +1,6 @@
 // What a landing into the dashboard's OWN checkout does: log that Deploy
 // installs and restarts it, doing neither itself — and what it does for
 // every other project: install, and never restart the dashboard.
-//
-// Split out of every-step-basic-landing.test.ts 2026-09-04; the tests
-// are unchanged and keep their names.
 
 import { afterEach, describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";

@@ -91,7 +91,7 @@ const OK_TABLE = {
 
 // The dependency guard asks origin directly whether a branch is
 // still there, so a merged branch left on origin reads as "not merged
-// yet" and refused a dependent spec three times on 2026-08-18. Deleting
+// yet" and refuses a dependent spec. Deleting
 // it is what removes that false signal — and the deletion is a cleanup
 // step, never a reason to call a landed merge a failure.
 describe("mergeBranchIntoDefault: the branch is deleted on origin afterwards", () => {
@@ -158,11 +158,10 @@ describe("mergeBranchIntoDefault: the branch is deleted on origin afterwards", (
 // --- The checkout's own copy goes at the same moment --------------
 //
 // The branch a run makes outlives the worktree that made it: a worktree
-// is thrown away when the run ends, the ref it created is not. Nothing
-// ever removed one, and 260 had piled up by 2026-08-23 — and one of them
-// was still there to be picked up when a spec was reopened, carrying a
-// conflict with a main that had moved on. So the landing deletes both
-// copies, or neither.
+// is thrown away when the run ends, the ref it created is not. Left
+// alone they pile up, and one still there is picked up when its spec is
+// reopened, carrying a conflict with a main that has moved on. So the
+// landing deletes both copies, or neither.
 describe("mergeBranchIntoDefault: the branch is deleted locally too", () => {
   test("a fast-forward merge deletes the local branch as well as origin's", async () => {
     const git = fakeGit({

@@ -1,14 +1,10 @@
 // Whether a run could start there, read-only.
 //
-// Adding a project said "added" and nothing more, and the things that
-// decide whether `aide-run-spec` will START were invisible until Run was
-// pressed and the run refused. Skjer, 2026-08-20: on the allowlist,
-// checkout where the form said, minimal manifest written — and refused,
-// because the checkout stood on a feature branch whose upstream was
-// gone, no specs root had been named, and no worktree links were set.
-// (Its untracked `.aide/` refused it a fourth time that day. The runner
-// no longer refuses for that, so this file no longer asks
-// about it either — see the `ReadinessCheckName` union.)
+// The things that decide whether `aide-run-spec` will START — a
+// checkout on a feature branch whose upstream is gone, no specs root
+// named, no worktree links set — are otherwise invisible until Run is
+// pressed and the run refuses, on a project that is on the allowlist
+// with its checkout and manifest in place.
 //
 // So the same prerequisites are read HERE, and only those: every check
 // below mirrors a refusal in `core/scripts/aide-run-spec`, in its order

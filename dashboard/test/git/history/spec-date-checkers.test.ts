@@ -1,8 +1,5 @@
 // The checkers built on the commit lookups: when a spec was created,
 // what an archived one answers, and when a spec's own file last moved.
-//
-// Split out of spec-dates.test.ts 2026-09-04; the tests are unchanged
-// and keep their names.
 
 // A spec's 1-description.md can move on after `analyze` has
 // run, and the row went on reading `analyze ✓` — the only person who
