@@ -5,15 +5,19 @@
 
 import runnableToolsData from "../../../../core/scripts/lib/runnable-tools.json" with { type: "json" };
 
-/** The tools a provider can be a login for. */
+/** The tools a provider can be a login for: each the CLI a step runs in
+ *  (Claude Code, Codex, OpenCode, Antigravity). */
 export const PROVIDER_TOOLS = ["claude", "codex", "opencode", "antigravity"] as const;
 export type ProviderTool = (typeof PROVIDER_TOOLS)[number];
 
 // The type checker needs the names as literals; the values come from the
 // shared file, and `checkRunnableTools` below holds the two equal.
 const RUNNABLE_TOOL_TYPES = [...PROVIDER_TOOLS, "fake-claude"] as const;
+/** A CLI a step can run in: a provider's tool, or `fake-claude`, the scripted
+ *  stand-in for Claude Code that tests run, with no login. */
 export type RunnableTool = (typeof RUNNABLE_TOOL_TYPES)[number];
 const RESULT_TOOL_TYPES = [...RUNNABLE_TOOL_TYPES, "none"] as const;
+/** The tool a step's result says it ran in; `none` for a create that ran no AI. */
 export type ResultTool = (typeof RESULT_TOOL_TYPES)[number];
 
 /** The CLIs a step can run on, as `--tool` spells them, from

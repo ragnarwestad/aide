@@ -23,6 +23,9 @@ if [ "$terminal_reason" = "completed" ] && [ "$command_name" != "create" ] && [ 
   own_prefix="${specs_root_rel:+$specs_root_rel/}$spec_folder/"
   archive_prefix="${specs_root_rel:+$specs_root_rel/}archive/$spec_folder/"
   root_prefix="${specs_root_rel:+$specs_root_rel/}"
+  # Whether a changed path lies in the step's own spec folder (or, for a
+  # group's archive, a member's). A path under the specs root that does not
+  # is a scope violation: the step completed, but wrote outside its folder.
   specs_guard_allowed() {
     local path="$1" member member_prefix member_archive_prefix old_ifs
     case "$path" in "$own_prefix"*|"$archive_prefix"*) return 0 ;; esac

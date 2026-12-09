@@ -13,13 +13,22 @@ export type AideCommand = (typeof AIDE_COMMANDS)[number];
 
 // The three TDD phases and nothing else: a typo must not reach the
 // page as if it were a phase.
-export const TDD_PHASES = ["red", "green", "verify"] as const;
+export const TDD_PHASES = [
+  /** Writing tests that fail because the behaviour is missing. */
+  "red",
+  /** Writing the code that makes those tests pass. */
+  "green",
+  /** Running the tests and checks that cover the change. */
+  "verify",
+] as const;
 export type TddPhase = (typeof TDD_PHASES)[number];
 
 const HOST_RE = /^[A-Za-z0-9._-]{1,64}$/;
 const SESSION_RE = /^[A-Za-z0-9._-]{1,128}$/;
 const SHORT_RE = /^[A-Za-z0-9._-]{1,64}$/;
 
+/** A report from an interactive session, sent by `aide-emit-run`: which
+ *  spec and command it is on, and how far its TDD cycle has come. */
 export interface AideRun {
   host: string;
   sessionId: string;

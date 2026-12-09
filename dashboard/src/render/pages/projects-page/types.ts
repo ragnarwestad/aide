@@ -10,7 +10,8 @@ import type { ProjectModelsOptions } from "./project-models.ts";
 
 export type { SpecView, ProjectView };
 
-/** The last drift answer the server holds for a project.
+/** How many commits the project's checkout is behind its default branch on
+ *  origin, as last checked: merged work the serving host does not run yet.
  *  `checkedAt` is `null` only where nothing has ever been asked — a
  *  fresh boot, or a project just added; `behind: null` with a real
  *  `checkedAt` is the fail-open case, asked and unanswerable. */

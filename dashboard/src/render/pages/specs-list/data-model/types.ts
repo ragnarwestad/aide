@@ -132,10 +132,10 @@ export interface ArchivedSpecView extends HasNotVerified {
  *  A spec archived with its own branch still on origin has not
  *  finished; it has always been on the reading view, and the chip
  *  defined by excluding archived specs must not be what finally takes
- *  it off. So it is archived to the Archived chip, a problem to the
- *  Problems chip, and not-archived to the one that means "everything
- *  still going on" — three answers that fall out of one extra value
- *  rather than out of an exception inside the filter.
+ *  it off. So it is archived to the Archived chip and not-archived to
+ *  the one that means "everything still going on" — two answers that
+ *  fall out of one extra value rather than out of an exception inside
+ *  the filter (`STATE_FILTERS`, filter-sort.ts).
  *
  *  The row is the same either way, but the word in its State cell is
  *  not: a State cell that said "archived" for both, beside a
@@ -189,6 +189,8 @@ export const FILTER_KEYS = ["state", "sort", "dir", "open", "checks", "phases", 
 
 export { RUN_STEPS, PHASE_LINES, type Phase } from "./phase.ts";
 
+/** One row on the specs list: a spec with its jobs. Not an execution
+ *  group, which is `ExecutionGroup` in src/queue/execution-groups. */
 export interface SpecGroup extends HasNotVerified, HasApproachChoice, HasCreateChoices {
   /** The spec belongs to an unfinished execution group, so individual Run is unavailable. */
   executionGroupActive?: boolean;

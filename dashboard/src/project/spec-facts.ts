@@ -9,6 +9,8 @@ import type { SpecGroupMembership } from "./discover/group.ts";
 import type { CreateChoices } from "./discover";
 import type { Approach } from "./approach-choice.ts";
 
+/** The facts the board keeps about one live spec: one per spec folder,
+ *  rebuilt by the scan and read by the pages and the queue's rules. */
 export interface SpecTarget {
   project: string;
   specFolder: string;
@@ -24,6 +26,10 @@ export interface SpecTarget {
    *  Shown on the job page, so a reader stops leaving the dashboard to
    *  find out what a job called `02-job-detail-view` actually is. */
   description?: string;
+  /** The heading of the first Phase/Checklist/Acceptance section of
+   *  4-status.md with an unfinished row (as 4-status.json counts them), or
+   *  "done". A section of the status file, not a workflow phase (create,
+   *  analyze, implement, archive). */
   phase?: string;
   /** The `## Acceptance criteria` heading with an open row, from the
    *  SAME parse that produced `phase` — request-scoped, on

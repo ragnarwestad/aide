@@ -119,7 +119,9 @@ export function parseStepSubject(subject: string, specFolder: string): { step: s
 }
 
 export interface WorkflowHistory {
-  /** Steps whose newest commit COMPLETED, in workflow order. */
+  /** The spec's done-set: steps whose newest commit COMPLETED, in
+   *  workflow order. Such a commit is a completion commit — a step subject
+   *  (the grammar above) with no ` (stopped: …)`. */
   done: string[];
   /** Steps whose newest commit stopped, by step, with the reason the
    *  run gave. A step here is not in `done`: it ran, and did not

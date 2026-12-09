@@ -18,6 +18,7 @@ export function nextGroupMember(specs: readonly SpecRef[], current: string): Spe
     .sort((a, b) => a.group!.position - b.group!.position || a.folder.localeCompare(b.folder))[0];
 }
 
+/** What moving a group on needs: the job whose step just ended, and where its members are read. */
 export interface GroupMove {
   store: QueueStore;
   job: Job;

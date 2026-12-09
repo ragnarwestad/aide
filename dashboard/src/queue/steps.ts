@@ -64,10 +64,10 @@ export { JOB_STATES, type JobState };
 // dashboard and every test alike).
 export type WorkflowStep = string;
 
-/** The steps the server runs itself, in its own process: the file the
- *  runner script reads does not name them, so `aide-run-spec --command`
- *  never takes one. They are queued, started and ended like any other
- *  step, but take no slot. */
+/** The steps the server runs itself, in its own process (`runBy: "board"`
+ *  in workflow-steps.json), so `aide-run-spec --command` never takes one.
+ *  They are queued, started and ended like any other step, but take no
+ *  slot. */
 export const BOARD_STEPS = WORKFLOW_STEP_RECORDS.filter((step) => step.runBy === "board").map((step) => step.name);
 export const WORKFLOW_STEPS: readonly WorkflowStep[] = WORKFLOW_STEP_RECORDS.map((step) => step.name);
 
@@ -237,17 +237,21 @@ export function landingInProject(jobs: Job[], project: string): boolean {
   return jobs.some((job) => job.landing && job.project === project);
 }
 
-/** The step a job is on when it is a Close or a Reopen: the Running page
- *  draws such a job as a row of its own, never as its spec's. A reopen
- *  that has gone on to the spec's next step is the spec's again. */
-/** The tracking key of a deploy job: no spec folder is called this. */
+/** The tracking key of a deploy job. A tracking key is what a job that
+ *  works on no spec carries in `specFolder` — `deploy`, `land` or
+ *  `schedule-<name>` (`scheduleTrackingKey`); no spec folder is called this. */
 export const DEPLOY_KEY = "deploy";
+/** The tracking key of a Merge job: a board-run job that tests and merges a
+ *  branch already on origin (`aide merge`), with no AI. The code says
+ *  "land"/"landing" where the UI and docs say "Merge". */
 export const LAND_KEY = "land";
 
-/** The step a job is on when it is a deploy: the Running page draws such a
- *  job as a row of its own, never as a spec's. */
+/** What a job is, read from the step it is on: one of a spec's own steps,
+ *  or a job the Running page draws as a row of its own. */
 export type JobKind = "spec" | "schedule" | "deploy" | "land" | "close" | "reopen";
 
+/** A Close or a Reopen is drawn as a row of its own, never as its spec's;
+ *  a reopen that has gone on to the spec's next step is the spec's again. */
 export function jobKind(job: { steps: readonly string[]; stepIndex: number; specFolder: string }): JobKind {
   const step = job.steps[job.stepIndex ?? 0];
   if (step === "deploy" || step === "land" || step === "close" || step === "reopen") return step;
@@ -259,12 +263,11 @@ export function deployUnderWay(jobs: readonly Job[], project: string): "queued" 
   return job?.state === "queued" || job?.state === "running" ? job.state : undefined;
 }
 
-/** The steps that hold none of the runner's slots. A board step runs in the
- *  server's own process. A create takes about a minute and is what gives a
- *  spec its number and its row, so it is never left behind an analyze or an
- *  implement. Every other step takes a slot. */
-/** Whether the job's CURRENT step holds one of the runner's slots. A step
- *  that takes none neither counts against `maxConcurrent` nor waits for it;
- *  the same job's next step is asked again when it starts. */
+/** Whether the job's CURRENT step holds one of the runner's slots. A slot is
+ *  one unit of the queue's concurrency limit, `maxConcurrent` steps running
+ *  at once. A step that takes none neither counts against it nor waits for
+ *  it; the same job's next step is asked again when it starts. A board step
+ *  (deploy, land) runs in the server's own process, and a create takes about
+ *  a minute and gives a spec its number, so neither takes a slot. */
 export const takesSlot = (job: { steps: readonly string[]; stepIndex: number }): boolean =>
   requireWorkflowStep(job.steps[job.stepIndex] ?? "").takesSlot;

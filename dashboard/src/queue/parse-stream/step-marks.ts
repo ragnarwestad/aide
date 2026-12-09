@@ -15,6 +15,9 @@ import type { LogPart } from "./step-log.ts";
  *  started merge the queue still holds waiting for its lock is queued. */
 export type MarkState = "queued" | "running" | "done" | "failed" | "cancelled";
 
+/** One step a run's log has marked: a skill step (`Step N of X`, a numbered
+ *  section of the skill the step runs), one of `aide-run-spec`'s own parts
+ *  (`Step Aide: …`), or the landing's merge. */
 export interface StepMark {
   /** The step's place, `stepKey()`: "Step 4 of 4", "Step Aide: preparing". */
   key: string;

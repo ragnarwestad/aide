@@ -22,19 +22,31 @@ export interface HoldAnswers {
   acceptanceOpen?: Set<string>;
 }
 
+/** A hold is a reason the runner's tick leaves a queued job queued instead
+ *  of starting it. They are checked in this order and the first that
+ *  applies wins, so the row names one reason at a time. */
 export const HOLD_NAMES = [
   "retry-not-due",
   "provider-switched-off",
   "usage-limit",
+  /** Every runner slot is taken; only a step that takes one waits. */
   "no-free-slot",
+  /** The job's own Merge is still under way; its next step waits for it. */
   "own-landing",
+  /** Another job for the same spec is running. */
   "same-spec-running",
+  /** An archive waits while work on any spec folder it moves is still open. */
   "spec-work-open",
+  /** An archive or Merge waits while a deploy is running. */
   "deploy-priority",
+  /** An archive or Merge waits for another archive or Merge in its project. */
   "project-landing",
+  /** A deploy waits while a Merge is in flight: it restarts the process that runs it. */
   "deploy-waits-for-landing",
   "not-analyzed",
+  /** An implement waits until one of the spec's approaches is chosen. */
   "approach-choice",
+  /** The job waits until a spec it depends on has archived. */
   "dependency",
 ] as const;
 export type HoldName = (typeof HOLD_NAMES)[number];

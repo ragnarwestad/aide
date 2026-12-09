@@ -57,6 +57,8 @@ export type ReadinessCheckName =
   | "dashboardCheckout"
   | "worktreeLinks";
 
+/** One answer to whether a run could start in the project: a prerequisite
+ *  `aide-run-spec` tests before it starts, checked ahead by the board. */
 export interface ReadinessCheck {
   check: ReadinessCheckName;
   /** Which path this answer is about. `defaultBranch` is asked of

@@ -60,7 +60,9 @@ export function failingLines(stdout: string, stderr: string, budget = 600): stri
   return at >= 0 && at < tail.length - 1 ? tail.slice(at + 1) : tail;
 }
 
-/** `retriedAfter`: green only on the second run, and these are the
+/** The answer of the project's tests run on the merged result before the
+ *  default branch is pushed: green lets the merge push, red holds it.
+ *  `retriedAfter`: green only on the second run, and these are the
  *  lines the first run failed on. */
 export interface GateVerdict {
   ok: boolean;

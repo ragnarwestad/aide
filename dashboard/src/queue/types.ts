@@ -474,7 +474,8 @@ export type ProjectResolver = (project: string) => {
    *  `specFolders` — the wording a caller reaches for is per list, not
    *  per flag on one shared list. */
   closedFolders?: string[];
-  /** The project is hidden on the board: no new job may be queued for it. */
+  /** The project's Hide is on: a setting of the board, not the project, that
+   *  leaves it out of every project list; no new job may be queued for it. */
   hidden?: boolean;
 } | null;
 

@@ -29,8 +29,12 @@ export interface QueueRowView {
    *  every job that is not running: then the row locks as it always
    *  did. */
   editableSteps?: string[];
-  /** Global priority and waiting identity, including blocked work and pending merges. */
+  /** The job's place for each step it has waiting in the board-wide waiting
+   *  order, keyed by step, including blocked work and pending merges. */
   waitingPhases?: Record<string, NonNullable<QueueRowView["queuePosition"]>>;
+  /** The job's place in the board-wide waiting order: `n` of `total` entries,
+   *  the entry's `id`, the step it waits to run and why it waits. A merge or
+   *  deploy already waiting for its lock is the place shown. */
   queuePosition?: { n: number; total: number; id?: string; reason?: string; operation?: string };
   state: JobState;
   landing?: unknown;

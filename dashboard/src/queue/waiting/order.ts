@@ -1,6 +1,8 @@
 import { existsSync, readFileSync, writeFileSync, renameSync, rmSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 
+/** The saved waiting order: `WaitingEntry` ids in the order the board starts
+ *  them, and a revision that refuses an edit made from an older copy. */
 export function loadOrder(path?: string): { order: string[]; revision: number } {
   if (!path || !existsSync(path)) return { order: [], revision: 0 };
   const raw = JSON.parse(readFileSync(path, "utf8"));

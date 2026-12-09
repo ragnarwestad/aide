@@ -5,6 +5,8 @@ import { greenResultsForLand } from "../seen-green.ts";
 import { testRepairSession } from "./session.ts";
 import type { GateVerdict } from "../test-gate.ts";
 import type { GatedJob } from "../seen-green.ts";
+/** A merge whose tests went red on the merged result, handed to an AI session
+ *  that may fix the failing tests on the source branch before the merge is rebuilt and tested again. */
 export interface RepairRequest { root: string; branch: string; verdict: GateVerdict; job: GatedJob }
 export function repairable(verdict: GateVerdict): boolean {
   return !verdict.ok && !verdict.terminalReason && typeof verdict.error === "object" && verdict.error.key === "landing.testsRedOnMerge"

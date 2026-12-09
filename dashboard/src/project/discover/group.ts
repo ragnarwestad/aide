@@ -7,6 +7,8 @@ const POSITION_LINE = /^[ \t]*-[ \t]*\*\*Group position:\*\*[ \t]*(.*)$/m;
 const GROUP_LINE_WITH_BREAK = /^[ \t]*-[ \t]*\*\*Group:\*\*[ \t]*.*(\n|$)/m;
 const POSITION_LINE_WITH_BREAK = /^[ \t]*-[ \t]*\*\*Group position:\*\*[ \t]*.*(\n|$)/m;
 
+/** A spec's place in an execution group, as its 1-description.md states it:
+ *  the `- **Group:**` line names the group, `- **Group position:**` its run order. */
 export interface SpecGroupMembership { name: string; position: number }
 
 export function previousGroupMember<T extends { specFolder: string; group?: SpecGroupMembership }>(

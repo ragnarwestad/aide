@@ -14,6 +14,8 @@ export type PreviewFrom = (typeof PREVIEW_FROMS)[number];
 export const isPreviewFrom = (v: string | undefined): v is PreviewFrom =>
   (PREVIEW_FROMS as readonly (string | undefined)[]).includes(v);
 
+/** The parsed `.aide/project.yaml`: the project's committed settings, true of
+ *  it on every machine, as opposed to the per-machine `.aide/config`. */
 export interface ManifestData {
   name?: string;
   description?: string;

@@ -31,6 +31,8 @@ export interface SpecStatePhaseCount {
   total: number;
 }
 
+/** One spec's 4-status.json as read. Not the specs list's row state, which
+ *  is `SpecState` in src/render/pages/specs-list/data-model/spec-state.ts. */
 export interface SpecState {
   completedPhases: string[];
   archived: { date: string } | null;

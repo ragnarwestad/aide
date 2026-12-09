@@ -5,6 +5,11 @@
 export type CardPlace = "running-row" | "new-spec";
 export type CardField = "dependsOn" | "group" | "acceptanceRequired" | "aiFormulate" | "criteriaChecks" | "chooseApproach";
 export type CardSetting = Exclude<CardField, "dependsOn">;
+/** Why a field on the card can no longer be changed:
+ *  job-in-flight — a job of the spec is queued, running or landing; lifts when it ends.
+ *  analyze-run — Analyze has completed, and it is the step that reads the setting.
+ *  create-used — Create has already used the setting when it wrote the spec.
+ *  spec-started — a step after Create has completed, and the group decides the branch that work is on. */
 export type CardLock = "job-in-flight" | "analyze-run" | "create-used" | "spec-started";
 
 export interface CardFacts {

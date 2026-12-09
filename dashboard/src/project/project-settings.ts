@@ -31,6 +31,9 @@ import { t, type TranslationKey } from "../i18n";
 import type { BoardMessage } from "../messages/types.ts";
 import type { ProjectReadiness, ReadinessCheckName } from "./project-admin";
 
+/** Where a setting's value comes from: `configured` is written in the project's
+ *  manifest or `.aide/config`, `derived` is detected from the project's own
+ *  files (a test command from its toolchain), `unset` is neither. */
 export type SettingOrigin = "configured" | "derived" | "unset";
 
 export interface SettingRow {

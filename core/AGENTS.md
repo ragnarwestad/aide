@@ -300,6 +300,7 @@ use judgment.
 - [Think before you code](#think-before-you-code)
 - [Surgical changes](#surgical-changes)
 - [Documentation describes now, not history](#documentation-describes-now-not-history)
+- [Every domain term is explained](#every-domain-term-is-explained)
 - [See also](#see-also)
 
 ---
@@ -343,6 +344,20 @@ the user asked for.
 Living documentation, code comments and test names describe current
 behaviour and its reason. Keep change history, dates and spec references
 in git. State each rule once, with a one-line reason when it helps.
+
+---
+
+## Every domain term is explained
+
+**A word for a concept of the product is explained where it is
+introduced, in the same change.** A reader meeting "member" or "lead" in
+a comment must be able to find what it means without reading the code
+that uses it.
+
+- The type, field or constant that holds the concept gets a doc comment
+  saying what it is, not only what is done with it.
+- When the project keeps a glossary, the term gets an entry there too.
+- Other places use the word as defined, without defining it again.
 
 ---
 

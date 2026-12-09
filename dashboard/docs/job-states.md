@@ -136,6 +136,14 @@ A held-back job keeps its state; the reason is on the row and clears on a later 
   It merges nothing, and the step is offered again. [How the runner tells](the-runner.md#when-a-provider-limit-ends-a-step).
 - `shared-files` gives `failed`: an analyze whose analysis names files another open spec also changes. The job's
   `error` names each spec with the files it shares.
+- `overlap-decision-missing` is never a step's own ending: a `shared-files` analyze that names a spec without a
+  reason gets its automatic second attempt with this as the earlier attempt's reason. With no attempt left, the job
+  stays `failed` on `shared-files`, and its `error` says Analyze did not finish assessing the overlap.
+- `unpushed` gives `failed`: the step's work, its Workflow steps completed line or a close could not be committed or
+  did not reach origin. The job's `error` names each repo and branch whose push failed; a later run of the step
+  retries the push.
+- `already-landed` counts as success: an archive of a spec already under `archive/` whose branch is gone from origin.
+  Nothing runs and nothing is merged.
 - `acceptance-criteria` gives `failed`: an analyze the runner stopped at the spec's `criteriaChecks: stop`. Its
   `error` names each fault the plan review found, by kind. The analysis stays on the spec's branch, where the next
   Analyze takes it up.

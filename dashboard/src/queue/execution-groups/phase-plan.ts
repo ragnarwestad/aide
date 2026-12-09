@@ -1,6 +1,8 @@
 import { groupMemberSteps } from "./actions.ts";
 
-/** A fresh Start consumes the current choices; completed history is never a rerun request. */
+/** The group phase plan: for each member, by folder, the member phases
+ *  (Analyze, Implement) a Start runs; an empty list skips that member.
+ *  A fresh Start consumes the current choices; completed history is never a rerun request. */
 export function groupStartPlan(
   members: readonly { specFolder: string; done?: readonly string[] }[],
   pending: Record<string, readonly string[]>,
@@ -12,6 +14,8 @@ export function groupStartPlan(
   ]));
 }
 
+/** The member phases the reader ticked for Start, by member folder, as the
+ *  request sends them; refuses any step but Analyze and Implement. */
 export function readGroupPhaseChoices(value: unknown): Record<string, string[]> {
   const raw = typeof value === "string" ? JSON.parse(value) as unknown : value;
   if (raw === undefined) return {};

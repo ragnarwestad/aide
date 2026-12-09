@@ -1,8 +1,16 @@
+/** One place in the board-wide waiting order: the saved order in which
+ *  queued work across every project is started, which the queue editor
+ *  rearranges. A job step, a group's step or a merge or deploy waiting for
+ *  its repository's lock each holds one. */
 export interface WaitingEntry {
+  /** `job:<job id>:<step index>`, `group:<group id>:…`, `merge:…` or
+   *  `deploy:…`; the saved order is a list of these ids. */
   id: string;
   project: string;
   label: string;
+  /** The step the entry waits to run, such as `implement`, `land` or `deploy`. */
   operation: string;
+  /** Why it waits, in one English sentence. */
   reason: string;
   jobId?: string;
   groupId?: string;

@@ -9,6 +9,12 @@ import { inFlight, writing } from "../../../../queue/job-rules/activity.ts";
 import { ARCHIVED_STATE, CLOSED_STATE, type SpecGroup } from "./types.ts";
 import { landingStepIndex } from "../../../../format/gerund.ts";
 
+/** What a spec row's State cell says, decided by `specState`. Not the status
+ *  file as read, which is `SpecState` in src/project/parse-spec-state.ts.
+ *  created: only Create has run. idle: work has started but nothing is in
+ *  flight. active: a job is queued or writing, or its execution group is
+ *  unfinished. reopened: a reopened round before Analyze or Implement.
+ *  archived, closed: the spec has been archived or closed. */
 export type SpecState = {
   key: "created" | "idle" | "active" | "reopened" | "archived" | "closed";
   phase?: string;

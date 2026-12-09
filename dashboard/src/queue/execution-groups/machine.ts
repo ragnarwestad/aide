@@ -2,6 +2,7 @@
 // runner, the routes, a member's job settling, an Archive's merge —
 // sends an event here, and the group's next state is what this machine
 // answers. An event a state does not handle leaves the state as it is.
+// A member is one of the group's specs (`ExecutionGroup.members`).
 
 import { getNextSnapshot, setup } from "xstate";
 import type { JobState } from "../../job-states.ts";

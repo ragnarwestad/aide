@@ -20,6 +20,8 @@ import { shortNameError, withShortNames } from "./short-name.ts";
 import { PROVIDER_TOOLS, TOOLS, asProviderTool, providerFamily, type ProviderTool, type ToolLogin } from "./tools.ts";
 export { PROVIDER_TOOLS, asProviderTool, type ProviderTool };
 
+/** One named AI login: a tool plus the folders it keeps its login in, stored
+ *  in the queue config under a key that never changes. */
 export interface Provider {
   /** What the board shows: free text, one line, at most 64 characters. */
   name: string;
@@ -40,7 +42,8 @@ export interface Provider {
   configDir?: string;
   /** Codex: `CODEX_HOME`. Empty or absent means Codex's own folder. */
   codexHome?: string;
-  /** Codex: a folder of its own login that shares the rest of `codexHome`. */
+  /** Codex: the shadow home, a Codex home with a login of its own whose other
+   *  files link to `codexHome`, so the two share sessions and settings. */
   shadowHome?: string;
 }
 

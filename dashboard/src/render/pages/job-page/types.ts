@@ -7,9 +7,14 @@ import type { ProviderLimit } from "../../../queue/queue.ts";
 import type { LogPart } from "../../../queue/parse-stream";
 import type { ResultTool } from "../../../queue/providers/tools.ts";
 
+/** Which attempt a step result is: an attempt is one run of a phase, and a
+ *  phase can have several in a spec's current work round (a retry, a rerun). */
 export interface PhaseAttemptIdentity {
   phase: string;
+  /** 1 for the round's oldest run of this phase, counting up. */
   attempt: number;
+  /** When that run finished, its merge included; failing that, when its job
+   *  ended or started. */
   at?: string;
 }
 

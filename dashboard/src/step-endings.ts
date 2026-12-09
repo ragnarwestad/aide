@@ -1,12 +1,25 @@
 import data from "../../core/scripts/lib/step-endings/catalog.json" with { type: "json" };
 
+/** A step's `terminalReason`: how one run of a step ended, as `aide-run-spec`
+ *  or the board's merge reports it. Every value is listed in the catalog. */
 export type StepEnding = string;
+/** One ending and what the board does when a step or a merge ends with it. */
 export type StepEndingRecord = Readonly<{
   name: StepEnding;
+  /** May be the job's `stopReason`. A merge that ends with it holds the job
+   *  `failed` (`landing-held`) with it as `stopReason`, rather than as a plain merge failure. */
   jobStop: boolean;
+  /** A step run that ends with it was stopped early: the job ends `failed`
+   *  (`waiting` for `provider-limit`) with it as `stopReason`, ok or not. */
   runStop: boolean;
+  /** A gate turned the step away before anything was tried: not counted as an
+   *  attempt, and read as Held back rather than Failed. */
   guard: boolean;
+  /** The step does not count as done while its newest run ended this way,
+   *  whatever the spec's own files still name. */
   leavesStepUndone: boolean;
+  /** The board may give the step an automatic second attempt, handing it this
+   *  attempt's reason; `retry.ts` adds checks of its own for some endings. */
   mayRetry: boolean;
 }>;
 

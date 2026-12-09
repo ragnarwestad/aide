@@ -14,10 +14,11 @@ export function legalMove(issued: readonly string[], ids: readonly string[], tar
   return ahead.every(id => waiting.has(id)) && stayAhead.every(id => ahead.includes(id));
 }
 
-/** The entries `targetId` may not pass on its way up: for a Deploy, every
- *  entry whose job is already merging, since the Deploy waits for each of
- *  them whatever the order says. Merges keep the queue's order among
- *  themselves, so nothing else is held. */
+/** The pinned entries: those `targetId` may not pass on its way up in the
+ *  queue editor. For a Deploy, every entry whose job is already merging,
+ *  since the Deploy waits for each of them whatever the order says. Merges
+ *  keep the queue's order among themselves, so nothing else is held. Unrelated
+ *  to a pinned project, which the Projects list draws first. */
 export function pinnedFor(entries: readonly Pick<WaitingEntry, "id" | "operation" | "underWay">[], targetId: string): Set<string> {
   const target = entries.find(entry => entry.id === targetId);
   if (target?.operation !== "deploy") return new Set();
