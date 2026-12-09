@@ -65,8 +65,7 @@ export function archivedPhaseOutcomes(dir: string): Record<string, PhaseOutcome>
  *  `refs` holds what each spec IS — title, description, folder,
  *  directory — for archived and live specs alike, and `archived` holds
  *  the keys of the archived ones with the allowlist already applied.
- *  It used to walk `discoverProjects` a second time for the same
- *  answer. One flat list, unordered: the ordering, the filtering and
+ *  One flat list, unordered: the ordering, the filtering and
  *  the search are the render layer's, so there is one copy of each
  *  rule and the route has none. `description` is whole, because the
  *  search reads all of it.

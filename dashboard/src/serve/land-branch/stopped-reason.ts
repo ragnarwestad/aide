@@ -26,14 +26,13 @@ export function keepsItsStopReason(job: Job | undefined): boolean {
 
 /** The record to keep when a landing fails: the FIRST one a job hits is
  *  the one worth keeping — a later step's own failure is a
- *  symptom as often as a second, unrelated problem (the incident that
- *  spec is named for was exactly that: an `analyze` push failure,
- *  followed minutes later by an `archive` "cannot fast-forward main"
- *  that was really the same unpushed commit).
+ *  symptom as often as a second, unrelated problem (an `analyze` push
+ *  failure followed minutes later by an `archive` "cannot fast-forward
+ *  main" can be the same unpushed commit).
  *
- *  The step-name prefix this used to compose is redundant with
- *  the badge label the one display site (`row-marks.ts`'s `liveMarks()`)
- *  shows beside it — and a landing runs with nobody's browser attached,
+ *  No step-name prefix: it would repeat the badge label the one
+ *  display site (`row-marks.ts`'s `liveMarks()`) shows beside it — and
+ *  a landing runs with nobody's browser attached,
  *  so there is no language here to render `msg` with. */
 export function firstLandingError(
   existing: Sentence | Sentence[] | undefined,

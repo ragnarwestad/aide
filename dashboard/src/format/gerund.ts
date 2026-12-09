@@ -2,20 +2,16 @@ import { t, type Language } from "../i18n";
 import { stepLabel } from "./step-label.ts";
 
 /** "analyze" → "analyzing"/"analyserer" — a per-step, per-language
- *  table, replacing the English-only suffix rule this
- *  used to be outright: a rule built on `stepLabel(step) + "ing"` has no
- *  Norwegian equivalent (`2-analysis.md`'s "Why gerund() cannot simply
- *  be handed a translated stepLabel"). Keyed by the step ID, not by
+ *  table. A rule built on `stepLabel(step) + "ing"` has no Norwegian
+ *  equivalent, so the table is keyed by the step ID, not by
  *  `stepLabel`'s output, and entirely decoupled from it — so it can
  *  carry a real Norwegian verb without touching `STEP_LABELS` or any
  *  page that reads it, `job-page.ts` included.
  *
- *  A step neither table names falls back to the OLD suffix rule, in
- *  English regardless of `lang` — the same blind spot the algorithm
- *  already had for every step before this, now narrowed to future ones
- *  only (Risk analysis, `3-solution.md`): a test pins that every member
- *  of `WORKFLOW_STEPS` has both a `GERUND_EN` and a `GERUND_NB` entry,
- *  so an omission fails `make test` rather than surfacing only in
+ *  A step no table names falls back to the English suffix rule, in
+ *  English regardless of `lang`: a test pins that every member of
+ *  `WORKFLOW_STEPS` has an entry in every language's table, so an
+ *  omission fails `make test` rather than surfacing only in
  *  production. */
 export const GERUND_EN: Record<string, string> = {
   create: "Creating", analyze: "Analyzing", implement: "Implementing", archive: "Archiving",

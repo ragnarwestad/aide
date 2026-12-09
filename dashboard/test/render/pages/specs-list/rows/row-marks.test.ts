@@ -8,8 +8,6 @@ import type { ErrorReason } from "../../../../../src/job-states.ts";
 import { noPullRequest, row } from "../../fixtures.ts";
 import { ACCEPTANCE_CRITERIA_UNTICKED_NOTE } from "../../../../../src/project/parse-status";
 
-// Split out of grouping.test.ts by theme.
-
 // One row, as its head cells: the Spec `<td colspan="2">` and the State
 // `<td>` right after it. Every status mark sits on the second, not the
 // first, so a test asserting which one carries a mark has
@@ -27,7 +25,7 @@ const rowBlock = (html: string, folder: string): string =>
 const specCell = (html: string, folder: string): string =>
   rowBlock(html, folder).match(/<td colspan="5">[\s\S]*?<\/td>/)?.[0] ?? "";
 
-// The State cell is on the header's SECOND row now (tr.specstate), not
+// The State cell is on the header's second row (tr.specstate), not
 // after the title cell on the same row.
 const stateCellHtml = (html: string, folder: string): string =>
   rowBlock(html, folder).match(/<tr class="specstate"[\s\S]*?<td data-col="state">[\s\S]*?<\/td>/)?.[0]
@@ -36,13 +34,6 @@ const stateCellHtml = (html: string, folder: string): string =>
 // The row's own message panel, where the row's errors move to.
 const noticeCellHtml = (html: string, folder: string): string =>
   html.match(new RegExp(`<tr class="specnotice"[^>]*data-folder="${folder}">[\\s\\S]*?</tr>`))?.[0] ?? "";
-
-// The view survives an action, and a refusal finds its row ------
-
-// Pressing Run, Approve, Cancel or Merge used to drop the reader back
-// on the default view: the redirect after the POST can only carry
-// forward what the POST itself received, and none of the three forms
-// sent anything about the current filter.
 
 // --- The pull request a run left open ------------------------------
 //
@@ -99,7 +90,7 @@ describe("a row shows the pull request its run opened", () => {
     );
   });
 
-  test("a row with neither is the row it has always been", () => {
+  test("a row with neither says nothing about a pull request", () => {
     const html = open({});
     expect(html.toLowerCase()).not.toContain("pull request");
   });
@@ -462,11 +453,10 @@ describe("a row shows a push that never reached origin", () => {
 
 // --- a stale pushError does not outlive its own job ------------------------
 //
-// `recent.find((r) => r.pushError)` (group-builders.ts) used to scan every
-// job for the spec, newest first, and stop at the first one with a
-// `pushError` set — which is not necessarily the LEAD job. A spec whose
-// current (lead) job pushed fine still showed an older job's failure,
-// with advice that no longer applied.
+// A spec's push mark is its LEAD job's own `pushError` (group-builders.ts),
+// not the newest job that has one set: a spec whose current (lead) job
+// pushed fine does not show an older job's failure, with advice that
+// does not apply.
 describe("a stale pushError clears once the spec's lead job has none", () => {
   const FOLDER = "81-queue-and-runner";
 
@@ -514,7 +504,7 @@ describe("a stale pushError clears once the spec's lead job has none", () => {
 // `pushError`, `landingError` and `prError` are independent booleans and
 // can all be true on the same row at once. Every
 // applicable sentence is shown, ranked, visible on the notice line — no badge, no
-// hover, since the State column carries no error marks any more.
+// hover, since the State column carries no error marks.
 describe("more than one error mark, ranked, both visible in the notice line", () => {
   const FOLDER = "81-queue-and-runner";
 

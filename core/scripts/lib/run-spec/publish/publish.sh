@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 # run-spec/publish/publish.sh — committing and publishing, confirmed against origin.
 #
-# Sourced by aide-run-spec at the point this ran when it was part of
-# that file, so the order, and every variable it shares with the rest
-# of the run, are exactly what they were.
+# Sourced by aide-run-spec at a fixed point in the run, and shares its
+# variables with the rest of the run.
 # --- committing and publishing the work, confirmed against origin
-# The commit loop and the push loop below both used to run exactly once.
-# Now they run as `commit_and_push_roots`, callable more than once in the
+# The commit loop and the push loop below run as
+# `commit_and_push_roots`, callable more than once in the
 # same invocation: once, unconditionally, for the step's own content
 # (every command, including `explore`/`reopen`/
 # `schedule`, none of which ever set $status_file); and, only for the
@@ -79,8 +78,8 @@ note_unpushed_without_failure() {
 # link, $branch_url — the project's own when the project changed,
 # otherwise whichever repo did. Second-call safe: the same
 # root pushed in an earlier call is not appended a second time when specs
-# live inside the project repo, since $branch_urls_json is no longer
-# reset between calls.
+# live inside the project repo, since $branch_urls_json is not reset
+# between calls.
 record_branch_url() {
   local root="$1" web="" url=""
   jq -e --arg root "$root" 'any(.[]; .root == $root)' <<<"$branch_urls_json" >/dev/null 2>&1 && return 0

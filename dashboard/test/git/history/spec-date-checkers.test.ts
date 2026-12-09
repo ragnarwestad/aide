@@ -82,9 +82,8 @@ describe("SpecCreatedAtChecker", () => {
     expect(git.calls).toHaveLength(2);
   });
 
-  // Fails to `null`, never to a `Job` date: a job-backed fallback would
-  // put back the very thing this change removes, since a job's own
-  // start moves every time a phase runs.
+  // Fails to `null`, never to a `Job` date: a job's own start moves
+  // every time a phase runs.
   test("git failing leaves the answer null", async () => {
     const checker = new SpecCreatedAtChecker({ run: fakeGit({}).run });
     expect(await checker.createdAt(DIR, FOLDER)).toBeNull();
@@ -289,9 +288,8 @@ describe("SpecCreatedAtChecker.peekCreatedAtForArchived", () => {
   });
 });
 
-// The one question in this codebase that was added without
-// the cache every sibling has. The spec page ran `git log` for all four
-// of its files on every single view.
+// Cached like every sibling: without it the spec page would run
+// `git log` for all four of its files on every single view.
 describe("SpecFileCommitChecker", () => {
   const dated = () =>
     fakeGit({ "log -1 --format=%H": { code: 0, stdout: "deadbee\t2026-08-18T09:10:36+02:00\n" } });

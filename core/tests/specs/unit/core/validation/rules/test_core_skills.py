@@ -204,7 +204,7 @@ class TestUninstallReadsTheManifest:
         )
 
     def test_a_retired_skill_named_only_by_the_manifest_is_removed(self, workspace_root, tmp_path):
-        """'aide-to-html' is in no SKILLS array anymore."""
+        """'aide-to-html' is in no SKILLS array, only in the manifest."""
         home = tmp_path / "home"
         skills = home / ".claude" / "skills"
         (skills / "aide-to-html").mkdir(parents=True)

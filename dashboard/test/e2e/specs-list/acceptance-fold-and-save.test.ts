@@ -77,7 +77,7 @@ describe("saving from the list", () => {
     // A save replaces the whole row, so the next tick has
     // to go on the row that came BACK: waiting for "one is checked" is
     // true of the old node too, and a box ticked there goes with it —
-    // the save after it then posted a form with nothing ticked.
+    // the save after it would then post a form with nothing ticked.
     const save = async (): Promise<void> => {
       const before = await notice().locator("form.rowchecks").elementHandle();
       await notice().locator("form.rowchecks button").click();

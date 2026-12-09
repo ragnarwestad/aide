@@ -101,9 +101,8 @@ export const TEST_SERVER_PORTS = [8801, 8802, 8803, 8804, 8805, 8806] as const;
  *  this server and its other boards already hold; the probe is
  *  for anything else on the machine that took one meanwhile.
  *
- *  It used to ask the OS for any free port at all — reachable on the
- *  host, and nowhere else, since nothing exposes a port picked at
- *  random. */
+ *  Never any free port the OS offers: a port picked at random is
+ *  reachable on the host and nowhere else, since nothing exposes it. */
 /** Whether a port can be bound right now. Injectable so a test can ask
  *  the question without binding anything — the real one binds, and a
  *  board running on this machine would otherwise decide the test. */
@@ -206,9 +205,9 @@ export async function startTestServer(
     return { ok: true, entry: existing };
   }
   // Any other board this spec still has — an older commit, or one that
-  // failed — goes before the new one starts. Registered over, it kept
-  // running where the page could no longer show or stop it, and held a
-  // port the next board then went without.
+  // failed — goes before the new one starts. Registered over, it would
+  // keep running where the page cannot show or stop it, holding a port
+  // the next board then goes without.
   if (existing) {
     stopTestServer(ctx, project, specFolder, `a board for ${commit.slice(0, 7)} replaces it`);
   }

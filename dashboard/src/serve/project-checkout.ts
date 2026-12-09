@@ -100,7 +100,7 @@ export function noSandboxFor(ctx: ProjectCheckoutContext, job: Job, step: string
  *
  *  The same source a run resolves `--spec` against, which is the whole
  *  point: a folder committed in the person's checkout and never pushed
- *  used to get a row offering four steps, and every one of them
+ *  would otherwise get a row offering four steps, and every one of them
  *  refused with `unknown spec`. Sync and cache-only on purpose — a
  *  render never waits on a clone, and `refreshSpecCaches`
  *  is what keeps the answer current.

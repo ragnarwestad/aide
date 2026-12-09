@@ -1,5 +1,3 @@
-// Split out of spec-list-rendering.test.ts by theme.
-
 import { afterEach, describe, expect, test } from "bun:test";
 import {
   renderSpecsPage,
@@ -93,10 +91,9 @@ describe("filtering and sorting work on specs, not jobs", () => {
   // There is no row cap and no "N older specs not shown" line.
   // Hiding rows is wrong in every view: the reader cannot find what is
   // not on the page, and the browser's own find is the search the
-  // archived and combined views are read with. The cap was a
-  // performance guess, and the answer to a payload that turns out to
-  // matter is server-side — render only what changed, or cache the
-  // fragment — never a cap again.
+  // archived and combined views are read with. Should the payload's
+  // size matter, the answer is server-side — render only what changed,
+  // or cache the fragment — never a cap.
   test("every spec a filter matches is on the page", () => {
     const rows = Array.from({ length: 26 }, (_, i) => [
       job(`x${i}`, `s${String(i).padStart(2, "0")}-spec`, {
@@ -109,7 +106,7 @@ describe("filtering and sorting work on specs, not jobs", () => {
     const html = page(rows, { sort: "spec", dir: "asc" });
     expect(html).toContain("s00-spec");
     expect(html).toContain("s24-spec");
-    // The 26th, the one the cap used to cut.
+    // The 26th: no cap cuts it.
     expect(html).toContain("s25-spec");
     // The note the cap wrote, by its shape rather than by a word: this
     // is the WHOLE page, and "older" is inside "folder" and inside a
@@ -119,7 +116,7 @@ describe("filtering and sorting work on specs, not jobs", () => {
   });
 
   // Every spec is ONE line, so its place in the order is the group's —
-  // it can no longer have one job near the top and another near the
+  // it cannot have one job near the top and another near the
   // bottom of the same list.
   const specOrder = (html: string) =>
     [...html.matchAll(/<tr class="[^"]*spechead[^"]*"[^>]*data-folder="([^"]+)"/g)].map((m) => m[1]);

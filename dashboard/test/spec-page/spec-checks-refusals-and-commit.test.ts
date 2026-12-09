@@ -1,7 +1,5 @@
-// Split out of spec-save.test.ts by theme.
-//
-// Sibling to spec-overview-checks.test.ts: same "the checks on the
-// Overview tab" describe from the original file, covering what a
+// Sibling to spec-overview-checks.test.ts: the same "the checks on the
+// Overview tab" describe, covering what a
 // tick refuses, and the archived-spec/retired-route
 // guards.
 
@@ -163,9 +161,9 @@ describe("4-status.md cannot be saved as a document", () => {
 // A saved tick changes the branch copy of the spec's state file, which
 // the Specs list reads through a cache to decide whether to say
 // "archive held back: the Acceptance criteria are not all ticked". Only
-// marked due, the old answer went on being served until the schedule's
-// next read, and the reader who had just ticked the last row was told
-// to go and tick it.
+// marked due, the cached answer would go on being served until the
+// schedule's next read, and the reader who had just ticked the last row
+// would be told to go and tick it.
 
 describe("after a tick is saved", () => {
   test("every cached answer is dropped in one call, read again, and the list's scan dropped, before the reader is sent back (AC-4)", async () => {

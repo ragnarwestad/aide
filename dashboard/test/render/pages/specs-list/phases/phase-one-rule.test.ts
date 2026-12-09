@@ -1,5 +1,3 @@
-// Split out of phase-rules.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import { renderSpecsRows, type SpecTarget } from "../../../../../src/render";
 import { phasesFor, doneOutsideRound } from "../../../../../src/render/pages/specs-list/data-model/phases.ts";
@@ -12,22 +10,19 @@ import { ACCEPTANCE_CRITERIA_UNTICKED_NOTE } from "../../../../../src/project/pa
 const PHASE_NOT_RUN = "–";
 
 /** One phase line's State cell. The dash means "nothing here" in four
- *  columns now — State, Created, Cost and Time — so a match over the
- *  whole line no longer says which column drew it. */
+ *  columns — State, Created, Cost and Time — so a match over the
+ *  whole line cannot say which column drew it. */
 const stateCell = (line: string): string =>
   line.match(/<td data-col="state">.*?<\/td>/)?.[0] ?? "";
 
 // --- One rule for what a phase shows -------------------------------
 
-// A row once said three things at once: pips and phase lines
-// read the JOB HISTORY (a July analysis re-run, cancelled, spoke for an
-// analysis that was long since done and merged), the checkbox read the
-// files unioned with that same history, and archive read "done" from a
-// job that had finished without moving anything.
-//
-// One rule now, for every phase: the FILES say what has happened, the
-// last attempt is a qualifier when it disagrees, and archive says "held
-// back" with its reason when a run declined to move the folder.
+// One rule for every phase: the FILES say what has happened, the last
+// attempt is a qualifier when it disagrees, and archive says "held back"
+// with its reason when a run declined to move the folder. Read from the
+// job history instead, a cancelled re-run of an analysis that is done
+// and merged would speak for it, and an archive that finished without
+// moving anything would read "done".
 describe("one rule per phase", () => {
   const target = specTarget;
   const rows = openRowsAt("2026-08-19T12:00:00Z");
@@ -36,8 +31,8 @@ describe("one rule per phase", () => {
    *  with nothing spanning it. */
   const subRow = (html: string, phase: string) =>
     html.match(new RegExp(`<tr class="subrow[^"]*"[^>]*data-step="${phase}">.*?</tr>`))?.[0] ?? "";
-  /** The row's one panel, which is where every sentence a
-   *  phase used to write under its own badge is said instead. */
+  /** The row's one panel, where every sentence about a phase is
+   *  said, rather than under the phase's own badge. */
   const panel = (html: string) => html.match(/<tr class="specnotice"[\s\S]*?<\/tr>/)?.[0] ?? "";
   // The list draws no pips — the button's own label says how far a
   // linear workflow has come, and the phase LINES say each phase's own
@@ -188,10 +183,9 @@ describe("one rule per phase", () => {
   // A graceful decline — `not-implemented-yet`, `acceptance-criteria-
   // unticked` — leaves the queue's own attempt reading `"done"`, since
   // nothing failed; only the commit records the real reason.
-  // Ticking every box removes the held-back note that used to
-  // mask this and reach the branch above instead, reading as an
-  // unexplained disagreement about a run that said exactly what
-  // happened.
+  // The row says the held-back reason, not that the files disagree:
+  // a disagreement would read as unexplained about a run that said
+  // exactly what happened.
   test("a gracefully declined archive says so, not that the files disagree", () => {
     const html = rows(
       [row({ id: "declined", specFolder: "299-declined", steps: ["archive"], state: "done" })],

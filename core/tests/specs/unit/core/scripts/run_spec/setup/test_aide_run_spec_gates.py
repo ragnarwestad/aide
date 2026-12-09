@@ -259,10 +259,10 @@ def test_a_step_is_reviewed_only_when_its_record_says_so(
     assert bool(review) == runs_review, review
 
 def test_runner_refuses_by_name_when_one_of_its_own_parts_is_missing(runner, workspace, fake_claude, tmp_path):
-    """The run's phases are files beside the script (split 2026-09-04).
-    A missing one used to take `source` down with it under `set -e`: exit
-    1, no JSON, and a caller reading the result file left with nothing to
-    say. It refuses loudly instead, naming the file it could not find —
+    """The run's phases are files beside the script. A missing one would
+    take `source` down with it under `set -e`: exit 1, no JSON, and a
+    caller reading the result file left with nothing to say. It refuses
+    loudly instead, naming the file it could not find —
     and before the step runs, not at the line that sources it, which for a
     late phase would be after the money was spent."""
     lone_copy = tmp_path / "aide-run-spec-under-test"

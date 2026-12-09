@@ -19,12 +19,10 @@ const checkoutFor = (name: string) => checkoutUnder(root(), name);
 
 // The checks answer for the checkout a RUN will use.
 //
-// Until now that was the person's own checkout, so the readiness check
-// asked whether THAT could be put on its default branch. A run is cut
-// from a clone the dashboard owns instead, so the same question is
-// asked of that clone — and the person's branch, which decides nothing
-// any more, is not asked about at all. The clean-tree check went the
-// same way when it stopped mattering.
+// A run is cut from a clone the dashboard owns, so the readiness check
+// asks whether THAT clone can be put on its default branch. The
+// person's own branch decides nothing for a run and is not asked about
+// at all, and neither is whether a tree is clean.
 describe("readiness answers for the checkout a run uses", () => {
   const READY: Record<string, { code: number; stdout?: string }> = {
     "symbolic-ref --short refs/remotes/origin/HEAD": { code: 0, stdout: "origin/main\n" },
@@ -74,7 +72,7 @@ describe("readiness answers for the checkout a run uses", () => {
   const blockers = (r: Awaited<ReturnType<typeof assessProjectReadiness>>) =>
     r.checks.filter((c) => c.blocking).map((c) => c.detail).join(" | ");
 
-  test("the person's branch is not asked about at all any more", async () => {
+  test("the person's branch is not asked about", async () => {
     const { person, owned } = pair({ owned: true });
     const result = await assessProjectReadiness(
       runner({ "rev-parse --abbrev-ref HEAD": { code: 0, stdout: "wip/mine\n" } }, person),

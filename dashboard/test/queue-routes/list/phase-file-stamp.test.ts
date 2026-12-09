@@ -1,8 +1,6 @@
 // The stamp a phase's own file carries, which fills the gap no queue job
 // can answer for.
 
-// Split out of history-and-freshness.test.ts by theme.
-
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

@@ -1,9 +1,6 @@
 """What a spec says it depends on: the runs that are refused while that
 dependency is unmerged or unarchived, and the ones that go ahead once
 origin confirms it.
-
-Split out of test_aide_run_spec_links.py 2026-09-04; the tests are
-unchanged and keep their names.
 """
 
 import re

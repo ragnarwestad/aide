@@ -53,10 +53,9 @@ export { nextPhase };
 // so the default ticks and the button's next phase come from one rule.
 // Archive is always among them, so the row always has a button.
 //
-// Renamed from `preTicked()`: this is no longer the only
-// answer to "what is ticked" — it is `chosenSteps()`'s own fallback now,
-// for a spec that has never had a create or a Run recorded under that
-// fix. The boxes are on the phase lines and each asks this the same
+// It is `chosenSteps()`'s own fallback, for a spec that has no phase
+// choice recorded from a create or a Run. The boxes are on the phase
+// lines and each asks this the same
 // question, so the rule is read once per row and consulted per phase.
 function defaultTicked(g: SpecGroup): Set<string> {
   return new Set(phasesAhead(g.done));
@@ -67,7 +66,7 @@ function defaultTicked(g: SpecGroup): Set<string> {
 // `opts.pendingSteps`, keyed `project/specFolder` the same way
 // `pendingModels` already is — when one is on record,
 // and `defaultTicked()` above only as the fallback for a spec that has
-// never had either kind of submission recorded under this fix.
+// neither kind of submission recorded.
 //
 // Git history alone gives a reader's own choice no way to survive past
 // the job that made it: the create-time ticks a fresh spec was given, or

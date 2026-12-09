@@ -101,10 +101,9 @@ export {
 } from "./ui/pwa.ts";
 
 
-// `stepBoxes` and `specSummary` used to be exported alongside these
-// two. They are internal now: both take a spec ROW rather than a
-// target, and a row is an internal shape with no caller outside
-// specs-list.ts.
+// `stepBoxes` and `specSummary` are not exported: both take a spec ROW
+// rather than a target, and a row is an internal shape with no caller
+// outside specs-list.ts.
 export {
   ACTIVE_FILTER_KEY, ARCHIVED_STATE, FILTER_KEYS, PHASE_LINES, computeSpecTotalDurationMs,
   filterShowsArchived, NOT_VERIFIED_KEY, parsePhaseKeys, phaseKey, phasePips, phasesFor, renderSpecGroupRows, renderSpecsPage, renderSpecsPageHead,

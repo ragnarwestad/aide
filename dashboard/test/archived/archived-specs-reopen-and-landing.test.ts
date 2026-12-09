@@ -1,5 +1,3 @@
-// Split out of archived-specs.test.ts by theme.
-
 import { afterEach, describe, expect, test } from "bun:test";
 import type { GitRunner } from "../../src/git/process/index.ts";
 import { ARCHIVED_VIEW, STAMPED, UNSTAMPED, blockFor, gitDated, harness, listUntil, specsList, start } from "./archived-specs-fixtures.ts";

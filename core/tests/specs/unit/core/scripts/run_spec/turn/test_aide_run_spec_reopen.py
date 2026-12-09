@@ -1,9 +1,6 @@
 """Reopening a spec, and resetting one: the branches each takes away,
 what each refuses, and the boundary they draw under everything that ran
 before.
-
-Split out of test_aide_run_spec_records.py 2026-09-04; the tests are
-unchanged and keep their names.
 """
 
 import json
@@ -238,7 +235,7 @@ def test_a_reopen_with_reset_files_regenerates_three_files_and_stamps_reopened(
 ):
     """The reset mode runs no model either: aide-reopen-spec moves the folder
     back out of archive/ and aide-reset-spec writes the three files from the
-    templates, the pair a model turn used to be asked to imitate."""
+    templates."""
     archived_with_files(workspace)
     land_the_archive(workspace)
     claude = fake_claude("cat > /dev/null\n" + f"echo '{json.dumps(RESULT_OK)}'")

@@ -1,6 +1,6 @@
-// Shared root fixture for the discover.ts suite, split by theme across
+// Shared root fixture for the discover.ts suite:
 // discover-projects-and-owned-root.test.ts and
-// discover-phase-and-duration.test.ts (split out of discover.test.ts).
+// discover-phase-and-duration.test.ts.
 //
 // Discovery from an injectable scan root; specs-root
 // resolution via .aide/config AIDE_SPECS_PATH vs the specs/ default;

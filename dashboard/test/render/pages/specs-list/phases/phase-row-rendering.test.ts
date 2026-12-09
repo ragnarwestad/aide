@@ -3,8 +3,7 @@ import { t } from "../../../../../src/i18n";
 import { renderSpecsRows, type SpecsPageOptions, type QueueRowView, type SpecTarget } from "../../../../../src/render";
 import { row, specTarget, openRowsAt } from "../../fixtures.ts";
 
-// Split out of row-status-and-controls.test.ts by theme: the rest of
-// "a spec's row runs its own phases" that is not about ticking/locking
+// The part of "a spec's row runs its own phases" that is not about ticking/locking
 // a box (that half is phase-box-locking.test.ts) — the gate control,
 // the model dropdown, folding, the row's own summary, and the two
 // specs about a busy job and the State line.
@@ -48,7 +47,7 @@ describe("a spec's row runs its own phases", () => {
     const line = head(html, "94-row-runs-it");
     expect(line).toContain("Depends on: aide:165");
     expect(line).not.toContain("Depends on: aide:12");
-    // No percentage on the row at all any more — neither this spec's
+    // No percentage on the row at all — neither this spec's
     // nor another's.
     expect(line).not.toContain("% done");
     // The row's name is its OWN spec's title — the point of this test:

@@ -180,9 +180,9 @@ def test_a_run_that_creates_another_spec_folder_is_downgraded_and_the_folder_dis
     runner, fake_claude, tmp_path
 ):
     """A foreign spec folder written under the same TRACKED,
-    inside-the-project specs root is still caught and reverted —
-    run-spec/record/specs-guard.sh's own existing behavior, now reached for this
-    layout because the false positive that used to pre-empt it is gone."""
+    inside-the-project specs root is still caught and reverted by
+    run-spec/record/specs-guard.sh: the project-scope check excludes the
+    specs root, so nothing pre-empts the guard in this layout."""
     ws = tracked_specs_inside_project_workspace(tmp_path)
     folder = ws["folder"]
     claude = fake_claude(

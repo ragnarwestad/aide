@@ -10,7 +10,7 @@ import { prErrorSentence } from "../../../../../src/render/pages/specs-list/row-
 import { noPullRequest, row } from "../../fixtures.ts";
 
 // What a phase's log says about the phase's state, beside its transcript:
-// the explanations its State/Action cell no longer carries.
+// the explanations its State/Action cell does not carry.
 
 const phase = (step: string, extra: Partial<Phase> = {}): Phase => ({ step, attempts: [], history: {}, ...extra });
 const group = (extra: { analyzeStale?: boolean; done?: string[] } = {}) => ({ done: ["create"], analyzeStale: false, ...extra });

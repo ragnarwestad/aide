@@ -121,7 +121,7 @@ function row(r: SchedulePageRow, now: Date, o: Pick<ScheduleListOptions, "modelN
     // The whole row goes where the name does (`followScheduleRow`).
     `<tr data-row-href="${esc(r.projectScheduleHref)}">` +
     // `project:name`, matching the Specs list's own row format — the
-    // list is no longer scoped to one project, so the row has to say
+    // list spans every project, so the row has to say
     // which one it belongs to. The link goes to the
     // project's own Schedule tab, not the entry's own detail page.
     `<td><a href="${esc(r.projectScheduleHref)}">${esc(r.project)}:${esc(r.entry.name)}</a>` +

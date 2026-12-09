@@ -1,5 +1,3 @@
-// Split out of phase-rules.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import { renderSpecsRows, type QueueRowView } from "../../../../../src/render";
 import { row, specTarget, openRowsAt } from "../../fixtures.ts";
@@ -354,10 +352,10 @@ describe("an unlanded archive failure names itself, not an unrelated phase", () 
 // --- a landing lights only the step it is landing ----------------------------
 //
 // `attemptFor` builds one view of the job per step by spreading the job,
-// so `landing` used to reach every step's view — including steps that
-// already finished. `inFlight` is true for anything carrying that flag,
-// so a three-step job waiting for its merge drew all three pips as
-// running at once: the row said three phases were live when none was.
+// so `landing` is kept to the step being landed. `inFlight` is true for
+// anything carrying that flag, so a three-step job waiting for its merge
+// would otherwise draw all three pips as running at once: the row would
+// say three phases were live when none was.
 describe("a landing marks only the step being landed, not every finished step", () => {
   // The list draws no compact header pips, so every
   // assertion here reads the phase LINE's own badge — which only exists

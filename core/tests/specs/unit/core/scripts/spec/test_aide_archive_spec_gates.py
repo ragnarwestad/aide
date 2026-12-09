@@ -1,9 +1,6 @@
 """What stops an archive: an acceptance row nobody has ticked, an
 implement that never ran, and the state file each of those is read
 from.
-
-Split out of test_aide_archive_spec.py 2026-09-04; the tests are
-unchanged and keep their names.
 """
 
 import json
@@ -231,8 +228,8 @@ def test_the_acceptance_criteria_gate_reads_the_state_file_not_the_prose(script,
 def test_the_implement_present_check_reads_the_state_file_not_the_prose(script, project, specs):
     """A state file already claiming `implement` lets archive
     proceed past not-implemented-yet even though the prose line itself
-    only names `create, analyze` — proving the check no longer
-    re-`sed`s the prose."""
+    only names `create, analyze` — the check does not re-`sed` the
+    prose."""
     configure(project, specs)
     body = status_md("create, analyze", DONE_BODY)
     spec_dir = add_spec(specs, "81-x", body)
@@ -254,9 +251,9 @@ def test_a_spec_with_no_state_file_yet_answers_correctly_from_prose(script, proj
 
     The gate's own pre-check (may_apply_spec_transition)
     is read-only and must leave the spec byte-for-byte unchanged on a
-    refusal, so it no longer self-heals 4-status.json into existence the
-    way the plain state-file read it replaced used to — only a granted
-    move (through apply_spec_transition) writes the state file now."""
+    refusal, so it does not self-heal 4-status.json into existence —
+    only a granted move (through apply_spec_transition) writes the state
+    file."""
     configure(project, specs)
     body = status_md("create, analyze", checklist(["| a | ⬜ | |"]))
     add_spec(specs, "81-x", body)

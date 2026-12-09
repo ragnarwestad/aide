@@ -154,8 +154,7 @@ async function projectPageRoute3(ctx: RoutesContext, req: Request, url: URL, pat
 
   if (path === ADD_PROJECT_ROUTE) {
     if (req.method !== "GET") return new Response("method not allowed", { status: 405 });
-    // Send the reader to the page that now explains it, instead of the
-    // file that no longer exists.
+    // Send the reader to the page that explains it.
     if (!ctx.opts.projectRoot) {
       return new Response(null, { status: 302, headers: { location: PROJECTS_ROUTE } });
     }
@@ -254,7 +253,7 @@ async function projectSettingsOptions(
         .map(async (p) => ({ name: p.name, icon: await projectIconSrc(ctx, p.name) })),
     ),
     script: await specsClientScript(),
-    // Specs root and Worktree links are no longer read a second
+    // Specs root and Worktree links are not read a second
     // time here: `projectSettings(dir, readiness)`
     // above already resolved both, and the table draws its Value
     // cells straight off those same rows — one read per row's

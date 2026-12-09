@@ -1,8 +1,7 @@
-// A dropped option killed the board. `--claude-usage` was removed from
-// the code; the launchd job that serves the dashboard went on passing
-// it, because a merge installs code and never touches the job's
-// arguments. The board ran on happily until the next restart, and then
-// refused to start at all.
+// A flag the parser does not know kills the board: the launchd job that
+// serves the dashboard goes on passing whatever it was installed with,
+// because a merge installs code and never touches the job's arguments,
+// and the board runs on until the next restart, then refuses to start.
 //
 // Two halves guard it: the Makefile's own argument list, checked here
 // against deploy/serve-args.json — the one list of flags the parser and

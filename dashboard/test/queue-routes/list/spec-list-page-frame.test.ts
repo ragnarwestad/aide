@@ -1,5 +1,3 @@
-// Split out of spec-list-rendering.test.ts by theme.
-
 import { afterEach, describe, expect, test } from "bun:test";
 import { JOB, OPEN_81, setupQueueRoutesHarness } from "../fixtures.ts";
 

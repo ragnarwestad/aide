@@ -1,10 +1,8 @@
-// Split out of specs-pull.test.ts by theme.
-//
 // Save, on the same checkout.
 //
-// The pull above is read-only apart from a fast-forward merge; this
-// writes a file, commits it and pushes it, which is the second place
-// this dashboard has ever written to git. It asks the pull's own four
+// The Update button's pull (specs-pull-fastforward.test.ts) is
+// read-only apart from a fast-forward merge; this writes a file,
+// commits it and pushes it. It asks the pull's own four
 // questions first — a checkout that cannot be fast-forwarded cannot be
 // pushed either — and then two more of its own: has the file moved
 // since the reader opened it, and did the text actually change.

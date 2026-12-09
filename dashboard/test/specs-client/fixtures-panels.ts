@@ -1,5 +1,5 @@
 // The New-spec form and the Projects panel's Add/Remove forms,
-// extracted out of harness() in fixtures.ts. Both take the shared
+// for harness() in fixtures.ts. Both take the shared
 // `tokenInput` and the harness's own `on` event registry so their
 // listeners land in the same place every other control's do.
 

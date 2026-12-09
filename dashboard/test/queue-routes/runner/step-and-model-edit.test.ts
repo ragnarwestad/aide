@@ -1,5 +1,3 @@
-// Split out of step-and-dependency-routes.test.ts by theme.
-
 import { IMPLEMENTED } from "../../helpers/queue-server.ts";
 import { afterEach, describe, expect, test } from "bun:test";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";

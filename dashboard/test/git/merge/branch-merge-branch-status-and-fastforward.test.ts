@@ -1,6 +1,4 @@
-// Split out of branch-merge.test.ts by theme.
-//
-// The dashboard's first WRITE path — merges a spec branch into
+// A WRITE path — merges a spec branch into
 // a repo's default branch and pushes the result. Every git call is
 // injected, so the suite spawns no subprocess.
 
@@ -26,9 +24,8 @@ describe("mergeBranchIntoDefault: the branch is not on origin", () => {
     expect(sentence(result.error)).not.toContain("conflict");
   });
 
-  // 54 of the 75 refusals in the log were this one, across 23
-  // specs — a row offering a button for a branch that was not on origin
-  // any more. The sentence alone cannot fix that: `isMerged()` caches
+  // A row can offer a button for a branch that is gone from origin, and
+  // the sentence alone cannot fix that: `isMerged()` caches
   // for 30 seconds, so the row goes on offering the same doomed press
   // until the TTL runs out. This field is what lets the merge route
   // correct the cache it just proved wrong.
@@ -93,10 +90,9 @@ describe("mergeBranchIntoDefault: reason is set at exactly two refusals", () => 
   });
 
   // A landing that never finished leaves base ahead of origin by commits
-  // origin already holds (the branch's own, and merges of them). That
-  // used to refuse every later landing in the root as "cannot
-  // fast-forward"; it is a leftover, and is dropped.
-  // No reset any more, and nothing to recover from: the merge is made in
+  // origin already holds (the branch's own, and merges of them). That is
+  // a leftover, and stops no later landing in the root: nothing is reset
+  // and nothing is recovered, since the merge is made in
   // a worktree cut fresh at `origin/<base>` every time, so a checkout
   // left ahead by a landing that died cannot reach it. The landing goes
   // on, and the checkout's own catch-up settles it at the end.

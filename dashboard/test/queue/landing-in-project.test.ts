@@ -1,6 +1,6 @@
 // Reset, Close and a test server wait for a landing in their own
-// project only. They used to wait for one anywhere on the board, so a
-// PaceUp spec's Close was greyed out while an aide archive merged.
+// project only: an aide archive merging does not grey out a PaceUp
+// spec's Close.
 
 import { describe, expect, test } from "bun:test";
 import { landingInProject, type Job } from "../../src/queue/queue.ts";

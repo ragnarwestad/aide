@@ -27,23 +27,21 @@ export function parseStoredJob(raw: unknown): Job | null {
   if (!Array.isArray(r.steps) || r.steps.some((s) => !(WORKFLOW_STEPS as readonly string[]).includes(s as string))) {
     return null;
   }
-  // A job whose process died used to end `interrupted`; it is `failed` now,
+  // A stored `interrupted` (a job whose process died) reads as `failed`,
   // with the same error saying why.
   if (r.state === "interrupted") r.state = "failed";
-  // `stopped` is retired the same way: a usage-limit stop the board starts
+  // A stored `stopped` likewise: a usage-limit stop the board starts
   // again is `waiting`, and every other stop is `failed`.
   if (r.state === "stopped") r.state = r.stopReason === "provider-limit" && r.usageLimitWait ? "waiting" : "failed";
-  // A merge the suite refused said `landing.stepStopped`; that sentence is
-  // `landing.stepFailed` now, and a stored one must still be found.
+  // A stored `landing.stepStopped` sentence (a merge the suite refused)
+  // is found under its current key, `landing.stepFailed`.
   for (const field of ["error", "landingError"] as const) r[field] = renamedRetiredKey(r[field]);
   if (!isJobState(r.state)) return null;
-  // A record written before the stop between steps was removed
-  // still carries `gateAfter`. Left behind HERE rather than overwritten
-  // below, because the spread is what would otherwise carry it straight
-  // back out into the next mirror. A record whose STATE is the retired
-  // one fails the check above and is dropped whole — the rule a corrupt
-  // row has always had, and the three jobs it can apply to finished in
-  // August.
+  // An older record may carry `gateAfter`, a field nothing reads. Left
+  // behind HERE rather than overwritten below, because the spread is
+  // what would otherwise carry it straight back out into the next
+  // mirror. A record whose STATE is not a known one fails the check
+  // above and is dropped whole, like a corrupt row.
   const { gateAfter: _retired, ...kept } = r;
   return {
     ...(kept as unknown as Job),
@@ -74,13 +72,12 @@ export function parseStoredJob(raw: unknown): Job | null {
 
 /** The project allowlist, as it is written in `queue-config.json`.
  *
- *  It used to be a `--queue-projects` argument baked into the launchd
- *  plist, so adding a project cost a plist re-render, an scp and a
- *  `launchctl bootout`/`bootstrap` — which is why adding one was four
- *  hand steps rather than a button. Reading it from the
- *  config file the server ALREADY reads makes the change survive a
- *  restart without any of that; the CLI flag stays as the seed for a
- *  first install, where no config file exists yet.
+ *  Read from the config file the server ALREADY reads, not from an
+ *  argument baked into the launchd plist, so adding a project is a
+ *  button that survives a restart — not a plist re-render, an scp and a
+ *  `launchctl bootout`/`bootstrap`. The `--queue-projects` CLI flag
+ *  stays as the seed for a first install, where no config file exists
+ *  yet.
  *
  *  `null` for anything malformed, so the caller keeps the flag rather
  *  than silently running with a shorter list — an empty ARRAY is a real
@@ -327,8 +324,8 @@ export function persistQueueSettings(file: string, next: QueueSettingsUpdate): s
   return "error" in result ? result.error : null;
 }
 
-// The numeric sibling of `table` below: `timeoutSec` is per step since
-// and a file still carrying the old flat number is dropped
+// The numeric sibling of `table` below: `timeoutSec` is per step, and a
+// file carrying one flat number in its place is dropped
 // in favour of the built-in defaults rather than crashing — the same
 // direction every other malformed key here fails in.
 function numTable(v: unknown, fallback: Record<string, number>): Record<string, number> {

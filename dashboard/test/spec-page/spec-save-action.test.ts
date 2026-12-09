@@ -1,11 +1,6 @@
 // The Save action: what it writes, what it refuses, what two specs
 // sharing one checkout do to each other, and the editor's own client.
 
-// Split out of spec-save.test.ts by theme: the edit page's own retired
-// address, the ordinary Save path and its refusals, the description's
-// size cap, two specs sharing one checkout, and Save against an
-// archived spec.
-
 import { afterEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import type { GitRunner } from "../../src/git/process/index.ts";
@@ -20,12 +15,12 @@ afterEach(() => harness.cleanup());
 // otherwise reachable from a fixture that answers everything else
 // synchronously.
 
-// --- The second page is gone -------------------------
+// --- No second edit page -------------------------
 //
-// The textarea lives on the spec page's own Description tab now, so the
-// address it used to have has nothing behind it. Removed rather than
-// redirected: nothing inside the dashboard linked to it once the Edit
-// button went, and every other retired route here answers 404.
+// The textarea lives on the spec page's own Description tab, and a
+// separate edit address has nothing behind it. It answers 404 rather
+// than redirecting: nothing inside the dashboard links to it, and every
+// other retired route here answers 404.
 
 describe("POST the Save action", () => {
   test("writes the file, commits it and pushes it", async () => {
@@ -211,15 +206,14 @@ describe("the description's bound", () => {
 // --- One checkout, one git sequence at a time ------------------
 //
 // Every project and every spec in this deployment's specs root shares
-// ONE `.git`. The lock was keyed on the spec's own subfolder, so two
-// specs' presses were given two different keys and ran two git
-// sequences in one working tree — a lost race for `index.lock`,
-// reported as "cannot fast-forward". Harmless while the only write was
-// a fast-forward merge; not harmless now.
+// ONE `.git`, so the lock is the checkout's, not the spec's own
+// subfolder's: two specs' presses running two git sequences in one
+// working tree lose a race for `index.lock`, reported as "cannot
+// fast-forward".
 //
 // The assertion is ORDER, not outcome: two independent working trees
-// would also both succeed, so "neither failed" would pass with the bug
-// still in place.
+// would also both succeed, so "neither failed" would pass with the
+// sequences interleaved.
 
 describe("two specs sharing one checkout", () => {
   test("their git sequences are serialized, never interleaved", async () => {
@@ -242,7 +236,8 @@ describe("two specs sharing one checkout", () => {
     await firstIsInside;
     const second = post(base, { text: NEW_TEXT, baseSha: FILE_SHA }, `/api/queue/specs/aide/${OTHER}/save`);
     // Long enough for an unserialized second request to have started
-    // its own sequence — which is exactly what the old lock key let it do.
+    // its own sequence — which is exactly what a lock keyed on the spec's
+    // own subfolder would let it do.
     await Bun.sleep(60);
     expect(order).toEqual([`start ${SPEC}`]);
     release();

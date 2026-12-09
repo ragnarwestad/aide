@@ -1,8 +1,8 @@
-// Split out of spec-save.test.ts by theme. The depends-on picker does
+// The depends-on picker does
 // not ride on the Description tab's own form — it is drawn in the banner, above the tab
 // row, on every tab, and posts to the banner's own route.
 //
-// The `Depends on:` line was writable only at creation. It IS a line in
+// The `Depends on:` line IS a line in
 // this very file, so the field belongs to the writer this file already
 // has — and it is the SOLE writer: the GET strips the raw line out of
 // the textarea, the POST always rebuilds it from the field. Two
@@ -113,9 +113,8 @@ describe("the Depends on field", () => {
   });
 
   // What the checkbox set actually POSTs — the field repeated
-  // once per ticked box, where the old text input sent one comma-joined
-  // string. The route already took both shapes; this is the regression
-  // check that says so out loud.
+  // once per ticked box. The route takes that shape as well as one
+  // comma-joined string.
   test("two ticked boxes arrive as two fields and both are written", async () => {
     const THIRD = "88-a-third-spec";
     const { base, dir } = harness.start({

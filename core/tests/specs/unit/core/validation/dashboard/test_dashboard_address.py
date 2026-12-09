@@ -22,10 +22,9 @@ ADDRESS_FILES = (
     ".aide/project.yaml",
 )
 
-# The two ways the serving host's real address has been written down:
-# the Tailscale IP the dashboard used to answer on, and the tailnet host
-# name the new certificate is issued for. Both identify one machine, and
-# the second is the one this spec makes tempting to paste.
+# The two ways the serving host's real address can be written down: its
+# Tailscale IP, and the tailnet host name its certificate is issued for.
+# Both identify one machine.
 # A REAL tailnet name, not the `<tailnet>.ts.net` placeholder: the
 # character before `.ts.net` has to be part of a host label for this to
 # match, and a placeholder's is `>`.

@@ -1,15 +1,12 @@
 // The route handler for every /queue and /api/queue path, and the
 // pages that live beside it ("New spec", Settings, Add project, a
-// spec's own save/tick/reset routes). Extracted from
-// `createServer` (spec: split serve.ts, step 2) — it is the single
-// largest piece of that closure, and unlike `serve-helpers.ts` it is
-// NOT closure-free: everything it used to read off `createServer`'s
-// local scope now arrives explicitly through `ctx`, built once by
-// `createServer` itself.
+// spec's own save/tick/reset routes). Unlike `serve-helpers.ts` it is
+// NOT closure-free: everything it reads of `createServer`'s local
+// scope arrives explicitly through `ctx`, built once by `createServer`
+// itself.
 //
 // The dispatcher body below is a short `??`-chain over themed route
-// files under `routes/` (split of split serve.ts, step 3). The
-// chain order matches the ORIGINAL route-match order exactly — several
+// files under `routes/`. The chain order matters — several
 // routes only work because a more specific route was tried first
 // (`job-detail.ts`'s single-segment id regex would otherwise swallow
 // `/api/queue/create` and friends), so the order is never to be
@@ -69,15 +66,15 @@ import type { SpecProgress } from "../schedules/spec-progress.ts";
 import type { ScheduleStore } from "../../queue/schedule-store.ts";
 import { logAction } from "../action-log/index.ts";
 
-/** Everything `handleRoutes` used to read off `createServer`'s own
- *  closure, bundled so the function can live outside it. `createServer`
- *  builds one of these once, from the exact same locals it always had,
- *  and hands it to every call. `scan` is the one piece of MUTABLE
+/** Everything `handleRoutes` reads of `createServer`'s own state,
+ *  bundled so the function can live outside its closure. `createServer`
+ *  builds one of these once, from its own locals, and hands it to every
+ *  call. `scan` is the one piece of MUTABLE
  *  closure state this function touches (it reads the current scan and
  *  invalidates it after a save/tick/create), so it is threaded through
  *  as a getter/invalidator pair rather than a value — a plain field
- *  would have captured whatever `scan` was at context-build time and
- *  never seen a later refresh. */
+ *  would capture whatever `scan` was at context-build time and
+ *  never see a later refresh. */
 export interface RoutesContext {
   opts: ServerOptions;
   nav: () => NavEntry[];

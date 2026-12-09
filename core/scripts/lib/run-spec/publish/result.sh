@@ -90,10 +90,9 @@ elif [ -n "$status_file" ]; then
   # wrote to the prose line is handed over — a file that already existed
   # before the run would otherwise go on naming only the phases it had.
   # Placed here, after completed_steps_for has actually run (that call
-  # lives in this same branch), rather than at this block's
-  # original, earlier position — $completed_steps does not exist yet at
-  # that point any more, and this write has to ride PASS 2's commit
-  # anyway, same as the prose line it derives from.
+  # lives in this same branch): $completed_steps does not exist before
+  # it, and this write has to ride PASS 2's commit anyway, same as the
+  # prose line it derives from.
   if [ "$terminal_reason" = "completed" ] && [ -f "$status_file" ]; then
     write_spec_state "$status_file" "$completed_steps" >/dev/null 2>&1 || true
   fi
@@ -163,7 +162,7 @@ test_changes_json="$(printf '%s' "$test_changes_lines" | jq -Rn '
   | group_by(.dir) | map({dir: .[0].dir, added: (map(.added) | add), removed: (map(.removed) | add)})')"
 
 # --- $repos_json, built ONCE, from the run's true start and final end -------
-# Not built inside commit_and_push_roots any more: a second call's own
+# Not built inside commit_and_push_roots: a second call's own
 # "nothing changed here" must never overwrite a first call's real
 # headBefore/changedFiles for the same root, which building it fresh
 # inside the loop, every call, would do.

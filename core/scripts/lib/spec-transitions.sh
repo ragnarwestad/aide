@@ -217,7 +217,7 @@ write_phase_stamp() {
 # file the folder already had is staged as it stands. The stamp goes on
 # the old path and the state on the new one, which is why this is not
 # apply_spec_transition. A failing git mv is not reported here; the caller
-# answers as it always has. The gates, the held-back cleanup and the
+# answers for it. The gates, the held-back cleanup and the
 # answer stay with the caller.
 stamp_and_move_spec() {
   local specs_root="$1" folder="$2" kind="$3" value="${4:-}"
@@ -309,9 +309,9 @@ untick_failed_acceptance_rows() {
 # criterion's text is unchanged. Every other line stays byte for byte.
 #
 # Two things it leaves alone on purpose: a section with no table (there is
-# nothing to tick) — unless a mark other than `⬜` is given, when the one
-# sentence a spec with ticking not required used to get is replaced by the
-# table — and, when the description has no criterion line the
+# nothing to tick) — unless a mark other than `⬜` is given, when a section
+# holding only "Acceptance ticking was not required for this run." is
+# replaced by the table — and, when the description has no criterion line the
 # pattern can read, the rows' text and Notes — only their Status cells are
 # cleared, so an unreadable description never empties the table and lets
 # an archive through unchecked. The criterion pattern is the one

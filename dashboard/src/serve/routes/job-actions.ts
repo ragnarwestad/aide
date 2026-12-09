@@ -1,8 +1,7 @@
 import { canCancelDeploy } from "../../queue/job-rules/activity.ts";
 import { handleJobRowAction } from "./job-row/index.ts";
 // The job-level API routes: listing/creating a job at /api/queue,
-// cancel, and the two tail-edit routes (steps, model). Extracted
-// from routes.ts (split of split serve.ts step 2).
+// cancel, and the two tail-edit routes (steps, model).
 import { previousGroupMember } from "../../project/discover/group.ts";
 import { isLegalMove, phaseFromState } from "../../queue/spec-transitions.ts";
 import { inFlight, jobKind } from "../../queue/queue.ts";
@@ -140,8 +139,8 @@ function stepsRefusal(
     const move = isLegalMove(phase, step, askedFor.specFolder);
     // Refused here, at the press, with the table's own sentence:
     // a start the runner would refuse — implement before analyze,
-    // archive before implement — used to be queued and fail there,
-    // minutes later and out of sight. The state is the one the
+    // archive before implement — would otherwise be queued and fail
+    // there, minutes later and out of sight. The state is the one the
     // runner reads, the default branch's, so the two cannot differ.
     // Only the four phases: a step the table has no row for
     // (explore …) is not a phase move at all.

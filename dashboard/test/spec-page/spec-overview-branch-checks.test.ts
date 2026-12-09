@@ -6,9 +6,7 @@
 // ticked) needs to see the real, already-committed progress that gate
 // is itself checking.
 //
-// Split out from spec-overview-checks.test.ts, whose own suite is about
-// the disk-only (no open branch) case this feature must leave
-// unchanged.
+// The disk-only (no open branch) case is in spec-overview-checks.test.ts.
 
 import { afterEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";

@@ -1,5 +1,3 @@
-// Split out of archived-specs.test.ts by theme.
-
 import { afterEach, describe, expect, test } from "bun:test";
 import { sourceWithParts } from "../helpers/source-with-parts.ts";
 import { ARCHIVED, ARCHIVED_VIEW, STAMPED, harness, order, specsList, stamp, start } from "./archived-specs-fixtures.ts";

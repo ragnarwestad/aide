@@ -41,8 +41,8 @@ export function closedLine(view: SpecPageView, lang: Language = "en"): string {
  *  anyone looks, and they are boxes with a Save of their own. A second way of
  *  changing a spec would be one too many for a reader to learn: a reader
  *  still has ONE place to tick, and the
- *  description's editor is now a tab beside this one rather than a page
- *  behind a link, so ticking a box no longer means opening it.
+ *  description's editor is a tab beside this one rather than a page
+ *  behind a link, so ticking a box never means opening it.
  *
  *  On the Status PANEL rather than in the banner, which is where the
  *  summary is: a form in the banner rides onto every tab, and a
@@ -221,10 +221,10 @@ export function checklist(view: SpecPageView, lang: Language = "en"): string {
 
 /** The one action an archived spec offers.
  *
- *  Reopening used to be done by hand in a terminal — move the folder out
- *  of `archive/`, overwrite three files, hunt the branch down in two
- *  repositories and two places each. It was done twice and something was
- *  missed both times, so it is one press, offered where the spec is.
+ *  Reopening by hand in a terminal — move the folder out of `archive/`,
+ *  overwrite three files, hunt the branch down in two repositories and
+ *  two places each — is easy to get wrong, so it is one press, offered
+ *  where the spec is.
  *
  *  A plain `POST /api/queue` with `steps=reopen`, the same enqueue every
  *  other lifecycle action on this dashboard uses. That is not tidiness:
@@ -296,12 +296,10 @@ export function pdfControl(view: SpecActionView, lang: Language = "en"): string 
  *  Drawn in the banner, above the tabs: it is a sentence, and the tab
  *  row holds buttons only. */
 export function testServerStatus(view: SpecPageView, lang: Language = "en"): string {
-  // This used to also require `testServerAction` (whether a
-  // NEW board may be started), which hid an already-running board's own
-  // link and Stop button the moment the spec was archived. `testServerAction`
-  // is unrelated to whether THIS board exists — nothing on this page has
-  // ever drawn a Start button from it (see the comment above this
-  // function).
+  // Not gated on `testServerAction` (whether a NEW board may be
+  // started): that is unrelated to whether THIS board exists, and would
+  // hide a running board's own link and Stop button the moment the spec
+  // is archived.
   if (!view.testServer) return "";
   // "test server", the words the specs list already uses for this same
   // thing, and never "board" or "round": one is the name of the product

@@ -1,5 +1,5 @@
-// A form that still carries a hidden `token` field (a page served before the
-// token was removed, still open in a tab) is posted to its own address, with
+// A form that carries a hidden `token` field (a page an older board
+// served, still open in a tab) is posted to its own address, with
 // no `token` parameter added.
 import { describe, expect, test } from "bun:test";
 import { harness, OK_ACTION } from "./fixtures.ts";

@@ -153,8 +153,8 @@ def test_a_result_naming_a_window_but_no_call_leaves_context_out(runner, workspa
     assert "context" not in out, out
 
 
-def test_a_step_with_no_call_writes_the_result_line_it_wrote_before(runner, workspace, fake_claude):
-    """The result without calls is the old line, every existing field in place."""
+def test_a_step_with_no_call_writes_every_result_field_but_context(runner, workspace, fake_claude):
+    """A result without calls has every other field in place and no `context`."""
     claude = fake_claude(stream_body(RESULT_OK))
     rc, out, _ = run(runner, workspace, claude)
     assert out["terminalReason"] == "completed", out

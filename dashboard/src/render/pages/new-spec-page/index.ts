@@ -1,13 +1,9 @@
 // `/new`: the form that makes a spec, and nothing else on the page.
 //
-// It used to be a disclosure folded into the spec list — press "New
-// spec" and the page unfolded under the button, with that
-// summary in the primary-button look. Pressing a primary button and
-// having the page grow under it reads oddly, and there was no way out
-// of the open form but pressing the same button again: no Cancel
-// existed, because a toggle needs none.
-//
-// A page of its own answers both. The control on `/` is a plain link,
+// A page of its own, not a disclosure folded into the spec list:
+// pressing a primary button and having the page grow under it reads
+// oddly, and a toggle has no Cancel — the only way out of the open form
+// is the same button again. The control on `/` is a plain link,
 // this page is the whole form, and it has the two actions a form on its
 // own page has to have: Create, which queues the job and returns to the
 // list where the new spec's row shows its progress, and Cancel, which
@@ -216,8 +212,8 @@ function projectAndTitleRow(opts: NewSpecPageOptions, projects: string[], lang: 
     `<span class="frow">` +
     field(
       t(lang, "newSpec.project"),
-      // Nothing is chosen for the reader: the first project in the list was
-      // where every untouched form used to land. `required` is what makes the
+      // Nothing is chosen for the reader, so an untouched form never lands
+      // on the first project in the list. `required` is what makes the
       // browser refuse the empty placeholder at the field, as it does for the
       // title and the description below. `id` is what `for` below points at.
       `<select name="project" id="new-spec-project" required>` +

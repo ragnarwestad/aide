@@ -81,8 +81,8 @@ describe("a round under way silences the held-back marks", () => {
 // The same marks once the Checks tab has answered them: every criterion
 // ticked since the last archive run refused, and archive not pressed
 // again. The refusal on the old job and the stop in git are both about
-// that last run; the row went on reading "not all ticked" and offering
-// another round over a spec waiting on nobody.
+// that last run; the row does not go on reading "not all ticked" or
+// offering another round over a spec waiting on nobody.
 describe("a spec whose criteria have all been ticked since archive refused", () => {
   const FOLDER = "02-selvregistrering-med-provetid";
   const refused = row({

@@ -68,10 +68,9 @@ function trackingView(ctx: RoutesContext, project: string, specFolder: string, c
 }
 
 // Depends on, only when the request names it: the spec page's form posts
-// the acceptance switch alone, and leaves the line as it is. The same
-// validation `/save` used to make inline (`resolveDependencyFolder`,
-// which takes a bare number or a full folder and sees archived specs
-// too), so a dependency this route accepts is one the runtime gate can
+// the acceptance switch alone, and leaves the line as it is. Validated
+// by `resolveDependencyFolder`, which takes a bare number or a full
+// folder and sees archived specs too, so a dependency this route accepts is one the runtime gate can
 // read. Refused entry by entry, never filtered: a typo left to drop out
 // silently is a dead gate nobody is told about.
 function withDependsOn(

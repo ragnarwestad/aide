@@ -137,8 +137,8 @@ export function phaseDuration(r: QueueRowView, step: string, now: number): Phase
   const index = results.findIndex((x) => x.step === step);
   if (index !== -1) {
     // This step's OWN recorded start, when there is one — the
-    // previous step's end is a fallback for a result written before the
-    // runner recorded one, never the first choice any more.
+    // previous step's end is a fallback for a result that carries none,
+    // never the first choice.
     const start = results[index]!.startedAt ?? boundary(index);
     // Still landing: the step's own process ended,
     // but its work has not reached the default branch yet, so the
@@ -162,9 +162,9 @@ export function phaseDuration(r: QueueRowView, step: string, now: number): Phase
   // back for a landing, a dependency, an open acceptance
   // row, or a full concurrency slot — has not started it yet and owes it
   // no duration at all, however long the previous step's own end sits in
-  // the past. `running` with no recorded `stepStartedAt` (a step spawned
-  // before this field existed) keeps the old boundary fallback, so an
-  // in-flight step never regresses to blank across a deploy. `landing`
+  // the past. `running` with no recorded `stepStartedAt` (a record that
+  // carries none) keeps the boundary fallback, so an in-flight step
+  // never regresses to blank across a deploy. `landing`
   // needs no fallback of its own: it is set on the SAME transition that
   // moves `stepIndex` to the next, not-yet-started step, so
   // `stepStartedAt` is unset for it for the same reason it is unset for
@@ -371,12 +371,10 @@ function endedSinceRead(step: string, t: SpecTarget | undefined, latest: QueueRo
   return Date.parse(endedAt) >= Date.parse(t.sourcesCheckedAt);
 }
 
-/** The three-line join `jobGroup` and `emptyGroup` each composed inline
- *  `specPhases` for the lines themselves, then archive's own
- *  held-back reason and each phase's git history layered on top. Shared
- *  now because a third caller — the spec page's own Overview tab —
- *  needs the identical join, and writing it a third time is the exact
- *  hand-copied-list shape `development.md` already names six of. */
+/** The join `jobGroup`, `emptyGroup` and the spec page's Overview tab
+ *  all need: `specPhases` for the lines themselves, then archive's own
+ *  held-back reason and each phase's git history layered on top. One
+ *  function, because copies of the same join drift apart. */
 function* phaseFactsFor(all: QueueRowView[], target: SpecTarget | undefined, details: boolean): Generator<Phase> {
   const round = roundUnderWayIn(all);
   const analyzedAtMs = lastAnalyzeEndedMs(all);

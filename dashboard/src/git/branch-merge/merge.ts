@@ -1,6 +1,5 @@
-// The dashboard's first WRITE path. Until now it only ever
-// asked git a question (`branch-status.ts`); this merges a spec's branch
-// into a repo's default branch and pushes the result.
+// Merges a spec's branch into a repo's default branch and pushes the
+// result.
 //
 // The shape is `aide-run-spec`'s, run the other way round. That script
 // brings a REUSED spec branch up to date with the default branch —
@@ -157,16 +156,14 @@ async function baseHoldsOwnCommits(run: GitRunner, root: string, base: string): 
 
 // 2. Best effort, exactly as `isMerged()` does it: whatever the
 //    checkout already knows beats no answer at all.
-// 3. The merge does NOT stand in the shared checkout any more. It
-//    used to `git switch` there and hold it for the whole landing —
-//    the fetch, the merge, and the project's own suite on the
-//    result, five and a half minutes for this repo. That directory
+// 3. The merge does NOT stand in the shared checkout. That directory
 //    is the one a starting run reads before it cuts its own
-//    worktree, so the scheduler had to hold every job for the
-//    project until the landing finished (the `runner.ts`
-//    pause). The work happens in a throwaway worktree at
-//    `origin/<base>` instead, and the shared checkout is only
-//    fast-forwarded at the end, once, in well under a second.
+//    worktree, so a merge holding it for the whole landing — the
+//    fetch, the merge, and the project's own suite on the result,
+//    minutes for this repo — would hold every job for the project
+//    until the landing finished. The work happens in a throwaway
+//    worktree at `origin/<base>` instead, and the shared checkout is
+//    only fast-forwarded at the end, once, in well under a second.
 //
 //    `--detach` is what makes it possible: git refuses to check the
 //    same branch out twice, and the shared checkout is already on
@@ -184,9 +181,8 @@ async function prepareWorktree(l: Landing): Promise<RepoMergeResult | null> {
   //    `origin/<base>` and would push right past them, and the
   //    fast-forward at the end would then fail silently — somebody's
   //    unpushed work, still on disk, no longer on the branch anybody
-  //    reads. It refused loudly before this moved into a worktree,
-  //    and it still does. Merge commits do not count: those are a
-  //    landing's own, left by one that pushed and died.
+  //    reads. So it is refused loudly. Merge commits do not count:
+  //    those are a landing's own, left by one that pushed and died.
   if (await baseHoldsOwnCommits(run, root, base)) {
     return refuse(root, branch, { key: "landing.cannotFastForward", values: { base } });
   }
@@ -254,7 +250,7 @@ async function publish(l: Landing): Promise<RepoMergeResult | null> {
 
 // 6b. The shared checkout catches up, and this is the only moment
 //     it moves at all. It is already standing on base — no run ever
-//     switches it, and nothing else here does now either — so a
+//     switches it, and nothing else here does either — so a
 //     fast-forward to what was just pushed is the whole update, and
 //     it takes no longer than reading a ref. `installAfterMerge`
 //     runs in this directory straight after and needs the merged

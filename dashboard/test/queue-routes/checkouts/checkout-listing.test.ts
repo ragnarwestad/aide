@@ -16,8 +16,7 @@ const { ownDirs, git, realProject, recording } = checkoutSafetySuite();
 
 // The dashboard works in checkouts of its own.
 //
-// Split out of checkout-and-render-safety.test.ts by theme: this file
-// carries the checkout-listing tests. The write-direction
+// This file carries the checkout-listing tests. The write-direction
 // tests and the checkout-freshness test are their own sibling
 // files, sharing `git`, `realProject` and `recording` via
 // ./checkout-safety-fixtures.ts.
@@ -99,8 +98,8 @@ describe("the dashboard works in checkouts of its own", () => {
     git(clone, "push", "-q", "origin", "main");
   }
 
-  /** Committed where a person works and pushed nowhere — the spec the
-   *  list used to offer and every step used to refuse. */
+  /** Committed where a person works and pushed nowhere — a spec every
+   *  step would refuse, so the list does not offer it. */
   function commitSpecUnpushed(person: string, folder: string): void {
     mkdirSync(join(person, "specs", folder), { recursive: true });
     writeFileSync(join(person, "specs", folder, "1-description.md"), `# ${folder} - Description\n\nMine only.\n`);

@@ -226,10 +226,8 @@ def test_a_broken_gh_never_fails_a_finished_run(runner, workspace, fake_claude, 
     ), "the push still happened"
 
 def test_a_push_that_cannot_reach_its_remote_is_recorded_not_fatal(runner, workspace, fake_claude):
-    """No origin at all: the old wording for this was "the
-    work is committed locally, and the run says so instead of failing" —
-    that no longer holds for the step's own bookkeeping. The work
-    still lands in a local commit (nothing here undoes that), but the
+    """No origin at all: the work still lands in a local commit
+    (nothing here undoes that), but the
     step must never be counted as having reached anywhere it did not."""
     claude = writing_claude(fake_claude, workspace)
     rc, out, _ = run(runner, workspace, claude, push="branch", command="implement")

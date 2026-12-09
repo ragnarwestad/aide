@@ -206,11 +206,10 @@ CFG
 # it on purpose, so the Running tab shows a failed scheduled job's row. A
 # press of Run drops the project's jobs, and it fires again.
 
-# The stand-in by default, exactly as ~/develop/aide-test's own
-# .aide/config used to point AIDE_CLAUDE_BIN at fake-claude — but this
-# round's own config can no longer say so statically (the path is a
-# fresh temp directory every time), so it is set here instead, and
-# skipped only when a real model was named. AIDE_ROUND_CHECKOUT tells
+# The stand-in by default. This round's own config cannot point
+# AIDE_CLAUDE_BIN at it statically (the path is a fresh temp directory
+# every time), so it is set here instead, and skipped only when a real
+# model was named. AIDE_ROUND_CHECKOUT tells
 # claude-stub which checkout's own companion scripts to call — the one
 # this round is testing, which may not be the one `run` itself lives in.
 export AIDE_ROUND_CHECKOUT="$SERVE_FROM"
@@ -349,7 +348,7 @@ seed_from_script() {
     create_job="$(printf '%s' "$create_answer" | jq -r '.job.id // empty')"
     # A branch board old enough to lack /api/self-run can also predate
     # direct creation. Its answer has a create job instead of the final
-    # folder, so keep the old bounded wait only for that contract.
+    # folder, so it alone gets a bounded wait for the folder.
     if [ -z "$spec_folder" ] && [ -n "$create_job" ]; then
       for _ in $(seq 1 90); do
         spec_folder="$(curl -s -m 20 "$BASE/api/queue" \

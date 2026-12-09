@@ -9,8 +9,6 @@ const noFold = (html: string): string => html.replace(/<a class="fold[^>]*>[\s\S
  *  the same one Created and Cost use for "nothing here". */
 const PHASE_NOT_RUN = "–";
 
-// Split out of grouping.test.ts by theme.
-
 // --- a job that ran several steps belongs on all of them ---------------------
 //
 // Measured on a real spec: one job ran `analyze` and then

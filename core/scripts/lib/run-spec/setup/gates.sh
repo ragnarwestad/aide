@@ -26,7 +26,7 @@
 # archived folder. Ordinary --spec lookup keeps its first-match rule.
 #
 # Resolves a folder NAME only — whether that folder is done is
-# no longer this function's question. A local directory listing cannot
+# not this function's question. A local directory listing cannot
 # answer it: this checkout may not have pulled since the dependency's
 # `archive` step landed on origin, so the LOCAL archive/ scan
 # below is a hint for resolving the name, never proof of being done.
@@ -79,27 +79,26 @@ default_ref() {
 }
 
 # True (rc 0) unless origin can PROVE $1's folder is not (yet) under
-# archive/ in the specs repo's current default branch — the question
-# asked here, replacing the branch-merge question this
-# function used to ask: a branch with no commits beyond origin, or no
-# branch pushed at all, both used to read as "merged," and a dependency
+# archive/ in the specs repo's current default branch. Whether its branch
+# is merged is no answer: a branch with no commits beyond origin, or no
+# branch pushed at all, would both read as "merged," and a dependency
 # mid-workflow with nothing currently pushed is neither done nor
-# equivalent to one that is (the 340/341 incident this spec exists for).
+# equivalent to one that is.
 #
 # Asked against $specs_root alone, never the project root: whether a
 # spec is archived is a fact about one folder's location in one
 # repository, unlike a code branch which can differ per repo.
 #
-# Reuses the private-ref idiom the old function established (a stale
-# refs/remotes/origin/* survives a delete until pruned); the cwd-relative
+# Reads through a private ref, since a stale refs/remotes/origin/*
+# survives a delete until pruned; the cwd-relative
 # `./` path (gitrevisions(7)) reads the tree at $specs_root's own
 # position inside its repository without computing that prefix by hand.
 #
 # Fail-open like every other network call in this script: an unreachable
 # origin answers "not confirmed either way," and only a REACHED origin
-# that plainly does not have the folder refuses — this now runs for
-# EVERY dependency, archived or not, so a locally-known-archived
-# dependency pays one more fetch than it used to.
+# that plainly does not have the folder refuses. This runs for EVERY
+# dependency, archived or not, so a locally-known-archived dependency
+# pays a fetch too.
 #
 # The private ref is named for this run ($$): runs of one project share
 # the specs checkout, and another run's cleanup must not delete the ref
@@ -196,8 +195,7 @@ if [ "$command_name" = "implement" ]; then
   status_file="$specs_root/$spec_folder/${AIDE_STATUS_FILE}"
   # A status file that does not exist yet reads as phase "created"
   # (_peek_spec_state derives an empty state), which the table refuses
-  # implement from — same as the old code's default "no" for a missing
-  # file.
+  # implement from.
   may_apply_spec_transition "$status_file" "implement" \
     || refuse "$transition_message" "$transition_refusal"
 fi
@@ -209,11 +207,11 @@ fi
 # already used by worktree at …`) with no self-healing path.
 #
 # The pull IS a courtesy, and is recorded rather than fatal. The worktree
-# is cut from origin/$base, so correctness no longer depends on this
+# is cut from origin/$base, so correctness does not depend on this
 # tree's HEAD; a race lost to a concurrent run costs the dashboard a
 # staler spec list and nothing else. It also has to name $base
 # explicitly: `git pull --ff-only` acts on the CURRENT branch, so a
-# checkout stuck on an old spec branch used to be advanced on THAT
+# checkout stuck on an old spec branch would be advanced on THAT
 # branch, run after run.
 pull_error=""
 note_pull_error() {

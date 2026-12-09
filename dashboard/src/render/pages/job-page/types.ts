@@ -1,4 +1,4 @@
-// The job page's own view types. Split out of job-page.ts by theme.
+// The job page's own view types.
 
 import type { TestChange } from "../../../queue/runner/types.ts";
 import type { QueueRowView } from "../../ui/job-state";

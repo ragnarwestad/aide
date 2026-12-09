@@ -1,12 +1,11 @@
 """Tests for the Codex installer putting skills into ~/.agents/skills/.
 
 Codex reads SKILL.md skills from ~/.agents/skills/ (see the ai-tools
-reference), but until now no installer touched that directory, so Codex
-only had the workflows as AGENTS.md text. The installer copies every
-skill in core/skills/ there.
+reference), so the installer copies every skill in core/skills/ there;
+without them Codex has the workflows only as AGENTS.md text.
 
 ~/.agents/skills/ is SHARED: Copilot CLI reads its personal skills from
-there too (verified hands-on against 1.0.79 — it no longer reads
+there too (verified hands-on against 1.0.79 — it does not read
 ~/.claude/skills/). So the individual uninstaller must leave the skills
 alone, exactly like the shared ~/.local/bin scripts; only uninstall-all.sh
 removes them.

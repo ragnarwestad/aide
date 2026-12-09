@@ -55,8 +55,8 @@ function lastInstallWarnings(lang: Language): string[] {
   // this build no longer accepts, which kills the board at its next
   // restart). The installers also print ⚠️ for things a machine may
   // legitimately not have — Codex, a browser MCP, a PATH line — and a
-  // banner that fired on any of those was on after every merge, which
-  // is the same as no banner.
+  // banner that fired on any of those would be on after every merge,
+  // which is the same as no banner.
   //
   // Each warning is its own line, in the installer's own words: "see
   // the log" sent the reader to a file for the one sentence that says

@@ -1,5 +1,3 @@
-// Split out of phase-controls-and-progress.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import { renderSpecsRows, type SpecTarget } from "../../../../../src/render";
 import { row, pickerRowsAt } from "../../fixtures.ts";
@@ -10,22 +8,12 @@ import type { SpecGroup } from "../../../../../src/render/pages/specs-list/data-
 
 // --- One picker per phase, AI and model together -------------------
 //
-// The row offered ONE AI for the whole spec and a model per phase, which
-// read as though the tool were a decision made once. It never was: the
-// runner reads `job.model[step]` for every step independently and
-// derives both `--model` and `--tool` from that one entry, so a row can
-// run analyze on Claude Code and implement on Codex today.
-//
-// The AI select posted nothing. All it did was hide the other tool's
-// models from the five phase selects — which is precisely what stopped
-// anyone discovering that a row can mix them. It goes, and the models
-// are grouped by tool in the selects themselves.
-//
-// What took its slot — a "set all" control for the whole group — is
-// gone, and what is left here is the half that outlived it:
-// every phase select offers every model, grouped
-// by tool, hiding nothing, with the fallbacks that decide which one is
-// pre-filled.
+// The tool is not a decision made once per spec: the runner reads
+// `job.model[step]` for every step independently and derives both
+// `--model` and `--tool` from that one entry, so a row can run analyze
+// on Claude Code and implement on Codex. So every phase select offers
+// every model, grouped by tool, hiding nothing, with the fallbacks that
+// decide which one is pre-filled.
 describe("one picker per phase", () => {
   const target = (specFolder = "169-one-picker"): SpecTarget => ({ project: "aide", specFolder });
 
@@ -34,8 +22,8 @@ describe("one picker per phase", () => {
     { name: "fable" },
     { name: "gpt-fast",  tool: "codex" as const },
   ];
-  /** Codex FIRST, so a fallback that took `modelChoices`'s head can be
-   *  told from one that took the row's old resting tool. */
+  /** Codex FIRST, so a fallback that takes `modelChoices`'s head can be
+   *  told from one that leans toward Claude. */
   const CODEX_FIRST = [
     { name: "gpt-fast",  tool: "codex" as const },
     { name: "sonnet" },
@@ -157,10 +145,9 @@ describe("one picker per phase", () => {
   // --- the server half: what a phase has already run on ---------------------
 
   // `used` is what pre-fills a select with the model its phase really
-  // ran on, and `data-ran="1"` is that fact said to the browser. It was
-  // "set all"'s scope, before the control was removed; it stays
-  // because the server saying which phases have history, rather than
-  // the browser re-deriving it, is the part worth keeping.
+  // ran on, and `data-ran="1"` is that fact said to the browser: the
+  // server says which phases have history, rather than the browser
+  // re-deriving it.
   test("a phase that has run says so on its select, and one that has not does not", () => {
     const html = rows([
       row({ id: "j1", specFolder: "169-one-picker", steps: ["analyze"], stepIndex: 0, state: "done", model: "fable" }),
@@ -173,10 +160,9 @@ describe("one picker per phase", () => {
 
   // --- The model selects stand on their own --------------------
 
-  // The fallback for an unconfigured, never-run phase was biased toward
-  // the row's "resting tool". There is no resting
-  // tool any more, so it is the first entry the configuration lists —
-  // whatever tool that entry starts.
+  // The fallback for an unconfigured, never-run phase is the first entry
+  // the configuration lists — whatever tool that entry starts. The row
+  // has no tool of its own to lean toward.
   test("an unconfigured, never-run phase falls back to the first configured model", () => {
     const html = rows([], { modelChoices: CODEX_FIRST });
     for (const step of STEPS) {
@@ -187,7 +173,7 @@ describe("one picker per phase", () => {
   });
 
   // And nothing another phase ran on moves it: the row has no one tool
-  // to rest on any more, so a Codex history on implement leaves the
+  // to rest on, so a Codex history on implement leaves the
   // phases with no history of their own exactly where they were.
   test("what one phase ran on does not decide another phase's fallback", () => {
     const html = rows([
@@ -236,7 +222,7 @@ describe("a phase that has run keeps what it ran on across a rename of the choic
     { name: "Sonnet" },
     { name: "gpt-5.6-sol",  tool: "codex" as const },
   ];
-  test("a job's choice name that is still offered wins as before", () => {
+  test("a job's choice name that is still offered wins", () => {
     expect(resolveChosenModel(models, "Sonnet", "gpt-5.6-sol", undefined, "gpt-5.6-sol")).toBe("gpt-5.6-sol");
   });
   test("a renamed-away choice name falls back to the model the file recorded", () => {

@@ -292,17 +292,12 @@ describe("refreshSpecCaches — the one schedule that feeds every peek", () => {
     expect((await res.text()).toLowerCase()).toContain("archived");
     expect(lsRemotes(git.calls).length).toBe(0);
   });
-
-  // `landBranch()` invalidates the disk-scan
-  // cache the instant a merge lands (`scan = null`), but nothing did the
-  // same for `workflowHistory` — the schedule above was the only thing
 });
 
 // `refreshSpecCaches` is the only other writer of `openCache`
-// besides a landing's own fresh recheck, and until now it corrected a
-// stale answer without telling anyone — an already-open tab stayed
-// wrong until an unrelated queue event or a reload happened to ask
-// again.
+// besides a landing's own fresh recheck, and when it corrects a stale
+// answer it says so: otherwise an already-open tab stays wrong until
+// an unrelated queue event or a reload happens to ask again.
 //
 // These three call `refreshSpecCaches` directly against a hand-built
 // `ScheduleContext`, twice in a row, rather than through the full HTTP

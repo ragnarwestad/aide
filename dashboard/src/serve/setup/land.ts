@@ -1,14 +1,10 @@
 import { waitForDeploy } from "../deploy-job/landing-hold.ts";
 import { readLandingCancelsFrom } from "../land-branch/cancel-landing.ts";
-// A job's row, and landing a step's branch when it finishes. Split out
-// of serve.ts (split serve.ts by theme, restructuring createServer into
-// staged setup functions to get it under 500 lines).
+// A job's row, and landing a step's branch when it finishes.
 //
-// Built before the runner stage, not after `Bun.serve()` the way it
-// used to sit in the file: nothing here — `jobRow`, the land
-// functions, `withFreshness` — reads `server` or `runner`, so there was
-// never a real forward reference, only a historical ordering. Moving it
-// earlier removes the one dependency the runner stage would otherwise
+// Built before the runner stage: nothing here — `jobRow`, the land
+// functions, `withFreshness` — reads `server` or `runner`, and building
+// it first removes the one dependency the runner stage would otherwise
 // need a box for: `runnerSetupCtx.landNewSpec` and its three siblings.
 
 import { DEFAULT_TTL_MS, LS_REMOTE_NO_MATCH, lsRemoteBranch } from "../../git/branch-status.ts";
@@ -83,8 +79,8 @@ function createJobRow(inputs: LandSetupInputs) {
   };
 }
 
-// Built once, from the same locals landBranch and its helpers in
-// land-branch.ts used to close over directly — `invalidateScan` is
+// Built once, from the locals landBranch and its helpers close
+// over — `invalidateScan` is
 // the same getter/invalidator shape the queue and SSE contexts use,
 // closing over the same `state.scan`.
 function landContext(state: ServerState, inputs: LandSetupInputs): LandContext {

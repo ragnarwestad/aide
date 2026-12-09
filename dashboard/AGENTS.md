@@ -216,6 +216,11 @@ case.
 - **A test holds on a clean machine.** It does not lean on this machine's
   global git config, such as a global gitignore keeping `.aide/config`
   out of `git add -A`; a fixture repository writes its own `.gitignore`.
+- **What a test needs switched off, it switches off through an explicit
+  option**, such as a server option, never through the code checking
+  `BUN_TEST` or another variable for whether it runs under a test. bun
+  does not set it the way one would assume.
+  `test/serve/tools/tool-check.test.ts` holds the server to this.
 
 ## Code health
 

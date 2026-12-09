@@ -312,9 +312,8 @@ export interface SpecGroup extends HasNotVerified, HasApproachChoice, HasCreateC
   reopenedRound?: boolean;
   /** The target's Acceptance rows, for the unfold under the held-back message. */
   acceptance?: StatusCheck[];
-  /** What the spec is and how far it has got, from its own 4-status.md.
-   *  It used to be one summary line for whichever spec the top form's
-   *  dropdown had selected; every row now answers for itself. */
+  /** What the spec is and how far it has got, from its own 4-status.md:
+   *  every row answers for itself. */
   title?: string;
   /** What the spec is about, whole. Never DRAWN on a live
    *  spec's row — `specSummary` decides what that line says, and the

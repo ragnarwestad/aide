@@ -1,7 +1,6 @@
-// Shared test data for the spec-save suite, split across
+// Shared test data for the spec-save suite, used by
 // spec-edit-save-and-misc.test.ts, spec-depends-on-field.test.ts,
-// spec-overview-checks.test.ts and spec-checks-refusals-and-commit.test.ts
-// (split out of spec-save.test.ts by theme).
+// spec-overview-checks.test.ts and spec-checks-refusals-and-commit.test.ts.
 
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";

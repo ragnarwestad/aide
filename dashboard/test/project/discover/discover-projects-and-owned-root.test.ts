@@ -1,5 +1,3 @@
-// Split out of discover.test.ts by theme.
-
 import { describe, expect, test, beforeAll, afterAll } from "bun:test";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -11,11 +9,8 @@ const fx = useDiscoverRoot();
 
 // The walk from a projects root to what a page shows —
 // discovery, then each project's manifest, then each spec's status —
-// used to be inline in `main.ts`, where only the generator could reach
-// it. The served `/projects` page needs the identical data from the
-// identical files, so it moved here rather than being written a second
-// time. What is asserted below is what the inline version produced for
-// this same fixture, recorded before it was deleted.
+// is written once, so every page that needs it reads the identical
+// data from the identical files.
 describe("buildProjectViews", () => {
   test("every discovered project, with its manifest parsed", () => {
     const views = buildProjectViews(fx.root);

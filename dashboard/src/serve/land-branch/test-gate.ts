@@ -349,8 +349,8 @@ function suiteRunner(
     runArgv[2] = runRoot;
     const out = await runScript(belowTheBoard([...runArgv, "--progress-file", progress]), runRoot, LANDING_GATE_TIMEOUT_MS, job.id, { ...env, ...(opts.queueMirrorPath ? { AIDE_QUEUE_MIRROR: opts.queueMirrorPath } : {}) }).finally(follow.stop);
     keepStepOutput(job, `${out.stdout}${out.stderr}`);
-    // The run's own output, kept where the archive step used to keep
-    // it, under the same header a reader already knows.
+    // The run's own output, appended to the test-gate log under a
+    // header naming the time, the spec and the root.
     try {
       mkdirSync(join(log, ".."), { recursive: true });
       appendFileSync(log, `--- ${new Date().toISOString()} ${job.project}/${job.specFolder} landing in ${liveRoot}${label} ---\n${out.stdout}${out.stderr}\n`);

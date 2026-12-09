@@ -1,5 +1,3 @@
-// Split out of parsing.test.ts by theme.
-
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { rmSync, mkdtempSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

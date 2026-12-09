@@ -114,23 +114,11 @@ export class Runner {
     return this.o.store.list().filter((j) => j.state === "running");
   }
 
-  // No job waits on a landing any more. A landing used to merge in the
-  // SHARED main checkout — `git switch`, then the project's whole
-  // suite on the result — and that is the directory a starting run
-  // reads before it cuts its own worktree, so every job for the
-  // project had to be held for the five and a half minutes it took
-  // (held per repo, not for the whole board; it could
-  // not narrow it further, because every job for a project touches
-  // both of its repos).
-  //
-  // The landing merges in a worktree of its own now
-  // (`mergeBranchIntoDefault`). The shared checkout is asked
-  // questions, and fast-forwarded once at the end in well under a
-  // second — nothing a run's own start can be caught by. So the hold
-  // that existed for it is gone, and the board runs its six at once.
-  // Ended on the spot with the refusal it would get, taking no slot,
-  // rather than held behind another archive with two reasons on one
-  // row. Never started later by a tick: a person presses Archive.
+  // No job waits on a landing. The landing merges in a worktree of its
+  // own (`mergeBranchIntoDefault`); the shared checkout a starting run
+  // reads before it cuts its own worktree is only asked questions, and
+  // fast-forwarded once at the end in well under a second — nothing a
+  // run's own start can be caught by.
   /** Fill every free slot, oldest queued job first. Answers that need git,
    * provider state or spec files are computed by serve immediately before
    * this call; the runner asks every hold through one ordered list. */
@@ -147,6 +135,10 @@ export class Runner {
     const heldNow = new Set<string>();
     const hold = (job: Job, reason: BoardMessage): void => holdJob(this.o.store, heldNow, job, reason);
 
+    // A queued archive with open acceptance rows is ended on the spot
+    // with the refusal it would get, taking no slot, rather than held
+    // behind another archive with two reasons on one row. Never started
+    // later by a tick: a person presses Archive.
     for (const job of this.o.store.list()) {
       if (job.state === "queued" && !job.landing && answers.acceptanceOpen?.has(job.id)) {
         endUntickedArchive(this.o.store, job, this.o.now());
@@ -452,10 +444,9 @@ export class Runner {
       this.announce(result.ok ? result.job : job, "finished", step);
       return;
     }
-    // A step used to be able to PARK the job here, waiting for a person
-    // to press Approve. There is no such stop: every step lands the
-    // work it produced, so there is nothing between two steps for anyone
-    // to weigh, and the next step is simply queued.
+    // No step parks the job here waiting for a person to press Approve:
+    // every step lands the work it produced, so there is nothing between
+    // two steps for anyone to weigh, and the next step is simply queued.
     endStep(this.o.store, job.id, "step-succeeded", {
       ...base,
       retry: undefined,

@@ -1,17 +1,12 @@
 /* --- narrow: the spec's header line on a phone (continues narrow.css's 40rem block) --- */
 @media (max-width: 40rem) {
-  /* The spec header line (design handoff, mobile-spec-row): the mock
-     puts the fold/name/pips alone on the first line and the badge, the
-     Archive button and the date/cost together on a second — one flex
-     row rather than four independent table cells, since a cell cannot
-     wrap around another cell's boundary. tr.spechead becomes the flex
-     container; each td is still a td, just laid out as a flex item
-     instead of a table cell. */
-  /* The state line is the flex row now, not the header: the title has a
-     row of its own (head-row.ts), so nothing here has to wrap around a
-     cell boundary any more. What is left is what a phone still needs —
-     the figures reading from the left instead of standing in columns
-     that are zero wide at this width. */
+  /* The spec's header is two table rows (head-row.ts), and on a phone
+     each is a flex line rather than a row of table cells: tr.spechead
+     holds the fold and the title, tr.specstate under it the action,
+     the pips, the state and the figures. Each td is still a td, laid
+     out as a flex item. */
+  /* The state line wraps, so the figures read from the left instead of
+     standing in columns that are zero wide at this width. */
   table.list tr.specstate { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
   /* min-width: 0 on the cells, or nothing ever truncates: a flex item
      refuses to shrink below its content's min-content width by default
@@ -38,17 +33,15 @@
      the table wide: `min-width: 0` is what lets its own ellipsis work. */
   table.list tr.spechead .spec-name > .label { flex: 1 1 auto; min-width: 0; }
   /* And the title's row is a flex line whose title cell shrinks with it.
-     As a table row it sized the table to its content, so a name kept to
-     one line widened the row past the screen instead of taking its
+     A table row sizes the table to its content, so a name kept to one
+     line would widen the row past the screen instead of taking its
      ellipsis. */
   table.list tr.spechead { display: flex; align-items: stretch; }
   table.list tr.spechead > td:not(.foldcell) { display: block; flex: 1 1 auto; min-width: 0; }
-  /* The spec's own summary line, under all three. `order: 3` — the
-     badge's own — put it BEFORE the badge: equal orders keep document
-     order, and this line is written in the first cell. Taking the whole
-     width, it then pushed the state onto a line of its own, which is
-     why a row with a summary wrapped and an archived one (which has
-     none) did not. */
+  /* The spec's own summary line, under all three. It takes an order of
+     its own after the badge's: equal orders keep document order, and this
+     line is written in the first cell, so it would come before the badge
+     and, taking the whole width, push the state onto a line of its own. */
   table.list tr.spechead .spec-title { order: 4; flex: 0 0 100%; }
   /* The header line starts further left than the phase lines under it:
      the fold+name is the row's MAJOR line, and the base cell padding
@@ -102,28 +95,20 @@
   table.list tr.spechead > td { border-top: none; }
   table.list tbody tr.spechead:first-child { border-top: none; }
   /* Both undo the desktop rule (`rows-and-forms.css`), which sizes and
-     spaces this row for a fixed TABLE COLUMN it no longer shares here —
+     spaces this row for a fixed TABLE COLUMN it does not share here —
      every row is its own block on mobile, `list.css`'s width rules do
      not apply, and a phone this narrow can be under the desktop rule's
      own 19rem outright. `width: auto` lets the row size to its actual
      content instead of forcing a fixed box that could be wider than
      the phone screen; flex-start keeps the badge and the button side by
-     side with the ordinary gap once space-between's old reserved space
-     is gone. */
+     side with the ordinary gap rather than space-between's reserved
+     space. */
   table.list tr.specstate > td > .row { width: auto; justify-content: flex-start; }
-  /* What IS reserved on this line is the badge's SLOT — or the action
-     button after it starts wherever the state's wording happens to
-     end, in a different place on every row. On the holder, never the
-     badge itself: a min-width on the pill stretches its coloured
-     background. Sized for the longest label it can carry, the resting
-     texts being one word ("ready"/"done"):
-     "implementing queued", 19 characters of fs-s plus dot and padding. */
-  /* The badge takes its own text's width here. The 9rem it reserved
-     was sized for the longest label there is ("implementing queued")
-     so that the button after it started at the same x on every row —
-     and there is no button after it any more: the order is button,
-     pips, state. Held anyway, a "ready" of five characters carried
-     144px of reserved width and wrapped the state onto a third line. */
+  /* The badge takes its own text's width here. No button follows it on
+     this line — the order is button, pips, state — so a width reserved
+     for the longest label ("implementing queued") lines nothing up, and
+     gives a "ready" of five characters 144px that wraps the state onto
+     a third line. */
   table.list tr.specstate .badgeslot { width: auto; margin-left: 0; }
   /* The desktop's one-width badges (7.5rem, status-badge.css) do not
      fit a phone line: every badge would wrap onto a line of its own and

@@ -1,5 +1,3 @@
-// Split out of runner-invocation.test.ts by theme.
-
 import { afterEach, describe, expect, test } from "bun:test";
 import { extraPathDirs, pathWithToolDirs } from "../../../src/serve/tool-path.ts";
 import { fileOnceWritten } from "../../helpers/file-once-written.ts";

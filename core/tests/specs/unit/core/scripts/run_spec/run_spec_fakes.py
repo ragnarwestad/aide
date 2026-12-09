@@ -1,8 +1,5 @@
 """The stand-in AIs these tests run with: what each one writes, commits
 or pushes while it stands in for the model.
-
-Split out of conftest.py 2026-09-04, where the shared machinery had
-reached 1017 lines. Every builder is unchanged and keeps its name.
 """
 
 import json

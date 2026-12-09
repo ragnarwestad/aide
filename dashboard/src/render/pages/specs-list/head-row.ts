@@ -217,8 +217,7 @@ function specTitleRow(
 // (list.css's four breakpoints) — mirroring those percentages in a
 // grid would be the same six widths written twice. What a phone
 // shows falls out of the same markup: there the last three columns
-// are zero, so the figures land beside the badge by themselves,
-// which is what narrow.css used to lay out by hand.
+// are zero, so the figures land beside the badge by themselves.
 // 
 // `data-folder` again, so a helper can find this line on its own;
 // the anchor id, `data-run` and the `spechead` class stay on the

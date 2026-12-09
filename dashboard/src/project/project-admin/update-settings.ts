@@ -262,14 +262,13 @@ function readManifestData(readPath: string) {
 
 /** Change a project's three settings after it was added.
  *
- *  Until this existed, the fields lived on the Add form and nowhere
- *  else: a project added with either left blank could only be fixed by
- *  taking it off the dashboard and adding it again, or by opening a
- *  terminal on the serving host and editing a file. The readiness check
- *  already named what was missing; this is the place to act on it.
+ *  Without it, a project added with a field left blank could only be
+ *  fixed by taking it off the dashboard and adding it again, or by
+ *  opening a terminal on the serving host and editing a file. The
+ *  readiness check names what is missing; this is the place to act on it.
  *
  *  The settings go to two different files, and that split is the
- *  point of the spec: the specs path names a directory on THIS machine
+ *  point: the specs path names a directory on THIS machine
  *  and stays in the gitignored `.aide/config`, while the worktree links
  *  are true of the project on any machine and go in the committed
  *  manifest. The code-landing choice joins the manifest half for

@@ -180,12 +180,11 @@ describe("a spec's row says what it depends on", () => {
 // --- Making a spec from the page ------------------------------------
 
 // Every spec that exists is a row here and can be started from its own
-// line. A spec that does not exist yet has no row, and until now the only
-// way to make one was `/aide-create` in a terminal, then a push, then a
-// pull on the serving host. This is the third way in: a form, a job like
-// any other, and — because a spec stays invisible to the list until its
-// branch lands on the default branch — a landing step that merges through
-// the very same function the Merge button already uses.
+// line. A spec that does not exist yet has no row, and this form makes
+// one without a terminal, a push and a pull on the serving host: a job
+// like any other, and — because a spec stays invisible to the list until
+// its branch lands on the default branch — a landing step that merges
+// through the very same function the Merge button uses.
 describe("POST /api/queue/create", () => {
   const AUTH = { "content-type": "application/json", accept: "application/json" };
   const CREATE = { project: "aide", title: "A new spec", description: "Do the thing" };

@@ -36,8 +36,8 @@ import { DIR, FOLDER, gitLogging, subject } from "./workflow-history-fixtures.ts
 
 
 // The one canonical `{ done, stopped, fileDisagrees, fileSteps }`
-// a spec's steps resolve to, built from the same two peeks `withFreshness`
-// used to assemble by hand — the `create` special case included.
+// a spec's steps resolve to, built from the two peeks `withFreshness`
+// hands it — the `create` special case included.
 describe("resolveWorkflowState", () => {
   const BRANCH_TARGET: OpenBranchTarget = {
     root: "/root",

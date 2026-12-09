@@ -1,9 +1,6 @@
 """The tools aide declares it needs: named once in the manifest the
 installer reads, kept in step with the upgrade job, and never left as a
 bare command the shell might or might not find.
-
-Split out of test_core_scripts.py 2026-09-04 (1064 lines); the tests are
-unchanged and keep their names.
 """
 
 import os

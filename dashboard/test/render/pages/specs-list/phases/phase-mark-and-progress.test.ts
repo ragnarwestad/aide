@@ -1,20 +1,17 @@
-// Split out of phase-controls-and-progress.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import { row, specTarget, openRowsAt } from "../../fixtures.ts";
 
 // --- A phase line shows its mark and nothing else -------------------
 //
-// A qualifier is a sentence, and it was once drawn in a `<div>` under the
-// phase's badge. A `<div>` is a line of its own, so a phase with
-// something to say was taller than the phase above it — and everything
-// below the row moved the moment a run started, stopped, or a status
-// file fell out of step with the git history. The
-// stale mark and the tries count already sit BESIDE the badge for exactly this
-// reason; the qualifier is the occupant it did not touch.
+// A qualifier is a sentence, and a sentence under the phase's badge is a
+// line of its own: a phase with something to say would stand taller than
+// the phase above it, and everything below the row would move the moment
+// a run started, stopped, or a status file fell out of step with the git
+// history. The stale mark and the tries count sit BESIDE the badge for
+// the same reason.
 //
-// The sentence is not lost: it goes into the panel built for
-// "a sentence too long for a cell", named for the phase it is about.
+// The sentence goes into the panel built for "a sentence too long for a
+// cell", named for the phase it is about.
 describe("a phase line shows its mark and nothing else", () => {
   const target = specTarget;
   const rows = openRowsAt("2026-08-22T12:00:00Z");

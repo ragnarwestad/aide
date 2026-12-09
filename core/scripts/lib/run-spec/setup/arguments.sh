@@ -74,19 +74,19 @@ branch_arg=""
 group_members=""
 # Where the caller says this project's spec folders live. The dashboard
 # passes it, so the run makes a folder in the same place the landing
-# looks for it: the two used to work it out separately — the run from
-# `.aide/config`, the landing from its own answer — and a create wrote
-# its folder at the specs repo's root while the landing looked for it
-# under the project's own directory. Empty means "work it out here", the
-# way a run started by hand still does.
+# looks for it: worked out on each side — the run from `.aide/config`,
+# the landing from its own answer — the two can disagree, and a create
+# writes its folder at the specs repo's root while the landing looks for
+# it under the project's own directory. Empty means "work it out here",
+# as a run started by hand does.
 specs_root_arg=""
 permission_mode=""; result_file=""; model=""; effort=""; session_id=""
 kill_grace_sec="30"; do_pull="no"; dry_run="no"
-# Which AI actually runs the step. Defaults to claude, so
-# every caller that predates this flag — the dashboard, a run started by
-# hand — is unaffected until it opts in. Everything around the
-# invocation stays one path: the queue, the worktrees, the timeout and
-# all the git handling never learn there is a second tool.
+# Which AI actually runs the step. Defaults to claude, so a caller that
+# does not pass the flag — a run started by hand — gets Claude.
+# Everything around the invocation stays one path: the queue, the
+# worktrees, the timeout and all the git handling never learn there is a
+# second tool.
 tool="claude"
 review_tool=""; review_model=""; verify_tool=""; verify_model=""
 review_claude_config_dir=""; review_codex_home=""; verify_claude_config_dir=""; verify_codex_home=""

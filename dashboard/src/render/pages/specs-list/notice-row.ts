@@ -1,6 +1,6 @@
 // The panel a row's long messages go into: a row of its own,
-// spanning the table, wrapping rather than overflowing. Everything the
-// State column used to hold and could not — the spec's own reason for an
+// spanning the table, wrapping rather than overflowing. Everything too
+// long for the State column — the spec's own reason for an
 // archive that declined, a job's failure — is said here, once for the
 // whole row, in the message component the page already has.
 //
@@ -49,26 +49,23 @@ export const specLoadingRowTemplate = (columns: number, lang: Language): string 
 export const listRefusalLine = (): string => messageSlot("refused", "failed", { id: LIST_REFUSED_ID });
 
 /** The one phase whose own record disagrees with the files, worded for
- *  the panel. The sentence used to be drawn under that
- *  phase's badge, where it was the last thing on this page that could
- *  make one line taller than another.
+ *  the panel rather than under that phase's badge, where it would make
+ *  one line taller than another.
  *
  *  The panel holds one message, and three disagreements listed in it
- *  would be the same growing block of text in a new place — so still
- *  exactly one sentence. But not always the EARLIEST phase in workflow
- *  order any more: a phase whose own last attempt genuinely
- *  FAILED outranks an earlier phase's softer, unrelated note — an
- *  earlier phase's `filesDisagree` must not hide a later phase's real
- *  failure. Among phases with no real failure, the earliest with any
- *  qualifier still wins, exactly as before. It carries the phase's own
- *  name because a sentence moved out of the line it belonged to must
- *  say which line that was — as one phrase with the state word that
- *  follows it ("archive stopped: …"), never a second colon between the
- *  two: the row beside this panel already says both.
+ *  would be a growing block of text — so exactly one sentence. A phase
+ *  whose own last attempt genuinely FAILED outranks an earlier phase's
+ *  softer, unrelated note — an earlier phase's `filesDisagree` must not
+ *  hide a later phase's real failure. Among phases with no real failure,
+ *  the earliest in workflow order with any qualifier wins. It carries
+ *  the phase's own name because a sentence said away from the line it
+ *  belongs to must say which line that is — as one phrase with the state
+ *  word that follows it ("archive stopped: …"), never a second colon
+ *  between the two: the row beside this panel already says both.
  *
- *  `p.attempts[0]`, not the in-flight-first pick the pips use: this is
- *  a RELOCATION of what `phaseSubRows` computes for that same phase's
- *  badge, so it has to read the same attempt that function does. */
+ *  `p.attempts[0]`, not the in-flight-first pick the pips use: this says
+ *  what `phaseSubRows` computes for that same phase's badge, so it has
+ *  to read the same attempt that function does. */
 function phaseDisagreement(g: SpecGroup, lang: Language, sharedFiles?: string): string | undefined {
   // An analyze stopped on shared files is said from the spec's own record
   // (`getSharedFilesMessage`), which already opens with the step.

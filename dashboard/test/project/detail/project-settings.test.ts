@@ -234,10 +234,8 @@ describe("a value that does not resolve is marked, in the words readiness alread
   });
 });
 
-// The Worktree links row moved from raw `configValue()` to
-// `resolveWorktreeLinks()`'s manifest-then-config precedence, and
-// `DERIVABLE` is now exported so `render/projects-page.ts` can gate edit-mode on
-// key membership rather than a second, hand-duplicated list.
+// The Worktree links row reads `resolveWorktreeLinks()`'s
+// manifest-then-config precedence.
 describe("the Worktree links row is sourced from resolveWorktreeLinks()", () => {
 
   test("the manifest's worktreeLinks: is the row's value, and the row names that file", () => {

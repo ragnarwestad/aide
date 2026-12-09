@@ -1,5 +1,3 @@
-// Split out of spec-page.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import type { SpecCheckView, SpecPageView } from "../../../../src/render";
 import { lead, page, view } from "../spec-page-fixtures.ts";

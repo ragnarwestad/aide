@@ -1,7 +1,6 @@
 /* --- button --------------------------------------------------------- */
-/* One button. Bare is secondary, and the variants are modifiers on it —
-   there used to be three different buttons depending on which form they
-   sat in. */
+/* One button. Bare is secondary, and the variants are modifiers on it,
+   so a button is the same whichever form it sits in. */
 
 .btn { display: inline-flex; align-items: center; gap: var(--sp-2);
   height: 28px; box-sizing: border-box; padding: 0 var(--sp-3); border-radius: var(--r);

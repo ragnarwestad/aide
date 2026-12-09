@@ -3,7 +3,6 @@ import { renderSpecsRows } from "../../../../../src/render";
 import { openKeys, row, specTarget, openRowsAt } from "../../fixtures.ts";
 import { t } from "../../../../../src/i18n/index.ts";
 
-// Split out of listing-and-units.test.ts by theme.
 describe("one line per row for what is going on and what is next", () => {
   const target = specTarget;
   // Open: several of these read the button that names the next phase,

@@ -1,4 +1,4 @@
-// Split out of settings-and-add-project.test.ts: the Add project route.
+// The Add project route.
 
 import { afterEach, describe, expect, test } from "bun:test";
 import { rmSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -332,8 +332,8 @@ describe("POST /api/queue/projects", () => {
   });
 
   // The name the ALLOWLIST gets is the name the directory gets, trimmed:
-  // posting it with spaces around it used to allowlist a name no
-  // directory has, and the project would never be runnable.
+  // an untrimmed name posted with spaces around it would allowlist a name
+  // no directory has, and the project would never be runnable.
   test("the name is allowlisted as the directory is named, trimmed", async () => {
     const file = ownConfig({ concurrency: 2 });
     const { base } = start({ queueConfigFile: file, gitRun: cloningGit() });

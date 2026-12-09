@@ -27,25 +27,20 @@ afterEach(() => {
 
 // --- Every step lands the work it produced -------------------------
 //
-// Split out of stopped-and-every-step.test.ts by theme: the basic
-// per-step landing rules. The origin re-check and the
+// The basic per-step landing rules. The origin re-check and the
 // pull-request mode are their own sibling files.
 //
 // Every step that touched only a repo it is safe to merge lands ITSELF,
-// the moment it finishes — with no press and no browser attached. The
-// six phases used to end with the spec archived and the code still on a
-// branch, waiting for someone to press Merge; the same steps run one at
-// a time piled "ready to merge" buttons on the row for the specs repo
-// and one for the code. None of those buttons exist any more. Every step
-// lands the work it produced, and `implement` is the one exception ON
+// the moment it finishes — with no press and no browser attached, so a
+// spec is never left archived with its code still on a branch, waiting
+// for someone to press Merge. `implement` is the one exception ON
 // PURPOSE: its branch is where a person tests the code, by leaving
 // `archive` unticked.
 //
 // `archive` is therefore the one step that sends CODE to a default
 // branch — so it is the one landing that has to look past its own
 // outcome (the code branch moved during implement, not during archive)
-// and the one that has to install afterwards, exactly as the Merge
-// button did.
+// and the one that has to install afterwards.
 describe("every step lands its own work", () => {
   const serverWithHarness = (
     dir: string,
@@ -168,8 +163,8 @@ describe("every step lands its own work", () => {
     const paths = repos(dir);
     // Plan first, code last: the specs merge lands the folder move, and
     // only then does the code merge conflict. So the spec IS archived on
-    // disk by the time the row is asked for — which is the whole reason
-    // the row needed the open-branch exception to survive at all.
+    // disk by the time the row is asked for — which is why the row needs
+    // the open-branch exception.
     const git = gitFor({ conflicting: [paths.project], openOn: [paths.project] });
     const { base } = serverWithHarness(dir, paths, git);
     const marker = installs(paths.project);
@@ -271,9 +266,9 @@ describe("every step lands its own work", () => {
 
   // The reason is stored on
   // the job and still read from there on any later request — a landing
-  // has no browser to redirect a query string to. What is gone is the
-  // control it used to draw: `archive` resolves a conflict itself now,
-  // so a conflict that reaches the page is one no press would settle.
+  // has no browser to redirect a query string to. It draws no control:
+  // `archive` resolves a conflict itself, so a conflict that reaches the
+  // page is one no press would settle.
   test("a stored conflict draws no control on a fresh request", async () => {
     const dir = own("aide-171-conflict-offer-");
     const paths = repos(dir);

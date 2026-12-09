@@ -1,5 +1,3 @@
-// Split out of runner-invocation.test.ts by theme.
-
 import { IMPLEMENTED } from "../../helpers/queue-server.ts";
 import { afterEach, describe, expect, test } from "bun:test";
 import { setupQueueRoutesHarness } from "../fixtures.ts";

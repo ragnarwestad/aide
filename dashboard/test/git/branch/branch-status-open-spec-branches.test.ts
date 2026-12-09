@@ -1,5 +1,3 @@
-// Split out of branch-status.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import { specBranch } from "../../../src/project/spec-names.ts";
 import { BranchStatusChecker } from "../../../src/git/branch-status.ts";
@@ -99,10 +97,9 @@ describe("BranchStatusChecker.openSpecBranches", () => {
   });
 });
 
-// The same read `peekDrift` gives the drift count, for the
-// question that was added a day after the pattern shipped —
-// and added without it, which is what put a network `ls-remote` back on
-// the spec list's render path.
+// The same read `peekDrift` gives the drift count, for the open spec
+// branches: a peek spawns no git, so no network `ls-remote` sits on the
+// spec list's render path.
 describe("BranchStatusChecker.peekOpenSpecBranches", () => {
   const LISTED =
     "a3f9c21deadbeef0000000000000000000000000\trefs/heads/aide/191-one-answer\n" +

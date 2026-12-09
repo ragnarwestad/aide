@@ -11,16 +11,9 @@ import { dismissCheckoutWarning } from "./page-mount/notices.ts";
 // exception, and it is not one of "the buttons on it": it is on a page
 // of its own with nothing to keep (see `submitCreate`).
 //
-// It used to have a second — answering the spec dropdown above the
-// table, which had to update the step boxes, the "also touches" list
-// and a summary line whenever the selection changed. Every spec has its
-// own row-scoped control now, rendered by the server, so there is no
-// selection left to react to and none of that code has a caller.
-//
-// This is the ENTRY POINT the bundler starts from (split specs-client.ts
-// into a bundled folder): everything it USED to define inline now lives
-// in src/specs-client/*.ts, themed by what it is rather than where it
-// sits in one long file. What stays here is what is bound once for the
+// This is the ENTRY POINT the bundler starts from: everything else
+// lives in src/specs-client/*.ts, themed by what it is. What stays
+// here is what is bound once for the
 // whole document, which a page drawn in place keeps: the listeners on
 // `document`, `body` and the window, and the clock. What a page needs
 // bound is the one list in `page-mount/`, run here at load and again by

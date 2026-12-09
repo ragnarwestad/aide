@@ -8,23 +8,21 @@
    desktop has the same problem. */
 .tablewrap { overflow-x: auto; }
 
-/* And the spec list scrolls DOWN inside the same box. The
-   25-row cap that kept this list short is gone, so it is as long as the
-   archive is; bounding it here is what keeps the filter, the (?), New
+/* And the spec list scrolls DOWN inside the same box. The list is as
+   long as the archive is; bounding it here is what keeps the filter, the (?), New
    spec and the search field where the reader left them while the rows
    move under them.
 
    Scoped to #jobrows rather than to .tablewrap at large: the job page's
-   Steps table and the settings table wear the same class, and nobody
-   asked for either of them to be given a height.
+   Steps table and the settings table wear the same class, and neither
+   of them is to be given a height.
 
    #jobrows is a flex column: .specsearch (the filter row)
    keeps its own natural height, and .tablewrap is flex: 1 1 auto — it
    grows to fill whatever page.css's body/main chain actually has left,
-   never a guessed fraction of the viewport (the old 70vh, replaced here,
-   summed with the page's fixed chrome to more than the window below
-   about 1043px of window height, which is what drew the page's own
-   second scrollbar). min-height: 0 on both levels is what lets that
+   never a guessed fraction of the viewport (a fixed vh height summed
+   with the page's fixed chrome overruns a short window and draws a
+   second scrollbar on the page). min-height: 0 on both levels is what lets that
    growth also SHRINK below content size — without it a nested flex box
    grows to fit its content instead of capping there and leaving the
    overflow to be scrolled.
@@ -83,8 +81,8 @@
 table { border-collapse: collapse; width: 100%; }
 /* Only the specs list stops stretching to the frame.
    `table.list` alone is shared with the Schedule, Settings, Project and
-   New-spec tables — none of them has a State-style column, and none
-   asked for this — so the override is scoped to `.speclist`, the class
+   New-spec tables — none of them has a State-style column — so the
+   override is scoped to `.speclist`, the class
    `specs-list.ts` already puts on this one table. Auto layout then
    sizes the table to the sum of its own columns' widths (below): a
    wider window leaves empty page beside the table, not inside a cell. */
@@ -188,8 +186,7 @@ table.settingstable tbody:first-of-type tr.settingsgroup th { padding-top: var(-
    make impossible. */
 /* The chevron's own column, first and narrow: wide enough to be hit
    (with the cell's own padding, a 40px target) and no wider, since the
-   control is the one thing on the row that is not information. Taken off
-   Phase, which the head row no longer spans. */
+   control is the one thing on the row that is not information. */
 table.speclist > colgroup > col[data-col="fold"] { width: 4.0816%; }
 table.speclist > colgroup > col[data-col="spec"] { width: 10.2041%; }
 /* What a phase line actually puts here, measured in a browser with this
@@ -447,7 +444,7 @@ table.list thead th { position: relative; }
    reservation instead of extra width tacked on: with the default
    content-box, `width: 100%` sets the CONTENT box and padding adds to
    it, so a wider padding would grow .sortlink past the column's own
-   edge (exactly the bug a first draft of this fix had) — border-box
+   edge — border-box
    makes `width: 100%` mean the padding-INCLUSIVE box, so padding
    narrows the space the label centres in without moving .sortlink's
    own outer edge at all, and no compensating margin is needed. */

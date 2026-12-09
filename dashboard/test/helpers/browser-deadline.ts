@@ -1,11 +1,9 @@
 // The deadline every test that starts a real browser runs under.
 //
-// Each of those files used to name its own — 20 s in nineteen of them,
-// 30 s in ten — and what they were all really allowing for is the same
-// thing: a chromium launch, which takes what it takes when the suite is
-// running several bun processes beside it. At 20 s a run that had been
-// green twice lost sixteen tests to launches that were merely slow, and
-// raising bun's own `--timeout` did nothing, because a file's own
+// What every such file allows for is the same thing: a chromium launch,
+// which takes what it takes when the suite is running several bun
+// processes beside it, and 20 s loses tests to launches that are merely
+// slow. Raising bun's own `--timeout` does nothing, because a file's own
 // `setDefaultTimeout` is what wins.
 //
 // One value, one place, and `test/design/browser-tests-have-their-own-pool.test.ts`
@@ -22,9 +20,8 @@ export function browserDeadline(): void {
 }
 
 /** What one browser or page call may take before it is reported as a
- *  hang. Twelve files kept a copy of this wait with a number of their
- *  own — 10 s in most of them — and under a suite that runs several bun
- *  processes beside them a launch or a navigation reaches that honestly.
+ *  hang. Under a suite that runs several bun processes side by side, a
+ *  launch or a navigation can honestly take 10 s.
  *  Well under `BROWSER_DEADLINE_MS`, so a wedged call is still reported
  *  in its own words rather than as a bare test timeout. */
 export const BROWSER_CALL_MS = 30_000;

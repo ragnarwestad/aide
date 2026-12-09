@@ -10,12 +10,9 @@ const PHASE_NOT_RUN = "–";
 
 // --- One row per spec, with its phases beneath ----------------------
 //
-// Split out of grouping.test.ts by theme.
-//
 // A spec taken through analyze, implement and archive as
-// three separate jobs used to occupy three rows, repeating its own name on
-// every one. It is ONE spec, and how far it has got should read without
-// counting rows.
+// three separate jobs is ONE spec, on ONE row, and how far it has got
+// reads without counting rows.
 describe("the queue list groups by spec", () => {
   const job = (id: string, step: string, extra: Partial<QueueRowView> = {}): QueueRowView =>
     row({ id, specFolder: "86-grouped", steps: [step], stepIndex: 0, state: "done", ...extra });

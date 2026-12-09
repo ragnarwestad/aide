@@ -47,12 +47,11 @@ describe("readWorkflowSubjects", () => {
     expect(history.done).toEqual(["create", "analyze", "implement"]);
   });
 
-  // The requirement: "every archived
-  // spec whose history contains a review-plan run still displays that
-  // history". `review-plan` folded into `analyze` and is gone from
-  // `HISTORY_STEPS` — a NEW run can neither be asked for it nor write
-  // it as its own step — but a commit made before the fold is still on
-  // disk, and `HISTORY_STEPS_RETIRED` is what keeps it recognized.
+  // Every archived spec whose history contains a review-plan run
+  // displays that history. `review-plan` runs inside `analyze` and is not
+  // in `HISTORY_STEPS` — a NEW run can neither be asked for it nor write
+  // it as its own step — but older commits on disk still name it, and
+  // `HISTORY_STEPS_RETIRED` is what keeps them recognized.
   test("a historical review-plan commit still counts as completed", () => {
     const history = readWorkflowSubjects(
       [subject("review-plan"), subject("analyze"), subject("create")],

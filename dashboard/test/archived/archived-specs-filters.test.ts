@@ -1,5 +1,3 @@
-// Split out of archived-specs.test.ts by theme.
-
 import { afterEach, describe, expect, test } from "bun:test";
 import {
   ARCHIVED, ARCHIVED_VIEW, LIVE, OTHER, SAME_DAY, STAMPED, harness, order, specsList, start,

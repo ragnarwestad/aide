@@ -1,5 +1,5 @@
-// The token is gone from the dashboard, and nothing names it any more: a
-// mention that comes back is a route that starts asking for it again.
+// The dashboard has no token, and nothing names one: a mention is a
+// route that starts asking for it.
 import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";

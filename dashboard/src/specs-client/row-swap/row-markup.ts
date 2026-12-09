@@ -27,9 +27,9 @@ const CLOSE_TBODY = "</tbody>";
 /** The fetched markup as groups (`holdsSpec`: the spec is drawn in its row), or `null` when it cannot be accounted
  *  for exactly — no table, more than one, a row before the first spec
  *  (the empty and no-match states are one such row), or two specs
- *  wearing one id. `null` means "redraw the old way": failing open to
- *  the behaviour that has shipped for a year beats a diff that might be
- *  wrong about which rows are whose. */
+ *  wearing one id. `null` means "redraw the whole list": failing open to
+ *  a whole redraw beats a diff that might be wrong about which rows are
+ *  whose. */
 export function splitGroups(html: string, holdsSpec = false): RowSplit | null {
   const open = html.indexOf(OPEN_TBODY);
   const close = html.lastIndexOf(CLOSE_TBODY);

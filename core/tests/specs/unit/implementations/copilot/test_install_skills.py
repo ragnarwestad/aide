@@ -2,7 +2,7 @@
 
 Verified hands-on against Copilot CLI 1.0.79: personal skills are read
 from ~/.copilot/skills/ or ~/.agents/skills/ — NOT ~/.claude/skills/
-anymore (a probe skill placed only there was not listed). So the Copilot
+(a probe skill placed only there was not listed). So the Copilot
 installer must put the skills into ~/.agents/skills/ itself instead of
 leaning on the Claude Code installer.
 

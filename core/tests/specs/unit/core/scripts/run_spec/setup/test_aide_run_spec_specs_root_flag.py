@@ -1,14 +1,13 @@
 """`--specs-root`: the caller's answer wins over the config's.
 
-The dashboard and this script used to work out a project's specs root
-separately — the script from `AIDE_SPECS_PATH` in `.aide/config`, a file
-the dashboard writes itself, and the dashboard from its own resolver. On
-2026-09-21 the two disagreed: a create wrote its folder at the specs
-repository's root while the landing looked for it one directory down, so
-the spec could not be given its number and nothing reached main.
+Worked out on each side — the script from `AIDE_SPECS_PATH` in
+`.aide/config`, a file the dashboard writes itself, and the dashboard from
+its own resolver — the two can disagree: a create writes its folder at the
+specs repository's root while the landing looks for it one directory down,
+so the spec cannot be given its number and nothing reaches main.
 
-The flag is the one answer now. Absent, the config is still read, which
-is what a run started by hand has always done.
+The flag is the one answer. Absent, the config is read, as for a run
+started by hand.
 """
 
 from ..run_spec_invoking import create

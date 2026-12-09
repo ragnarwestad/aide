@@ -11,16 +11,10 @@ afterEach(() => {
 // A render reads memory and disk, and nothing else — but for
 // a spec's own file stamps, which its page waits for (below).
 //
-// This has been introduced three times — one change wrote the rule and
-// was never merged, the next fixed `/projects`, and a third put a
-// network `ls-remote` back on `/` the next day. So it is asserted here
-// rather than left to care: the request path spawns NO git, warm or
-// cold, and a cold page says what it does not know instead of holding
-// the reader.
-//
-// Split out of checkout-and-render-safety.test.ts by theme: this
-// describe was already self-contained, so it moves whole into its own
-// file.
+// A git call on the request path is easy to bring back — a network
+// `ls-remote` on `/` is one line — so it is asserted here rather than
+// left to care: the request path spawns NO git, warm or cold, and a cold
+// page says what it does not know instead of holding the reader.
 describe("no render path runs git or a network command", () => {
   /** Everything the render could conceivably ask git, recorded. The
    *  checkout the dashboard makes for itself is a background job of its
@@ -84,15 +78,15 @@ describe("no render path runs git or a network command", () => {
     expect(git.calls.length).toBe(before);
   });
 
-  // The rows are on the Specs list now, behind the chip that shows
-  // them, and the rule they have to keep is the same one — peek, never
-  // take, on the request path.
+  // The archived rows are on the Specs list, behind the chip that shows
+  // them, and keep the same rule — peek, never take, on the request
+  // path.
   test("cold, an archived row renders without blocking on git", async () => {
     const git = recording();
     const { base } = harness.start({
       extra: { gitRun: git.run, driftPollMs: 0, specCachePollMs: 0 },
       // No `Archived:` stamp on disk, so the date is git's to answer —
-      // which is exactly the row that used to reach `lastCommitOf`.
+      // the row a render would ask `lastCommitOf` about if it asked git.
       archivedSpecs: { "77-old-thing": { status: "# Status\n" } },
     });
     const before = git.calls.length;

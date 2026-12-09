@@ -22,25 +22,21 @@ afterEach(() => {
 
 // --- Every step lands the work it produced -------------------------
 //
-// Split out of stopped-and-every-step.test.ts by theme: the basic
-// per-step landing rules. The origin re-check and the
-// pull-request mode are their own sibling files.
+// The install and the restart after a landing. The basic per-step
+// landing rules, the origin re-check and the pull-request mode are
+// their own sibling files.
 //
 // Every step that touched only a repo it is safe to merge lands ITSELF,
-// the moment it finishes — with no press and no browser attached. The
-// six phases used to end with the spec archived and the code still on a
-// branch, waiting for someone to press Merge; the same steps run one at
-// a time piled "ready to merge" buttons on the row for the specs repo
-// and one for the code. None of those buttons exist any more. Every step
-// lands the work it produced, and `implement` is the one exception ON
+// the moment it finishes — with no press and no browser attached, so a
+// spec is never left archived with its code still on a branch, waiting
+// for someone to press Merge. `implement` is the one exception ON
 // PURPOSE: its branch is where a person tests the code, by leaving
 // `archive` unticked.
 //
 // `archive` is therefore the one step that sends CODE to a default
 // branch — so it is the one landing that has to look past its own
 // outcome (the code branch moved during implement, not during archive)
-// and the one that has to install afterwards, exactly as the Merge
-// button did.
+// and the one that has to install afterwards.
 const serverWithHarness = (
   dir: string,
   paths: { root: string },
@@ -49,13 +45,13 @@ const serverWithHarness = (
 ) => serverWith(harness, dir, paths, git, extra);
 
 describe("a landing, the install and the restart", () => {
-  // The restart is what killed this process, and it used to fire from
-  // inside the per-repo loop the moment the code root's install was
-  // through — with archive's specs root, which carries the folder move
-  // to `archive/`, still ahead in that loop. The spec then stayed on
-  // the active list with no error anywhere, because the code that would
-  // have written one was killed too. So: every repo merges BEFORE the
-  // restart is allowed to fire.
+  // The restart kills this process, so every repo merges BEFORE the
+  // restart is allowed to fire. Fired from inside the per-repo loop once
+  // the code root's install is through, it would kill the landing with
+  // archive's specs root — which carries the folder move to `archive/` —
+  // still ahead in that loop, and the spec would stay on the active list
+  // with no error anywhere, because the code that would write one is
+  // killed too.
   test("a landing into the dashboard's own checkout neither installs nor restarts, and logs that Deploy does both", async () => {
     // A restart mid-run kills every job's process, and no rule for a safe
     // moment held up, so the person restarts with Deploy when it suits.
@@ -97,12 +93,11 @@ describe("a landing, the install and the restart", () => {
   // A code merge that cannot be made stops the step: nothing
   // is left half-merged, the reason names the repo, and the spec stays in
   // the active list. `errorReason` is what makes the way out survive —
-  // there is no browser attached to an automatic landing, so the one-shot
-  // redirect the Merge button used cannot carry it.
-  // A retry that merely refused again used to overwrite the first
-  // refusal ("main moved on origin under this landing twice") with its
-  // own ("cannot fast-forward main") — the words that said what
-  // happened were gone.
+  // there is no browser attached to an automatic landing, so no one-shot
+  // redirect can carry it.
+  // A retry that merely refuses again keeps the first refusal's words
+  // ("main moved on origin under this landing twice") rather than its
+  // own ("cannot fast-forward main"): the first words say what happened.
   test("pickRefusal keeps the first refusal's words unless a retry reached a verdict", () => {
     const first = { root: "/r", ok: false, error: "main moved on origin under this landing twice", detail: "rejected" };
     const again = { root: "/r", ok: false, error: "cannot fast-forward main" };

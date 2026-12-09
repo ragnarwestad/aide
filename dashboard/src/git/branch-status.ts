@@ -89,9 +89,7 @@ export class BranchStatusChecker {
    *  field holding both would let either question be answered with the
    *  other's answer. */
   private readonly openCache = new Map<string, { at: number; open: Set<string> | null }>();
-  /** A cache miss used to mean "spawn ls-remote", full stop —
-   *  fine while every caller asked about a distinct root, one at a time.
-   *  `warmSpec` now asks about every LIVE spec's root inside one
+  /** `warmSpec` asks about every LIVE spec's root inside one
    *  `Promise.all`, and several specs sharing a root is the ordinary
    *  case, not an edge one. Without this, N specs sharing a cold root
    *  fire N concurrent `ls-remote` calls to origin the same tick; with

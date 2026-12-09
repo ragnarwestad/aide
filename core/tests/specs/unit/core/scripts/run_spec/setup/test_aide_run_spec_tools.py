@@ -1,9 +1,6 @@
 """The conflict an archive is handed, the pre-check that skips the model
 entirely, and the second tool: what Codex is told, what it records, and
 what it refuses.
-
-Split out of test_aide_run_spec_gates.py 2026-09-04; the tests are
-unchanged and keep their names.
 """
 
 import json
@@ -311,10 +308,10 @@ def test_an_archive_that_drops_the_open_merge_is_merge_unfinished_not_completed(
     runner, workspace, fake_claude
 ):
     """An archive session that aborts the merge it was handed open —
-    read as "leftover dirty state" — and still moves the folder used to
-    end `completed`, and the landing then met the same conflict again
-   . The branch still lacks the base tip it was being
-    merged with, and that is the tell: `merge-unfinished`, not done."""
+    read as "leftover dirty state" — and still moves the folder leaves a
+    branch that lacks the base tip it was being merged with, and the
+    landing would meet the same conflict again. That is the tell:
+    `merge-unfinished`, not done."""
     project = workspace["project"]
     with_status(workspace, ["create", "analyze", "implement"])
     branch = conflicting_branch(workspace, published=True)

@@ -5,14 +5,11 @@ import { ACCEPTANCE_CRITERIA_UNTICKED_NOTE } from "../../../../../src/project/pa
 
 // --- A spec's phases are ticked and run from its own row ------------
 //
-// Split out of row-status-and-controls.test.ts by theme: the phase
-// box's own ticking/locking rules. The rest of
+// The phase box's own ticking/locking rules. The rest of
 // "a spec's row runs its own phases" — folding, the row summary, the
 // top form, refusals — is in phase-row-rendering.test.ts.
 //
-// Two ways in became one. A form above the table queued several steps as
-// one gated job for whichever spec its dropdown had selected, and each
-// phase line carried its own one-step Run button. Both are gone: the
+// One way in: the
 // spec's own header row carries one checkbox per phase, the model, the
 // extras and one Run button that queues everything ticked as a single
 // job — and it is on the HEADER row, because folding takes the phase
@@ -222,8 +219,8 @@ describe("a spec's row runs its own phases", () => {
       const p = pickers(html, step);
       expect([step, p.ai.includes("disabled")]).toEqual([step, true]);
       expect([step, p.model.includes("disabled")]).toEqual([step, true]);
-      // The same sentence used to sit on both selects' own
-      // `title`, four times over on a busy line.
+      // Neither select carries the sentence as its own `title`:
+      // it would say it four times over on a busy line.
       expect([step, subRow(html, step).includes('title="Implement is running"')]).toEqual([step, false]);
       expect([step, p.model.includes("data-post-to")]).toEqual([step, false]);
     }
@@ -293,11 +290,10 @@ describe("a spec's row runs its own phases", () => {
 });
 
 // The Select column and the two selects beside it answer the same
-// question — can this row still run this phase — and they used to
-// disagree: a done phase, and `create` on every row, drew a ticked and
-// disabled box next to an AI and a Model select the reader could still
-// change. Nothing came of the change, which is what made it worth
-// reporting: the picks are a record of what ran.
+// question — can this row still run this phase — so they agree: a done
+// phase, and `create` on every row, draws a ticked and disabled box next
+// to an AI and a Model select that are disabled too. A change there
+// would come to nothing: the picks are a record of what ran.
 describe("a phase whose box is locked has its AI and model locked too", () => {
   const TOOLS: SpecsPageOptions["modelChoices"] = [
     { name: "sonnet" },

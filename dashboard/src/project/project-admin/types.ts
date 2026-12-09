@@ -1,6 +1,5 @@
 // The shapes every project-admin operation reports through, and the
-// one-line refusal every operation that fails outright uses. Split out
-// of project-admin.ts (split project-admin.ts by theme).
+// one-line refusal every operation that fails outright uses.
 
 import type { BoardMessage } from "../../messages/types.ts";
 

@@ -9,14 +9,13 @@ set -e
 cd "$(dirname "$0")/../.."
 # launchd's PATH has neither ~/.local/bin nor mise's shims. Without them
 # the installer below reports mise, claude and codex as not installed —
-# so the tools aide declares (spec 334) are skipped and the banner the
+# so the tools aide declares are skipped and the banner the
 # dashboard reads from the log warns on every single merge.
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
-# A tool the installer could not declare (spec 334) used to vanish into
-# /dev/null on a headless merge nobody is watching. It now reaches a log
-# file the dashboard's own shell.ts reads a warning banner from.
-# The same file header-notices.ts reads: macOS's log directory, and
-# beside the dashboard's state everywhere else.
+# The installers' output goes to a log file, so a tool the installer
+# could not declare on a headless merge nobody is watching still reaches
+# the warning banner header-notices.ts reads from that file: macOS's log
+# directory, and beside the dashboard's state everywhere else.
 if [ "$(uname -s)" = Darwin ]; then
   LOG_DEFAULT="$HOME/Library/Logs/aide-dashboard/install.log"
 else
@@ -43,7 +42,7 @@ ARGS_DEF="dashboard/deploy/serve-args.json"
 BUN="${AIDE_DASH_BUN:-$HOME/.local/share/mise/shims/bun}"
 if [ -x "$BUN" ]; then
   ( cd dashboard && "$BUN" install --silent )
-  # The e2e suite's own browser (spec 348, REQ-6): a machine-level cache
+  # The e2e suite's own browser: a machine-level cache
   # under $HOME, not a `dashboard/node_modules` thing `bun install`
   # already covers — the first `make test` on a host that has never run
   # this before finds no Chromium executable otherwise.

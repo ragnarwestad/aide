@@ -1,7 +1,6 @@
 // Full-page GET routes and their redirects: the Jobs tab, the list, New spec,
 // Settings, Add project, a project's own page, and the Projects
-// listing. Extracted from routes.ts (split of split
-// serve.ts step 2).
+// listing.
 import type { RoutesContext } from "..";
 import { jobsPage } from "./jobs-page.ts";
 import { specsPages } from "./specs-pages.ts";

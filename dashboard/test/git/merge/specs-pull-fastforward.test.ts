@@ -1,5 +1,3 @@
-// Split out of specs-pull.test.ts by theme.
-//
 // The Update button's pull.
 //
 // The dashboard reads spec folders straight off the serving host's

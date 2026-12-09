@@ -1,8 +1,9 @@
-"""No date in a code comment. A comment says what the code does and why; when
-something happened, changed or was asked for is git's to keep, and a dated
-story stays in place long after the code it describes has moved on. A date
-as an example value, quoted or in backticks, is not a date the comment is
-about."""
+"""No history in a code comment: no date, and no note that the code was split
+out of, moved from or ported from another file. A comment says what the code
+does and why; when something happened or where code came from is git's to
+keep, and the story stays in place long after the code it describes has moved
+on. A date as an example value, quoted or in backticks, is not a date the
+comment is about."""
 import re
 from pathlib import Path
 
@@ -12,6 +13,9 @@ from ..repo_files import repo_files
 from ..test_code_health import _is_source
 
 DATE = re.compile(r"(?<![\w`'\"])20\d\d-[01]\d-[0-3]\d(?![\w`'\"])")
+CAME_FROM = re.compile(
+    r"(?i)\b(split|moved|ported|extracted|carved|lifted)( \w+)? (out of|from) `?[\w./-]+\.(ts|py|sh|css|js|mjs)\b")
+HISTORY = (DATE, CAME_FROM)
 FOLDERS = ("core", "dashboard", "scripts")
 
 
@@ -50,13 +54,13 @@ def _c_comments(lines):
         yield part
 
 
-def dated_comments(rel, text):
-    """`path:line: text` for each line of `text` whose comment names a date."""
+def history_comments(rel, text):
+    """`path:line: text` for each line of `text` whose comment tells history."""
     lines = text.splitlines()
     c_like = Path(rel).suffix in (".ts", ".js", ".mjs", ".css")
     comments = _c_comments(lines) if c_like else map(_hash_comment, lines)
     return [f"{rel}:{n}: {line.strip()}" for n, (line, comment) in enumerate(zip(lines, comments), 1)
-            if DATE.search(comment)]
+            if any(p.search(comment) for p in HISTORY)]
 
 
 @pytest.mark.parametrize("rel, line, dated", [
@@ -70,13 +74,20 @@ def dated_comments(rel, text):
     ("a.ts", 'const url = "https://x/2026-08-18";', False),
     ("a.sh", 'echo "2026-08-18" # the folder\'s date', False),
     ("a.py", "    created = '2026-08-18'", False),
+    ("a.ts", "// Split out of routes.ts by theme.", True),
+    ("a.ts", "/** The job routes.\n *  Extracted from `serve.ts` (step 3). */", True),
+    ("a.py", "# Moved here from conftest.py.", True),
+    ("a.ts", "// Ported from projects-route.test.ts", True),
+    ("a.sh", "# the paths are extracted from \"*** Add File:\" lines", False),
+    ("a.ts", "// cannot tell a stamp that moved from one that did not", False),
+    ("a.ts", 'const from = "split out of routes.ts";', False),
 ])
-def test_a_date_counts_only_in_a_comment_and_not_as_an_example(rel, line, dated):
-    assert bool(dated_comments(rel, line)) is dated
+def test_history_counts_only_in_a_comment_and_not_as_an_example(rel, line, dated):
+    assert bool(history_comments(rel, line)) is dated
 
 
-def test_no_code_comment_names_a_date(workspace_root):
+def test_no_code_comment_tells_history(workspace_root):
     found = [hit
              for rel in repo_files(workspace_root, *FOLDERS) if _is_source(workspace_root, rel)
-             for hit in dated_comments(rel, Path(workspace_root, rel).read_text(encoding="utf-8", errors="replace"))]
-    assert not found, "say what the code does and why; git keeps when:\n" + "\n".join(found)
+             for hit in history_comments(rel, Path(workspace_root, rel).read_text(encoding="utf-8", errors="replace"))]
+    assert not found, "say what the code does and why; git keeps when and where from:\n" + "\n".join(found)

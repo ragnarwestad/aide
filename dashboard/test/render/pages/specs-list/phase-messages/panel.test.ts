@@ -78,7 +78,7 @@ describe("the steps above the Log", () => {
   });
 });
 
-// What a phase line's State/Action cell used to say beside its badge is said in the phase's log.
+// What there is to say about a phase is said in the phase's log, not beside its badge in the State/Action cell.
 describe("a phase's explanations are in its log, not its State/Action cell", () => {
   const RAW = "<b>made-up-stop</b>";
   const stale = [{ project: "aide", specFolder: FOLDER, analyzeStale: true, stopped: { analyze: RAW } }];

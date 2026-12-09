@@ -186,9 +186,9 @@ describe("no state write outside the store", () => {
   });
 });
 
-// The two reason unions drift out of the documentation the same way the
-// transition table did: a member is added in code and the prose keeps
-// the old list. Read both sides and compare, exactly as the diagram
+// The two reason unions can drift out of the documentation the same way
+// the transition table can: a member is added in code and the prose
+// keeps the old list. Read both sides and compare, exactly as the diagram
 // check above does.
 describe("the documented reasons and the unions agree", () => {
   const docPath = join(import.meta.dir, "..", "..", "..", "docs", "job-states.md");

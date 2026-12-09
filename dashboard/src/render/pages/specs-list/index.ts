@@ -365,15 +365,13 @@ function groupRow(g: SpecGroup, opts: SpecsPageOptions, now: number, opened: Set
 // from script without touching a form someone is half-way through
 // filling in.
 //
-// One list, cut and ordered on demand. It used to be two — a fixed
-// "Active" section above a "Recent" one — which answered the single
-// question "is anything running?" and no other. A filter answers that
-// one too, and every other one besides.
+// One list, cut and ordered on demand, not fixed sections: a section
+// answers a single question such as "is anything running?", while a
+// filter answers that one too, and every other one besides.
 //
 // One line per SPEC, not per job. A spec taken through its four steps as
-// four separate jobs used to fill four rows, repeating its own name on
-// every one, each showing a single progress pip. It is one spec, and it
-// gets one line, with its phases beneath it.
+// four separate jobs is one spec, and it gets one line, with its phases
+// beneath it, rather than four rows repeating its own name.
 //
 export function renderSpecsRows(rows: QueueRowView[], opts: SpecsPageOptions, now = Date.now()): string {
   const requested = opts.filter ?? {};

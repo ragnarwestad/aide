@@ -11,9 +11,7 @@ export const ARCHIVED_REFUSAL = "this spec is archived — it is a record, and c
 
 /** What a Save's commit RECORDS. Two routes — the
  *  document tabs' own Save (any of the four files) and the
- *  checks' — and each writes one file, so each has one sentence. There
- *  was a third, for the one commit that could carry both; two files can
- *  no longer arrive in one request, so it has nothing left to describe.
+ *  checks' — and each writes one file, so each has one sentence.
  *
  *  Never the runner's grammar: `workflow-history.ts` counts a step by a
  *  commit subject beginning "Run /aide-", and a hand edit is not a step
@@ -25,8 +23,7 @@ export const tickMessage = (specFolder: string): string =>
 
 /** Every refusal, in `serve.log`. Both streams of the launchd job go to
  *  that one file (`deploy/render-plist.ts`), so `console.error` IS the
- *  log line — and until now no request handler wrote one at all, which
- *  left a day of refused merges with nothing on disk to read back. */
+ *  log line, and a refused merge leaves something on disk to read back. */
 export function logRefusal(action: string, spec: string | undefined, reason: string): void {
   console.error(`queue: ${action} refused for ${spec ?? "an unknown spec"} — ${reason}`);
 }

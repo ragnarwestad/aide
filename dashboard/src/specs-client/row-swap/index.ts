@@ -229,9 +229,7 @@ function insertGroup(groups: RowGroup[], at: number, held: Record<string, true>)
  *  It declines on anything outside the table changing — the filter
  *  bar's own counts, which is an everyday event: a chip counts one
  *  fewer the moment a job finishes — and on the specs being reordered,
- *  because both move rows the reader is looking at whatever this does.
- *  It also used to decline on the "N older specs not shown" line, which
- *  went with the cap. */
+ *  because both move rows the reader is looking at whatever this does. */
 function applyGroupDiff(prev: RowSplit, next: RowSplit): boolean {
   if (prev.prefix !== next.prefix || prev.suffix !== next.suffix) return false;
   const was: Record<string, string> = {};
@@ -331,9 +329,9 @@ export function placeSpecRows(html: string, holdOpen: boolean): boolean {
 /** One spec's rows, after its own › was pressed: the server draws that
  *  spec alone and only its rows are replaced. The whole list is a
  *  megabyte once the archive is on it, and fetching and redrawing all of
- *  it to open one row took one to three seconds. Anything this cannot
+ *  it to open one row takes one to three seconds. Anything this cannot
  *  account for — the spec no longer shown, a failed fetch — redraws the
- *  whole list the old way. */
+ *  whole list. */
 /** Each spec's asks so far: an earlier ask's late answer is not drawn. */
 const specAsks = new Map<string, number>();
 
@@ -400,7 +398,7 @@ function placeRows(body: HTMLElement, html: string, params: URLSearchParams): vo
   const open = openTestFiles(body);
   const openPhaseLogs = openPhaseAttemptLogs([body]);
   // The first paint has nothing to diff against, markup the
-  // split cannot account for is redrawn the old way, and a diff that
+  // split cannot account for is redrawn whole, and a diff that
   // could not finish is repaired by the same line.
   const next = splitGroups(html);
   const draft = searchDraft(body, params);

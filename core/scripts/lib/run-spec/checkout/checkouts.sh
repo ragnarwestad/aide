@@ -153,11 +153,10 @@ delete_empty_branches() {
 #
 # When a --stream-file is asked for, claude writes STRAIGHT to it
 # instead: the whole point of the file is to be read while the run is
-# going, and copying it out at exit filled the reader's panel the
-# instant the job stopped needing it. Writing there directly keeps the
-# killed-run property too — the file is already on disk, so there is
-# nothing left to rescue. keep_stream then only has work to do for the
-# case it was written for: no --stream-file, nothing to keep.
+# going, which a copy made at exit cannot serve. Writing there directly
+# keeps the killed-run property too — the file is already on disk, so
+# there is nothing left to rescue. keep_stream copies only a transcript
+# that was written somewhere other than the stream file.
 keep_stream() {
   [ -n "$stream_file" ] || return 0
   [ -n "$transcript" ] || return 0
@@ -179,7 +178,7 @@ release_signal_locks() {
 }
 # Waits for one checkout's lock, as acquire_worktree_lock does, but never
 # refuses: a lock still held after two minutes is left, and the commit goes
-# ahead without it, as it always did.
+# ahead without it.
 take_signal_lock() {
   [ "$1" = "${worktree_lock_root:-}" ] && return 0
   checkout_lock_take "$1" 120 || return 0

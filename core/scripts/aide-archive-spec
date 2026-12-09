@@ -195,7 +195,7 @@ for dir in "${check_dirs[@]}"; do
 done
 
 # --- the status-table read -------------------------------------------------
-# Archiving no longer reads the Tasks tables at all — a
+# Archiving does not read the Tasks tables at all — a
 # checklist row is the implementer's own record of what happened, not a
 # door a reader has to unlock by ticking boxes for work they did not do.
 # The only question left is whether `implement` actually ran, read from
@@ -214,10 +214,8 @@ if [ -f "$status_file" ] && declare -f may_apply_spec_transition >/dev/null 2>&1
 fi
 
 # --- removing the "## Archive held back" section ----------------------------
-# The section is still removed on the way through — a stale one from
-# before this change does not rot on an otherwise-finished spec — but
-# nothing writes a new one again (the tick-based
-# held-back verdict is retired entirely).
+# A stale section is removed on the way through, so it does not rot on
+# an otherwise-finished spec; nothing writes a new one.
 remove_held_back_section() {
   grep -q '^## Archive held back[[:space:]]*$' "$status_file" 2>/dev/null || return 0
   local tmp="$status_file.aide-tmp"
@@ -263,7 +261,7 @@ if [ "$acceptance_total" -gt 0 ] && [ "$acceptance_done" -lt "$acceptance_total"
   aide_spec_emit_ok '{"terminalReason":"acceptance-criteria-unticked","note":"tick every row under \"## Acceptance criteria\" in 4-status.md under › on the Specs list, or on the spec'"'"'s Status tab, before archiving — only a person can judge these"}'
 fi
 
-# The tests are not this script's business any more: the landing runs
+# The tests are not this script's business: the landing runs
 # the project's suite once on the merged result and pushes only when it
 # is green (dashboard land-branch/test-gate.ts). A red suite there is
 # the job's error.

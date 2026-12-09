@@ -31,8 +31,8 @@ class TestCoreScriptsAreWellFormed:
                 f"{script.name} is not valid bash:\n{result.stderr}"
 
     def test_the_installers_parse_as_bash(self, workspace_root):
-        # The installers live outside core/scripts and so fell outside the
-        # check above — a syntax error in one of them used to reach a user
+        # The installers live outside core/scripts and so outside the
+        # check above — a syntax error in one of them would reach a user
         # before anything noticed.
         scripts = [workspace_root / "install-all.sh", workspace_root / "uninstall-all.sh"]
         for tool in ("claude-code", "codex", "copilot"):
@@ -250,9 +250,9 @@ class TestCoreScriptsSupportHelp:
 
 class TestTheSuiteKeepsOutOfTheRealGateLog:
     def test_the_gate_log_is_pointed_at_tmp_for_every_test(self):
-        """The archive gate's fixture runs used to land in the serving
-        host's own test-gate.log (2026-09-02/03), interleaved with real
-        gates until nobody could read either."""
+        """The archive gate's fixture runs stay out of the serving host's
+        own test-gate.log, where they would interleave with real gates
+        until nobody could read either."""
         log = os.environ.get("AIDE_TEST_GATE_LOG", "")
         assert log, "core/tests/conftest.py must point AIDE_TEST_GATE_LOG at a temp file"
         assert "Library/Logs" not in log

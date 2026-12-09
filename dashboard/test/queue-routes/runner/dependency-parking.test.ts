@@ -1,5 +1,3 @@
-// Split out of step-and-dependency-routes.test.ts by theme.
-
 import { afterEach, describe, expect, test } from "bun:test";
 import { rmSync, existsSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -86,10 +84,8 @@ describe("a job parked on an unmerged dependency", () => {
    *  `fetch` always succeeds, and
    *  `cat-file -e ...:./archive/<folder>` reports found or not found
    *  per `archived()`. Read through a function, so one test can watch
-   *  the answer change under a live server. Simpler than the old
-   *  per-root unmerged-array mock by construction — the fixed gate asks
-   *  one root a yes/no question, not several roots an ancestry
-   *  question. */
+   *  the answer change under a live server. The gate asks one root a
+   *  yes/no question, not several roots an ancestry question. */
   function gitFor(archived: () => boolean, fetchFails = false) {
     const calls: { dir: string; args: string[] }[] = [];
     const run = async (dir: string, args: string[]) => {
@@ -179,7 +175,7 @@ describe("a job parked on an unmerged dependency", () => {
   test("only the specs root is ever asked — the project root plays no part in this question", async () => {
     // Whether a spec is archived is a fact about one folder's location
     // in one repository: the project root is never even
-    // asked, unlike the old branch-merge question this replaced.
+    // asked.
     const dir = own("aide-queue-parked-root-");
     const { bin, argvFile } = stub(dir);
     const paths = root(dir);

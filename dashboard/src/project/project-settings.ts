@@ -143,11 +143,10 @@ const RESOLVED_BY: Record<string, ReadinessCheckName> = {
 export const FIELD_OWNED_CHECKS: ReadonlySet<ReadinessCheckName> = new Set(Object.values(RESOLVED_BY));
 
 /** What `key`'s own file says is configured, and its fixed source (every key
- *  has exactly one file). `null` when nothing is
- *  configured, exactly as `configValue()` alone used to answer for every
- *  key including this one, before the Worktree links row started reading
- *  `resolveWorktreeLinks()` instead: raw `configValue()` skips the
- *  manifest's `worktreeLinks:` entirely. */
+ *  has exactly one file). `null` when nothing is configured. A manifest
+ *  key goes through its own resolver (`resolveWorktreeLinks()` and the
+ *  rest): raw `configValue()` skips the manifest, `worktreeLinks:`
+ *  included. */
 function configuredValue(
   projectDir: string,
   key: string,

@@ -239,10 +239,10 @@ async function until(check: () => boolean, budgetMs = 2000): Promise<boolean> {
 
 // `refreshSpecCaches` is the only OTHER writer of
 // the "is this archived spec's branch still on origin" cache besides a
-// landing's own fresh recheck (`land-branch/merge.ts`), and until now it
-// found things out without telling the open tab reading it — a page
-// stayed as it was until an unrelated queue event or a reload happened
-// to ask again. This test connects an SSE stream the same way a browser
+// landing's own fresh recheck (`land-branch/merge.ts`), and it tells the
+// open tab reading it what it found — without that, a page stays as it
+// was until an unrelated queue event or a reload happens to ask again.
+// This test connects an SSE stream the same way a browser
 // tab does and confirms the schedule's own finding reaches it, and that
 // the row a subsequent render draws reflects that finding.
 //
@@ -255,12 +255,12 @@ async function until(check: () => boolean, budgetMs = 2000): Promise<boolean> {
 // would have the second one answer straight out of cache without ever
 // asking git again — there is no way to force a second REAL check within
 // a fast test through the public surface this route exposes. The literal
-// stale-to-fresh flip this bug is about — and the "exactly once, not per
+// stale-to-fresh flip — and the "exactly once, not per
 // root" and "silent when unchanged" guarantees — are covered exactly and
 // deterministically in `cache-warmer.test.ts`, which calls
 // `refreshSpecCaches` directly against a hand-built `ScheduleContext`
 // with a zero-TTL checker built for the purpose. What THIS test proves
-// that the other one cannot: the notify this fix adds genuinely reaches
+// that the other one cannot: `refreshSpecCaches`'s notify genuinely reaches
 // a live SSE connection and the row an open tab redraws with is the
 // corrected one — the wiring the other suite cannot see because it never
 // opens a socket.

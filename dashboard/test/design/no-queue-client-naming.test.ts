@@ -1,8 +1,7 @@
-// The Specs page's browser code moved from src/queue-client
-// to src/specs-client so the name matches specs-list rather than the
-// queue concept. This guard makes that permanent — a rename that half
-// completes (a stale import, a glob that quietly matches zero files)
-// shows up here instead of staying silent.
+// The Specs page's browser code lives in src/specs-client, named after
+// specs-list rather than the queue concept. This guard keeps it that
+// way — a stray `queue-client` (a stale import, a glob that quietly
+// matches zero files) shows up here instead of staying silent.
 import { describe, expect, test } from "bun:test";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";

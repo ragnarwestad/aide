@@ -31,16 +31,15 @@ export const MAX_CREATE_BODY = (TITLE_MAX + DESCRIPTION_MAX) * 9 + MAX_BODY;
 export const INSTALL_TIMEOUT_MS = 120_000;
 
 export const QUEUE_DEFAULTS: QueueDefaults = {
-  // Per step. 1200 is unchanged for everything else;
-  // `implement` gets 5400 because an implement was killed at the 45-minute
-  // mark with RED and GREEN done and its tests green, mid-way through
-  // writing documentation on a twenty-file change. A correction from
+  // Per step. 1200 for everything else;
+  // `implement` gets 5400 because a twenty-file change can pass the
+  // 45-minute mark with RED and GREEN done and its tests green, mid-way
+  // through writing documentation. Set from
   // two data points, not a measurement — it lives in `queue-config.json`
   // on the serving host and should be revisited once more have run.
   // `analyze` gets 2400 for the same reason: the reviewer
-  // routine that used to be its own `review-plan` step now runs inside
-  // `analyze`, so one run does what used to be two, and the default
-  // budget for one step is no longer enough for both.
+  // routine runs inside `analyze`, so one run does the work of two
+  // steps, and the default budget for one step is not enough for both.
   timeoutSec: { default: 1200, implement: 5400, analyze: 2400 },
   permissionMode: { implement: "bypassPermissions", default: "acceptEdits" },
   // Every step runs on Claude Code's Opus until Settings saves another
@@ -190,7 +189,7 @@ export function processSettings(
  *
  *  Read from `core/scripts/lib/workflow-steps.json` — the
  *  same file `core/scripts/aide-run-spec` reads with jq, so the two
- *  sides can no longer drift apart. */
+ *  sides cannot drift apart. */
 export const DEPENDENCY_GATED_STEPS: readonly string[] = WORKFLOW_STEP_RECORDS.filter((step) => step.dependencyGated).map((step) => step.name);
 
 export const GATED = new Set<string>(DEPENDENCY_GATED_STEPS);

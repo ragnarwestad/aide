@@ -1,5 +1,3 @@
-// Split out of model-and-phase-picks.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import {
   harness,

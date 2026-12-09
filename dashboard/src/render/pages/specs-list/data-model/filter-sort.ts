@@ -49,20 +49,19 @@ export const ACTIVE_FILTER_KEY = "not-archived";
 export const STATE_FILTERS: StateFilterEntry[] = [
   // All first, and therefore the default (see DEFAULT_STATE_FILTER): a
   // spec that reaches the archive stays on the list a reader is already
-  // looking at, instead of disappearing from it. Measured before the
-  // swap — the whole archive renders in the same tenth of a second the
-  // active-only view does, so nothing here waits on paging.
+  // looking at, instead of disappearing from it. The whole archive
+  // renders in the same tenth of a second the active-only view does, so
+  // nothing here waits on paging.
   { key: "all", label: "All" },
   // CLOSED_STATE joins the exclusion: a closed spec
   // is no more "everything still going on" than an archived one is, but
   // it has its own word and must not borrow ARCHIVED_STATE's meaning
   // just to be kept out of this entry.
   { key: ACTIVE_FILTER_KEY, label: "Not archived", excludeStates: [ARCHIVED_STATE, CLOSED_STATE] },
-  // `["running"]` alone, not IN_FLIGHT (queued+running): `group-builders.ts`
-  // now folds a job's `landing` flag into this same state before it reaches
-  // here (see below), so "running" already means "running, or a step's
-  // branch is still being merged" — queued-with-no-landing is Waiting's to
-  // show, not this entry's.
+  // The spec's own `active` state, not every queued or running job:
+  // `group-builders.ts` folds a job's `landing` flag into that state, so it
+  // already means "running, or a step's branch is still being merged". A
+  // job that is only queued is Waiting's to show, not this entry's.
   { key: "active", label: "Active", where: (g) => specState(g).key === "active" },
   { key: "created", label: "Created", where: (g) => specState(g).key === "created" },
   { key: "idle", label: "Idle", where: (g) => specState(g).key === "idle" },
@@ -119,12 +118,9 @@ export const SORT_DEFAULT_DIR: Record<string, "asc" | "desc"> = {
 };
 
 export function stateFilter(key: string | undefined): StateFilterEntry {
-  // A bare "active" is the older key; an "active:<step>" is a sub-entry
-  // that no longer exists, kept alive only in an old bookmark or a reader's
-  // stored `aide_state` cookie. Both mean the same thing they always
-  // meant to a reader who never saw the sub-menu — "show me what is
-  // running" — so both resolve to the one Running entry rather than
-  // silently landing on "All".
+  // A key no entry has — an old bookmark's or a reader's stored
+  // `aide_state` cookie's "active" or "active:<step>" — falls back to
+  // the default entry, All.
   return STATE_FILTERS.find((f) => f.key === key) ?? DEFAULT_STATE_FILTER;
 }
 

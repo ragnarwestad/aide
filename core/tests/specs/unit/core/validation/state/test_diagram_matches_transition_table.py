@@ -1,8 +1,7 @@
 """The mermaid diagram in dashboard/docs/spec-transitions.md
 and core/scripts/lib/transitions.json describe the same moves. A test
 fails if either names an edge the other does not have, so the diagram
-can no longer drift from the table the way the description says it
-always could ("nothing checks that it still matches").
+cannot drift from the table.
 
 The `[*] --> created` entry edge is excluded: it precedes any table row
 (there is no phase before `created`), and every reformatted-but-

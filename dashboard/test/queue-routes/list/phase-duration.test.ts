@@ -1,5 +1,3 @@
-// Split out of history-and-freshness.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import {
   renderSpecsRows,
@@ -101,12 +99,12 @@ describe("a phase says how long it took", () => {
 
 // --- An archived row reads the queue's own memory too -----------
 //
-// `readerGroup()` used to sum only each phase file's own `Time spent:`
-// stamp — the AI session's own duration, never the worktree, the commit
-// or the push around it. Where the queue still remembers the job (a
-// recently archived spec, or a small project under its 200-job cap),
-// this reads the SAME queue-preferred figure `jobGroup()`/`emptyGroup()`
-// already draw, through the one shared `totalDuration()`.
+// A phase file's own `Time spent:` stamp is the AI session's own
+// duration, never the worktree, the commit or the push around it. Where
+// the queue still remembers the job (a recently archived spec, or a
+// small project under its 200-job cap), `readerGroup()` reads the SAME
+// queue-preferred figure `jobGroup()`/`emptyGroup()` draw, through the
+// one shared `totalDuration()`.
 describe("an archived row reads a still-remembered queue job the same way a live row does", () => {
   const NOW = Date.parse("2026-08-16T12:00:00Z");
   const KEY = "aide/aa-spec";

@@ -85,9 +85,9 @@ describe("workflow steps completed", () => {
     ]);
   });
 
-  // The line the old heuristics would have read as "analyze done": a
-  // status file saying only `create`, beside an untouched 693-byte
-  // analysis template. The parser answers from the field alone.
+  // A status file saying only `create`, beside an untouched 693-byte
+  // analysis template, has run only `create`: the parser answers from
+  // the field alone.
   test("the field is the only source — a long analysis nearby says nothing", () => {
     expect(parseStatus(withField("create") + "\n" + "Findings, at length. ".repeat(40)).workflowSteps).toEqual([
       "create",
@@ -97,9 +97,9 @@ describe("workflow steps completed", () => {
 
 // --- What each phase actually ran on -------------------------------
 
-// `aide-run-spec` has written one `- **Model (<step>):** <tool> [<model>]`
+// `aide-run-spec` writes one `- **Model (<step>):** <tool> [<model>]`
 // line per completed workflow step, beside the `Workflow
-// steps completed` line above — and until now nothing read it back.
+// steps completed` line above, and the parser reads it back.
 describe("step models", () => {
   const withLine = (line: string) =>
     ["# 244 - Status", "", "## Tracking info", "", line, ""].join("\n");

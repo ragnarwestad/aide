@@ -32,7 +32,7 @@ from ..run_spec_status_files import (
 )
 
 
-def test_a_copied_status_line_is_no_longer_corrected_by_the_step_that_runs(
+def test_a_step_already_on_the_status_line_stays_named_when_a_step_runs(
     runner, workspace, fake_claude
 ):
     """A line naming a step no commit can corroborate is either a copied
@@ -126,20 +126,13 @@ def test_a_historical_review_plan_commit_still_counts_as_completed(
 ):
     """Bash side, and the rule ("every
     archived spec whose history contains a review-plan run still
-    displays that history"). `review-plan` folded into `analyze`
-    and is no longer a step a NEW run may claim (WORKFLOW_STEPS
-    refuses it) or write as its own arc stage (WORKFLOW_ARC no longer
-    names it) — but an commit made before this change is still on disk,
-    and it must still be recognized: `WORKFLOW_ARC_RETIRED` is what
-    keeps `completed_steps_for` counting it.
-
-    Plan review labelled this a characterization test on the theory
-    that Phase 2 "never touches the commit-subject regex" — that framing
-    missed that WORKFLOW_ARC is also a FILTER on old commits, not just
-    a list of what a new run may write, and dropping review-plan from it
-    with nothing else changed made this go genuinely red (confirmed
-    empirically before WORKFLOW_ARC_RETIRED was added). It is a real RED
-    test, not a characterization one."""
+    displays that history"). `review-plan` is part of `analyze`, not a
+    step a NEW run may claim (WORKFLOW_STEPS refuses it) or write as its
+    own arc stage (WORKFLOW_ARC does not name it) — but a review-plan
+    commit already in a spec's history must still be recognized.
+    WORKFLOW_ARC is also a FILTER on old commits, not just a list of what
+    a new run may write, so `WORKFLOW_ARC_RETIRED` is what keeps
+    `completed_steps_for` counting it."""
     with_status(workspace, ["create", "analyze"])
     already_ran(workspace, ["create", "analyze", "review-plan"])
     claude = writing_claude(fake_claude, workspace)
@@ -197,10 +190,8 @@ def test_an_archive_run_finds_the_status_file_it_just_moved(runner, workspace, f
     )
 
 def test_a_spec_with_no_status_file_is_not_a_failure(runner, workspace, fake_claude):
-    """Deletes the fixture's default status file to get back to the
-    no-status-file scenario every other test in this file used to run
-    with, before the fixture got a default. Nothing to write
-    is nothing to do."""
+    """Deletes the fixture's default status file for a spec that has
+    none. Nothing to write is nothing to do."""
     status_path = workspace["specs"] / workspace["folder"] / "4-status.md"
     status_path.unlink()
     subprocess.run(["git", "-C", str(workspace["specs"]), "add", "-A"], check=True)
@@ -285,8 +276,7 @@ def test_the_state_file_names_the_step_the_run_just_added(runner, workspace, fak
     assert written["completedPhases"] == ["create", "analyze"]
 
 def test_a_historical_model_line_survives_untouched(runner, workspace, fake_claude):
-    """Risk analysis (3-solution.md): specs archived before
-    this change still carry the old, centralized `Model (<step>):` lines
+    """An archived spec can carry centralized `Model (<step>):` lines
     — left exactly as they are, not migrated, when a later step's own
     write touches the rest of the file."""
     with_status(workspace, ["create"], models={"create": "claude claude-opus-5"})
@@ -313,8 +303,8 @@ def test_a_step_that_ends_after_the_analysis_does_not_bring_implement_back(
     runner, workspace, fake_claude
 ):
     """The analysis reset the line to `create, analyze`. A later run that
-    stops finds the earlier implement commit in the log, and used to write
-    `implement` onto the line again; the run's commit for the line carries
+    stops finds the earlier implement commit in the log, and must not write
+    `implement` onto the line again: the run's commit for the line carries
     nothing when the analysis is newer than that commit."""
     with_status(workspace, ["create", "analyze"])
     already_ran(workspace, ["create", "analyze", "implement", "analyze"])

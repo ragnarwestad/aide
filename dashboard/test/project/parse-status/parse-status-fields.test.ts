@@ -1,5 +1,3 @@
-// Split out of parse-status.test.ts by theme.
-//
 // Every observed progress-line variant parses (fixtures
 // are copies of REAL status files from aide-specs and paceup); a file
 // without a recognizable line yields unknown progress; the phase is
@@ -75,11 +73,10 @@ describe("phase", () => {
     expect(parseStatus("# X - Status\n\nProse only.\n").phase).toBeNull();
   });
 
-  // A step wrote `Waiting` where the notation
-  // table asks for `⬜`. Phase detection used to search the section's
-  // raw text for the symbol, so a phase whose only open row is spelled
-  // out read as settled — and with no later symbol anywhere, the whole
-  // file read as `done` and the Edit page offered nothing to tick.
+  // A step may write `Waiting` where the notation table asks for `⬜`.
+  // Searching the section's raw text for the symbol would read such a
+  // phase as settled — and with no later symbol anywhere, the whole
+  // file as `done`, leaving the Edit page nothing to tick.
   test("a phase whose only open row is written in words is still the current phase", () => {
     expect(parseStatus(openPhase.replace("| c    | ⬜     |       |", "| c    | Waiting |       |")).phase).toBe(
       "Phase 2: GREEN",
@@ -283,12 +280,12 @@ describe("archiveHeldBackApplies", () => {
     expect(archiveHeldBackApplies(ACCEPTANCE_CRITERIA_UNTICKED_NOTE, ["analyze", "implement"])).toBe(true);
   });
 
-  // The state the note exists for, and the one it used to be dropped in.
-  // `implement` lands nothing — it falls through the landing dispatch by
-  // design — so its own copy of `4-status.md` stays on its branch until
-  // archive merges it, and the done list read off the default branch
-  // cannot name it. Every row waiting on a tick therefore said nothing
-  // about why archive was not moving.
+  // The state the note exists for. `implement` lands nothing — it falls
+  // through the landing dispatch by design — so its own copy of
+  // `4-status.md` stays on its branch until archive merges it, and the
+  // done list read off the default branch cannot name it. Without git's
+  // list, a row waiting on a tick would say nothing about why archive
+  // is not moving.
   test("the note applies when only git proves implement ran, its work still on the branch", () => {
     expect(
       archiveHeldBackApplies(ACCEPTANCE_CRITERIA_UNTICKED_NOTE, ["create", "analyze"], ["analyze", "implement"]),

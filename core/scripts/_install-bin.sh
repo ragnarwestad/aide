@@ -12,9 +12,8 @@
 
 # Every regular file in core/scripts except the installers themselves and
 # the repo-only build helper: a script that lands without an installer
-# entry never reaches the serving host (aide-record-test-run, spec-state.sh,
-# aide-resolve-test-cmd and spec-transitions.sh each cost an evening of
-# refused jobs before they were listed), so nothing is listed any more.
+# entry never reaches the serving host and its jobs are refused there, so
+# the list is read from the directory rather than kept by hand.
 _core_bin_scripts() {
   local d="$1" f
   for f in "$d"/*; do

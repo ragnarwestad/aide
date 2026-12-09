@@ -4,16 +4,11 @@ import { row, openKeys } from "../../fixtures.ts";
 
 // --- While a spec is busy, its row offers Cancel and nothing else ---
 //
-// Split out of row-status-and-controls.test.ts by theme.
-//
-// The row's controls used to be governed step by step: only
-// the boxes the in-flight job named were disabled, and everything else on
-// the row stayed live. Seen in practice — `implement`
-// running, its spinner up, and the other three phase boxes still
-// tickable, "more" still setting a model for a job that could not be
-// started, and a second Run one press away. The queue refuses that
-// press ("already running on this spec"), so the row was promising
-// what the page could not keep.
+// The row's controls are not governed step by step: with `implement`
+// running, the other three phase boxes still tickable, "more" still
+// setting a model for a job that could not be started, and a second Run
+// one press away, the row would promise what the page cannot keep — the
+// queue refuses that press ("already running on this spec").
 //
 // ONE rule, read off the SPEC's state: while any job is in flight —
 // queued, running, or parked at a gate — the row offers exactly what

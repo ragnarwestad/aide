@@ -1,4 +1,4 @@
-// The fake #jobrows table, extracted out of fixtures.ts, and the patch
+// The fake #jobrows table for fixtures.ts, and the patch
 // that lets a happy-dom table take rows the way a browser's does.
 import type { Window } from "happy-dom";
 

@@ -1,5 +1,5 @@
-// Self-contained fake-DOM control builders, extracted out of harness()
-// in fixtures.ts so that function can stay focused on wiring rather
+// Self-contained fake-DOM control builders, kept out of harness()
+// in fixtures.ts so that function stays focused on wiring rather
 // than construction. Each builder here takes the row-form id it
 // belongs to as an explicit argument, rather than closing over
 // harness()'s own ROW_FORM local.

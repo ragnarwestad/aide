@@ -1,6 +1,6 @@
 // The movers: each changes one row's Status cell and answers the whole file,
-// or `null` when the row is not there to change. Split from `index.ts`, whose
-// row reader they share (code-health line limit).
+// or `null` when the row is not there to change. They share `index.ts`'s row
+// reader.
 import { FAILED_MARK, NOT_VERIFIED_MARK, cleanFailNote, isFailedMark, isNotVerifiedMark, type CheckState } from "./not-verified.ts";
 import { DONE_MARK, OPEN_MARK, dataRowIndices, isAcceptanceHeading, isDoneMark, phaseSections, tableCells } from "./index.ts";
 

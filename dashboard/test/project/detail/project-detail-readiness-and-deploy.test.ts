@@ -1,5 +1,3 @@
-// Split out of project-detail-route.test.ts by theme.
-
 import { afterEach, describe, expect, test } from "bun:test";
 import { rmSync } from "node:fs";
 import { join } from "node:path";
@@ -307,13 +305,10 @@ describe("the Deploy tab of the board's own project", () => {
   });
 });
 
-// The Projects-list banner these two tests originally proved is
-// gone, but the schedule-level guarantee they prove — a hung origin never
-// blocks a request, and never stalls the OTHER projects' own ticks — is
-// still real, and `/projects/<name>?tab=deploy` makes the exact same
-// `peekDrift` read the list used to. Ported from `projects-route.test.ts`
-// rather than dropped.
-describe("refreshDrift's schedule-level guarantees (ported from the /projects route)", () => {
+// The schedule-level guarantee: a hung origin never blocks a request,
+// and never stalls the OTHER projects' own ticks. `/projects/<name>?tab=deploy`
+// makes the `peekDrift` read these tests go through.
+describe("refreshDrift's schedule-level guarantees", () => {
   test("an origin that never answers does not hold a project's Deploy tab up", async () => {
     const root = projectsRoot({ aide: INSTALLS });
     const settledRun = settled(root, "aide").run;

@@ -1,5 +1,3 @@
-// Split out of history-and-freshness.test.ts by theme.
-
 import { afterEach, describe, expect, test } from "bun:test";
 import { rmSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -13,17 +11,13 @@ const start: typeof startServer = (extra, projects, specs, status, state, mirror
 afterEach(() => harness.cleanup());
 
 // The FILES say what has happened to a spec — not the queue's
-// own record of what it ran. The two used to be unioned, so either one
-// being true was enough, which is how an archive job that finished
-// without moving anything counted as an archived spec.
-// One record says how far a spec has got. The dashboard used
-// to GUESS — 2-analysis.md over 400 bytes meant analysed, a "Plan
-// review" heading in 3-solution.md meant reviewed, 100% in 4-status.md
-// meant implemented. The first of those marked a spec
-// analysed before any analyze had run: its untouched analysis template
-// is 693 bytes and carries a placeholder the check did not know. The
-// row then offered review-plan, and review-plan ran three times against
-// an empty template.
+// own record of what it ran. A union of the two, where either one being
+// true is enough, would count an archive job that finished without
+// moving anything as an archived spec.
+// One record says how far a spec has got, and nothing is guessed from
+// a file's size or headings: an untouched analysis template is 693 bytes
+// and carries a placeholder, so a size check would mark a spec analysed
+// before any analyze has run.
 describe("the steps a spec has had say so themselves", () => {
   const specDir = (dir: string) => join(dir, "root", "aide", "specs", "81-queue-and-runner");
 

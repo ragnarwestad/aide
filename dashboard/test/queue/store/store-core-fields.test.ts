@@ -109,8 +109,8 @@ test("a Land branch survives a store restart while old jobs need no branch (AC-1
 });
 // --- The store says when it changed --------------------------------
 
-// The page used to ask every five seconds whether anything had moved.
-// It asks nothing now: the server tells it. Every write to a job goes
+// The page does not poll for whether anything has moved: the server
+// tells it. Every write to a job goes
 // through one of three methods here, so one hook on the three of them
 // is the whole of the server's half of "something changed" — and a
 // write that was REFUSED changed nothing, so it must stay silent, or

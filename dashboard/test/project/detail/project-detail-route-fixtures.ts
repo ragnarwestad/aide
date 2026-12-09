@@ -1,15 +1,9 @@
-// Shared test data for the project-detail-route suite, split by theme
-// across project-detail-page.test.ts and project-detail-readiness-and-deploy.test.ts
-// (split out of project-detail-route.test.ts).
+// Shared test data for project-detail-page-and-settings.test.ts and
+// project-detail-readiness-and-deploy.test.ts.
 //
-// A project's own page, served live.
-//
-// Everything the description asks for was already computed somewhere —
-// `assessProjectReadiness` says why a run cannot start, `configValue`
-// reads the file — and the reader could see none of it. Readiness ran
-// once, at Add, and travelled to the browser as a query-string notice
-// that is gone on the next load; the project's page itself was a
-// batch-generated file with no server behind it to ask git anything.
+// A project's own page, served live. It shows what is already computed
+// elsewhere — `assessProjectReadiness` says why a run cannot start,
+// `configValue` reads the file — and asks git when it is read.
 //
 // The questions here are the wiring ones: that the page is SERVED (so
 // the answer is current at the moment it is read, not at the moment

@@ -277,9 +277,9 @@ async function tickBaseSha(
 //
 // The ACCEPTANCE rows, not the whole file's: the Phase tables gate
 // nothing (archive's only gate is the Acceptance section), so an implement run that left one of its own rows
-// unticked used to keep the note — and the "held back" wording with
-// it — standing on a spec whose person had judged everything that
-// was theirs to judge.
+// unticked must not keep the note — and the "held back" wording with
+// it — standing on a spec whose person has judged everything that
+// is theirs to judge.
 // A press from the list draws no file-level base sha: it takes the sha
 // of the read it has just made, and the row-level guard above is what
 // refuses a row that moved.

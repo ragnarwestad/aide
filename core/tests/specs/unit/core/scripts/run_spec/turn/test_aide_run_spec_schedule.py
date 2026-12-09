@@ -164,9 +164,8 @@ def test_an_analyze_prompt_still_asks_for_a_commit_message(runner, workspace, fa
 
 def test_a_job_that_leaves_a_file_uncommitted_still_gets_it_committed_and_pushed(runner, workspace, fake_claude, origin):
     """The generic commit loop that picks up whatever a session leaves
-    dirty runs for `schedule` now, the same as for every other command —
-    it is no longer bypassed on the way to a guard that only ever looked
-    for commits the session made itself."""
+    dirty runs for `schedule`, the same as for every other command, not
+    only for commits the session made itself."""
     with_prompt(workspace)
     claude = job(fake_claude, 'echo "left behind" > "$PWD/scratch.txt"\n' + FINISHED)
     rc, out, _ = schedule(runner, workspace, claude)

@@ -57,8 +57,7 @@ def test_the_prompt_states_the_step_time_limit(runner, workspace, fake_claude, c
 def test_a_dirty_project_tree_does_not_stop_the_run(runner, workspace, fake_claude):
     """The run works in a worktree cut from origin's default
     branch, so nothing in the main checkout reaches it — dirty or not.
-    A stray file used to refuse every job touching the repo, however
-    unrelated it was to the spec being run."""
+    A stray file refuses no job touching the repo."""
     (workspace["project"] / "scratch.txt").write_text("uncommitted\n")
     claude = writing_claude(fake_claude, workspace)
     rc, out, _ = run(runner, workspace, claude, command="implement")
@@ -346,10 +345,9 @@ def test_the_self_copy_marker_does_not_reach_the_step(runner, workspace, fake_cl
 def test_a_run_starts_from_the_default_branch_not_the_last_job_s(runner, workspace, fake_claude):
     """The previous job leaves its spec branch checked out. Starting
     there would base new work on stale code — and if that branch was
-    merged and deleted upstream, the pull fails outright, which is how
-    this was found.
+    merged and deleted upstream, the pull fails outright.
 
-    The step no longer runs in the main checkout at
+    The step does not run in the main checkout at
     all, so what is asserted is the branch the WORKTREE was cut from. The
     main checkout's own branch is not asserted here.
     """

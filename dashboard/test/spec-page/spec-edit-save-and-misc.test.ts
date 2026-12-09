@@ -1,4 +1,4 @@
-// Split out of spec-save.test.ts by theme: the edit page's own retired
+// The edit page's own retired
 // address, the ordinary Save path and its refusals, the description's
 // size cap, two specs sharing one checkout, and Save against an
 // archived spec.

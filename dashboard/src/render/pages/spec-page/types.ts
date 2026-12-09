@@ -45,7 +45,7 @@ export interface SpecCheckView {
 export interface SpecChecksView {
   rows: SpecCheckView[];
   /** The file's own current phase. Carried for a reader of the view;
-   *  which rows are BOXES no longer follows from it — only the
+   *  which rows are BOXES does not follow from it — only the
    *  `## Acceptance criteria` rows are ever tickable (see `checklist`). */
   phase?: string;
   baseSha?: string;
@@ -122,8 +122,8 @@ export interface SpecPageView {
   /** Where the Description tab's Save posts. */
   saveAction: string;
   /** Where the Overview tab's checks form posts. Its own
-   *  route, and therefore its own commit: a person no longer has to
-   *  open the description's editor in order to tick a box. */
+   *  route, and therefore its own commit: a person ticks a box without
+   *  opening the description's editor. */
   tickAction: string;
   /** The spec's own checks. Absent for a spec whose
    *  `4-status.md` has no phase section at all. */

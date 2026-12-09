@@ -163,18 +163,6 @@ def test_ordinary_progression_removes_a_stale_held_back_section(script, project,
     assert "Archive held back" not in text, text
 
 
-# --- an open row no longer blocks archive ----------------------
-#
-# Every one of the tests this comment replaces pinned the tick-based
-# `held-back` refusal — an in-progress row, a genuinely blocking row over
-# an earlier unstarted one, every other open notation symbol,
-# `implement` present with an unstarted row (through both the `## Phase`
-# and `## Checklist` headings), and the stale-section replace/no-
-# duplicate behavior around it. Archive no longer reads the checklist to
-# decide anything, so none of that machinery exists to pin any more —
-# see the tests below for what replaced it.
-
-
 # --- archived -----------------------------------------------
 
 
@@ -260,9 +248,8 @@ def test_group_archive_with_every_member_moved_is_already_archived(script, proje
 
 
 def test_archiving_removes_a_stale_held_back_section(script, project, specs):
-    """A section written by the OLD gate, before this change landed, is
-    cleared on the way through rather than left to rot on an otherwise
-    finished spec."""
+    """A stale `## Archive held back` section is cleared on the way
+    through rather than left to rot on an otherwise finished spec."""
     configure(project, specs)
     body = status_md("create, analyze, implement", phase("Phase 1: RED", ["| a | ⬜ | |"])) + \
         "\n## Archive held back\n\n- a (Phase 1: RED) — tick it on the spec's page\n\n---\n"

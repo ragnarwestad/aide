@@ -77,17 +77,16 @@ export function phaseSubRows(g: SpecGroup, opts: SpecsPageOptions, now: number, 
   // The server worked it out from the job as it stands — the row does
   // not re-derive it, so a live box and the route that takes its tick
   // can never disagree about where the tail starts. Empty for every
-  // job that is not running, which is what keeps the brief `queued`
-  // window between two steps looking exactly as it does today.
+  // job that is not running, so no box is live in the brief `queued`
+  // window between two steps.
   const editable = new Set(g.lead?.editableSteps ?? []);
   // Every sub-row's tag and its cells, kept apart because the tag
-  // carries the step and the cells carry the line. There is no cell
-  // spanning them any more: the row's one action moved beside the
-  // state, and the phase lines took the left edge it left
-  // — which is where "left of the phases" always meant.
+  // carries the step and the cells carry the line. No cell spans them:
+  // the row's one action sits beside the state, and the phase lines
+  // take the left edge.
   const lines: { tag: string; cells: string }[] = [];
   // A caption heads a control: a locked row draws the same AI
-  // and model selects a live one does now, so it heads them the same
+  // and model selects a live one does, so it heads them the same
   // way — the only reason this stays conditional at all is `aiPicker`'s
   // own rule, one tool configured is nothing to choose between.
   // The row's action, state and totals stand on the head row's second

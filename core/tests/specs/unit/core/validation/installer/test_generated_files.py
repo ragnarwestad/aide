@@ -1,9 +1,6 @@
 """What the installers generate rather than copy: AGENTS.md, the
 spec-structure skill, the skills each tool reads, and a spec rendered as
 HTML.
-
-Split out of test_core_scripts.py 2026-09-04 (1064 lines); the tests are
-unchanged and keep their names.
 """
 
 import os
@@ -42,8 +39,8 @@ class TestBuildAgentsMd:
     """AGENTS.md must carry rule BODIES only, never their YAML frontmatter.
 
     The rules are concatenated for Copilot/Codex, which have no concept of
-    Claude Code's paths frontmatter — before the fix, the raw `paths:` block
-    from spec-structure.md leaked into AGENTS.md as body text.
+    Claude Code's paths frontmatter, so the raw `paths:` block from
+    spec-structure.md would otherwise reach AGENTS.md as body text.
     """
 
     def test_output_contains_no_rule_frontmatter(self, workspace_root, tmp_path):

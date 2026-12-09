@@ -1,8 +1,6 @@
 """Ways of invoking the runner beyond the plain one: a traced run, a
 create, a schedule — and the small answers a test asks about a run
 afterwards.
-
-Split out of conftest.py 2026-09-04; unchanged, and each keeps its name.
 """
 
 import contextlib

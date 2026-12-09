@@ -1,10 +1,9 @@
-// Every control on this page used to be a plain form POST: the browser
-// navigated on the click, so the button froze mid-navigation with
-// nothing to say for itself, and the 303 landed on a page whose render
+// Every control on this page posts from here, never as a plain form
+// POST: a browser navigation freezes the button mid-navigation with
+// nothing to say for itself, and the 303 lands on a page whose render
 // asks git once per spec — several seconds later, at the top of the
-// list, away from the row the reader was watching. Merge was fixed
-// first; Run, Cancel and Create got the same
-// treatment and took the navigation out of the REFUSAL path too.
+// list, away from the row the reader was watching. A refusal does not
+// navigate either.
 //
 // Same request, same route; the answer is JSON, read here, and the
 // markup stays a real form so the fields it posts are the form's own.

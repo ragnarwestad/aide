@@ -1,9 +1,6 @@
 """The branch a run works on: reused or refused, brought up to the
 default branch, taken from origin rather than this machine, retried
 after a losing race, and never reused once it has landed.
-
-Split out of test_aide_run_spec_pushing.py 2026-09-04; the tests are
-unchanged and keep their names.
 """
 
 import json
@@ -277,8 +274,8 @@ def test_a_reused_branch_is_taken_from_origin_not_from_this_checkout(
     """The branch is a shared thing; this machine's ref is one copy of it.
     A resolve done anywhere else leaves the serving host at the old tip,
     and reusing that ref re-runs the step against the code the conflict
-    was already resolved away from. Seen on 2026-08-21: two
-    Runs refused for a conflict fixed and pushed an hour earlier."""
+    was already resolved away from, refusing it for a conflict that is
+    fixed and pushed."""
     project = workspace["project"]
     branch = "aide/81-queue-and-runner"
     behind = commit_on_branch(project, branch, "first.txt", "the tip this machine knows\n", "branch side")
@@ -448,7 +445,7 @@ def test_a_second_run_after_a_self_pushing_step_does_not_see_a_diverged_branch(
     runner, workspace, fake_claude, fetchable_origin, tmp_path
 ):
     """Reusing `test_a_branch_that_has_diverged_from_origin_refuses_by_name`'s
-    own oracle: a branch this fix left consistent between local and
+    own oracle: a branch a self-pushing step left consistent between local and
     origin must not refuse a later run as diverged from itself."""
     sha_marker = tmp_path / "pushed-sha.txt"
     claude = self_pushing_claude(fake_claude, sha_marker)

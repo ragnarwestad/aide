@@ -97,8 +97,8 @@ export const ACCEPTANCE_CRITERIA_UNTICKED_NOTE =
  *  design). `doneSteps` prefers the state file on the default branch,
  *  and implement's own copy of it stays on the branch until archive
  *  merges it — so that list cannot name implement in exactly the state
- *  this note exists for, and the note was dropped from every row waiting
- *  on a tick. `historyDone` is the git-proved list, unlanded branches
+ *  this note exists for, and alone would drop the note from every row
+ *  waiting on a tick. `historyDone` is the git-proved list, unlanded branches
  *  included, and the same signal the phase line already reads
  *  to draw Implement as done.
  *

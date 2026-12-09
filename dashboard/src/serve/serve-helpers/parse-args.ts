@@ -88,7 +88,7 @@ export function parseArgs(argv: string[]): ServerOptions {
   // The nav is the same entries whatever the projects are — a project
   // is reached from the Projects page, not from the bar. `serve.ts`'s
   // own fallback computes the identical constant when this is unset, so
-  // setting it here only with `root` is not load-bearing any more.
+  // setting it here only with `root` is not load-bearing.
   if (root) opts.navEntries = navEntries();
   return opts;
 }

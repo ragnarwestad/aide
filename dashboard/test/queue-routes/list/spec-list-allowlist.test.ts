@@ -1,5 +1,3 @@
-// Split out of spec-list-rendering.test.ts by theme.
-
 import { afterEach, describe, expect, test } from "bun:test";
 import { join } from "node:path";
 import { JOB, setupQueueRoutesHarness } from "../fixtures.ts";
@@ -8,11 +6,11 @@ const { harness, start } = setupQueueRoutesHarness();
 
 afterEach(() => harness.cleanup());
 
-// A project taken out of the queue's allowlist (aide-dashboard, folded
-// into aide) still has its jobs in the 200-job history, and
-// the page kept them as rows: three specs of a project that no longer
-// exists, with a Run button that could only be refused. The row list is
-// what the queue may run; a dead project's history is not on it.
+// A project taken out of the queue's allowlist still has its jobs in
+// the 200-job history. The row list is what the queue may run, so a
+// dead project's history is not on it: as rows, its jobs would be specs
+// of a project that no longer exists, with a Run button that could only
+// be refused.
 describe("jobs of a project no longer in the allowlist are not rows", () => {
   test("a mirror carrying a retired project's jobs renders none of them", async () => {
     const dead = { ...JOB, project: "aide-dashboard", specFolder: "01-first" };

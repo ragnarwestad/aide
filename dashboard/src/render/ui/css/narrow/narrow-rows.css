@@ -8,9 +8,8 @@
      width, no side padding), since it overrides both. The pips are drawn on a phone: alone at the
      left of its line the badge reads as a stray, and the pips say at a
      glance what the phase lines under a shut row cannot. */
-  /* The pips and the badge are two cells of the flex line now, in that
-     order, so nothing here places them: the grid this rule used to build
-     existed only because both lived inside the one State cell. */
+  /* The pips and the badge are two cells of the flex line, in that
+     order, so nothing here places them. */
   table.list tr.specstate .badgeslot { justify-self: center; }
   /* And its cell takes the state column's own width, so the badge
      centres over the phase states rather than over whatever its own

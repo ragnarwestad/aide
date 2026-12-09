@@ -158,14 +158,13 @@ describe("QueueStore", () => {
     expect(onDisk.sort()).toEqual([first.job.id, second.job.id].sort());
   });
 
-  // Three jobs on this machine were posted with
-  // a gate before the stop between steps was removed, and their records
-  // are still in the mirror. A retired FIELD is ignored, like every
-  // other unknown key; a retired STATE fails the state check and takes
-  // its own row with it, which is the rule a corrupt row has always
-  // had — but it must take only its own. A boot that threw, or that
-  // dropped the rest of the file with it, would lose every job on the
-  // page for the sake of one from August.
+  // A mirror can still hold jobs posted with a gate between steps: a
+  // `gateAfter` field, an `awaiting-approval` state. A retired FIELD is
+  // ignored, like every other unknown key; a retired STATE fails the
+  // state check and takes its own row with it, which is the rule for any
+  // corrupt row — but it must take only its own. A boot that threw, or
+  // that dropped the rest of the file with it, would lose every job on
+  // the page for the sake of one old row.
   test("a record mirrored with gateAfter or awaiting-approval does not take the file down", () => {
     const store = new QueueStore({ mirrorPath, defaults: DEFAULTS, resolve });
     const keep = store.enqueue(REQ);

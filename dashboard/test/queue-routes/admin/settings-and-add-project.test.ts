@@ -1,5 +1,3 @@
-// Split out of project-settings.test.ts by theme.
-
 import { afterEach, describe, expect, test } from "bun:test";
 import { rmSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

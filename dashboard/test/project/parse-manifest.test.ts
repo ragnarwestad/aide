@@ -1,6 +1,5 @@
-// A manifest written before the description keys were dropped still reads:
-// the keys nothing uses are left out of the result, the way `schedule` and
-// `criteriaChecks` are.
+// A manifest that carries keys nothing reads still parses: those keys are
+// left out of the result, the way `schedule` and `criteriaChecks` are.
 import { describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

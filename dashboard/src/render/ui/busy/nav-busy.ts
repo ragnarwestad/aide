@@ -1,10 +1,10 @@
 // A link that leaves this page for another document says so the moment
 // it is clicked, on every page, as a pressed button does.
 //
-// It used to be `specs-client.ts`'s own `markGoing()`, bound only in
-// that bundle, which only the Specs list page loads. Moved here so it
-// runs wherever `pageShell` does — the spec page's own tabs among them,
-// two of which (Checks, Logs) load no page script of their own at all.
+// A head script rather than part of `specs-client.ts`, which only the
+// Specs list page loads: it runs wherever `pageShell` does — the spec
+// page's own tabs among them, two of which (Checks, Logs) load no page
+// script of their own at all.
 //
 // It does NOT `preventDefault()`. There is nothing to intercept: the
 // browser's own navigation is correct, and re-implementing a page load

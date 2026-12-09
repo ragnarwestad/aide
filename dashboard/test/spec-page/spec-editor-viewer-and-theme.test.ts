@@ -1,9 +1,8 @@
 // The client script's editable construction path and its
 // dark-mode/mode-switch wiring. This bundle only ever
-// mounts over an editable `<textarea>` sibling — the read-only branch
-// that used to live here (`Editor.factory({ viewer: true })`) moved to
-// spec-viewer-client.ts/spec-viewer-client.test.ts, built on the
-// vendor's own dedicated Viewer entry point instead.
+// mounts over an editable `<textarea>` sibling; the read-only view is
+// spec-viewer-client.ts, built on the vendor's own dedicated Viewer
+// entry point.
 //
 // Exercised against the REAL, MINIFIED bundle `static.ts` builds for
 // the browser — not the source file directly, which cannot resolve

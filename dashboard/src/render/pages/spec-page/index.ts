@@ -23,10 +23,8 @@
 // and whether it requires acceptance ticking are the banner's,
 // visible on every tab rather than one.
 //
-// The reload went with that split. This page refreshed itself every ten
-// seconds on every tab, which is why editing the description lived on a
-// page of its own: a timer wipes a half-typed textarea and a half-ticked
-// list. No tab reloads now. The Steps tab, which moves while a step runs
+// No tab reloads itself: a timer would wipe a half-typed textarea and a
+// half-ticked list. The Steps tab, which moves while a step runs
 // and holds no form, follows its job in place through the page script
 // (`renderSpecStepsFollowParts`). Every banner fact — whether it requires
 // acceptance ticking, whether it is archived — is
@@ -34,12 +32,10 @@
 // button beside it.
 //
 // Activity and Steps are the lead job's, through the JOB page's own
-// functions. Not copies of them: `development.md` names the
-// two-copies-of-one-shape problem three times over as this repo's own
-// recurring mistake, and a second tab bar would be the fourth.
+// functions, not copies of them: a second tab bar would drift apart
+// from the first as soon as one is changed.
 //
-// Split by theme into spec-page/ (split spec-page.ts by theme):
-// types.ts (the view types), tabs.ts (paths, tabs, file/phase maps),
+// The parts: types.ts (the view types), tabs.ts (paths, tabs, file/phase maps),
 // overview.ts (the banner's own facts — archived read-only, the
 // settings tracking control editable — the checklist,
 // Reopen), panels.ts (the document tabs) and ask-dialog.ts (the

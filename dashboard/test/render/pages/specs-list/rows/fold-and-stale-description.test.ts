@@ -4,8 +4,6 @@ import { renderSpecsRows, type ArchivedSpecView, type QueueRowView, type SpecsPa
 import { t } from "../../../../../src/i18n";
 import { row, specTarget, openRowsAt, runLine } from "../../fixtures.ts";
 
-// Split out of grouping.test.ts by theme.
-
 // A description changed since the analysis takes analyze back
 // from done. Nothing is blocked — a person who knows the edit was
 // cosmetic can still start `implement`. The explanation itself is the

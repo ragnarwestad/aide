@@ -25,9 +25,8 @@ describe("a press locks every control on its spec", () => {
     otherRow: h.otherRowSelect.disabled,
   });
 
-  // The bug itself, stated as its own case: Run's button is not a
-  // descendant of the form it submits, so the old descendants-only
-  // lookup could neither disable it nor make it busy.
+  // Run's button is not a descendant of the form it submits, so a
+  // descendants-only lookup could neither disable it nor make it busy.
   test("Run is locked and busy although its button sits outside its form", async () => {
     let seen = { disabled: false, busy: false, title: "" };
     const h = harness((url) => {

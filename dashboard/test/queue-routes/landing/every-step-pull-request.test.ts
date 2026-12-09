@@ -16,10 +16,7 @@ afterEach(() => {
 
 // --- Merge the code, or open a pull request ---------------------
 //
-// Split out of stopped-and-every-step.test.ts by theme.
-//
-// Everything else lands code straight onto the default branch, which
-// is the only behaviour there has ever been. A project whose team
+// Everything else lands code straight onto the default branch. A project whose team
 // reviews its code says so in its committed manifest, and then archive
 // lands the PLAN and leaves the code on its branch for the pull
 // request `aide-run-spec` opened. The specs root is never gated: an
@@ -188,10 +185,9 @@ describe("a project can leave its code for a pull request", () => {
   }, 20000);
 
 
-  // `pushError` is `prError`'s sibling — `aide-run-spec` has
-  // reported it in its result JSON since before this spec, but nothing
-  // on the dashboard side ever read it, so a step whose push failed
-  // reported `completed` with nothing on the row to explain why.
+  // `pushError` is `prError`'s sibling in `aide-run-spec`'s result
+  // JSON: the dashboard reads it, so a step whose push failed has the
+  // reason on its row rather than a bare `completed`.
   test("a push failure is reported on the step's own job", async () => {
     const dir = own("aide-328-pusherror-");
     const paths = repos(dir);

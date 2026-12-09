@@ -1,6 +1,6 @@
 // Which model and AI a phase is actually ON — the pure resolution rules
-// `modelPicker`/`aiPicker`/`phaseCaptionCells` render, split out by
-// theme so the reasoning and the markup that reads it are not one file.
+// `modelPicker`/`aiPicker`/`phaseCaptionCells` render, in a file of
+// their own so the reasoning and the markup that reads it stay apart.
 
 import type { SpecsPageOptions } from "./";
 import { shortNameFrom } from "../../../queue/providers/short-name.ts";

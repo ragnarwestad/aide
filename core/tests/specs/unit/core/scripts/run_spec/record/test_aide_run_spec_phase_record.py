@@ -2,9 +2,6 @@
 info, the tokens and the effort beside it, how many attempts it took —
 and reopening or resetting a spec, which draws a line under everything
 before it.
-
-Split out of test_aide_run_spec_records.py 2026-09-04; the tests are
-unchanged and keep their names.
 """
 
 import json
@@ -392,12 +389,10 @@ def test_a_run_with_no_cost_of_its_own_keeps_the_earlier_total(runner, workspace
 def test_the_stamped_time_covers_the_step_not_the_ai_session_alone(
     runner, workspace, fake_claude
 ):
-    """The `Time spent:` bullet is the STEP's own span (2026-09-08).
-
-    It used to start beside the AI session, so the checkout, the
+    """The `Time spent:` bullet is the STEP's own span: the checkout, the
     worktree, the branch, the archive pre-check and the reading of what
-    came back all fell outside the figure the phase file stamped — a
-    part of the step presented as the whole. The invariant that holds in
+    came back all fall inside the figure the phase file stamps, not the
+    AI session alone. The invariant that holds in
     every run, fast or slow: the stamp is never SHORTER than the
     session's own `durationSec`, which the run reports in its JSON.
     """

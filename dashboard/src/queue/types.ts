@@ -367,8 +367,8 @@ export interface Job {
   /** The one machine-readable class of refusal: a merge that failed on a
    *  real conflict. Stored on the job rather
    *  than passed, because a landing happens with nobody's browser
-   *  attached — the one-shot redirect the Merge button used to carry it
-   *  in has no equivalent here. Cleared, like `error`, the moment a
+   *  attached — there is no redirect to carry it in. Cleared, like
+   *  `error`, the moment a
    *  landing succeeds.
    *
    *  The ROW does not act on it: `archive`

@@ -266,15 +266,12 @@ const MAX_MARK_LENGTH = 30;
  *  on the list rather than quietly reporting a spec finished.
  *
  *  One predicate, asked by `parseStatusChecks`, `tickStatusLine` and
- *  (through the first of those) `parseStatus`. Three separate
- *  string comparisons answering this same question is exactly how a fix
- *  in one of them stayed invisible to the other two.
+ *  (through the first of those) `parseStatus`: three separate string
+ *  comparisons answering the same question let a fix in one of them
+ *  stay invisible to the other two.
  *
  *  A second implementation of this same rule exists in bash, in
- *  `core/scripts/aide-run-spec`'s `total_progress_for` — the bash
- *  implementation that used to live in `core/scripts/aide-archive-spec`
- *  (`is_done_mark`/`is_unstarted_mark`/`table_row`) was removed: that script no longer
- *  reads a Phase table at all. No
+ *  `core/scripts/aide-run-spec`'s `total_progress_for`. No
  *  shared source between the two languages; change one and check the
  *  other.
  *
@@ -425,5 +422,5 @@ export { tickStatusLine, markNotVerifiedStatusLine, untickStatusLine, markFailed
 
 export { notVerifiedCount, failedCount, cleanFailNote, failNoteTooLong, FAIL_NOTE_MAX, checkStateOf, type CheckState } from "./not-verified.ts";
 
-// What used to live here too, in parts beside this file.
+// The parts beside this file, re-exported for callers of this module.
 export { archiveHeldBackReason, acceptanceCriteriaUnticked, acceptanceRowsOf, ACCEPTANCE_CRITERIA_UNTICKED_NOTE, archiveHeldBackApplies, clearArchiveHeldBack, latestRoundBoundary, reopenedRound } from "./held-back.ts";

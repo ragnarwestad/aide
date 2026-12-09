@@ -1,19 +1,11 @@
-// Shared test data for the archived-specs suite, split by theme across
-// archived-specs-filters.test.ts, archived-specs-row.test.ts,
-// archived-specs-reopen-and-landing.test.ts, archived-specs-search.test.ts
-// and archived-specs-misc.test.ts (split out of archived-specs.test.ts).
+// Shared test data for the archived-specs suite: archived-specs-filters,
+// -row, -reopen-and-landing, -search and -misc.
 //
-// An archived spec is a row on the Specs list.
-//
-// This file was `archive-page.test.ts` — the suite for `/archive`, the
-// page that used to list them. That page is gone: everything it could
-// do is done from `/` now, so its coverage moved here rather than being
-// dropped. The date fallbacks, the search's three fields, the whole
-// description behind a two-line clamp and the "not landed" mark are the
-// same rules with a new home, and they are tested at the same altitude
-// they always were — a real server and a real `fetch`, because the
-// change spans discovery, the query string, the filter and the HTML,
-// and only the route puts all four together.
+// An archived spec is a row on the Specs list. The date fallbacks, the
+// search's three fields, the whole description behind a two-line clamp
+// and the "not landed" mark are tested with a real server and a real
+// `fetch`, because each spans discovery, the query string, the filter
+// and the HTML, and only the route puts all four together.
 //
 // What is new here is the reader row itself: an archived spec has no
 // Run, no model select and no tick box, because the server refuses
@@ -183,7 +175,7 @@ export const start = (extra: Record<string, unknown> = {}, archivedSpecs: Archiv
   });
 
 /** The Specs list, whatever the query. `?state=archived` is the view
- *  most of this file is about — the reading the Archive tab used to be. */
+ *  most of this file is about. */
 export const specsList = async (base: string, query = ""): Promise<string> => {
   const res = await fetch(`${base}/specs${query}`);
   expect(res.status).toBe(200);

@@ -65,7 +65,7 @@ export interface RunnerSetupContext {
 /** A step that just ended rewrote the spec's files and pushed its
  *  branch; the two answers the row is drawn from — what git history says
  *  ran, what the file on the branch claims — are cached for 30 s, and a
- *  row read from the old answers said "last run reported done, but
+ *  row read from the old answers would say "last run reported done, but
  *  nothing reached the files" for those seconds. */
 export function forgetSpecCachesFor(
   ctx: Pick<RunnerSetupContext, "specDir" | "peekMachinerySpecDir" | "forgetSpecCaches">,

@@ -1,5 +1,3 @@
-// Split out of discover.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import { join } from "node:path";
 import {

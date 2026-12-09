@@ -1,5 +1,3 @@
-// Split out of parsing.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import {
   parseCreateRequest,

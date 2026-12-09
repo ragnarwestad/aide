@@ -14,8 +14,7 @@ const { git, realProject } = checkoutSafetySuite();
 
 // The dashboard works in checkouts of its own.
 //
-// Split out of checkout-and-render-safety.test.ts by theme: this file
-// carries the checkout-freshness test. The write-direction
+// This file carries the checkout-freshness test. The write-direction
 // tests and the checkout-listing tests are their own sibling
 // files, sharing `git` and `realProject` via ./checkout-safety-fixtures.ts.
 describe("the dashboard works in checkouts of its own", () => {

@@ -269,7 +269,7 @@ async function underCheckoutLock(dir: string, move: () => Promise<void>, wait?: 
  *  branches alone: the runner reads a spec's completed steps with
  *  `git log --all`, and a remote-tracking `origin/aide/*` left behind
  *  by a branch deleted on origin still reaches every commit the last
- *  round made — which is how a fresh 01 read as already implemented. */
+ *  round made, and a fresh 01 would read as already implemented. */
 async function dropRunBranches(ctx: RoundGit, at: string): Promise<void> {
   const run = (args: string[], timeoutMs?: number) => gitOrThrow(ctx, at, args, timeoutMs);
   const local = (await run(["branch", "--list", "--format=%(refname:short)", "aide/*"]))

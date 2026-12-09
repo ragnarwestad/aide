@@ -72,11 +72,9 @@ export interface ProjectsPageOptions {
   /** Why the list has nothing to show: a board started with no projects
    *  root. Drawn at the top of the list. */
   error?: string;
-  /** Whether a run could start in each project, recomputed per request
-   *  The Add flow used to say this exactly once, in the
-   *  query string of the redirect it landed on, and never again — so an
-   *  operator who did not act on it there had no way to rediscover what
-   *  was missing except by starting a run and having it refused. A
+  /** Whether a run could start in each project, recomputed per request,
+   *  so an operator sees what is missing on every visit — not only once,
+   *  after Add, and not only by starting a run and having it refused. A
    *  project named by no key here gets no mark, which is what the
    *  generated page (no server, no git) shows.
    *

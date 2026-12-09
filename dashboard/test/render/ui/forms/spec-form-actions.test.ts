@@ -75,10 +75,9 @@ function documentForm(initialText: string): { form: HTMLFormElement; raw: HTMLTe
 }
 
 /** A Settings-shaped form: one text-ish field, plus the same
- *  Save/Cancel pair, under the third registered prefix. Units left this
- *  form entirely — it renders in the header now, never as a
- *  descendant of `.settingsform` — so there is no longer a field here
- *  that must NOT become dirty-tracked. */
+ *  Save/Cancel pair, under the third registered prefix. Every field in
+ *  it is dirty-tracked: Units renders in the header, never as a
+ *  descendant of `.settingsform`. */
 function settingsForm(): { form: HTMLFormElement; input: HTMLInputElement } {
   document.body.innerHTML =
     `<form id="settings-form" class="settingsform" method="post">` +

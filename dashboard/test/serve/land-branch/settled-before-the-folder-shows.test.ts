@@ -1,11 +1,10 @@
 // A landed folder becomes visible when the shared checkout fast-forwards
 // — the watcher rescans, the page re-renders. Two things the page reads
-// used to be settled only when the whole landing was over, seconds
-// later: a create job's key (it kept its provisional key while the
-// scan already showed the numbered folder — two rows for one spec), and
-// the cached open-branch set an archived row reads (it still named the
-// branch, and the row said "still on origin — re-run archive"). Both
-// are settled before the checkout moves now.
+// are settled before the checkout moves, not when the whole landing is
+// over, seconds later: a create job's key (a provisional key beside the
+// scan's numbered folder would draw two rows for one spec), and the
+// cached open-branch set an archived row reads (a stale one still names
+// the branch, and the row says "still on origin — re-run archive").
 import { describe, expect, test } from "bun:test";
 
 import { landBranch } from "../../../src/serve/land-branch";

@@ -1,7 +1,6 @@
-// The header's theme and language controls: split out of
-// shell.ts, which sits at the 500-line cap code-health-limits.test.ts
-// enforces, so marking which option is chosen had somewhere to add its
-// checkmark and its heading.
+// The header's theme and language controls, each marking the chosen
+// option with a checkmark under its own heading. A file of their own:
+// shell.ts sits at the 500-line cap code-health-limits.test.ts enforces.
 import { LANGUAGES, t, type Language, type TranslationKey } from "../../i18n";
 import { HEADER_MENU_ICONS } from "./components/icons.ts";
 import { esc } from "./html.ts";

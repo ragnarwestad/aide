@@ -5,8 +5,6 @@ behind on them to check afterwards.
 A fixture here reaches the tests through conftest.py, which imports it:
 pytest registers a fixture it finds there whether it was written in that
 file or brought into it.
-
-Split out of conftest.py 2026-09-04; unchanged, and each keeps its name.
 """
 
 import os

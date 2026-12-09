@@ -123,12 +123,11 @@ export function documentPanel(
 
 /** The Description tab.
  *
- *  The depends-on picker that used to sit above this tab's own Save
- *  moved into the banner above the tab row: a
- *  dependency is a fact about the SPEC, not about this one document,
- *  and now lives beside the acceptance switch, the other whole-spec
- *  fact. This panel is left with exactly the shape every other document
- *  tab already has.
+ *  The depends-on picker is in the banner above the tab row, not on this
+ *  tab: a dependency is a fact about the SPEC, not about this one
+ *  document, and lives beside the acceptance switch, the other
+ *  whole-spec fact. This panel has exactly the shape every other
+ *  document tab has.
  *
  *  An archived spec, or one with a job in flight, gets the read-only
  *  panel instead: an archived spec is a RECORD, and a Save on either

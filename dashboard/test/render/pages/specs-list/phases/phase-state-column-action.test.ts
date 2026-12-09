@@ -1,5 +1,3 @@
-// Split out of phase-rules.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import { groupBySpec } from "../../../../../src/render/pages/specs-list/data-model";
 import { actionState, chosenSteps, nextPhase, specRunChoices } from "../../../../../src/render/pages/specs-list/row-state";
@@ -223,16 +221,13 @@ describe("the row draws one action, on its caption line", () => {
 
 // --- A recorded phase choice survives the render ----
 //
-// `preTicked()` read git history alone and recomputed itself fresh on
-// every render, so a choice made on New spec — or left on a row's own
-// boxes after a later Run — was gone the moment the page next drew
-// The action button had no room for "named, but not ticked"
-// either: once analyze and implement were both done it read "Archive",
-// always active, whatever the reader had actually ticked.
-// `opts.pendingSteps` is this fix's persisted answer to the first
-// problem — the render layer's own read of the same table
-// `pendingModels`/`pendingEffort` already keep — and `actionState()`'s
-// `active` flag is its answer to the second.
+// A choice made on New spec — or left on a row's own boxes after a
+// later Run — is kept in `opts.pendingSteps`, the render layer's own
+// read of the same table `pendingModels`/`pendingEffort` keep, so the
+// next render does not recompute the ticks from git history alone.
+// `actionState()`'s `active` flag gives the action button room for
+// "named, but not ticked", rather than "Archive", always active,
+// whatever the reader ticked.
 describe("a recorded phase choice survives the render", () => {
   const target = (specFolder: string, extra: Partial<SpecTarget> = {}): SpecTarget => ({
     project: "aide",
@@ -260,7 +255,7 @@ describe("a recorded phase choice survives the render", () => {
       pendingSteps: { "aide/439-create": ["analyze"] },
     });
     // Every remaining phase (analyze, implement, archive) is what the
-    // old, history-only derivation would tick — the recorded choice
+    // history-only derivation would tick — the recorded choice
     // says only analyze was asked for.
     expect(ticked(html)).toEqual(["analyze"]);
   });
@@ -321,11 +316,10 @@ describe("a recorded phase choice survives the render", () => {
     expect(labels(action(html))).toEqual(["Archive"]);
   });
 
-  // The one explicitly-accepted gap (3-solution.md's Risk analysis): a
-  // spec that predates this fix and has had no create or Run recorded
-  // under it falls back to the old, history-only derivation — unchanged
-  // until its own next interaction.
-  test("a spec with no recorded choice at all keeps today's default: Archive active with nothing ticked", () => {
+  // A spec with no create or Run choice recorded under it falls back to
+  // the history-only derivation, until its own next create or Run
+  // records one.
+  test("a spec with no recorded choice at all offers Archive with nothing ticked", () => {
     const html = rows([target("439-fallback", { done: ["analyze", "implement"] })]);
     expect(action(html)).toMatch(/<button type="submit"/);
     expect(labels(action(html))).toEqual(["Archive"]);

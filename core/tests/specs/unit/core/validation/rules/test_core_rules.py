@@ -1,11 +1,9 @@
 """Validation of the rule files in core/rules/.
 
 The `paths` frontmatter scopes a rule to matching files in Claude Code.
-The spec-structure rule originally carried a location-based glob that
-matched neither the default `specs/` location nor an external specs repo —
-the rule never activated via path matching.
 The globs must be based on the spec file NAMES, which hold wherever
-the specs live.
+the specs live: a location-based glob matches neither the default `specs/`
+location nor an external specs repo, and the rule never activates.
 """
 import fnmatch
 import re

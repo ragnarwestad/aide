@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# notify-slack.sh — the queue's notification wrapper (spec 81, slice
-# 81c). Reads ONE line of JSON on stdin (the notifier's payload) and
-# posts one line to a Slack incoming webhook.
+# notify-slack.sh — the queue's notification wrapper. Reads ONE line of
+# JSON on stdin (the notifier's payload) and posts one line to a Slack
+# incoming webhook.
 #
 # The notifier knows nothing about Slack: it runs whatever argv the
 # queue config names, with no shell. Swapping the target is therefore an

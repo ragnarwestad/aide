@@ -44,16 +44,15 @@
      a shut row's second line add up to place the state over the phases'
      own state column: the phase name's column and the AI/model box.
      5.75rem (92px) for the name: "implementering" is 88px in this face
-     on a phone, and the 75px it had held "implement" (55px) but let the
+     on a phone, and a column sized for "implement" (55px) lets the
      Norwegian name run into the box beside it. The tick's cell is
      31px, the chip's own measured width (12px box, 8px padding and a
      1px border a side), so the caption's "Select" cell and the state
-     after it sit exactly where a phase line's do; the 2.5rem it had
-     was air.
-     --aimodel-w is 3rem (48px), not 8.75rem-10px (130px): the compact
-     button shows a bare model name, not "Tool/model", so it needs less room, and the room it gives back is
-     what lets Time show on the same line. Found with a headless-browser
-     walk (Implementation plan Step 4), not computed on paper — the tight
+     after it sit exactly where a phase line's do.
+     --aimodel-w is 3rem (48px): the compact button shows a bare model
+     name, not "Tool/model", so it needs little room, and the room it
+     leaves is what lets Time show on the same line. Measured in a
+     headless browser, not computed on paper — the tight
      case is a BUSY phase's "Running" badge (wider than a plain word like
      "ready") beside a full state column: 52px already wraps the line at
      360px, so 3rem keeps a margin under that. The button's own text

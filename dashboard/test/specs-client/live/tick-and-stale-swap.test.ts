@@ -1,5 +1,3 @@
-// Split out of model-and-phase-picks.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import {
   harness,
@@ -69,7 +67,7 @@ describe("a hand-ticked phase box survives the five-second swap", () => {
     // Nothing ticked at all: the button stays on the row,
     // named for the earliest not-yet-run phase, but disabled — the same
     // "named, but not ticked" state `actionState()` draws server-side,
-    // kept in step here rather than hidden the way it used to be.
+    // kept in step here rather than hidden.
     h.changeStep(2, false);
     expect(h.runButton.hidden).toBe(false);
     expect(h.runButton.disabled).toBe(true);
@@ -156,7 +154,7 @@ describe("a hand-ticked phase box survives the five-second swap", () => {
 // `inFlight` stops a NEW swap from STARTING while a press runs. It says
 // nothing about one that was already in the air when the press began:
 // that request carries the server's answer from BEFORE the press, and
-// on resolving wrote it straight into `#jobrows` — over the busy button
+// on resolving would write it straight into `#jobrows` — over the busy button
 // the press had just drawn, or over the refusal banner it had just
 // asked for.
 //

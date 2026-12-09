@@ -5,10 +5,10 @@
 // finished `implement` step's real progress (ticked Phase-table rows) is
 // committed only to `aide/<folder>` and stays invisible to `main` until
 // `archive` succeeds. The Overview page's Checks section and its `/tick`
-// route both used to read and write `4-status.md` off `main`'s copy in
-// the shared machinery checkout — the wrong branch, and the reason
-// `archive`'s own human-approval gate (every Acceptance-criteria row
-// ticked) could not be reached for real, already-done work.
+// route therefore read and write `4-status.md` on that branch, never off
+// `main`'s copy in the shared machinery checkout: on `main`, `archive`'s
+// own human-approval gate (every Acceptance-criteria row ticked) could
+// not be reached for real, already-done work.
 //
 // The read side is the fetch idiom `BranchStatusChecker.isMerged()`
 // already uses (`fetch --quiet origin <branch>`) plus `git show
@@ -311,11 +311,11 @@ export async function resolveOpenBranchTarget(
   // Both sides through `realpathSync` before the subtraction. `root` is
   // git's own answer and so already resolved; `dir` comes off the scan of
   // the projects root and is not — and on macOS `$TMPDIR` is
-  // `/var/folders/...`, a link to `/private/var/folders/...`. The prefix
-  // then never matched, `relative()` climbed out of the repo and back
-  // down an absolute path, and `git show <ref>:<that>` found nothing: the
-  // read came back empty, so every row looked gone and every tick was
-  // refused with "that check is not there to change any more". The same
+  // `/var/folders/...`, a link to `/private/var/folders/...`. Unresolved,
+  // the prefix never matches, `relative()` climbs out of the repo and back
+  // down an absolute path, and `git show <ref>:<that>` finds nothing: the
+  // read comes back empty, so every row looks gone and every tick is
+  // refused as no longer there to change. The same
   // trap `aide-run-spec` resolves for the specs root it is handed
   // (`run-spec/setup/code-landing.sh`).
   const realRoot = real(root);

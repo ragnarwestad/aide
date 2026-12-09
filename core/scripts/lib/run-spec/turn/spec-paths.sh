@@ -30,13 +30,11 @@ specs_root_excludes=()
 # four skills that read `.aide/config` in their working directory pick up
 # without knowing anything about worktrees.
 #
-# STRICTLY AFTER update_branch_to_base — a lesson from when aide's own
-# .aide/config was tracked and skip-worktree'd: rewriting it before that
-# step could make `git merge` fail with "local changes to the following
-# files would be overwritten" while `status --porcelain` read clean and
-# `merge --abort` had nothing to abort — a healthy run reported as a
-# conflict. No project's .aide/config is tracked anymore, but
-# the ordering is still correct, so it stays.
+# STRICTLY AFTER update_branch_to_base: a tracked, skip-worktree'd
+# .aide/config rewritten before that step makes `git merge` fail with
+# "local changes to the following files would be overwritten" while
+# `status --porcelain` reads clean and `merge --abort` has nothing to
+# abort — a healthy run reported as a conflict.
 repoint_specs_path() {
   if [ -n "$specs_wt" ]; then
     repoint_into_specs_worktree
@@ -156,10 +154,9 @@ restore_unlanded_archive
 
 # A passenger repo is addressed by absolute path and nothing else, so
 # without this the step writes into the MAIN checkout: the commit loop
-# (now on the worktree) would commit nothing, the result would report
+# (on the worktree) would commit nothing, the result would report
 # success, and the main tree would be left dirty so every later run
-# naming that repo is refused. That is the old failure recreated. The
-# answer is the one the script already uses for a fact the step cannot
+# naming that repo is refused. The answer is the one the script already uses for a fact the step cannot
 # infer — say it in the prompt.
 i=0
 for root in "${roots[@]}"; do

@@ -1,6 +1,5 @@
-// Shared test data for "the checks on the Overview tab", split across
-// spec-overview-checks.test.ts and spec-checks-refusals-and-commit.test.ts
-// (split out of spec-save.test.ts by theme).
+// Shared test data for "the checks on the Overview tab", used by
+// spec-overview-checks.test.ts and spec-checks-refusals-and-commit.test.ts.
 
 import { join } from "node:path";
 import { specBranch } from "../../src/project/spec-names.ts";

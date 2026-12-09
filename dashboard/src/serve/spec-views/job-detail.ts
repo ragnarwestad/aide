@@ -70,8 +70,8 @@ export async function jobDetailView(
     ...(await ctx.jobRow(job)),
     finishedAt: job.finishedAt,
     // Each finished step's OWN transcript, read from its
-    // own `streamFile` rather than the job's last one — a three-step
-    // attempt used to make only its last step's log reachable at all.
+    // own `streamFile` rather than the job's last one, so every step of
+    // a three-step attempt has its log reachable, not only the last.
     // The same text also yields the log lines, the error lines and the
     // assistant's own final message, and `r.repos` (its own commit
     // range) yields the changed-files list, via one `git diff --numstat`

@@ -119,9 +119,9 @@ export function getSharedFilesMessage(
  *  note names a decision — a disagreement is a standing condition that
  *  was true before any of them and will still be true after. It reaches
  *  this function already worded with its phase's name (`analyze: …`),
- *  because it used to be drawn beneath that phase's own badge and a
- *  sentence moved out of the line it belonged to must say which line
- *  that was. A `<div>` of its own in `phaseWordCell` would make a phase
+ *  because it is not drawn beneath that phase's own badge, and a
+ *  sentence away from the line it is about must say which line that
+ *  is. A `<div>` of its own in `phaseWordCell` would make a phase
  *  line with something to say taller than the ones beside it — the same
  *  symptom, and the same cause, as for the stale mark and the tries
  *  count.

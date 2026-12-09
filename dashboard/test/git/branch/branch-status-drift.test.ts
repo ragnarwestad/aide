@@ -1,5 +1,3 @@
-// Split out of branch-status.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import { BranchStatusChecker } from "../../../src/git/branch-status.ts";
 import { type GitRunner } from "../../../src/git/process/index.ts";

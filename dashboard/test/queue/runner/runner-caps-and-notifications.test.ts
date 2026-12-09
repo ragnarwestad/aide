@@ -1,5 +1,3 @@
-// Split out of runner.test.ts by theme.
-
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -314,7 +312,7 @@ describe("reconciliation after a restart", () => {
     // The STATE transition above is only half of what
     // the job's own row needs — the rendered "the server restarted while
     // this step was running..." sentence is drawn from this `error`
-    // field, which this test used to leave unasserted.
+    // field.
     // The message names the row's own button: the phase this job was on.
     expect(store.get(job.id)?.error).toEqual({ key: "runner.serverRestarted", values: { button: "Analyze" } });
   });

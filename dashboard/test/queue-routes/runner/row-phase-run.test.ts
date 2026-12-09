@@ -1,5 +1,3 @@
-// Split out of runner-invocation.test.ts by theme.
-
 import { afterEach, describe, expect, test } from "bun:test";
 import { IMPLEMENTED } from "../../helpers/queue-server.ts";
 import { setupQueueRoutesHarness } from "../fixtures.ts";
@@ -45,8 +43,8 @@ describe("running a spec's phases from its own row", () => {
     };
     expect(body.job.steps).toEqual(["implement"]);
     expect(body.job.model).toEqual({ implement: "fable" });
-    // There is no gate to name at all any more, so the field
-    // is not on the job the queue hands back.
+    // There is no gate to name, so the field is not on the job
+    // the queue hands back.
     expect(body.job.gateAfter).toBeUndefined();
   });
 

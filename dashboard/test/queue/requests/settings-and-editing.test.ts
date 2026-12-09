@@ -28,11 +28,10 @@ afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 // --- The allowlist lives in the config file ------------------------
 //
-// It used to be a `--queue-projects` argument baked into the launchd
-// plist, so adding a project meant re-rendering the plist and
-// restarting the server. The list moves into `queue-config.json`, which
-// the server already reads: `--queue-projects` stays, as the seed for a
-// first install where that file does not exist yet.
+// The list is in `queue-config.json`, which the server already reads, so
+// adding a project needs no re-rendered launchd plist and no restart.
+// `--queue-projects` stays, as the seed for a first install where that
+// file does not exist yet.
 describe("the project allowlist round-trips through queue-config.json", () => {
   const configDirs: string[] = [];
   const configFile = (contents?: Record<string, unknown>): string => {

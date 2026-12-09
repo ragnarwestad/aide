@@ -34,12 +34,12 @@ afterEach(() => {
 // `cache-warmer.test.ts`'s `recordingGit({ hold })` holds `ls-remote`,
 // long enough to observe the job mid-landing.
 
-// `install-after-merge.sh` used to fire `launchctl kickstart -k`
-// unconditionally the instant it finished, killing whatever OTHER landing
-// (any repo root, including the one about to be restarted into) was still
-// mid-`git push`. The restart now lives here, gated on `mergeLock` — the
-// one shared signal for "a merge is in flight anywhere" — before it is
-// allowed to fire.
+// The restart lives here, not in `install-after-merge.sh`, gated on
+// `mergeLock` — the one shared signal for "a merge is in flight
+// anywhere" — before it is allowed to fire: a `launchctl kickstart -k`
+// fired the instant the install finished would kill whatever OTHER
+// landing (any repo root, including the one about to be restarted into)
+// was still mid-`git push`.
 describe("the restart waits for landings elsewhere to clear", () => {
   function restartSpy(registered = true) {
     let fired = 0;
@@ -236,9 +236,9 @@ describe("the restart waits for landings elsewhere to clear", () => {
     }
     expect(count()).toBe(1);
     // The busy-root warning is what this test is about
-    // — the ordinary restart still logs, since the success path used to
-    // be silent everywhere, and that made a restart that quietly
-    // stopped firing indistinguishable from one that never had to.
+    // — the ordinary restart logs too: a silent success path would make
+    // a restart that quietly stopped firing look the same as one that
+    // never had to.
     expect(logged).toEqual(["queue: restarting the dashboard to pick up a landed code change"]);
   });
 

@@ -1,8 +1,6 @@
 // The view builders behind the Specs list's archived rows and a
-// spec's own page (spec: split serve.ts, step 3) — pulled out of
-// `createServer`'s closure the same way `handleRoutes` was in step 2:
-// an explicit context object stands in for the locals these functions
-// used to read directly.
+// spec's own page. An explicit context object carries what these
+// functions read.
 
 import { SPEC_FILES, specFileText, type SpecRef } from "../../project/discover";
 import type { SpecFileView, QueueRowView, SpecTarget } from "../../render";
@@ -78,7 +76,7 @@ export async function specFileViews(ctx: SpecViewsContext, dir: string): Promise
   }));
 }
 
-// The three families that used to live here as well.
+// The view builders that live in their own files.
 export { archivedSteps, archivedModels, archivedPhaseOutcomes, archivedSpecRows } from "./archived.ts";
 export { specPageView } from "./spec-page.ts";
 export { jobDetailView } from "./job-detail.ts";

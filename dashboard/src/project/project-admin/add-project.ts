@@ -191,11 +191,11 @@ function writeSpecsRoot(steps: ProjectStep[], dir: string, req: AddProjectReques
    *  about it: made here, or not makeable. */
   let specsNote: string | undefined;
   // A specs root that is not there yet is MADE, with the `archive/`
-  // beside it a run walks: the form used to write the path
-  // into `.aide/config` and then report the project as unable to run
-  // because there is no such directory — a refusal over a path known at
-  // the moment it was written. `mkdirSync` is idempotent with
-  // `recursive`, so an existing specs root is left exactly as it is.
+  // beside it a run walks, rather than written into `.aide/config` and
+  // then reported as unable to run because there is no such directory —
+  // a refusal over a path known at the moment it is written. `mkdirSync`
+  // is idempotent with `recursive`, so an existing specs root is left
+  // exactly as it is.
   // A creation that FAILS is not a refusal of the add: the readiness
   // check below reads the real state of that path and says so.
   if (req.specsPath) {

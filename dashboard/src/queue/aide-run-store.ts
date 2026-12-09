@@ -77,8 +77,8 @@ export function parseAideRun(raw: unknown): ParseResult {
   let phase: TddPhase | undefined;
   if (r.phase !== undefined && r.phase !== null) {
     if (typeof r.phase !== "string") return { ok: false, error: "invalid phase" };
-    // An installation whose own aide-emit-run has not been upgraded still
-    // reports the old name — treated as this phase's new one.
+    // An installation with an older aide-emit-run reports this phase as
+    // `refactor`, read here as `verify`.
     const reported = r.phase === "refactor" ? "verify" : r.phase;
     if (!(TDD_PHASES as readonly string[]).includes(reported)) {
       return { ok: false, error: "invalid phase" };

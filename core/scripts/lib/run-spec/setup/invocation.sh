@@ -330,8 +330,8 @@ Use exactly this Depends-on value in Tracking info: $depends_on"
   #
   # BOTH answers are stated, never one. The skill's own Step 4 defaults
   # to acceptance-not-required when it is told nothing, and the New-spec
-  # form's unticked box means the opposite — so silence here wrote
-  # "not required" onto a spec whose author had asked for the ticking.
+  # form's unticked box means the opposite — so silence here would write
+  # "not required" onto a spec whose author asked for the ticking.
   # A run that knows the answer says it; nothing is left to a default
   # on the other side of the contract.
   accept_line=""
@@ -342,7 +342,7 @@ Record this spec's Tracking info with an explicit acceptance-not-required line (
     accept_line="
 Acceptance ticking IS required for this spec: do not pass --acceptance-not-required, and write no acceptance line into Tracking info (Step 4)."
   fi
-  # The folder's real number and slug are no longer this
+  # The folder's real number and slug are not this
   # session's to compute — landing assigns both once this branch merges,
   # under the one lock two concurrent creates cannot both miss. Stated
   # to the skill the same way depends_line/accept_line already are, so

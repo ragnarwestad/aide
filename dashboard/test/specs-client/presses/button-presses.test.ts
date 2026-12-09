@@ -17,7 +17,7 @@ describe("a row button posts from the page", () => {
     expect(h.rows.innerHTML).toBe("<tr></tr>");
   });
 
-  // The five-second tick swaps `#jobrows` from the server. While a press
+  // A `changed` event swaps `#jobrows` from the server. While a press
   // is in flight the server still shows the OLD state, so a swap in that
   // window would put back an untouched label over the pending one the
   // press has just shown: no feedback, then a jump. The tick waits while

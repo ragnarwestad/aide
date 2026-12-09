@@ -1,5 +1,3 @@
-// Split out of runner.test.ts by theme.
-
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import {
   spawns, store, enqueue, makeRunner, okResult, resetHarness, cleanupHarness, setNow,
@@ -346,13 +344,12 @@ describe("the completion hook and the landing window", () => {
 
 // --- A dependency parks a job, it does not fail it -----------------
 //
-// A queued implement whose dependency was still unmerged used to start,
-// be refused by `aide-run-spec`, and land in `failed` — a state nothing
-// retries, so somebody had to notice and press Run again (97 was pressed
-// three times, 102 twice, against dependencies that merged minutes
-// later). The job now waits instead, in exactly the shape a job held
-// back for not being analyzed yet already waits in: `error` set,
-// `state` untouched, no slot taken.
+// A queued implement whose dependency is still unmerged waits rather
+// than starting: `aide-run-spec` would refuse it and it would land in
+// `failed` — a state nothing retries, so somebody would have to notice
+// and press Run again against a dependency that merges minutes later.
+// It waits in exactly the shape a job held back for not being analyzed
+// yet waits in: `error` set, `state` untouched, no slot taken.
 //
 // `Runner` stays policy-free and synchronous. WHICH jobs are held back
 // is decided by the caller (`serve.ts`, which owns the git answer) and

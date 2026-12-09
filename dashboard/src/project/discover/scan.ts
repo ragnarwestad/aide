@@ -1,6 +1,5 @@
 // Walking a projects root: which directories are projects, which specs
-// each one has, and which directories are not projects yet. Split out
-// of discover.ts by theme (split discover.ts by theme).
+// each one has, and which directories are not projects yet.
 
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";

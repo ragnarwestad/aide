@@ -265,7 +265,7 @@ function pageHeader(lang: Language, currentUrl: string, tabs = ""): string {
  *  Except the sections: anything among the rest with an ABSOLUTE
  *  path is a half of the dashboard rather than a project — so it gets a tab of
  *  its own. The shape is what decides, not the label. A RELATIVE
- *  `<slug>.html` is read as a project page, which no build writes any more
+ *  `<slug>.html` is read as a project page, which no build writes
  *  (the server serves it instead).
  *
  *  Running is current on `/` and on every job's page, which passes `/`; Specs on

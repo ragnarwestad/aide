@@ -44,7 +44,7 @@ export interface SpecState {
 /** The first Phase/Fase/Checklist/Acceptance section (in file order,
  *  which is the order `phaseCounts`'s own keys were inserted in) that
  *  still has an unfinished row — the same "first open phase" rule
- *  `parse-status.ts`'s `parseStatus` used to compute straight off the
+ *  `parse-status.ts`'s `parseStatus` computes straight off the
  *  prose, `## Acceptance criteria` included: once every earlier
  *  section is finished, `phase` reads as "Acceptance criteria" exactly
  *  like the prose parser's own `phase` field always has.

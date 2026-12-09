@@ -1,7 +1,7 @@
-// A Deploy press whose restart is held back by running jobs used to be
-// visible on the Deploy tab alone: every other page ran on, and the
-// jobs it was waiting for — and the ones started during the wait, which
-// the deadline kills — gave no sign. pageShell() is the one function
+// A Deploy press whose restart is held back by running jobs is said on
+// every page, not on the Deploy tab alone: the jobs it is waiting for —
+// and the ones started during the wait, which the deadline kills — give
+// no other sign. pageShell() is the one function
 // every page renders through, so the notice lives there, from the same
 // list the Deploy tab already reads.
 import { afterEach, describe, expect, test } from "bun:test";

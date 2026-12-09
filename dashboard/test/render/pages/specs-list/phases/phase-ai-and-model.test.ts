@@ -1,5 +1,3 @@
-// Split out of phase-controls-and-progress.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import { renderSpecsRows, type SpecsPageOptions, type QueueRowView, type SpecTarget } from "../../../../../src/render";
 import { row, pickerRowsAt } from "../../fixtures.ts";

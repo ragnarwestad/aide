@@ -1,8 +1,7 @@
 import { getLandingMessage } from "../../../messages/landing/get.ts";
 // The notice-line sentences a row's own fields can carry, beside its
 // state: a pull request open for review, a push or landing that failed,
-// an archive held back for unticked acceptance criteria. Split out of
-// cell-helpers.ts by theme.
+// an archive held back for unticked acceptance criteria.
 
 import { stepLabel, type BadgeVariant, type MessageVariant } from "../../ui/components";
 import { t, type Language } from "../../../i18n";
@@ -231,8 +230,7 @@ function withLead(lang: Language, lead: string, sentence: string): string {
  *  branch is one of them, not a State-column badge: a badge
  *  true for the whole open-PR window says nothing about which state the
  *  spec is passing through underneath it. The label prefixes a
- *  sentence only when more than one applies at once — the same nuance
- *  the old badge's hover title used to carry, so a reader can still tell
+ *  sentence only when more than one applies at once, so a reader can tell
  *  which mark is which without it costing every ordinary row (at most
  *  one, most of the time) an unnecessary label. */
 export function errorMarkNotices(
@@ -263,9 +261,8 @@ export function errorMarkNotices(
  *  `prUrl` gets, linked when `gh` opened one and `list.noPullRequestOpened`
  *  when it did not. `failed`, not `waiting`, for the other
  *  two facts: this is the same "a step's push did not reach origin"
- *  story `errorMarkNotices()` already tells in red for a live row — an
- *  archived row telling it in amber was the description's own bug
- *  pattern, live in the one place it had not yet been reported. */
+ *  story `errorMarkNotices()` tells in red for a live row, and an
+ *  archived row tells it in the same colour. */
 export function archivedRowNotices(a: ArchivedSpecView | undefined, now: number, lang: Language): RowMarkNotice[] {
   if (!a) return [];
   if (a.prOpen) {
@@ -286,10 +283,9 @@ export function archivedRowNotices(a: ArchivedSpecView | undefined, now: number,
   return [];
 }
 
-/** The sentence an archived row's branch mark carries —
- *  `branchDeleteError`/`notLanded` used to be folded into the removed
- *  Spec-column badge, then into `stateBadge`'s own `title`;
- *  it is a notice-line sentence now (`archivedRowNotices`, above). */
+/** The sentence an archived row's branch mark carries for
+ *  `branchDeleteError`/`notLanded`, said on the notice line
+ *  (`archivedRowNotices`, above). */
 export function lockedStateTitle(a: ArchivedSpecView | undefined, now: number, lang: Language): string | undefined {
   if (a?.branchDeleteError) return branchLeftBehindSentence(lang);
   // Outside the translated set of sentences: stays

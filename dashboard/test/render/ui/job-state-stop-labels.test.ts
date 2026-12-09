@@ -33,9 +33,9 @@ describe("a state is one word, in the reader's own language", () => {
     expect(stateWord({ state: "waiting" } as QueueRowView, "en")).toBe("waiting");
   });
 
-  // The three stops that used to word themselves — "stopped — 45 min",
-  // "stopped — provider limit", "stopped — tests red" — read the same
-  // now, whichever reason they carry.
+  // No stop words its reason after the word — no "stopped — 45 min",
+  // "stopped — provider limit" or "stopped — tests red": every stop
+  // reads the same, whichever reason it carries.
   test("no stop kind writes its reason after the word", () => {
     for (const reason of ["timeout", "tests-red"]) {
       expect(stateWord(stopped(reason), "en")).toBe("failed");

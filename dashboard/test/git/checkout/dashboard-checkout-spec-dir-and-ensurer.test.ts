@@ -1,5 +1,3 @@
-// Split out of dashboard-checkout.test.ts by theme.
-//
 // The dashboard works in checkouts of its own — see
 // dashboard-checkout-clone-and-reuse.test.ts for the full background.
 //

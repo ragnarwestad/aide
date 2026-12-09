@@ -1,5 +1,3 @@
-// Split out of runner.test.ts by theme.
-
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { join } from "node:path";
 import { dir, spawns, store, enqueue, makeRunner, okResult, resetHarness, cleanupHarness } from "./runner-fixtures.ts";
@@ -151,10 +149,10 @@ describe("several jobs at once", () => {
     expect(store.get(b.id)?.state).toBe("running");
   });
 
-  // The number is no longer picked inside the create step at
+  // The number is not picked inside the create step at
   // all — landing assigns it later, under the specs repo's own lock,
   // the one place two concurrent creates cannot both miss. So nothing
-  // about two creates for the same project needs them ordered any more —
+  // about two creates for the same project needs them ordered —
   // both start in the same tick. This is the one place that proves it:
   // the round creates its fixtures one at a time, so a test board always
   // numbers them the same.
@@ -178,9 +176,9 @@ describe("several jobs at once", () => {
     const b = enqueue({ specFolder: "91-parallel-spec-runs", steps: ["implement"] });
     const runner = makeRunner({ maxConcurrent: 1 });
     runner.tick();
-    // The one slot is taken, so this pass never reaches b: the old code
-    // left whatever sentence b was carrying from an earlier pass, and
-    // the reason it names is long gone.
+    // The one slot is taken, so this pass never reaches b — and the
+    // sentence b carries from an earlier pass still goes, since the
+    // reason it names is gone.
     expect(store.get(b.id)?.state).toBe("queued");
     store.update(b.id, { error: "held back: another archive is running in this project", errorReason: "held-back" });
     runner.tick();

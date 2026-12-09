@@ -167,21 +167,19 @@ describe("the rows the list unfolds", () => {
   });
 });
 
-// The branch answer is TTL-cached, and a tick that lands on the default
-// branch used to leave it saying "still open" for the rest of that
-// window. That was answered by letting the disk copy's
-// "all ticked" outvote it — safe only while a tick could ONLY ever be
-// added. A check can be taken back off now, and that rule let an untick
-// on the branch be outvoted by a disk copy ticked before the branch
-// existed, which is archive starting on a spec the reader had just
-// reopened the question on.
+// The branch answer is TTL-cached, so a tick that lands on the default
+// branch could leave it saying "still open" for the rest of that
+// window. Letting the disk copy's "all ticked" outvote it is no answer:
+// a check can be taken back off, and an untick on the branch would then
+// be outvoted by a disk copy ticked before the branch existed — archive
+// starting on a spec the reader had just reopened the question on.
 //
-// So the branch answers for both when it has one, and 337 is answered
-// where it actually arises: the tick route drops the cached answer in
-// the same request that writes the file
+// So the branch answers for both when it has one, and the stale answer
+// is dealt with where it arises: the tick route drops the cached answer
+// in the same request that writes the file
 // (`forgetSpec`, through `afterTick` in spec-edit/checks.ts), so no answer from
 // before a Save can be served after it. The case below is that stale
-// answer constructed by hand, which no route can now produce — and the
+// answer constructed by hand, which no route produces — and the
 // branch still decides.
 describe("a branch answer that predates a tick landed on disk", () => {
   /** The disk copy with its one acceptance row TICKED — the Save has

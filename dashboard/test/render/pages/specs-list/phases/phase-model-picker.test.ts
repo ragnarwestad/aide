@@ -4,20 +4,8 @@ import { row, openKeys, specTarget } from "../../fixtures.ts";
 
 // --- The model is chosen on the phase line -------------------------
 //
-// Split out of listing-and-units.test.ts by theme.
-//
-// One dropdown for the whole row used to sit on the controls line
-// between Run and the other rarely-set fields, carrying option labels
-// like "fable — $12 per step". It landed beside the State column by
-// accident of content width, tied to nothing around it, and the phase
-// lines below it showed their model as dead text with a wide empty gap
-// before it.
-//
 // The choice belongs where the phase is: each phase line carries its
-// own picker, under a "Phase"/"Model" caption. The budget figure sits
-// in the option's own visible label — an `<option>` cannot
-// host a "(?)", so the tooltip it used to carry is not an explanation
-// this dashboard can move behind one.
+// own picker, under a "Phase"/"Model" caption.
 describe("each phase line picks its own model", () => {
   const target = specTarget;
 
@@ -117,7 +105,7 @@ describe("each phase line picks its own model", () => {
   });
 
   // A phase nobody has ever picked a model for shows the
-  // configured default exactly as before this change.
+  // configured default.
   test("a phase with no recorded pick still shows the configured default", () => {
     const line = subRow(
       rows([], [target("123-picks")], {

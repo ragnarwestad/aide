@@ -1,9 +1,6 @@
 """Two runs at once: the per-root lock that keeps them out of each
 other's worktrees, what happens when one is killed while holding it,
 and why two projects never wait for each other.
-
-Split out of test_aide_run_spec_worktrees.py 2026-09-04; the tests are
-unchanged and keep their names.
 """
 
 import json
@@ -105,9 +102,9 @@ def _wait_until_all_ready(procs, gates):
 
 
 def test_two_runs_on_the_same_repos_do_not_see_each_other(runner, workspace, tmp_path):
-    """The measured problem. Two jobs for two specs against one pair of
-    repositories used to be impossible; the only honest way to test that
-    they are now independent is to run both at once."""
+    """Two jobs for two specs against one pair of repositories are
+    independent, and the only honest way to test that is to run both at
+    once."""
     specs = workspace["specs"]
     second = _add_second_spec(specs)
 
@@ -385,10 +382,10 @@ def test_a_run_killed_with_sigterm_while_holding_the_lock_releases_it(
 
 def test_the_pull_waits_for_the_worktree_lock(runner, workspace, fake_claude, fetchable_origin):
     """The pull moves the shared checkout — switch, fetch, fast-forward —
-    and used to do so outside the per-root lock the branch phase takes,
-    so a run pulling while another cut its worktree lost the ref lock or
-    the checkout under its feet. Seen with twelve creates dispatched at
-    once. Held by another process, the lock now holds the pull too."""
+    so it takes the per-root lock the branch phase takes: a run pulling
+    outside it while another cuts its worktree loses the ref lock or the
+    checkout under its feet. Held by another process, the lock holds the
+    pull too."""
     project = workspace["project"]
     before = git(project, "rev-parse", "HEAD")
     (project / "landed-elsewhere.txt").write_text("a commit origin has and this checkout lacks\n")

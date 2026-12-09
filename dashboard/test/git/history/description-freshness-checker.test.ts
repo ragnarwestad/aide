@@ -29,9 +29,8 @@ describe("DescriptionFreshnessChecker", () => {
   });
 
   // The whole point of comparing content: a description rewritten to
-  // exactly what it was has a newer commit and says nothing new. Seen
-  // on a real spec, where a section was added and taken out again and the
-  // row went on asking for a re-analysis it did not need.
+  // exactly what it was — a section added and taken out again — has a
+  // newer commit, says nothing new, and needs no re-analysis.
   test("a newer commit that changed nothing is not stale", async () => {
     const git = gitFor(
       "2026-08-18T09:10:36+02:00",

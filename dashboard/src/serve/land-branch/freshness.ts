@@ -50,7 +50,7 @@ export function withFreshness(ctx: LandContext, list: SpecTarget[]): SpecTarget[
     if (!t.dir) return t;
     // The one canonical `{done, stopped, fileDisagrees,
     // fileSteps}` — the `create` special case included — resolved from
-    // the same two peeks this used to assemble by hand (peeks,
+    // two peeks (peeks,
     // never the async methods — a render reads memory and disk and
     // nothing else; `refreshSpecCaches` is what keeps these fed, on a
     // schedule of its own). `null` when nothing has ever been asked

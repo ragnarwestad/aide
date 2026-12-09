@@ -102,9 +102,7 @@ export const generatedAt = "2026-08-16T12:00:00+02:00";
 
 // Every test below that loops `for (const page of site)` is really
 // testing `pageShell()`'s own shared markup (nav, theme menu, About
-// dialog, head tags) — a served page proves the same thing a generated
-// one used to, and the Projects page is the one every such
-// test already expected as current.
+// dialog, head tags), so one served page proves it — the Projects page.
 export const site: string[] = [renderProjectsPage([healthy, broken], generatedAt, navEntries(), {})];
 
 export const NAV = [{ label: "Overview", path: "projects.html" }];

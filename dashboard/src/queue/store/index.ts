@@ -484,5 +484,5 @@ export class QueueStore {
 
 }
 
-// What used to live here too, in parts beside this file.
+// The types beside this file, re-exported for callers of this module.
 export type { JobPatch, PendingModelResult, PendingStepsResult, TransitionResult, QueueOptions } from "./types.ts";

@@ -185,10 +185,9 @@ describe("the rows are redrawn on a push, not on a timer", () => {
     expect(rowFetches(h)).toHaveLength(2);
   });
 
-  // The guard the five-second tick had, for the reason it had it: the
-  // server still shows the OLD state until the press answers, so a swap
-  // in that window puts an untouched button back over the "cancelling…"
-  // the press just drew.
+  // The server still shows the OLD state until the press answers, so a
+  // swap in that window would put an untouched button back over the
+  // "cancelling…" the press just drew.
   test("a `changed` event during a press does not swap the rows", async () => {
     let release: () => void = () => {};
     const held = new Promise<void>((r) => (release = r));
@@ -213,8 +212,7 @@ describe("the rows are redrawn on a push, not on a timer", () => {
   });
 
   // Nobody is reading a hidden tab, and the mini has better things to do
-  // than hold a socket for a closed laptop — the same reason the timer
-  // used to skip while hidden, applied to the connection itself.
+  // than hold a socket for a closed laptop.
   test("a hidden tab holds no connection and fetches nothing", async () => {
     const h = fresh();
     h.visibility("visible");

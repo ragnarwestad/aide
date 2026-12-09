@@ -103,8 +103,8 @@ export function createQueueWithPush(
 ): { push: Push; queue: QueueStore } {
   const { allowed, watch } = inputs;
   // Built after `resolveProject`, which it takes. Nothing above it reads
-  // it any more: `targets` used to ask the queue what it had run, and
-  // the spec's own files are the only answer to that now.
+  // it: `targets` answers what a spec has run from the spec's own files,
+  // not from the queue.
   const push = setupPush(opts, { jobs: () => queue.list(), notify: () => watch.notifyQueueChanged(), scheduleStore: inputs.scheduleStore, served: allowed, targets: inputs.targets, groups: () => queue.executionGroups.list() });
   const queue = new QueueStore({
     mirrorPath: opts.queueMirrorPath,

@@ -1,5 +1,3 @@
-// Split out of spec-list-rendering.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import {
   renderSpecsPage,
@@ -172,17 +170,14 @@ describe("the job list sorts and filters", () => {
       target("77-evicted", { createdAt: "2026-03-01T09:00:00Z" }),
     ]);
     expect(html).toContain("77-evicted");
-    // The column answers "how long", so nothing run is `0s` — and the
-    // date it once fell back to belongs under Created, one cell left.
+    // The column answers "how long", so nothing run is `0s` — and a
+    // date belongs under Created, one cell left.
     expect(startedCell(html, "77-evicted")).toContain("0s");
     expect(startedCell(html, "77-evicted")).not.toMatch(/\d{4}-\d{2}-\d{2}/);
   });
 
-  // Neither spec can be dated and neither has ever run: the same
-  // folder-name-descending fallback the old `activityAt === 0`
-  // tie-break gave, and no throw. It passes before the
-  // change as well as after — deliberately: the criterion is that this
-  // order is PRESERVED while the field the tie-break reads is replaced.
+  // Neither spec can be dated and neither has ever run: the order
+  // falls back to folder name, descending, and nothing throws.
   test("two specs git cannot date fall back to folder order", () => {
     const html = page([], { sort: "started" }, [target("88-undatable"), target("89-undatable")]);
     expect(specOrder(html)).toEqual(["89-undatable", "88-undatable"]);

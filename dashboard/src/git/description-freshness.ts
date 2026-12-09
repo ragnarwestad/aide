@@ -57,9 +57,9 @@ export async function lastCommitOf(
 /** When the FIRST commit touching `pathspec` was authored — when the
  *  spec began.
  *
- *  The Started column used to hold the most recent run's own start, so
- *  a spec jumped to the top of a list sorted by it every time a phase
- *  ran. The date it holds instead cannot come from the queue: the job
+ *  The Started column holds this rather than the most recent run's own
+ *  start, so a spec does not jump to the top of a list sorted by it
+ *  every time a phase runs. The date cannot come from the queue: the job
  *  store is an LRU of 200, so a spec older than that has no record of
  *  its own beginning left. Git keeps one for years.
  *
@@ -444,12 +444,10 @@ export interface SpecFileCommitOptions {
  *  touched it, cached, shaped exactly like the two checkers
  *  above it.
  *
- *  It is the one question in this codebase that was added without the
- *  cache every sibling has: the spec page ran `git log` for all four of
- *  its files on every single view, warm server or not. Nothing about
- *  `lastCommitOf` itself needed changing — it is a plain, cacheable
- *  function two other readers in this file already use correctly — only
- *  its one uncached caller did.
+ *  Cached like every sibling because the spec page asks for all four of
+ *  its files on every single view, warm server or not; `lastCommitOf`
+ *  itself is a plain function, cached here as the two other readers in
+ *  this file cache it.
  *
  *  Its key is the file, so `"."` (the spec's own FOLDER, which is what
  *  the archive page's date falls back to) is a question of its own and

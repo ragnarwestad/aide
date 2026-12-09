@@ -1,8 +1,7 @@
 // The page a reader waits on while a test server starts. A board is
-// a full round: minutes, not seconds. The link that
-// starts one used to send the reader back to the spec page to find the
-// address for themselves — this holds the tab they opened and carries
-// them to the board the moment it has one.
+// a full round: minutes, not seconds. This holds the tab the reader
+// opened and carries them to the board the moment it has one, rather
+// than leaving them to find the address on the spec page.
 //
 // A few lines of script of its own reload it onto the SAME
 // `?startTestServer=1` URL, and that route redirects to the board as soon

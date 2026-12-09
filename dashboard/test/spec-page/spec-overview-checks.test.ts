@@ -1,24 +1,14 @@
-// Split out of spec-save.test.ts by theme.
+// --- Ticking a check -----------------------------------------------
 //
-// --- Split in two: ticking a check --------------------------------
+// The description's textarea is the Description tab, the checks are
+// boxes on Overview, and each has a Save that commits its own single
+// file, so a person ticks a box without opening the description editor.
 //
-// A spec's page had two ways of changing it — the description behind
-// Edit and Save, a check behind a box that wrote and committed on its
-// own press — and a reader had to learn both. Putting the checks on
-// the Edit form, under one Save, was one answer.
-//
-// They are split again, and this time they are not two ways of
-// changing one thing: the description's textarea is the Description
-// tab, the checks are boxes on Overview, and each has a Save that
-// commits its own single file. A person no longer has to open the
-// description editor in order to tick a box.
-//
-// The guards are unchanged and are proven here on the
+// The guards are proven here on the
 // tick route: a tick lands on the row it was drawn from, and a
 // `4-status.md` a step has written to since the page was drawn refuses
-// the tick instead of flipping the wrong line. What is NEW is what a
-// refusal can no longer do — discard a description edit that was never
-// in the same request.
+// the tick instead of flipping the wrong line. A refusal cannot discard
+// a description edit, since none is ever in the same request.
 //
 // The commit message and the refusal paths are their own sibling file,
 // spec-checks-refusals-and-commit.test.ts.
@@ -145,9 +135,8 @@ describe("the checks on the Overview tab", () => {
     expect(git.calls.find((c) => c[0] === "add")!.join(" ")).not.toContain("4-status.md");
   });
 
-  // The point of the split: what used to be one commit carrying both is
-  // two independent ones, and nothing in the request can carry the
-  // other file.
+  // A tick and a description edit are two independent commits, and
+  // nothing in the request can carry the other file.
   test("a tick and a description edit are two commits, each of one file", async () => {
     const git = recording();
     const { base, dir } = startWithChecks(git.run);

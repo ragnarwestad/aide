@@ -1,5 +1,3 @@
-// Split out of discover.test.ts by theme.
-
 import { describe, expect, test, beforeAll, afterAll } from "bun:test";
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -9,10 +7,9 @@ import {
   resolveInstallCmd, resolvePreviewCmd, resolveTestCmd, specFileText,
 } from "../../../src/project/discover";
 
-// `AIDE_SPECS_PATH` stopped being the only key this file reads
-// — the dashboard also asks a project what installing it means here.
-// The reader was generalised for that, and generalising a parser is
-// exactly where it quietly starts accepting more than it used to.
+// The reader serves more than one key — `AIDE_SPECS_PATH`, and what
+// installing the project means here — and a parser that serves many
+// keys is exactly where it quietly starts accepting more than it should.
 describe("one key out of a project's own .aide/config", () => {
   let dir: string;
 
@@ -182,11 +179,10 @@ describe("the four spec files, raw", () => {
   });
 });
 
-// `markdownSection` is the rule `specDescription` has always used to
-// find one section of a file: to the next heading or the next `---`,
-// and no markdown parser. `specPhaseFile` no longer uses it for a
-// step's own page (`analyze` shows the whole file), but the function
-// itself is still exercised directly here.
+// `markdownSection` is the rule `specDescription` uses to find one
+// section of a file: to the next heading or the next `---`, and no
+// markdown parser. A step's own page (`specPhaseFile`) shows the whole
+// file instead, so the function is exercised directly here.
 describe("markdownSection", () => {
   const SOLUTION =
     "# S - Solution\n\n## Recommended solution\n\nApproach 1.\n\n## Plan review\n\n" +

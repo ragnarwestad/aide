@@ -1,9 +1,8 @@
-// The dashboard's source used to BE a git repo root; now it is
-// a subdirectory of the aide repo. `install-serve` used one variable for
-// two things that were identical back then and are not anymore: the repo
-// to clone/pull, and the directory bun runs in. Get that wrong and
-// nothing fails loudly — the launchd job on the serving host just keeps
-// running yesterday's code from a path that no longer receives commits.
+// The dashboard's source is a subdirectory of the aide repo, so
+// `install-serve` keeps two things apart: the repo to clone/pull, and
+// the directory bun runs in. Get that wrong and nothing fails loudly —
+// the launchd job on the serving host just keeps running yesterday's
+// code from a path that receives no commits.
 //
 // That repo is the MACHINERY's checkout, not a person's:
 // a landing merges and installs in `~/.aide/dashboard/checkouts/aide/code`

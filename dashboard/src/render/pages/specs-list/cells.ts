@@ -1,17 +1,15 @@
-// The spec row's public surface — split by theme into row-shared.ts
+// The spec row's public surface, in parts: row-shared.ts
 // (marks and hidden fields), row-state.ts (what a press would run and
 // why), cell-helpers.ts (state/duration/cost cells and phase pips),
 // row-marks.ts (the notice-line sentences a row's own fields can
 // carry), row-controls.ts (fold/cancel/reopen/the state action),
 // head-row.ts (the spec's own header row), phase-rows.ts (one line per
 // phase) and notice-row.ts (the row's message panel). Kept as a barrel at this
-// path because `specs-list.ts` and `model-picker.ts` both import from
-// it — `model-picker.ts` reads `runFormId` (now row-state.ts's)
-// through here, which is the reverse of `phase-rows.ts`
-// importing `aiPicker`/`modelPicker`/etc. FROM model-picker.ts. The two
-// files no longer import each other directly, so the circular import
-// `cells.ts` used to have with `model-picker.ts` is gone with the
-// split, not just papered over.
+// path because `specs-list.ts` and `model-picker/index.ts` both import from
+// it. `model-picker` reads `runFormId` (row-state.ts's) through here,
+// while `phase-rows.ts`, re-exported here, imports `sidePickers` and the
+// rest FROM `model-picker` — so the import runs in a circle through this
+// barrel: model-picker → cells.ts → phase-rows.ts → model-picker.
 
 export { LIST_COLUMNS } from "./row-shared.ts";
 export { runFormId } from "./row-state.ts";

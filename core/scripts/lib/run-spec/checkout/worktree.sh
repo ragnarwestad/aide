@@ -94,9 +94,8 @@ sync_branch_with_origin() {
   git -C "$root" remote get-url origin >/dev/null 2>&1 || return 0
   # A local branch origin no longer has is a leftover of a run whose
   # branch landed and was deleted (or never pushed): cut this run from
-  # the base instead of from that stale copy. Its status file said
-  # "create, analyze" about specs whose implement had long landed,
-  # and every archive was refused on it.
+  # the base instead of from that stale copy, whose status file names
+  # fewer steps than have landed and gets every archive refused.
   # Only a branch that once tracked origin: a branch nobody ever pushed
   # is simply local work, and stays.
   if [ -n "$(git -C "$root" config --get "branch.$br.remote" 2>/dev/null)" ] \

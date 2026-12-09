@@ -29,10 +29,10 @@ export async function landNewSpec(ctx: LandContext, job: Job, outcome: Partial<S
     // is never its to land.
     repos: specsRootsOnly(ctx, job, outcome),
     onLanded: async () => onMerged(),
-    // No `landed` here any more: the real folder name is not
+    // No `landed` here: the real folder name is not
     // known until the finalize step runs, under the specs repo's own
     // merge lock — `landBranch` fills `landed.specFolder` in dynamically
-    // once that step reports it, off `outcome.specFolder`, which is now
+    // once that step reports it, off `outcome.specFolder`, which is
     // always just the provisional key.
     nothingToLand: { key: "landing.createNothingToLand" },
     // The first line of `why` belongs in the visible sentence; the caller
@@ -136,8 +136,7 @@ export async function landStoppedStepBranch(
  *  finished.
  *
  *  A merge that genuinely cannot be made still refuses by name, keeps
- *  the branch on the row and leaves the spec in the list: the old
- *  behaviour is the fallback, not the thing being removed. */
+ *  the branch on the row and leaves the spec in the list. */
 export async function landArchivedSpec(ctx: LandContext, job: Job, outcome: Partial<StepOutcome>): Promise<void> {
   return asMergeStep(ctx, job, "archive", async (onMerged) => landBranch(ctx, job, outcome, {
     step: "archive",

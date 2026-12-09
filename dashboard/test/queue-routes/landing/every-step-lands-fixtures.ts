@@ -1,10 +1,7 @@
-// Shared test data for the "every step lands its own work"
-// suite, split across every-step-basic-landing.test.ts,
-// every-step-origin-recheck.test.ts and every-step-pull-request.test.ts
-// (split out of stopped-and-every-step.test.ts by theme). Every function
-// here used to be a closure inside one shared `describe` block; kept as
-// plain functions taking their harness/dir explicitly, since three
-// separate test files now call them.
+// Shared test data for the "every step lands its own work" suite:
+// every-step-basic-landing.test.ts, every-step-origin-recheck.test.ts
+// and every-step-pull-request.test.ts. Plain functions taking their
+// harness/dir explicitly, since three separate test files call them.
 
 import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

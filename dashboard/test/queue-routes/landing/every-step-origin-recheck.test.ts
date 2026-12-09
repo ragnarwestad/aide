@@ -27,12 +27,9 @@ afterEach(() => {
 
 // --- A landing that failed is not a spec that is done ----------
 //
-// Split out of stopped-and-every-step.test.ts by theme.
-//
-// Three specs reached the archive with their code still on a branch,
-// and every row said done: the archive STEP succeeded, so the job
-// stayed `done`, and the landing after it wrote only a sentence
-// nothing was drawing. The queue's memory of its own pushes is not
+// An archive STEP can succeed while its landing leaves the code on a
+// branch: the job is then `done`, and a sentence only the landing writes
+// is drawn nowhere, so the row would say done. The queue's memory of its own pushes is not
 // the answer to "does this spec still have a branch open" — origin
 // is.
 describe("an archive landing asks origin whether anything stayed open", () => {

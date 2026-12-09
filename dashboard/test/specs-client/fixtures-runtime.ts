@@ -1,6 +1,6 @@
 // The fake browser globals `harness()` injects into the bundled script
-// — FormData, EventSource, and the interval/Date plumbing around them —
-// extracted out of fixtures.ts. Each is built fresh per harness() call
+// — FormData, EventSource, and the interval/Date plumbing around them.
+// Each is built fresh per harness() call
 // via a factory rather than a shared class, so `FakeEventSource.made`
 // never leaks between tests.
 import { afterEach } from "bun:test";

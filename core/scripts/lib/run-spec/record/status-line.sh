@@ -74,12 +74,11 @@ if [ -n "$status_file" ]; then
       [ $? -eq 1 ] && proj_changed="yes"
     fi
     # A CHANGE IN THE PROJECT is the whole test. Whether the run also
-    # ticked its own Phase rows used to be half of it, and is not any
-    # more: a Phase table is the run's own record of its work, gating
-    # nothing (archive's only gate is `## Acceptance criteria`), so
-    # failing a step that wrote real code because its bookkeeping lagged
-    # turned a record-keeping slip into a red run someone had to
-    # re-drive.
+    # ticked its own Phase rows is no part of it: a Phase table is the
+    # run's own record of its work, gating nothing (archive's only gate
+    # is `## Acceptance criteria`), and failing a step that wrote real
+    # code because its bookkeeping lagged would turn a record-keeping
+    # slip into a red run someone has to re-drive.
     if [ "$proj_changed" != "yes" ]; then
       # The session's own word for why it changed nothing: the first part it
       # closed `stopped: <why>` or `skipped: <why>`, whole, for the board to

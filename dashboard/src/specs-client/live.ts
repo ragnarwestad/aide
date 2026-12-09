@@ -1,12 +1,10 @@
 // --- The server says when, and the page listens ------------------
 //
-// This used to be a five-second timer that fetched the rows whether
-// anything had happened or not. Two costs came out of that: a reader
-// with the browser's own tools open had the ground move under them
-// twelve times a minute, and a step that finished waited up to five
-// seconds to show. The connection below replaces both — the page draws
-// when the server says something moved, and holds perfectly still
-// otherwise.
+// The page draws when the server says something moved, and holds
+// perfectly still otherwise. A timer that fetched the rows whether
+// anything had happened or not would move the ground under a reader
+// with the browser's own tools open, and keep a step that finished
+// waiting for the next tick to show.
 
 import { swapRows } from "./row-swap/index.ts";
 import { press } from "./state.ts";
@@ -30,7 +28,7 @@ function clearReconnectTimer(): void {
 // Pause while a press is in flight: the server still shows the OLD
 // state until it answers, so a swap in that window would put an
 // untouched button back over the "merging…" the press just showed —
-// the click looked unregistered, and then the row jumped.
+// the click would look unregistered, and then the row would jump.
 let refreshing = false;
 let refreshAgain = false;
 
@@ -148,9 +146,7 @@ export function disconnect(): void {
 }
 
 // Let go while the tab is hidden: nobody is reading, and the mini has
-// better things to do than hold a socket open for a closed laptop —
-// the same reason the timer used to skip while hidden, applied to the
-// connection itself.
+// better things to do than hold a socket open for a closed laptop.
 export function onVisibility(): void {
   if (document.visibilityState !== "visible") {
     wasHidden = true;

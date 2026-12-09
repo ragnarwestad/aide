@@ -1,6 +1,4 @@
-// Split out of branch-merge.test.ts by theme.
-//
-// The dashboard's first WRITE path — merges a spec branch into
+// A WRITE path — merges a spec branch into
 // a repo's default branch and pushes the result. Every git call is
 // injected, so the suite spawns no subprocess.
 

@@ -1,8 +1,7 @@
-// Shared setup for the queue-routes test suite, split out of the old
-// monolithic test/queue-routes.test.ts (8426 lines, 58 describe blocks)
-// into one file per theme. Each file gets its own harness instance —
-// bun:test re-evaluates this module fresh per test file, the same way
-// test/helpers/queue-server.ts's queueHarness() factory already works.
+// Shared setup for the queue-routes test suite, one file per theme.
+// Each file gets its own harness instance — bun:test re-evaluates this
+// module fresh per test file, the same way
+// test/helpers/queue-server.ts's queueHarness() factory works.
 
 import type { ServerOptions } from "../../src/serve/serve.ts";
 import { queueHarness } from "../helpers/queue-server.ts";
@@ -40,8 +39,7 @@ export const specHead = (html: string, folder: string): string =>
 
 /** The row's message panel: the full-width row under the
  *  head, where every long message a row has to say is written — and
- *  that includes the queue's refusal of a press, which
- *  used to be squeezed into the name cell above. */
+ *  that includes the queue's refusal of a press. */
 export const specPanel = (html: string, folder: string): string =>
   html.match(new RegExp(`<tr class="specnotice"[^>]*data-folder="${folder}"[^>]*>.*?</tr>`))?.[0] ?? "";
 

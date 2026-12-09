@@ -26,8 +26,8 @@ suffix=""
 #
 # It sits BEFORE `$suffix` in every subject that carries both: the stop
 # reason is read greedily to the end of the subject, so a suffix after
-# it would be swallowed into the reason and every subject written before
-# this change would start parsing differently.
+# it would be swallowed into the reason, and the subjects already in a
+# branch's history would parse differently.
 model_value="$tool${model:+ $model}"
 model_suffix=" (model: $model_value)"
 # What the amend branches append on a line of their own. Both suffixes

@@ -29,12 +29,12 @@ export type { BranchFileStepsOptions, BranchPeek, FileStepsAnswer, SpecCopy } fr
 export const HISTORY_STEPS: readonly string[] = workflowArc().map((step) => step.name);
 
 /** A step name retired FROM the arc, kept recognized when READING old
- *  commits (the requirement that "every archived spec
- *  whose history contains a review-plan run still displays that
- *  history"). `review-plan` folded into `analyze` and is gone from
- *  `HISTORY_STEPS` and `WORKFLOW_STEPS` (queue.ts) both — a NEW run can
- *  neither be asked for it nor write it as its own step's name — but a
- *  commit made before this change is still on disk, and
+ *  commits, so that every archived spec whose history contains a
+ *  review-plan run still displays that history. `review-plan` is part
+ *  of `analyze` and is in neither `HISTORY_STEPS` nor `WORKFLOW_STEPS`
+ *  (queue.ts) — a NEW run can neither be asked for it nor write it as
+ *  its own step's name — but commits under that name are still on
+ *  disk, and
  *  `readWorkflowSubjects` below has to keep recognizing it or an
  *  archived spec's history silently loses a step it actually had.
  *  Never grows for a step retired WITHOUT that requirement: `resolve`
@@ -305,25 +305,19 @@ export class WorkflowHistoryChecker {
  *  killed run. Neither decides anything — the row says so on the
  *  phase it is about, and goes on reading git.
  *
- *  `implement` looked like a structural exception for one release:
- *  it lands nothing of its own, so `4-status.md`'s write to this
- *  line — made on the spec's still-open branch — never reached the
- *  DEFAULT branch this used to read, and "git has implement, the file
- *  doesn't" was the guaranteed state of every such spec, not a killed
- *  run. That was fixed at its actual source instead: `fileSteps`
- *  now follows the open branch when one exists
- *  (`withFreshness`/`branchFileSteps`), so it sees implement's own
- *  write the moment implement makes it. With the right copy of the
- *  file read, both directions are meaningful for `implement` again
- *  exactly as they are for every other step, and a real disagreement —
- *  the branch's own file still missing a step its own commit proves —
- *  is once more something this function is supposed to catch.
+ *  `implement` lands nothing of its own: its write to this line is
+ *  made on the spec's still-open branch and never reaches the default
+ *  branch. `fileSteps` therefore follows the open branch when one
+ *  exists (`withFreshness`/`branchFileSteps`), so it sees implement's
+ *  own write the moment implement makes it, and both directions mean
+ *  the same for `implement` as for every other step: a real
+ *  disagreement is the branch's own file still missing a step its own
+ *  commit proves.
  *
- *  Per step rather than per spec because the row has a line per phase
- *  and one sentence repeated down all five of them is the duplication
- *  that was already taken off this page once.
+ *  Per step rather than per spec because the row has a line per phase,
+ *  and one sentence repeated down all five of them is duplication.
  *
- *  The truth changed: once a spec has its own
+ *  Once a spec has its own
  *  `4-status.json`, that file — not git — is what the runner's own
  *  gates read, and a git-history comparison can disagree with it for
  *  reasons that mean nothing (an amended, unpushed commit
@@ -382,7 +376,7 @@ export function completedPhasesOf(copy: FileStepsAnswer, history: Omit<WorkflowH
 
 /** The one canonical `{ done, stopped, fileDisagrees, fileSteps }`
  *  a spec's steps resolve to — the `create` special case included — built
- *  from the same two peeks `withFreshness` used to assemble by hand.
+ *  from two peeks: the git history and the open branch's file steps.
  *  `null` when nothing has asked git about this spec yet, and the
  *  caller then keeps what the spec's own files say. */
 export function resolveWorkflowState(

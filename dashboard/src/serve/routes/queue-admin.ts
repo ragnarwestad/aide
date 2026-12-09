@@ -1,7 +1,6 @@
 // The queue-creation and project-admin API routes: create, the
 // queue's model defaults, and add/settings/remove
-// for a project. Extracted from routes.ts (split of split
-// serve.ts step 2).
+// for a project.
 import { MAIN_TEST_SERVER_KEY, restartMainTestServer, stopTestServer } from "../test-servers/lifecycle.ts";
 import { testServerFailedPage } from "./spec-edit/test-server-waiting.ts";
 import { detectRemoteTestCommand, projectNameError, removeProject } from "../../project/project-admin";

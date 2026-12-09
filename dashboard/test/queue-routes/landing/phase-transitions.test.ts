@@ -1,10 +1,10 @@
 // A job moving from one phase to the next, read off the Running tab at
 // every point on the way. The row draws from the queue, which moves the
 // instant a step ends, and from the files and git history, which catch
-// up a moment later — and each gap between the two used to be drawn as
-// a fault: the phase waiting behind a landing read "Running", and the
-// phase being merged read "last run reported done, but nothing reached
-// the files". Driven through a real server with the merge held open, so
+// up a moment later — and no gap between the two is drawn as a fault:
+// the phase waiting behind a landing does not read "Running", and the
+// phase being merged does not read "last run reported done, but nothing
+// reached the files". Driven through a real server with the merge held open, so
 // the landing window is a point the test stands in rather than a race.
 
 import { afterEach, describe, expect, test } from "bun:test";

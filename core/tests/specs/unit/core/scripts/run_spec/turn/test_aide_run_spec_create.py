@@ -1,8 +1,5 @@
 """The two steps outside the ordinary four: create, for a spec that does
 not exist yet, and schedule, for a job with no spec at all.
-
-Split out of test_aide_run_spec_gates.py 2026-09-04; the tests are
-unchanged and keep their names.
 """
 
 import json
@@ -124,7 +121,7 @@ def test_create_states_that_acceptance_is_required_when_the_flag_is_absent(runne
     """BOTH answers are stated, never one. `/aide-create`'s own Step 4
     defaults to acceptance-not-required when it is told nothing, and the
     New-spec form's unticked box means the opposite — so silence here
-    wrote "not required" onto a spec whose author had asked for the
+    would write "not required" onto a spec whose author asked for the
     ticking. A run that knows the answer says it."""
     claude = fake_claude("exit 1")
     rc, out, _ = create(runner, workspace, claude, dry_run=True)

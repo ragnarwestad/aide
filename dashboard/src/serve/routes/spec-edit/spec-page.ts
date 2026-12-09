@@ -287,8 +287,8 @@ async function keptDescription(
 // saves through `spec-edit/tracking.ts`; this route posts no
 // `dependsOn` field. The tab shows the description without the line,
 // so it is put back below from the copy this save overwrites.
-// The derived state file has no second writer here any more: the one
-// file whose save had to keep it in step was `4-status.md`, and that
+// The derived state file has no second writer here: the one file
+// whose save would have to keep it in step is `4-status.md`, and that
 // save is refused above.
 // The same branch-aware choice the tick route already makes
 // for `4-status.md` — an open `aide/<folder>` branch is where an

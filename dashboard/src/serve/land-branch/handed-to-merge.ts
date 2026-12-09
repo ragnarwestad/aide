@@ -4,11 +4,11 @@
 //
 // The hook is where the page's view is settled: the checkout's
 // fast-forward makes a landed folder visible (the watcher rescans on
-// it), and two things used to be settled only when the whole landing
-// was over, seconds later — a create job kept its provisional key while
-// the scan already showed the numbered folder (two rows for one spec),
-// and the cached open-branch set still named the branch (the archived
-// row read "still on origin — re-run archive").
+// it), and two things are settled there rather than when the whole
+// landing is over, seconds later — otherwise a create job keeps its
+// provisional key while the scan already shows the numbered folder (two
+// rows for one spec), and the cached open-branch set still names the
+// branch (the archived row reads "still on origin — re-run archive").
 
 import { realPathOrOriginal as real } from "../../git/real-path.ts";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";

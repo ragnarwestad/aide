@@ -164,11 +164,11 @@ describe("whether a run could start there", () => {
     expect(check(result, "defaultBranch").map((c) => c.subject).sort()).toEqual([dir, specs].sort());
   });
 
-  // The runner stopped caring whether a checkout is dirty —
+  // The runner does not care whether a checkout is dirty —
   // it works in a worktree cut from origin's default branch, so nothing
-  // uncommitted in the main checkout reaches it. A preflight that still
-  // predicted that refusal would be warning about something that no
-  // longer happens, which is the exact drift the union above is written
+  // uncommitted in the main checkout reaches it. A preflight that
+  // predicted that refusal would be warning about something that does
+  // not happen, which is the exact drift the union above is written
   // to prevent ("a check the runner does not make would refuse a
   // project that runs perfectly well").
   //
@@ -176,13 +176,12 @@ describe("whether a run could start there", () => {
   // the removal is unconditional, and a shared assertion would under-
   // test whichever case ran first if the two ever came apart.
   test("a dirty tree decides nothing, whether it is Add's own doing or not", async () => {
-    // Add's own output — the `.aide/` written a second earlier, which
-    // is what refused Skjer.
+    // Add's own output — the `.aide/` written a second earlier.
     const add = checkout("addsowndirt");
     const own = await assess(add.dir, add.projectsRoot, {
       "status --porcelain": { code: 0, stdout: "?? .aide/\n" },
     });
-    // Cast: `"clean"` is not in the union any more, which is half of
+    // Cast: `"clean"` is not in the union, which is half of
     // what this asserts — the other half is that no check answers to
     // that name at runtime either.
     expect(own.readiness!.checks.map((c) => c.check as string)).not.toContain("clean");
@@ -349,9 +348,9 @@ describe("whether a run could start there", () => {
   );
 
   // The note about an unset key is the one readiness answer a person can
-  // act on directly, and it used to describe the gap without naming the
-  // place to close it: the reader was left hunting for a field whose
-  // label did not match the words in the note.
+  // act on directly, so it names the place to close the gap: a note
+  // whose words do not match the field's label leaves the reader
+  // hunting for it.
   test("the unset note names the setting and the tab that holds it", async () => {
     const { projectsRoot, dir } = checkout("nolinks");
     const result = await assess(dir, projectsRoot);

@@ -1,5 +1,3 @@
-// Split out of history-and-freshness.test.ts by theme.
-
 import { afterEach, describe, expect, test } from "bun:test";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -33,12 +31,12 @@ describe("what has run is what has been committed", () => {
    *  that dates the folder, and the disk scan that reads what the files
    *  claim — so `settle()` reads both again before the page is asked.
    *
-   *  It used to wait 400 ms instead, for the specs-root watcher's own
-   *  300 ms debounce to drop the boot-time scan. That left 100 ms of
-   *  margin, which a machine running eleven other workers does not
-   *  have: the wait ran out with the git side fresh and the disk side
-   *  stale, and the row said the two disagreed about a phase that had
-   *  run. Waiting for the ROW to stop changing cannot replace it —
+   *  A fixed wait for the specs-root watcher's own 300 ms debounce
+   *  leaves too little margin for a machine running eleven other
+   *  workers: the wait runs out with the git side fresh and the disk
+   *  side stale, and the row says the two disagree about a phase that
+   *  has run. Waiting for the ROW to stop changing cannot replace
+   *  `settle()` —
    *  half these tests assert that the row says NOTHING, and a stale row
    *  says nothing just as convincingly.
    *
@@ -51,7 +49,6 @@ describe("what has run is what has been committed", () => {
     return listUntil(base, dated, undefined, "a dated Created cell for the spec");
   };
 
-  // The 153 incident.
   test("a copied 4-status.md cannot make a fresh spec look analysed", async () => {
     const { base, dir, server } = start();
     writeFileSync(join(specDir(dir), "4-status.md"), statusSaying(["create", "analyze", "implement"]));

@@ -2,8 +2,6 @@
 worktree borrows, how the project lands its code, and the four ways a
 project can be too broken to run — and the registry of every sentence
 the bash runner may print.
-
-Split out of conftest.py 2026-09-04; unchanged, and each keeps its name.
 """
 
 import json

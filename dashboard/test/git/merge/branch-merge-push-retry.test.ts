@@ -1,11 +1,11 @@
 // A push that only needed a pull is retried, not reported.
 //
-// `mergeBranchIntoDefault` step 6's push used to be reported as a
-// failure on the FIRST rejection, even when the only thing wrong was
-// that origin's copy of the base branch had moved since step 3's own
-// pull (another landing, or a run's own push, in the gap between the
-// two). `pushWithRetry` asks origin directly whether it can even be
-// reached before deciding what a failed push means: unreachable is
+// `mergeBranchIntoDefault` step 6's push is not reported as a failure
+// on the FIRST rejection: origin's copy of the base branch may have
+// moved since step 3's own pull (another landing, or a run's own push,
+// in the gap between the two). `pushWithRetry` asks origin directly
+// whether it can even be reached before deciding what a failed push
+// means: unreachable is
 // retried blind; reachable-but-rejected means the base moved,
 // which `pull --rebase` can settle on its own — unless the
 // rebase itself conflicts, which stays a person's call.

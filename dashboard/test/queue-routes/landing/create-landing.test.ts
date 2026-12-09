@@ -1,5 +1,3 @@
-// Split out of create-and-archive.test.ts by theme.
-
 import { mergeAnswer, repoOf, settle as settleFor } from "./every-step-lands-fixtures.ts";
 import { afterEach, describe, expect, test } from "bun:test";
 import { rmSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";

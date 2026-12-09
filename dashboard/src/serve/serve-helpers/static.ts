@@ -131,11 +131,11 @@ export async function serveSpecEditorAsset(req: Request): Promise<Response> {
 // The read-only counterpart of `specEditorClientScript()`: a
 // second, lighter bundle for the tabs
 // that cannot be edited, so the split holds structurally — the editor
-// bundle's own entrypoint no longer contains viewer code at all. No
+// bundle's own entrypoint contains no viewer code at all. No
 // `toastUiEditorResolveFix` plugin and no new `tsconfig.json` `paths`
 // entry: the `dist/toastui-editor-viewer` subpath this file's
 // entrypoint imports resolves cleanly for both `Bun.build` and `tsc` on
-// its own (2-analysis.md, verified directly) — the plugin and the paths
+// its own — the plugin and the paths
 // override both exist only for specifiers that lack that clean
 // resolution.
 let specViewerScript: Promise<string | undefined> | null = null;

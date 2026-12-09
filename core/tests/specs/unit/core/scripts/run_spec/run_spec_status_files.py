@@ -1,9 +1,6 @@
 """The spec files these tests build to run against: a status file with
 the lines a phase writes, an analysis, a solution, and the shapes a
 reopened or reset spec leaves behind.
-
-Split out of conftest.py 2026-09-04. Every builder is unchanged and
-keeps its name.
 """
 
 import json
@@ -198,7 +195,7 @@ def subject(step, folder="81-queue-and-runner", headless=True, stopped=None, mod
 
 def with_status(workspace, claims=None, reopened=None, models=None, done=False):
     """Give the spec a 4-status.md, committed, optionally CLAIMING steps
-    on the line this change takes over.
+    on its `Workflow steps completed` line.
 
     `reopened=<sha>` adds the boundary mark, which says history
     before that commit does not count.
@@ -281,7 +278,7 @@ def already_ran(workspace, steps, write_line=False, **kw):
 
 def recorded_line(workspace, branch="aide/81-queue-and-runner", path=None):
     """The Tracking info line as the branch's own commit has it — read
-    out of git, not off the disk, because what this change promises is
+    out of git, not off the disk, because what the runner promises is
     that the edit is IN the step's commit."""
     path = path or f"{workspace['folder']}/4-status.md"
     text = git(workspace["specs"], "show", f"{branch}:{path}")

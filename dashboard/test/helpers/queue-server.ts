@@ -61,8 +61,7 @@ export interface StartOptions {
   analysis?: string;
   /** The spec's 4-status.md. Its "Workflow steps completed" line is
    *  what the spec CLAIMS to have had; `ran()` is what makes a step
-   *  count. The default claims `create`, which is what
-   *  `/aide-create` used to write — a suite about the two records
+   *  count. The default claims `create` — a suite about the two records
    *  disagreeing sets one without the other. */
   status?: string;
 }

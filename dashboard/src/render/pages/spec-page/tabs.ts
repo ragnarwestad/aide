@@ -54,15 +54,11 @@ export const SPEC_TABS = [
 ] as const;
 export type SpecTab = (typeof SPEC_TABS)[number];
 
-/** The one place a raw `?tab=` value becomes a real tab.
+/** The one place a raw `?tab=` value becomes a real tab, read by both
  *  `spec-page.ts`'s render side and `spec-edit.ts`'s script-loading
- *  decision used to each resolve their own default from the raw query
- *  string, and only one of them was updated when the default changed
- *  from "overview" to "description" — a bare URL rendered the
- *  Description panel while silently loading no editor script for it.
- *  `development.md` already names three other instances of this same
- *  hand-paired-default shape; this is the fix that stops teaching it a
- *  second time. */
+ *  decision: two defaults resolved apart drift, and a bare URL then
+ *  renders the Description panel while silently loading no editor
+ *  script for it. */
 export function resolveSpecTab(raw: string | undefined): SpecTab {
   // A bookmarked or already-open `?tab=checks` link opens Status, where
   // the acceptance criteria now are.
@@ -123,13 +119,9 @@ export const FILE_TABS: Partial<Record<string, SpecTab>> = Object.fromEntries(
   Object.entries(TAB_FILES).map(([tab, file]) => [file, tab as SpecTab]),
 );
 
-/** A job for this spec is queued or running (moved from panels.ts,
- *  the route layer needs the same fact the render layer
- *  already computed). Note: `overview.ts`'s checklist code has its own,
- *  independent copy of this same check (`view.lead?.state === "queued"
- *  || "running"`, spec-page/overview.ts:109) — untouched here, since
- *  nothing in this spec reads it and no REQ asks for that consolidation;
- *  named so it is not mistaken for a gap this move should have closed. */
+/** A job for this spec is in flight, or it waits for its turn while
+ *  another member of its execution group runs:
+ *  the one answer the route layer and the render layer both read. */
 export function activeJob(view: SpecPageView): boolean {
   return !!view.groupReserved || (!!view.lead && inFlight(view.lead));
 }

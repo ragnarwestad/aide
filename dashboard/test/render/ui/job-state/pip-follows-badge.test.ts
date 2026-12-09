@@ -34,7 +34,7 @@ describe("the pip follows the badge", () => {
   });
 
   // The sentence names the phase and its own button, so the reader
-  // knows what to press; it used to state the mismatch and stop.
+  // knows what to press, not only that the two disagree.
   test("files that disagree with the record name the phase and the button to press", () => {
     const w = wordPhase(true, undefined, noJob, { fileDisagrees: true, step: "analyze" });
     expect(formatSentence("en", w.qualifier)).toBe(

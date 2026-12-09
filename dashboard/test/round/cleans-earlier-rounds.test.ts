@@ -1,7 +1,7 @@
-// A kept round's directory outlives the round, and before this nothing
-// removed it once its server was gone: eleven of them sat in the temp
-// directory. The next round now removes every earlier round's directory
-// that no process names any more, and leaves everything else alone.
+// A kept round's directory outlives the round, and nothing else removes
+// it once its server is gone, so they pile up in the temp directory. The
+// next round removes every earlier round's directory that no running
+// process names, and leaves everything else alone.
 import { afterEach, describe, expect, test } from "bun:test";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

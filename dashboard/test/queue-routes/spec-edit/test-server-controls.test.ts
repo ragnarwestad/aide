@@ -221,7 +221,7 @@ describe("the spec page's own ?startTestServer=1 trigger", () => {
       const res = await fetch(`${base}/specs/aide/${folder}?tab=steps&startTestServer=1`, {
         redirect: "manual",
       });
-      // The tab the reader opened WAITS here. It used to be sent
+      // The tab the reader opened WAITS here, rather than being sent
       // back to the spec page to find the address for itself.
       expect(res.status).toBe(200);
       const waiting = await res.text();

@@ -152,8 +152,8 @@ describe("startTestServer", () => {
     const second = await startTestServer(movedCtx, "aide", "spec-1");
     expect(spawnCalls).toHaveLength(2);
     expect(second.ok && second.entry.commit).toBe("def456");
-    // The board on the old commit goes first. Registered over, it kept
-    // running where nothing could see or stop it, and held its port.
+    // The board on the old commit goes first: registered over, it would
+    // keep running where nothing could see or stop it, holding its port.
     expect(killSpy).toHaveBeenCalledWith(-4242, "SIGTERM");
   });
 

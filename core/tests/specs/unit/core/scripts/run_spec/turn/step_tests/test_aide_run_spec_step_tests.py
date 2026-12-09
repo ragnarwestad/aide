@@ -366,9 +366,9 @@ def test_the_fix_turn_asks_for_the_failing_tests_not_a_full_suite_until_green(
     runner, workspace, fake_claude, tmp_path
 ):
     """The runner runs the whole suite again after the turn. A session
-    told to run it "until it is green" spent 486's archive and 491's
-    implement on repeated full runs under load, and both hit their time
-    limit with the change done (2026-09-18). The turn is asked for the
+    told to run it "until it is green" spends its time on repeated full
+    runs under load and hits its time limit with the change done. The
+    turn is asked for the
     failing tests and the ones covering the fix,
     and never the whole suite, which the runner runs itself."""
     with_status(workspace, ["create", "analyze"])

@@ -28,9 +28,8 @@ export function tokens(n: number | null | undefined): string {
  *  can be a FILE opened from a folder and still honour it — the same
  *  mechanism, and the same reason, as the theme.
  *
- *  Every consumption figure on the site goes through here. There used to
- *  be two dollar formatters — this one and `specs-list.ts`'s `costCell`
- *  — and both needed the identical new capability, so they are one. */
+ *  Every consumption figure on the site goes through here, so the site
+ *  has one dollar formatter. */
 export function usdOrTokens(
   usd: number | null | undefined,
   tok: number | null | undefined,

@@ -42,9 +42,8 @@ model_turn_reset_reads() {
   # `server_error`), which its closing result does not carry.
   claude_error_name=""
   # Did the tool report an outcome of its own at all? For claude this is
-  # the same question as "was a cost measured", which is why the branch
-  # below used to ask that one — but a Codex step never measures a cost
-  # and still finishes, so the two questions had to come apart.
+  # the same question as "was a cost measured", but a Codex step never
+  # measures a cost and still finishes, so the two are asked apart.
   have_result="false"
   # OpenCode reports its outcome in step and error events, without a result object.
   result_json='{}'

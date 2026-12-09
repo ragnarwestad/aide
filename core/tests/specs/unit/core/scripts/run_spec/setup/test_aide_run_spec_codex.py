@@ -1,8 +1,5 @@
 """The second tool: what Codex is told on its command line, what it
 records, how a permission mode reaches it, and what it refuses.
-
-Split out of test_aide_run_spec_tools.py 2026-09-04; the tests are
-unchanged and keep their names.
 """
 
 import json

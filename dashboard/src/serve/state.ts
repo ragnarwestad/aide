@@ -1,4 +1,4 @@
-// The handful of `let`s `createServer` used to hold directly, now on one
+// The handful of mutable values `createServer` shares, on one
 // object so the staged setup functions it calls (setup/watch.ts,
 // setup/project-resolution.ts, setup/schedules.ts, setup/land.ts, and
 // createServer's own remaining body) can all read and write the same
@@ -42,9 +42,9 @@ export interface ServerState {
   /** `project/folder` of every ARCHIVED spec whose own `aide/<folder>`
    *  is STILL on origin in one of its two roots.
    *
-   *  Being archived used to answer "did this spec finish" with
-   *  certainty. It does not: three specs reached the archive with
-   *  their code sitting on a branch and every row saying done. This is
+   *  Being archived does not answer "did this spec finish" with
+   *  certainty: a spec can reach the archive with its code sitting on
+   *  a branch and every row saying done. This is
    *  the exception, and the same set answers both halves of it — which
    *  rows survive archiving on the specs list, and which archive rows
    *  carry the not-landed mark. One source, two readers.
@@ -52,7 +52,7 @@ export interface ServerState {
    *  Refreshed by `refreshSpecCaches` on a schedule of its own
    *  — never inside a request, and never on the enqueue path. The
    *  filter is the BRANCH, deliberately, and not the job's
-   *  `errorReason`: 146 carried no reason at all, and a stale reason on
+   *  `errorReason`: a job can carry no reason at all, and a stale reason on
    *  an old job would resurrect a row for a spec that is genuinely
    *  finished. */
   unlanded: string[];

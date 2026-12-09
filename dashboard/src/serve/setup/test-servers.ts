@@ -1,11 +1,8 @@
 // The board registry: a test board's own store and the
 // context every board lifecycle function (start, recover, sweep) reads.
-// Split out of serve.ts (split serve.ts by theme, restructuring
-// createServer into staged setup functions to get it under 500 lines).
 //
 // Built before `land`, which needs `testServersCtx` to stop a spec's board
-// once its archive actually lands — the same ordering
-// `createServer` already followed inline.
+// once its archive actually lands.
 
 import { closeSync, existsSync, mkdtempSync, openSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";

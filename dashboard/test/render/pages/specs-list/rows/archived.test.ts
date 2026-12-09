@@ -119,10 +119,8 @@ describe("an archived spec whose branch is still on origin", () => {
   });
 
   // WHERE that answer is drawn does not change what it
-  // answers. The row used to be this failed job's own, kept alive by an
-  // exception inside `groupBySpec` — which meant an archived spec's row
-  // carried a Run, model selects and tick boxes the server would have
-  // refused. Every archived spec has a reader row now, and the not-landed
+  // answers. Every archived spec has a reader row, with no Run, model
+  // selects or tick boxes the server would refuse, and the not-landed
   // fact rides on it as a mark.
   const listed = (notLanded: boolean) =>
     renderSpecsRows(
@@ -389,8 +387,7 @@ describe("archived specs on the spec list", () => {
   });
 
   // `gh` could not open one — the archived counterpart
-  // to a live row's `prError`, unlinked, said in the notice line the
-  // same way `pullRequestMark`'s hover title used to say it.
+  // to a live row's `prError`, unlinked, said in the notice line.
   test("says a pull request could not be opened when the branch is open with no URL", () => {
     const html = rows({
       archivedSpecs: [archivedSpec("50-archived", { prOpen: true })],
@@ -449,11 +446,11 @@ describe("a cancelled create is not a row on a project with only archived specs"
 
 // A locked row (archived or closed) reads truth from its own
 // files, never from a job the queue happens to still remember
-// (`readerGroup`'s own comment, group-builders.ts) — except the notice
-// panel's `phaseDisagreement`, which read a locked row's queue-remembered
-// `attempts` (added for the duration/cost cells) the same way
-// it reads a live row's, and so warned about a re-run that happened
-// before the spec was locked and is no longer actionable.
+// (`readerGroup`'s own comment, group-builders.ts). The notice panel's
+// `phaseDisagreement` holds to that too: a locked row's queue-remembered
+// `attempts` (kept for the duration/cost cells) can be from a re-run
+// before the spec was locked, which nothing on the row can act on, so
+// it warns about none of them.
 describe("an archived spec's row does not warn about an earlier cancelled re-run", () => {
   const BUILT = ["create", "analyze", "implement", "archive"];
 

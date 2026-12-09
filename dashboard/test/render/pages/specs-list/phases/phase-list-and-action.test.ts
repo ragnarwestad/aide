@@ -1,22 +1,13 @@
 import { describe, expect, test } from "bun:test";
 import { row, specTarget, openRowsAt } from "../../fixtures.ts";
 
-// --- One phase list, and the actions in a stack of their own -------
+// --- One phase list, and one action beside the state ---------------
 //
-// Split out of listing-and-units.test.ts by theme.
-//
-// An expanded row used to say its phases TWICE: a horizontal strip of
-// checkboxes on the controls line (a green check behind every phase
-// already done) and, two rows down, the phase lines saying "done" in
-// their own State column. One fact, drawn twice with two different
-// marks.
-//
-// The checkbox moves onto the phase's own line and drops the check;
-// the controls line goes with it. The action buttons left the last
-// column for a stack of their own — and left that too: ONE control is
-// drawn per row, in the State column, and the
-// phase lines get the left edge. What this block still guards is the half
-// that did not move: one phase list, one box per line, and the six
+// An expanded row says its phases once: the checkbox sits on the
+// phase's own line, with no check behind a done phase, since that
+// line's State column already says "done". ONE control is drawn per
+// row, in the State column, and the phase lines get the left edge.
+// This block holds one phase list, one box per line, and the six
 // columns every row kind has to agree on.
 describe("one phase list, and one action beside the state", () => {
   const target = specTarget;

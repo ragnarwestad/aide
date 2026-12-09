@@ -132,16 +132,15 @@ main { padding: var(--sp-5) var(--sp-6); }
 /* Explicit sizing, not `width: auto`: on the Specs page body
    is a flex COLUMN (`body:has(#jobrows)` below), and a flex item whose
    cross-axis margins are both auto is never stretched to the container's
-   width — it shrinks to its own content instead, which is what let the
-   Specs page's header and tab bar drift to three different widths.
+   width — it shrinks to its own content instead, and the Specs page's
+   header and tab bar would drift to three different widths.
    `box-sizing: border-box` makes `width: 100%` subtract whatever padding
    is currently active automatically — correct at every breakpoint,
    including narrow.css's own narrower header/main padding, with no
    token to keep in sync by hand. `max-width` adds padding's own width
    back on top of 72rem, so the frame's actual rendered width is exactly
-   what a content-box `max-width: 72rem` with no `width` set already
-   gave every other page — this fix changes nothing about how already-
-   correct pages render. */
+   what a content-box `max-width: 72rem` with no `width` set gives
+   every other page. */
 header, body > nav.tabbar, main { max-width: calc(72rem + 2 * var(--sp-6));
   width: 100%; box-sizing: border-box; margin-inline: auto; }
 /* Direct-body notices sit under the header, on the same visible edges

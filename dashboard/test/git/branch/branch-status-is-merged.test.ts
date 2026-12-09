@@ -1,5 +1,3 @@
-// Split out of branch-status.test.ts by theme.
-//
 // Whether a job's branch has landed on the project's default
 // branch. Every git call is injected here, so the suite spawns no
 // subprocess and asks its questions about the LOGIC: which refs are
@@ -234,10 +232,9 @@ describe("BranchStatusChecker.invalidate", () => {
   });
 });
 
-// The merge button now deletes the branch on origin, which is
-// exactly the workflow the old "Known limitation" comment warned about.
-// A branch git can PROVE is gone from origin has nothing left to merge,
-// so the ancestry check it can no longer answer is not asked at all.
+// The merge button deletes the branch on origin. A branch git can PROVE
+// is gone from origin has nothing left to merge, so the ancestry check
+// it cannot answer is not asked at all.
 describe("BranchStatusChecker.isMerged: origin has forgotten the branch", () => {
   test("a branch confirmed absent from origin counts as merged", async () => {
     const git = fakeGit({

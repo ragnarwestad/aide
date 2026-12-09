@@ -1,7 +1,7 @@
 // What a row says when a step failed on the AI it was told to run on.
 //
-// The failure this pins: the row used to repeat whatever the CLI said,
-// which for one of them is "Unexpected server error. Check server logs
+// Never just what the CLI said, which for one of them is
+// "Unexpected server error. Check server logs
 // for details." A reader learns nothing from that and cannot tell which
 // of four AIs it even came from.
 

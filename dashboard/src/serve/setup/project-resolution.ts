@@ -5,10 +5,9 @@
 // Checkout and spec-lookup are ONE stage, not two, because they are
 // mutually referential: `projectCheckoutCtx.targets` is spec-lookup's
 // own `targets()`, and `specLookupCtx.machineryProjectDir` is
-// checkout's. Keeping both halves in one function scope lets the same
-// hoisting trick `createServer` used to rely on directly keep working
-// here, rather than inventing a forward-reference box for a cycle that
-// is entirely local to this one concern.
+// checkout's. Keeping both halves in one function scope lets function
+// hoisting close the cycle, rather than inventing a forward-reference
+// box for a cycle that is entirely local to this one concern.
 
 import type { BranchFileStepsChecker } from "../../git/workflow-history.ts";
 import {

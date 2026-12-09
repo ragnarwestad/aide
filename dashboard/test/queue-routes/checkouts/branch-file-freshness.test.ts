@@ -1,8 +1,6 @@
 // The copy read from the branch a still-open spec is on, rather than
 // the default branch's own.
 
-// Split out of history-and-freshness.test.ts by theme.
-
 import { afterEach, describe, expect, test } from "bun:test";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -65,17 +63,17 @@ describe("the file is read from the branch a still-open spec is on", () => {
     expect(line).toContain("disagree about whether");
   });
 
-  // Reported live: `archive` had already run ON
-  // THE BRANCH — the folder moved to `archive/<folder>` there and the
-  // status file went with it — while the branch itself had not landed,
-  // so the default branch still carried the folder in its active place
-  // with a status line stopping at `analyze`. The branch read asked for
-  // the ACTIVE path only, found nothing, fell back to that stale copy,
-  // and the row then reported implement as disagreeing with a history
-  // that had it. Reading the branch means reading wherever the folder
-  // is ON the branch — the same "active folder, then archive/" pair
-  // `aide_resolve_spec`, `resolve_dependency_folder`, `status_file_for`
-  // and `aide-run-spec` already resolve.
+  // `archive` may already have run ON THE BRANCH — the folder moved to
+  // `archive/<folder>` there and the status file with it — while the
+  // branch itself has not landed, so the default branch still carries
+  // the folder in its active place with a status line stopping at
+  // `analyze`. A branch read of the ACTIVE path alone finds nothing,
+  // falls back to that stale copy, and the row reports implement as
+  // disagreeing with a history that has it. Reading the branch means
+  // reading wherever the folder is ON the branch — the same "active
+  // folder, then archive/" pair `aide_resolve_spec`,
+  // `resolve_dependency_folder`, `status_file_for` and `aide-run-spec`
+  // resolve.
   test("a folder archive has already moved on the branch is still read from the branch", async () => {
     const { base, dir } = start({
       gitRun: branchReadingGitRun({
@@ -92,7 +90,7 @@ describe("the file is read from the branch a still-open spec is on", () => {
     expect(line).not.toContain("disagree about whether");
   });
 
-  test("no open branch falls back to the disk read, exactly as before this fix", async () => {
+  test("no open branch falls back to the disk read", async () => {
     const { base, dir } = start({
       gitRun: branchReadingGitRun({ open: false }),
     });

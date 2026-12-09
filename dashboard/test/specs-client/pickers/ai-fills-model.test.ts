@@ -1,5 +1,3 @@
-// Split out of model-and-phase-picks.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import {
   harness,
@@ -71,7 +69,7 @@ describe("an AI picked on a phase line fills that phase's model", () => {
     expect(values(h)).toEqual(["sonnet", "fable", "sonnet", "sonnet"]);
   });
 
-  // What the picker is FOR, and what it did not do until now: the list
+  // What the picker is FOR: the list
   // beside it follows the tool. The models of the other CLI are still
   // in the markup — the server draws them all, so a reader with no
   // script keeps the whole list — but this select stops offering them,

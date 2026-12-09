@@ -1,11 +1,10 @@
 // A test's stand-in binary has to end on its own.
 //
-// The failure this exists for: two suites wrote a stand-in that waits
-// for a "go" file and nothing else. `afterEach` removes the directory
-// holding that file the moment the test ends, so a stand-in that had not
-// noticed it yet waited on a path that no longer existed. Twenty-seven
-// of them were found alive on the serving host, the oldest two days old,
-// and the count grew with every suite run.
+// A stand-in that waits for a "go" file and nothing else does not:
+// `afterEach` removes the directory holding that file the moment the
+// test ends, so a stand-in that has not noticed it yet waits on a path
+// that no longer exists, and one more is left alive on the serving host
+// with every suite run.
 //
 // Nothing about that is visible in a green suite: the tests passed every
 // time. Only a guard on the SOURCE catches it.

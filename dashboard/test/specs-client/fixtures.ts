@@ -251,7 +251,8 @@ function pressForm(
 // selects are gone and new ones stand there, drawn from the server's
 // answer. The fake says so — every select goes back to what the
 // server would have rendered — because a fake that kept the reader's
-// choice by doing nothing could not tell a fix from its absence.
+// choice by doing nothing could not tell code that restores the choice
+// from code that loses it.
 function redrawControls(ctl: RowControls, runButton: Buttons["runButton"]): void {
   for (const a of ctl.aiSelects) a.redraw();
   for (const m of ctl.modelSelects) m.redraw();
@@ -300,7 +301,7 @@ function jobRows(ctl: RowControls, runButton: Buttons["runButton"], on: Record<s
   // thing a class can be read off.
   const rowsClass = { className: "" };
   // The list scrolls in `.tablewrap`, and how far down it is
-  // scrolled has to survive the five-second refresh. The wrapper is a
+  // scrolled has to survive a refresh. The wrapper is a
   // NEW element after a wholesale replace — the browser threw the old
   // subtree away — so the fake makes a new object with `scrollTop` back
   // at 0 whenever `innerHTML` is written. Without that, a test could
@@ -478,10 +479,10 @@ function liveEvents(
     document.visibilityState = state;
     on["doc:visibilitychange"]?.({});
   };
-  /** What replaced the five-second timer: the server saying something
-   *  moved. Connecting first when the page has not yet — the tests that
-   *  used to call `tick()` set `visibilityState` by hand and expect the
-   *  swap to follow, and connecting is what a visible page does. */
+  /** The server saying something moved. Connecting first when the page
+   *  has not yet: a test that calls `tick()` may set `visibilityState` by
+   *  hand and expect the swap to follow, and connecting is what a
+   *  visible page does. */
   const tick = () => {
     if (!live()) visibility(document.visibilityState as "visible" | "hidden");
     live()?.emit("changed");
@@ -542,7 +543,7 @@ function boxChanges(on: Record<string, Listener>, ctl: RowControls) {
   };
   return {
     /** A phase box ticked or unticked by hand — the third control on
-     *  the row a swap used to wash away. */
+     *  the row a swap must not wash away. */
     changeStep: (index: number, checked: boolean) => check(ctl.stepBoxes[index]!, checked),
     /** The first criterion's Failed box checked or cleared by hand. */
     changeFailed: (index: number, checked: boolean) => check(ctl.failedBoxes[index]!, checked),
@@ -565,8 +566,8 @@ export function harness(
 ) {
   const control = CONTROLS[control_]!;
   const ctl = rowControls(o.ticked);
-  // A hidden `token` field on a page served before the token was removed:
-  // no press reads it any more (`no-token-param.test.ts`).
+  // A hidden `token` field, as a page an older board served still
+  // carries: no press reads it (`no-token-param.test.ts`).
   const tokenInput = { value: "s3cret" };
   const on: Record<string, Listener> = {};
   const buttons = pressButtons(control, o);

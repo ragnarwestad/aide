@@ -143,15 +143,15 @@ function readinessNote(project: string, canRun: boolean, checks: ReadinessCheck[
  *  dashboard owns.
  *
  *  Two states, and only one of them is a refusal. A checkout that is
- *  already there answers for itself, exactly as the person's used to.
+ *  already there answers for itself, through `repoChecks`.
  *  One that has not been made yet cannot be asked anything — so what is
  *  asked instead is whether it can be MADE: every repository the run
  *  touches has to have an `origin` to clone from. That is the one thing
  *  a lazy clone cannot work around, and it belongs on the page rather
  *  than in a run that refuses with nobody there.
  *
- *  The person's own branch is not asked about at all. A run stopped
- *  moving that checkout, so what it is on decides nothing — the same
+ *  The person's own branch is not asked about at all. A run never
+ *  moves that checkout, so what it is on decides nothing — the same
  *  reason the clean-tree question is not asked. */
 async function dashboardCheckoutChecks(
   run: GitRunner,

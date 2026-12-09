@@ -298,9 +298,9 @@ def test_a_new_branch_is_cut_from_origin_not_from_this_checkouts_stale_tracking_
     come from origin's copy of the default branch, never from whatever
     this checkout's own refs/remotes/origin/<base> happened to hold last.
     Pushed here WITHOUT `-u`, so the current branch has no upstream
-    tracking configured — the exact condition that used to make the
-    courtesy pull skip its fetch silently, leaving this checkout's
-    tracking ref stale while origin moved on elsewhere."""
+    tracking configured, so a pull that relies on the upstream skips its
+    fetch silently and leaves this checkout's tracking ref stale while
+    origin moves on elsewhere."""
     bare = tmp_path / "shared.git"
     subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(bare)], check=True)
     git(workspace["project"], "remote", "add", "origin", str(bare))

@@ -4,9 +4,6 @@
 import { canCancelScheduleWait, cancelScheduleWait, scheduleCancellationFields } from "../../../queue/schedule-attempt";
 import { stopLand } from "../../land-job/control.ts";
 import { groupStartPlan, readGroupPhaseChoices } from "../../../queue/execution-groups/phase-plan.ts";
-// The job-level API routes: listing/creating a job at /api/queue,
-// cancel, and the two tail-edit routes (steps, model). Extracted
-// from routes.ts (split of split serve.ts step 2).
 import { lockedGroupMembers, orderGroupMembers, validateExecutionGroupEdit } from "../../../queue/execution-groups/eligibility.ts";
 import { signalGroup } from "../../serve-helpers/signal-group.ts";
 import { cancelLanding } from "../../land-branch/cancel-landing.ts";

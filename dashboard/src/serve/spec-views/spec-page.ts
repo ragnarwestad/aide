@@ -149,10 +149,9 @@ function filesWithForm(files: SpecFileView[], form: FormRead): SpecFileView[] {
  *  there. `previewAvailable` is a capability check on the checkout the
  *  round would actually run FROM, never a hardcoded project name.
  *
- *  This answers "may a NEW board be started" only:
- *  it used to also gate whether an EXISTING board's own link and Stop
- *  button were shown, which hid them the moment a spec was archived
- *  even though its board kept running (the automatic stop only fires
+ *  This answers "may a NEW board be started" only, never whether an
+ *  EXISTING board's own link and Stop button are shown: a board keeps
+ *  running after its spec is archived (the automatic stop only fires
  *  once an archive actually MERGES, and a held-back archive never
  *  does). "Does one already exist" is answered separately, right
  *  below, by asking the registry directly rather than folding that
@@ -245,7 +244,7 @@ async function specChecks(
 ) {
   const rows = withAcCoverage(checks.rows, checks.coverage ?? readAcCoverage(dir), ctx.machineryProjectDir?.(project));
   // The Acceptance section alone: the Phase tables are the implement
-  // run's own record and the Checks tab no longer offers them (see
+  // run's own record and the Checks tab does not offer them (see
   // `checklist`'s own comment), so a spec whose only open rows are
   // Phase rows has nothing to save and needs no form or commit stamp.
   // A Not verified row counts: it is done for the gates (so `acceptancePhase`

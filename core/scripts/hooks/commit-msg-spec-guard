@@ -15,8 +15,7 @@
 # names are gated whether added or modified — no case for hand-editing
 # their content outside a step's run is documented anywhere.
 #
-# Best-effort only, as the description that asked for this hook says
-# itself: a commit message can be typed to match the convention on a
+# Best-effort only: a commit message can be typed to match the convention on a
 # genuinely hand-written spec. This blocks the accidental case, not a
 # deliberate bypass. It also does not catch a reword-only
 # `git commit --amend -m`, since HEAD at hook-fire time is still the

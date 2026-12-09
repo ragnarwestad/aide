@@ -2,9 +2,7 @@
 build a project, a specs root and a stand-in AI, the helper that invokes
 the runner, and the small builders the tests reach for by name.
 
-Split out 2026-09-04, when test_aide_run_spec.py had reached 7348 lines —
-seven times the next largest test file and fourteen times the script it
-tests. A conftest, so the fixtures reach every part without an import;
+A conftest, so the fixtures reach every part without an import;
 the plain helpers sit here too, and a part asks for them by name.
 """
 
@@ -101,8 +99,8 @@ def workspace(tmp_path):
 
 # The fake `claude` writes RELATIVE to its own working directory, and
 # resolves the specs root the way a skill does: out of the .aide/config
-# it finds there. Writing by absolute path into the main checkouts —
-# which is what these tests used to do — writes to the wrong tree
+# it finds there. Writing by absolute path into the main checkouts
+# writes to the wrong tree
 # the moment the step runs in a worktree, and the run would then commit
 # nothing while reporting success.
 READ_SPECS = 'specs="$(sed -n "s|^AIDE_SPECS_PATH=||p" "$PWD/.aide/config" | head -1)"\n'

@@ -155,12 +155,12 @@ function describedFields(p: DiscoveredProject, s: SpecRef, branchAnswer: BranchA
   };
 }
 
-/** How far the spec has got, off its FILES and nothing else. It used to
- *  be unioned with the queue's own record of what it ran, which is how an
- *  archive job that finished without moving anything counted as an
- *  archived spec, and how a phase could read "done" on a row whose files
- *  said otherwise. What a job reported is still shown, as a qualifier —
- *  in the row's own panel, not on the phase's line.
+/** How far the spec has got, off its FILES and nothing else — not the
+ *  queue's own record of what it ran, which would count an archive job
+ *  that finished without moving anything as an archived spec, and read a
+ *  phase "done" on a row whose files say otherwise. What a job reported
+ *  is shown, as a qualifier — in the row's own panel, not on the phase's
+ *  line.
  *
  *  `fileSteps` is a claim, not the answer: a model has to reach its last
  *  instruction to write it and a copied folder brings a sibling's version

@@ -48,7 +48,7 @@ describe("per-step model choice", () => {
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     expect(r.job.model).toEqual({ analyze: "sonnet", implement: "fable" });
-    // No single name applies to the job any more, so the field that
+    // No single name applies to the job, so the field that
     // means "one pick for the whole job" is left unset.
     expect(r.job.modelChoice).toBeUndefined();
   });

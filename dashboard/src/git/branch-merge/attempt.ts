@@ -74,8 +74,8 @@ type MergeOutcome = "merged" | "repaired" | { conflicted: string[]; lastStderr: 
  *  fallback, and an abort on conflict. */
 async function mergeRef(l: Landing): Promise<MergeOutcome> {
   const { run, work, ref } = l;
-  // A merge that lost a lock race is retried like the pull is — it
-  // used to be reported as a conflict, which it is not.
+  // A merge that lost a lock race is retried like the pull is: a lost
+  // lock is not a conflict.
   let lastStderr = "";
   let conflicted: string[] = [];
   for (let n = 0; n <= LANDING_RETRIES.lockRetries; n++) {
@@ -104,8 +104,8 @@ async function gateVerdict(l: Landing, gate: LandingGate): Promise<GateVerdict> 
   const tree = treeRes.code === 0 ? treeRes.stdout.trim() : "";
   const cached = tree ? l.gateVerdicts.get(tree) : undefined;
   // The gate tests the MERGED tree, and that tree is in the
-  // landing's own worktree now — never the shared checkout,
-  // which no longer holds the merge at all.
+  // landing's own worktree — never the shared checkout, which
+  // does not hold the merge at all.
   const verdict = cached ?? (await gate(l.work));
   if (tree && !cached) l.gateVerdicts.set(tree, verdict);
   return verdict;

@@ -1,7 +1,6 @@
-// Shared test harness for the runner.test.ts split, across
-// runner-scheduling.test.ts, runner-caps-and-notifications.test.ts,
-// runner-session-and-page.test.ts and runner-completion-and-dependency.test.ts
-// (split out of runner.test.ts by theme).
+// Shared test harness for runner-scheduling.test.ts,
+// runner-caps-and-notifications.test.ts, runner-session-and-page.test.ts
+// and runner-completion-and-dependency.test.ts.
 //
 // The scheduler. One job at a
 // time; a cap is checked BEFORE a step starts, because a cap that only

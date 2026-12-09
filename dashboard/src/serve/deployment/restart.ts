@@ -1,11 +1,9 @@
-// The restart install-after-merge.sh used to do itself: it
-// killed the very process running the script, without ever asking
-// whether some OTHER landing — a different repo, or the same one,
-// queued right behind this landing's own merge — was still mid-`git
-// push` when it fired. Moved here so the wait can hold the one piece
-// of state that answers that question (`mergeLock`) without a second,
-// file-based channel to go stale the way the launchd plist already
-// has.
+// The restart after a landed code change. It must not fire while some
+// OTHER landing — a different repo, or the same one, queued right
+// behind this landing's own merge — is still mid-`git push`, so it runs
+// in the process that holds the one piece of state that answers that
+// question (`mergeLock`), with no second, file-based channel to go
+// stale.
 
 import { realPathOrAbsolute as real } from "../../git/real-path.ts";
 import { RESTART_DEFER_TIMEOUT_MS, RESTART_POLL_MS, type createRootLock } from "../serve-helpers";
@@ -179,11 +177,10 @@ export async function restartAfterLanding(ctx: RestartContext): Promise<boolean>
     return false;
   }
   warnInFlight(waiting, ctx.mergeLock);
-  // The success path used to be silent: nothing here told a reader of
-  // serve.log whether this ever ran at all, so a restart that quietly
-  // stopped firing and one that never needed to look identical. Logged
-  // unconditionally once `registered()` is true — the laptop/test case
-  // above already returned before this line.
+  // Logged unconditionally once `registered()` is true, so a reader of
+  // serve.log can tell a restart that quietly stopped firing from one
+  // that never needed to — the laptop/test case above already returned
+  // before this line.
   console.error("queue: restarting the dashboard to pick up a landed code change");
   ctx.onJobsWaitChange?.([]);
   ctx.beforeFire?.();

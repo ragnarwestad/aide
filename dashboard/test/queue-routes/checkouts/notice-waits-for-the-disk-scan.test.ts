@@ -1,9 +1,8 @@
 // The files-disagree notice compares 4-status.md (the disk scan) with the
-// committed history. `sourcesCheckedAt` used to be the history's read
-// time alone, so a scan taken before a step ended, next to a history
-// read after its commit, showed the notice about a phase that ran fine.
-// The scan's own read time now counts, so the row waits for a scan taken
-// after the step.
+// committed history. `sourcesCheckedAt` counts the scan's own read time,
+// not only the history's: a scan taken before a step ended, next to a
+// history read after its commit, would otherwise show the notice about a
+// phase that ran fine. The row waits for a scan taken after the step.
 
 import { afterEach, describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";

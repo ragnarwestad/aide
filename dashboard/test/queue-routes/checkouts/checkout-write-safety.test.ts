@@ -23,8 +23,7 @@ const { git, realProject, recording } = checkoutSafetySuite();
 // which working tree a commit lands in, and a fake that ignores the
 // directory it was handed could not tell the two apart.
 //
-// Split out of checkout-and-render-safety.test.ts by theme: this file
-// carries the write-direction tests — the flag and the two
+// This file carries the write-direction tests — the flag and the two
 // end-to-end saves. The checkout-freshness and checkout-listing
 // tests are their own sibling files, sharing `git`,
 // `realProject` and `recording` via ./checkout-safety-fixtures.ts.
@@ -64,12 +63,12 @@ describe("the dashboard works in checkouts of its own", () => {
     }
   });
 
-  // In the shape of the incident itself: the
-  // person is mid-edit on a branch of their own when the dashboard
+  // The person is mid-edit on a branch of their own when the dashboard
   // writes.
   test("a Save writes in the dashboard's own checkout and leaves the person's alone", async () => {
     const { projectsRoot, person, site, owned } = realProject();
-    // Exactly what a run used to refuse over, and used to trample.
+    // A branch of their own and a half-written file: what a write in the
+    // wrong checkout would trample.
     git(person, "switch", "-q", "-c", "wip");
     writeFileSync(join(person, "specs", "81-queue-and-runner", "1-description.md"), "# Mine, half-written\n");
     const before = git(person, "status", "--porcelain=v1", "--branch");
@@ -95,9 +94,8 @@ describe("the dashboard works in checkouts of its own", () => {
       // And nothing their directory was ever asked can CHANGE it.
       //
       // Read, it still is: the cache schedule asks the
-      // person's spec folders the same read-only questions the page
-      // render used to ask inside a request. That is the same reading,
-      // on a clock; what this test exists to prevent is a WRITE, and the
+      // person's spec folders read-only questions on a clock, outside any
+      // request. What this test exists to prevent is a WRITE, and the
       // list below is every verb that would be one.
       const asked = recorded.calls
         .filter((c) => c.dir === person || c.dir.startsWith(`${person}/`))

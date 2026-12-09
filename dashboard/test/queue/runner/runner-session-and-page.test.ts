@@ -1,15 +1,13 @@
-// Split out of runner.test.ts by theme.
-
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { spawns, store, enqueue, makeRunner, okResult, resetHarness, cleanupHarness } from "./runner-fixtures.ts";
 
 beforeEach(resetHarness);
 afterEach(cleanupHarness);
 
-// The queue used to learn the session id
-// from the result file — by which time the step was over and there was
-// nothing left to watch. Generating it BEFORE the spawn is what turns
-// "$0 and nothing" into a session the live panel can follow.
+// The queue generates the session id BEFORE the spawn, rather than
+// learning it from the result file once the step is over and nothing is
+// left to watch: that is what turns "$0 and nothing" into a session the
+// live panel can follow.
 describe("the session id is known before the step starts", () => {
   test("tick() hands the spawner a session id and a stream file, and stores both on the job", () => {
     const job = enqueue();
@@ -167,10 +165,9 @@ describe("what the page needs from a step", () => {
     ]);
   });
 
-  // `aide-run-spec` has emitted `repos[].headBefore/headAfter`
-  // for every step — the commit range the Logs tab's new
-  // summary needs to compute a diff-stat from — and nothing on this
-  // side read it until now.
+  // `aide-run-spec` emits `repos[].headBefore/headAfter`
+  // for every step — the commit range the Logs tab's summary
+  // computes a diff-stat from — and the result keeps it.
   test("a step's own commit range (repos) is kept on its result", () => {
     const job = enqueue();
     const runner = makeRunner({

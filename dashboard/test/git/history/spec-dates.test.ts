@@ -79,10 +79,10 @@ describe("lastCommitOf", () => {
 
 // --- When was this spec MADE? -------------------------------------
 //
-// The Started column used to hold the most recent run's own start, so a
-// spec jumped to the top of the list every time a phase was started.
-// The date it should hold instead cannot come from the queue — the job
-// store is an LRU of 200, so a spec older than that has no record of
+// The Started column holds when the spec was made, never the most
+// recent run's own start, which would jump a spec to the top of the
+// list every time a phase is started. That date cannot come from the
+// queue — the job store is an LRU of 200, so a spec older than that has no record of
 // its own beginning left. Git has one, and keeps it for years: the
 // FIRST commit that touched the folder.
 describe("firstCommitAt", () => {

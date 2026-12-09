@@ -253,9 +253,7 @@ read_spec_state() {   # $1 = resolved 4-status.md path; sets $state_json
 # this runs is already the NEW (archived) one, so a lookup "at that ref,
 # under this dir's current relative path" correctly finds nothing. The
 # caller falls back to the LIVE file's own state — see the two-level
-# fallback in completed_steps_for — the same job the original prose-only
-# version of this read did with its own `git show ... || <current file>`
-# chain.
+# fallback in completed_steps_for.
 read_spec_state_at_ref() {
   local dir="$1" ref="$2" status_base="$3" state_base
   state_base="${status_base%4-status.md}4-status.json"

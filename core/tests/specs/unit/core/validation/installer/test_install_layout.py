@@ -1,9 +1,6 @@
 """Where the installer puts things on this machine: the shell PATH block
 it writes, the scripts it replaces by rename, and the shared library it
 installs beside them.
-
-Split out of test_core_scripts.py 2026-09-04 (1064 lines); the tests are
-unchanged and keep their names.
 """
 
 import os
@@ -187,8 +184,7 @@ class TestInstallReplacesByRename:
     def test_a_reinstall_never_writes_into_the_installed_file(self, workspace_root, tmp_path):
         """Bash reads a running script by byte offset, so an installer
         that copies over the file corrupts whatever run is executing it
-        (the 337 archive gate, 2026-09-02, lost 9 minutes of green tests
-        to a syntax error at the next line). A rename gives the running
+        with a syntax error at its next line. A rename gives the running
         process the old inode and everyone else the new file."""
         installer = workspace_root / "core" / "scripts" / "_install-bin.sh"
         env = {"PATH": os.environ["PATH"], "HOME": str(tmp_path)}

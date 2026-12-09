@@ -3,11 +3,8 @@
 // served as a file: the generated site is published by rsync and has
 // to work from a folder, with no server and no second request. That
 // constraint is why this is joined into a plain string rather than
-// linked with a <link>; it is no longer why the CSS itself lives in
-// TypeScript (split css.ts into real .css files) — nothing here needed
-// to be a template literal, since every ${…} it ever carried was
-// static text (the light/dark colour blocks, the two SVG chevrons),
-// never logic. Bun reads each file the same way `specsClientScript`
+// linked with a <link>. The CSS itself lives in real .css files, since
+// none of it is logic. Bun reads each file the same way `specsClientScript`
 // reads `specs-client.ts` — synchronously, once, in-process, no build
 // step and no bundle checked into the repo.
 //
@@ -28,8 +25,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** One file per section, in the exact order they used to appear inside
- *  the single template literal — order matters for CSS specificity in
+/** One file per section, in cascade order — order matters for CSS specificity in
  *  a few places (`tokens.css`'s own header explains the one that most
  *  depends on it), so this list is not alphabetised. The foundation sits
  *  beside this file; the rest are in folders named for what they style. */

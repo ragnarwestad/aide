@@ -1,11 +1,9 @@
 // The tab-bar machinery every tabbed page shares: reading which tab is
-// open off the URL, the bar itself, and the frame it sits in. Split out
-// of job-page.ts, which is where it used to live because the job page
-// was the first to need it — `spec-page.ts`, `schedule-page.ts` and
+// open off the URL, the bar itself, and the frame it sits in. The job
+// page, `spec-page.ts`, `schedule-page.ts` and
 // `projects-page/project-page.ts` all call the same functions rather than
-// carrying copies. `development.md` names the
-// two-copies-of-one-shape problem three times over as this repo's own
-// recurring cost; a second tab bar would have been the fourth.
+// carrying copies: two copies of one shape drift apart as soon as one
+// is changed, and nothing fails.
 
 import { backLink, helpPopover, tabIcon, type SiteTab } from "./components";
 import { KIND_ICONS, type RowKind } from "./components/icons.ts";
@@ -83,10 +81,10 @@ function oneTab<T extends string>(
 }
 
 /** Every tab strip on the board: a page's own tabs, a strip nested under
- *  one (a step's Log/Changed files/Errors) and the header's Specs/Projects/Schedule row. It used to build
- *  its hrefs from `job.id`, which is the one assumption a spec-scoped page
- *  could not share — and a copy of the bar beside it is two renderings of
- *  "Logs (12)" that nothing keeps in step. */
+ *  one (a step's Log/Changed files/Errors) and the header's Specs/Projects/Schedule row.
+ *  Its hrefs come from the caller rather than from `job.id`, so a
+ *  spec-scoped page shares it — a copy of the bar beside it would be two
+ *  renderings of "Logs (12)" that nothing keeps in step. */
 export function tabBar<T extends string>(
   tabs: readonly T[],
   /** A base path the key is added to as `?tab=`, or a function giving a

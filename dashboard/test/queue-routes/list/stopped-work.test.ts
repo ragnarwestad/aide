@@ -20,17 +20,15 @@ afterEach(() => {
 
 // --- A stopped step keeps its work --------------------------------
 //
-// Split out of stopped-and-every-step.test.ts by theme — the rest of
-// that file is "every step lands its own work", split
-// across every-step-basic-landing.test.ts, every-step-origin-recheck.test.ts
-// and every-step-pull-request.test.ts.
+// "Every step lands its own work" is in every-step-basic-landing.test.ts,
+// every-step-origin-recheck.test.ts and every-step-pull-request.test.ts.
 //
 // A step whose clock runs out still commits what it wrote — `aide-run-spec`'s
 // commit loop runs on every path — and still pushes it, because the push is
-// gated on the push mode and not on `ok`. Landing was the one thing gated on
-// `ok`, so that work sat on a branch nothing on the page mentioned: a spec
-// stopped with a complete analysis, and the only way to learn
-// that was to check the branch out by hand.
+// gated on the push mode and not on `ok`. Landing is not gated on `ok`
+// either: if it were, that work would sit on a branch nothing on the page
+// mentions — a spec stopped with a complete analysis, and the only way to
+// learn that would be to check the branch out by hand.
 //
 // What lands is decided by what the run TOUCHED, never by which step it was:
 // a run that moved a code root's HEAD is left alone, exactly as a failed run

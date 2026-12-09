@@ -1,7 +1,5 @@
 // The final assembly: every earlier stage's own pieces, gathered into
-// the one context `handleRoutes` reads. Split out of serve.ts (split
-// serve.ts by theme, restructuring createServer into staged setup
-// functions to get it under 500 lines) — built last, since it is the
+// the one context `handleRoutes` reads — built last, since it is the
 // one stage that reads every other one.
 
 import type { ServerState } from "../state.ts";

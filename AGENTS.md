@@ -384,6 +384,10 @@ block counts in every file it appears in, so a new copy fails both the
 file it came from and the one it went to: move it into one shared
 helper. Anything over a threshold with no entry fails.
 
+A decision two callers make from the same input, such as a default tab
+read from `?tab=`, is made in one function both call. Two copies of it
+drift apart as soon as one is changed, and nothing fails.
+
 - `core/tests/specs/unit/core/validation/code_health/` checks Python and
   bash: everything outside `dashboard/` and the bash scripts inside it.
 - `dashboard/test/design/complexity/` checks the dashboard's TypeScript,

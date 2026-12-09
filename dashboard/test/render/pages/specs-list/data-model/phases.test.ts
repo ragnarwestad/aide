@@ -6,15 +6,15 @@ import type { QueueRowView } from "../../../../../src/render";
 import { row as queueRow } from "../../../../design/row-fixtures.ts";
 import { tempDirs } from "../../../../helpers/setup/temp-dirs.ts";
 
-// The summing the spec list has always done, lifted out of
-// the render so the archive-time write calls the SAME function. The
-// figure stored in `4-status.md` and the figure the list drew cannot
-// drift apart if there is only one of them.
+// The summing the spec list does, kept outside the render so the
+// archive-time write calls the SAME function. The figure stored in
+// `4-status.md` and the figure the list draws cannot drift apart if
+// there is only one of them.
 //
 // The function has no completion guards and no `done`
 // parameter: the list shows this sum on a LIVE row too,
-// not only once the whole workflow is behind it, so it can no longer
-// refuse to answer while the spec is still working.
+// not only once the whole workflow is behind it, so it cannot refuse
+// to answer while the spec is still working.
 //
 // Called directly rather than through a page: what is under test is the
 // math, and a route test proves nothing about it that this doesn't.
@@ -62,16 +62,14 @@ describe("computeSpecTotalDurationMs", () => {
     expect(computeSpecTotalDurationMs(withReopen, NOW)?.ms).toBe(20 * 60 * 1000);
   });
 
-  // The exact case 1-description.md names as the motivation: a spec
-  // stopped by an error still owes a total — analyze finished, nothing
-  // else has run yet — and the old `done`-keyed guard blanked exactly
-  // this row.
+  // A spec stopped by an error still owes a total — analyze finished,
+  // nothing else has run yet.
   test("a spec still missing a phase sums what it has", () => {
     expect(computeSpecTotalDurationMs([rows()[0]!], NOW)?.ms).toBe(5 * 60 * 1000);
   });
 
-  // A phase in flight elsewhere now CONTRIBUTES its own elapsed
-  // time to the total (reversing the old exclusion), and the result
+  // A phase in flight elsewhere CONTRIBUTES its own elapsed
+  // time to the total, and the result
   // carries the synthetic `since` the header cell needs to tick from.
   // The live job here is on `create`, a phase neither of `rows()`'s jobs
   // has touched, so its elapsed time adds on top of both settled phases.
@@ -168,14 +166,13 @@ describe("phaseDuration prefers a step's own recorded start", () => {
       results: [
         { step: "analyze", ok: true, costUsd: 1, at: "2026-08-16T09:10:00Z" },
         // implement's own recorded start sits an hour after analyze
-        // ended — the gap this fix now excludes.
+        // ended — a gap the figure excludes.
         { step: "implement", ok: true, costUsd: 2, at: "2026-08-16T10:40:00Z", startedAt: "2026-08-16T10:30:00Z" },
       ],
     });
     const d = phaseDuration(r, "implement", Date.parse("2026-08-16T12:00:00Z"));
     expect(d?.ms).toBe(10 * 60 * 1000);
-    // Not the boundary-based figure (09:10 to 10:40 = 90 minutes), which
-    // is what today's formula would have returned.
+    // Not the boundary-based figure (09:10 to 10:40 = 90 minutes).
     expect(d?.ms).not.toBe(90 * 60 * 1000);
   });
 

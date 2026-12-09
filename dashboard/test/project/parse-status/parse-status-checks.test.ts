@@ -106,9 +106,9 @@ describe("parseStatusChecks", () => {
     expect(parseStatusChecks(bad).map((c) => c.task)).toEqual(["a good one"]);
   });
 
-  // The Status cell is free text, and a step wrote words into
-  // it. The old shape guard rejected anything over four characters, so
-  // the row was not merely read as open — it never reached this list.
+  // The Status cell is free text, and a step may write words into
+  // it. A row spelled out reaches this list like a symbol one; a shape
+  // guard on the cell's length would drop it from the list altogether.
   test("an open row written in words is a check, exactly as a symbol one is", () => {
     const checks = parseStatusChecks(phase("Phase 1: RED", ["| a task | Waiting | |"]));
     expect(checks).toEqual([

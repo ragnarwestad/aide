@@ -1,13 +1,11 @@
-// The background schedules that keep every peek fed — pulled out of
-// `createServer`'s closure the same way the
-// earlier clusters were (spec: split serve.ts, step 5). An explicit
-// context object stands in for the locals these functions used to read
-// directly. The timers themselves (`setInterval`, `.unref()`, clearing
-// in `stop()`) stay in `createServer`: only the work each tick does
-// moves here.
+// The background schedules that keep every peek fed, outside
+// `createServer`'s closure. An explicit context object stands in for
+// `createServer`'s locals. The timers themselves (`setInterval`,
+// `.unref()`, clearing in `stop()`) stay in `createServer`: only the
+// work each tick does lives here.
 //
 // What a tick must NOT let the runner start is a
-// separate theme, split out to schedules/blocked.ts; `tickRunner` below
+// separate theme, in schedules/blocked.ts; `tickRunner` below
 // is where the two meet.
 
 import { STATUS_FILE, specBranch } from "../../project/spec-names.ts";
@@ -241,10 +239,9 @@ export function forgetSpec(ctx: ScheduleContext, dir: string, specFolder: string
  *    warmed is the unbounded cost, and is not
  *    done.
  *
- *  The roots go out CONCURRENTLY, unlike the `for`-loop this
- *  replaces: that loop paid one TCP/TLS round trip to GitHub per
- *  root, one after another, inside `GET /`. Nothing is holding its
- *  breath for the answer any more, so there is no reason to.
+ *  The roots go out CONCURRENTLY rather than paying one TCP/TLS round
+ *  trip to GitHub per root, one after another: nothing needs the
+ *  answers in order.
  *
  *  A spec that leaves `targets()` — archived, or removed — simply
  *  stops being walked; its last cached answer is left where it is

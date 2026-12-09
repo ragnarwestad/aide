@@ -1,6 +1,6 @@
-// Which queued jobs the runner must NOT start on this tick, and why —
-// split out of schedules.ts by theme: that file keeps every peek fed,
-// this one decides what a tick is allowed to run.
+// Which queued jobs the runner must NOT start on this tick, and why.
+// `schedules/index.ts` keeps every peek fed; this file decides what a
+// tick is allowed to run.
 
 import { proseSteps } from "../../project/discover/spec-files.ts";
 import { discoverProjects, manifestInside, type DiscoveredProject, type SpecRef } from "../../project/discover";
@@ -80,7 +80,7 @@ async function holdOnDependency(
     // `dep.archived` is a LOCAL filesystem scan and can be stale in
     // either direction — origin decides, every
     // time, even for a dependency already known archived locally, the
-    // same reason a local checkout is no longer trusted for
+    // same reason a local checkout is not trusted for
     // "has this step's commit landed."
     //
     // Asked against the SPECS root alone, the last entry `specRoots`

@@ -81,9 +81,8 @@ function fromTarget(
     analyzeStale: t?.analyzeStale ?? false,
     // From the TARGET and from nowhere else. There is
     // deliberately no fallback to a job's own `createdAt`/`startedAt`:
-    // that is the field this change exists to stop reading, and a
-    // fallback would leave the row jumping for exactly the specs git
-    // cannot date.
+    // those move every time a phase runs, and a fallback would leave
+    // the row jumping for exactly the specs git cannot date.
     createdAt: t?.createdAt,
   };
 }
@@ -121,8 +120,8 @@ function judgeableProjects(targets: SpecTarget[], archived?: string[], archivedS
 // unreadable specs root and an in-flight create job both argue for
 // showing something anyway; a folder already in archive/ answers
 // "did this spec finish" with certainty, so none of the other
-// branches get a vote. The check used to sit on the create branch
-// alone, and a project with no other live target still slipped an
+// branches get a vote. The check covers every branch, not the create
+// branch alone: otherwise a project with no other live target slips an
 // archived spec's row through `judgeable` — every phase reading
 // "not run yet" under a job reporting done.
 // There is no exception for a spec whose own branch is STILL on
@@ -242,11 +241,10 @@ function readerPhases(s: ArchivedSpecView, attemptsByStep: ReturnType<typeof att
       step,
       attempts: attemptsByStep[step] ?? [],
       history: {},
-      // `outcome?.model` — the new, one-record-per-file
-      // format — wins over `s.models[step]` — the old,
-      // `4-status.md`-only format — when both could theoretically apply.
-      // They never do for the same real archive (`2-analysis.md`,
-      // "Findings"), so this is a merge order, not a live disagreement.
+      // `outcome?.model` — the one-record-per-file format — wins over
+      // `s.models[step]` — the `4-status.md`-only format — when both
+      // could theoretically apply. They never do for the same real
+      // archive, so this is a merge order, not a live disagreement.
       model: outcome?.model ?? s.models[step],
       // No `s.efforts[step]`-style fallback the way `model` has one:
       // effort is introduced fresh in the per-phase-file format
@@ -349,10 +347,10 @@ function leadAnswers(lead: QueueRowView, recent: QueueRowView[]) {
   // Newest-first, so the first job that reported one wins.
   prUrl: recent.find((r) => r.prUrl)?.prUrl,
   // The LEAD job's own answer, not the newest job
-  // that happens to have one set: `recent.find(...)` used to scan
-  // past a lead job with no `pushError` straight to an older job that
-  // had one, so a spec whose current job pushed fine still showed a
-  // stale failure with advice that no longer applied.
+  // that happens to have one set: `recent.find(...)` would scan past a
+  // lead job with no `pushError` straight to an older job that had one,
+  // so a spec whose current job pushed fine would show a stale failure
+  // with advice that no longer applies.
   pushError: lead.pushError,
   landingError: lead.landingError,
   // From the same lead job, and for the landing mark beside it: a

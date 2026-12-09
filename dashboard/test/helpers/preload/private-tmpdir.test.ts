@@ -1,6 +1,6 @@
 // The preload beside this file (bunfig.toml) gives every `bun test`
 // process a temp directory of its own and removes it on exit, so a test
-// that leaves its directory behind no longer leaves it in the machine's
+// that leaves its directory behind does not leave it in the machine's
 // shared temp directory for good.
 import { describe, expect, test } from "bun:test";
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";

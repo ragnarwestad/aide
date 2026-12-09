@@ -1,15 +1,12 @@
 // Resolving a spec's folder, its checked-out location and which of its
-// two repos still hold its branch — pulled out of `createServer`'s
-// closure the same way the earlier clusters were (spec: split serve.ts,
-// step 7). An explicit context object stands in for the locals these
-// functions used to read directly.
+// two repos still hold its branch. An explicit context object carries
+// what these functions read.
 //
-// `peekUnlanded` is the one function here that used to WRITE the
-// `unlanded`/`prOpen` `let`s directly. It still needs to — `resolveProject`
-// (staying in serve.ts) reads `unlanded`, and `specViewsCtx.readPrOpen`
-// reads `prOpen` — so it RETURNS both computed lists instead, and the
-// thin wrapper in serve.ts does the two assignments. Every other
-// function here is a plain read.
+// `peekUnlanded` RETURNS the computed `unlanded` and `prOpen` lists
+// rather than writing them: the project resolver reads `unlanded`, and
+// `specViewsCtx.readPrOpen` reads `prOpen`, so the thin wrapper in
+// `setup/project-resolution.ts` does the two assignments onto the
+// server state. Every other function here is a plain read.
 
 import { existsSync } from "node:fs";
 import { resolve, sep, join } from "node:path";
@@ -285,24 +282,21 @@ export async function machinerySpecDir(ctx: SpecLookupContext, project: string, 
 
 /** The same translation, without ever awaiting a clone.
  *
- *  `ensureCheckout` is started at boot for every allowed project, but
- *  a clone of this very repo measured 4.3 s (measured on this host)
- *  — so a spec page opened during the first minutes of a restart
- *  joined that promise and held the reader for its whole duration,
- *  showing the OLD page unchanged while it did. That is the literal
- *  shape of "the app answers at once and never waits on git" stated
- *  as a bug.
+ *  `ensureCheckout` is started at boot for every allowed project, and
+ *  a clone of this very repo takes 4.3 s on this host — a spec page
+ *  that joined that promise during the first minutes of a restart
+ *  would hold the reader for its whole duration, showing the old page
+ *  unchanged, against "the app answers at once and never waits on git".
  *
- *  So "not made yet" now behaves exactly as "cannot be made" already
- *  did: fall back to the person's own folder, which is what every
- *  project used before checkouts were made and what a project the
- *  dashboard cannot clone still uses. The clone goes on in the
+ *  So "not made yet" behaves exactly as "cannot be made" does: fall
+ *  back to the person's own folder, which is what a project the
+ *  dashboard cannot clone uses. The clone goes on in the
  *  background and the next view reads through it.
  *
  *  READ paths only, and only the ones with no form on them.
  *  `machinerySpecDir` is untouched and its other callers still await:
- *  the spec page's own Description TAB (where `/edit` used
- *  to be) has to read through the SAME checkout Save will later write
+ *  the spec page's own Description TAB has to read through the SAME
+ *  checkout Save will later write
  *  through, or Save's compare-stamp check refuses as "changed since
  *  you opened it" the first time anyone edits a spec shortly after a
  *  restart. */

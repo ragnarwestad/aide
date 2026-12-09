@@ -2,8 +2,8 @@
 // page does meanwhile. The board's service worker takes over a page once it
 // is installed, and when that happens after the route was set, the page's
 // requests no longer reach the route: a held request goes through, and the
-// test reads a page that has already moved on. Whether it had taken over by
-// then was down to how busy the machine was. Every browser the tests launch
+// test reads a page that has already moved on. Whether it has taken over by
+// then is down to how busy the machine is. Every browser the tests launch
 // blocks the worker.
 import { expect, test } from "bun:test";
 import type { Browser } from "playwright";

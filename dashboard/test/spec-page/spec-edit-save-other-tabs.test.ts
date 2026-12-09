@@ -1,11 +1,11 @@
 // Every spec file can be edited, not only the description.
-// The Analysis, Solution and Status tabs gain the same Save the
-// Description tab has always had, the save route now takes
+// The Analysis, Solution and Status tabs have the same Save the
+// Description tab has, the save route takes
 // `file` as part of the request, the staleness guard is per
 // file, and a save onto a spec with an open `aide/<folder>`
-// branch writes onto that branch — Description's own save included
-// Split out of spec-edit-save-and-misc.test.ts, whose own
-// suite stays about the Description tab's save path.
+// branch writes onto that branch — Description's own save included.
+// The Description tab's own save path is in
+// spec-edit-save-and-misc.test.ts.
 
 import { afterEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";

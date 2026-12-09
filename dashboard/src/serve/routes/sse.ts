@@ -1,6 +1,4 @@
-// The SSE subscription route. Extracted from routes.ts
-// (split of split serve.ts step 2) so the dispatcher's own body reads as
-// a short sequence of theme calls.
+// The SSE subscription route.
 import { parsePhaseKeys, scheduleStreamKey, streamKey } from "../../render";
 import { readSpecActivityCounts } from "../../render/ui/running-specs";
 import { DEPLOY_EVENT } from "../sse-watchers.ts";

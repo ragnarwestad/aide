@@ -1,8 +1,6 @@
 """What a run reports back: the result JSON a stand-in prints, the usage
 shapes each tool records it in, and the stream a run keeps while it
 works.
-
-Split out of conftest.py 2026-09-04; unchanged, and each keeps its name.
 """
 
 import json

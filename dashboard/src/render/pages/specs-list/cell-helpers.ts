@@ -23,10 +23,10 @@ import { isArchivedRow, phaseDuration, type Phase, type SpecGroup } from "./data
 // The two cells the header line and the phase lines fill the same way.
 // A spec's state and a phase's state are the same question asked at two
 // altitudes, and they must never be worded differently.
-// The job's own error is NOT written here any more. It is a
-// sentence a runner wrote — "the specs tree is dirty: /Users/…" — and
-// this cell is sized for a badge, so it went off the right edge of the
-// table. The row's panel says it instead (`specNoticeRow`).
+// The job's own error is NOT written here. It is a sentence a runner
+// wrote — "the specs tree is dirty: /Users/…" — and this cell is sized
+// for a badge, so it would run off the right edge of the table. The
+// row's panel says it instead (`specNoticeRow`).
 export const stateCell = (r: QueueRowView, lang: Language, resting: RestingState = {}): string =>
   specStateChip(r, lang, resting);
 
@@ -90,7 +90,7 @@ export const phaseWordCell = (
 /** The spec header row's own time cell: what its phases have come to so
  *  far, summed.
  *
- *  Not "when the spec was made" any more — that read as a second,
+ *  Not "when the spec was made" — that reads as a second,
  *  unrelated clock next to Cost, which already sums live — and not
  *  gated on the workflow being finished: a spec still missing a phase,
  *  or stopped by an error, has genuinely spent whatever its settled
@@ -156,10 +156,10 @@ export const costCell = (
   settled?: boolean,
 ): string => {
   if (!(spentUsd > 0 || (spentTokens ?? 0) > 0 || settled)) return blank;
-  // `spentUsd || undefined` used to be enough: the guard above already
-  // means spentUsd > 0 or spentTokens > 0, so a 0 here only ever meant
-  // "nothing to say in dollars, read the tokens instead" (a Codex-only
-  // spend). `settled` adds a case that must print as $0.00
+  // Without `settled`, the guard above means spentUsd > 0 or
+  // spentTokens > 0, so a 0 here means "nothing to say in dollars, read
+  // the tokens instead" (a Codex-only spend). `settled` adds a case that
+  // must print as $0.00
   // rather than fall through to that same undefined — but only when
   // there is no token figure either: a settled Codex step still owes
   // the same guarantee, tokens over an invented $0.00.
@@ -185,13 +185,11 @@ export const costCell = (
  *  It does not go through `wordPhase` with them, though: create has
  *  past, queued and running states. A spec that exists was created,
  *  so the pip is past unless a create job is in flight right now.
- *  `done` used to be the reason — it comes from the git history, which
- *  counts only the runner's own `Run /aide-<step> for <folder>` commits,
- *  and a spec written by hand has no create commit, so every one of
- *  those showed a grey pip saying the spec had not been made yet.
- *  That gap is closed one layer down (`withFreshness` puts create into
- *  the set for any spec whose folder is on disk), so the phase LINE
- *  agrees now. */
+ *  Not read from `done`: that comes from the git history, which counts
+ *  only the runner's own `Run /aide-<step> for <folder>` commits, and a
+ *  spec written by hand has no create commit. One layer down,
+ *  `withFreshness` puts create into the set for any spec whose folder
+ *  is on disk, so the phase LINE agrees. */
 export function phasePips(phases: Phase[], done: string[], lang: Language = "en"): string {
   return pips(
     phases.map((p) => ({
@@ -227,9 +225,9 @@ export function phasePipKind(p: Phase, done: string[]): PipKind {
   }
   // One rule, one function: what the FILES say, qualified by the
   // most relevant attempt (whatever is in flight, else the latest).
-  // The pips used to read the job history alone, so a spec analysed
-  // by hand showed four grey pips and a cancelled re-run turned a
-  // finished phase grey again.
+  // Not the job history alone: then a spec analysed by hand would show
+  // four grey pips, and a cancelled re-run would turn a finished phase
+  // grey again.
   const attempt = pipAttempt(p);
   const live = attempt && waitsOnHold(attempt) && !heldBackResolvesOnItsOwn(attempt) ? undefined : attempt;
   return wordPhase(done.includes(p.step), p.heldBack, live, { ...p.history, waiting: p.waiting, step: p.step, fileResult: p.fileResult }).pip;

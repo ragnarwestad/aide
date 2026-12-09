@@ -74,9 +74,9 @@ describe("AideRunStore", () => {
     expect(store.list().map((r) => r.sessionId).sort()).toEqual(["s2", "s3"]);
   });
 
-  // The store used to be read only
-  // as a whole list. A page asking "which third is this ONE run in?" has
-  // the session id in hand and nothing to look it up with.
+  // A page asking "which third is this ONE run in?" has the session id
+  // in hand, so the store answers for one session, not only as a whole
+  // list.
   describe("get", () => {
     test("returns the stored run for a session it knows", () => {
       const store = new AideRunStore();

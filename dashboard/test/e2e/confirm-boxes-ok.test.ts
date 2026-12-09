@@ -1,6 +1,6 @@
 // OK in Cancel's dialog and in the two dialogs of a schedule entry's Delete and a
-// project row's Remove does what the old copy did: exactly one POST, to
-// the route it always went to.
+// project row's Remove does exactly one POST, to that action's own
+// route.
 
 import { describe, expect, test } from "bun:test";
 import { mkdtempSync, writeFileSync } from "node:fs";

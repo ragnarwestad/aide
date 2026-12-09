@@ -13,8 +13,8 @@ import type { LandingRun } from "./run.ts";
 
 /** Which refusal a row gets when the retries failed too: the FIRST one,
  *  which says what actually happened, unless a retry reached a verdict
- *  of its own (a conflict, a red suite). A retry that merely refused
- *  again used to overwrite "main moved on origin under this landing
+ *  of its own (a conflict, a red suite). A retry that merely refuses
+ *  again does not overwrite "main moved on origin under this landing
  *  twice" with "cannot fast-forward main". */
 export function pickRefusal(first: RepoMergeResult, last: RepoMergeResult): RepoMergeResult {
   if (first.ok) return last;

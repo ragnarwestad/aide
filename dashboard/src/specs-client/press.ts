@@ -123,18 +123,17 @@ export function rowControls(form: HTMLFormElement): Control[] {
 // that long reads as a button that did not register the click.
 //
 // What changes is the LOOK, not the word: a button that swapped "Run"
-// for "starting…" grew to fit and took the whole row with it, at the
+// for "starting…" would grow to fit and take the whole row with it, at the
 // one moment it should look most in control. So it goes
 // busy — the same variant the server renders for a job already in
 // flight — and the server's own pending word (`data-pending`) moves
 // to the `title`, where it costs no width. The spinner goes inside
 // the button, where it costs no width either.
 //
-// It used to be put where the row's phase boxes were instead, and
-// borrow their width. Those boxes are on the phase LINES now —
+// Not where the row's phase boxes are: those are on the phase LINES —
 // a different `<tr>` from the button — and the only `.phases`
-// group left in a button's own row is "also touches", which is not
-// the row's spinner to take. One rule now, for every control alike:
+// group in a button's own row is "also touches", which is not
+// the row's spinner to take. One rule, for every control alike:
 // the button that was pressed carries it.
 function markPressed(controls: Control[], look: { primary: HTMLButtonElement | undefined; row: Element | null; variant: string | undefined; titleBefore: string }): void {
   const { primary, row, variant, titleBefore } = look;

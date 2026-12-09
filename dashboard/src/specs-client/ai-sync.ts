@@ -23,10 +23,9 @@ import { TOOL_ICONS, toolIcon } from "../page-contract.ts";
 // anyway. The group goes with its options, or the label of an empty
 // group would stand over nothing.
 //
-// An earlier filter was removed because it was
-// ROW-WIDE and hid that a spec can run analyze on one CLI and
-// implement on another. This one is per PHASE LINE, where the AI select
-// lives now, so that capability is untouched.
+// Per PHASE LINE, where the AI select lives, never row-wide: a spec
+// can run analyze on one CLI and implement on another, and a row-wide
+// filter would hide that.
 /** Every model select on a page, whichever page it is: a phase line's
  *  `model.<step>`, and the schedule form's bare `model` — one choice for
  *  the whole entry, since a scheduled job has a single step and no

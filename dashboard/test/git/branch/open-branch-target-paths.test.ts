@@ -7,10 +7,10 @@
 // reach the same place by different names — macOS `$TMPDIR` is
 // `/var/folders/...`, a link to `/private/var/folders/...`, and the
 // projects root holds links to the person's own folders — subtracting one
-// from the other climbed out of the repo and back down an absolute path.
-// `git show` then found nothing, the read came back empty, and every
-// acceptance row looked gone: a tick was refused with "that check is not
-// there to change any more" on a row the page had just drawn.
+// from the other climbs out of the repo and back down an absolute path.
+// `git show` then finds nothing, the read comes back empty, and every
+// acceptance row looks gone: a tick is refused with "that check is not
+// there to change any more" on a row the page has just drawn.
 
 import { describe, expect, test } from "bun:test";
 import { mkdtempSync, mkdirSync, symlinkSync, realpathSync } from "node:fs";

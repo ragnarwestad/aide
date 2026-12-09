@@ -1,11 +1,9 @@
-// Split out of phase-controls-and-progress.test.ts by theme.
-
 import { describe, expect, test } from "bun:test";
 import { renderSpecsRows, type ArchivedSpecView, type SpecsPageOptions } from "../../../../../src/render";
 
 // An archived phase line draws the SAME aiPicker/modelPicker
 // controls a live one does, disabled, instead of a second, hand-rolled
-// rendering (`lockedModel`, removed). The route-level suite
+// rendering. The route-level suite
 // (`archived-specs.test.ts`) covers the parse-through-render path; this
 // is the renderer on its own, with one fixture the bigger harness could
 // not shape as precisely — a recorded model string with no space at all.
@@ -39,9 +37,9 @@ describe("an archived phase line looks like a live one", () => {
 
   // The live Specs page always draws a real select through `modelOptions`
   // — every configured choice, one marked `selected`. A locked phase line
-  // now draws the exact same markup, disabled, with the bare recorded
-  // name selected — never the "<tool> <model>" record itself, which is
-  // what used to clip to "claude so".
+  // draws the exact same markup, disabled, with the bare recorded
+  // name selected — never the "<tool> <model>" record itself, which
+  // the select's width would clip to "claude so".
   test("shows the bare recorded model name, disabled, never the tool-prefixed record", () => {
     const line = openLine({ analyze: "claude sonnet" }, "analyze");
     expect(line).toContain(" disabled");
@@ -73,10 +71,10 @@ describe("an archived phase line looks like a live one", () => {
     expect(line).not.toContain("claude gpt-9000-old");
   });
 
-  // Risk analysis's third risk: `model_value="$tool"` alone (no `$model`)
+  // `model_value="$tool"` alone (no `$model`)
   // is the shape a run with no `--model` given leaves behind — no space
   // at all, so `phaseSubRows`'s own split (`phase-rows.ts`) yields no
-  // model half. Under this fix that reads exactly as "no record": a shown,
+  // model half. That reads exactly as "no record": a shown,
   // disabled select pre-filled with the configured default, never a
   // crash and never blank.
   test("a recorded model with no space at all still resolves to a shown value, not a blank cell", () => {

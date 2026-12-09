@@ -1,27 +1,18 @@
-// Shared test data for the spec-page suite, split by theme across
-// spec-page-overview-and-tabs.test.ts, spec-page-description-and-depends.test.ts,
-// spec-page-phase-chain-and-checks.test.ts and spec-page-reopen-and-reset.test.ts
-// (split out of spec-page.test.ts).
-//
-// The dashboard never showed a spec — it showed jobs.
-//
-// Every link on a spec's row went to one queue RUN, whose Overview
-// showed the `## Description` prose and then that run's own figures.
-// Nothing on the dashboard showed 2-analysis.md, 3-solution.md or
-// 4-status.md — the files the analyze and implement steps exist to
-// write — so a reader who wanted to know what a phase produced
-// left the dashboard for GitHub or the filesystem.
+// Shared test data for the spec-page suite.
 //
 // The spec page is the whole spec as it stands now: four files, in
 // order, each stamped with the commit that last touched it.
+// 2-analysis.md, 3-solution.md and 4-status.md are what the analyze and
+// implement steps exist to write, so a reader who wants to know what a
+// phase produced reads it here rather than on GitHub or the filesystem.
 //
 // One TAB per file rather than all four stacked on Overview.
 // Overview is the front page — where the spec stands, what it depends
 // on, and the checks that are still holding it back as real boxes with
 // a Save of their own — and the four documents are four tabs beside it.
-// The reload that used to run on every tab is scoped to the two that
-// move while a step runs, because a page that reloads on a timer wipes
-// a half-typed textarea and a half-ticked list.
+// The reload is scoped to the two tabs that move while a step runs,
+// because a page that reloads on a timer wipes a half-typed textarea
+// and a half-ticked list.
 
 import { renderSpecDetail, type JobDetailView, type SpecPageView } from "../../../src/render";
 import type { Language } from "../../../src/i18n";

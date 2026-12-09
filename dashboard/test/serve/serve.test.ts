@@ -122,8 +122,8 @@ describe("GET /projects", () => {
 
   // With no --root there is no project set to list, and an empty listing
   // would read as "no projects" rather than "this server was not told
-  // where they are" — so the page itself says so, in a notice, instead
-  // of bouncing to a file that no longer exists.
+  // where they are" — so the page itself says so, in a notice, rather
+  // than redirecting.
   test("without --root it renders the ordinary page with a notice", async () => {
     const { base } = harness.start({ extra: { projectRoot: undefined } });
     const res = await fetch(`${base}/projects`, { redirect: "manual" });

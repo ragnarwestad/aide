@@ -118,22 +118,18 @@ table.list tr.specstate > td { padding-top: var(--sp-2); }
    whose archive never recorded a figure, which is a blank and not a gap
    in the row. */
 .archive-duration { white-space: nowrap; }
-/* The search on the Specs list, the field the archive page
-   had. A line of its own UNDER the filter row: at the six chips that
-   control was then, a 26rem
-   field on the same line wrapped the button onto a row by itself. The
-   (?) and New spec moved onto THIS line instead — readers
-   look for them beside the field they are about to use, not above it —
-   and this row already tolerates the extra width by wrapping. */
+/* The search on the Specs list, on a line of its own UNDER the filter
+   row: a 26rem field beside the filter chips would wrap the button onto
+   a row by itself. The (?) and New spec sit on THIS line — readers look
+   for them beside the field they are about to use, not above it — and
+   the row takes the extra width by wrapping. */
 .specsearch { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2);
   margin: var(--sp-2) 0 0; }
-/* The whole controls line keeps clear air down to the table. Retargeted
-   from `#jobrows > .row:first-child`: the state dropdown
-   folded the old chips row into `.specsearch`. Scoped to `.specsearch`
-   itself, not `#jobrows > .specsearch` — `/schedule` uses the same
-   `.specsearch` form (`schedule-page/list.ts`) but has no `#jobrows`
-   of its own, and the ID-scoped version left it with no gap down to
-   its own table at all. */
+/* The whole controls line keeps clear air down to the table. Scoped to
+   `.specsearch` itself, not `#jobrows > .specsearch` — `/schedule` uses
+   the same `.specsearch` form (`schedule-page/list.ts`) but has no
+   `#jobrows` of its own, and an ID-scoped rule would leave it with no
+   gap down to its own table at all. */
 .specsearch:first-child { margin: var(--sp-3) 0; }
 /* Caps this line at the table's own width, so
    New — pinned to the line's own right edge below — lands at the

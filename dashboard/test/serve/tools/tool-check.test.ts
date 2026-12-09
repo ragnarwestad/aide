@@ -601,8 +601,7 @@ describe("when a server runs the checks at all", () => {
       read("create-server/services.ts"),
     ]);
     // Asked for by one flag and nothing else: no environment sniffing,
-    // which is what failed — `BUN_TEST` was not set the way it was
-    // assumed to be.
+    // since `BUN_TEST` is not set the way one would assume.
     expect(lifecycle).toContain("if (!opts.checkToolsOnStart) return;");
     // The check before a job starts is behind the same one flag.
     expect(services).toMatch(/opts\.checkToolsOnStart \? toolRechecker\(/);

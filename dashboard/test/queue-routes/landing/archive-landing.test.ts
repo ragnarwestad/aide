@@ -162,13 +162,13 @@ describe("landing an archived spec", () => {
 
   // --- A merge that succeeds but cannot delete its own branch ------
   //
-  // `mergeBranchIntoDefault` already reports this as `ok: true` with a
+  // `mergeBranchIntoDefault` reports this as `ok: true` with a
   // `branchDeleteError` — the merge genuinely happened, and origin can
-  // refuse a delete for reasons outside the dashboard's control. What
-  // this closes is the job-level half of the bug: the SAME fact used to
-  // risk being re-flagged, a few lines later in the same landing, by the
-  // post-loop `rootsStillHolding` check that has no idea the branch it
-  // still finds open is the one this very loop just left that way.
+  // refuse a delete for reasons outside the dashboard's control. The job
+  // must not flag the SAME fact again a few lines later in the same
+  // landing, through the post-loop `rootsStillHolding` check that has no
+  // idea the branch it still finds open is the one this very loop just
+  // left that way.
 
   // --- One landing error names one path for one checkout ----------
   //
@@ -211,9 +211,9 @@ describe("landing an archived spec", () => {
 
   // A run that DECLINES to archive writes a reason into
   // 4-status.md and nothing else. That reason is read off disk in the
-  // main checkout, so it too was invisible until someone merged — and
-  // the page caches its scan for five seconds, so the landing has to
-  // clear it or the very next request still shows the old answer.
+  // main checkout, so it shows only once it is merged — and the page
+  // caches its scan for five seconds, so the landing has to clear it or
+  // the very next request still shows the old answer.
   test("a held-back note is landed and shows on the row without a merge press", async () => {
     const git = gitFor();
     const { base, dir, results } = serverWithRunner(start, "aide-archive-results-", git);

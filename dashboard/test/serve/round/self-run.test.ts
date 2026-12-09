@@ -175,7 +175,7 @@ describe("POST /api/self-run", () => {
       expect(git(repo, "rev-parse", "main")).toBe(git(origin, "rev-parse", "main"));
       expect(git(origin, "branch", "--list", "aide/*")).toBe("");
       expect(git(repo, "branch", "--list", "aide/*")).toBe("");
-      // And no ref of any kind reaches the old history any more — the
+      // And no ref of any kind reaches the last round's history — the
       // runner reads completed steps with `git log --all`, so a stale
       // remote-tracking `origin/aide/*` would hand the next round the
       // last one's steps.
