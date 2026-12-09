@@ -278,8 +278,8 @@ export function renderJobsRows(v: JobsView): string {
 }
 
 /** The jobs a spec offered for a group is checked against: one in flight is not offered. */
-const groupJobs = (v: JobsView): { project: string; specFolder: string; state: string }[] =>
-  (v.list.groupJobs ?? [...v.shown, ...v.specJobs]).map((job) => ({ project: job.project, specFolder: job.specFolder, state: job.state }));
+const groupJobs = (v: JobsView): { project: string; specFolder: string; state: string; landing?: unknown }[] =>
+  (v.list.groupJobs ?? [...v.shown, ...v.specJobs]).map((job) => ({ project: job.project, specFolder: job.specFolder, state: job.state, landing: job.landing }));
 
 /** The New group dialog, offering only the projects with two specs to group,
  *  and whether there is one, which turns its button on. */

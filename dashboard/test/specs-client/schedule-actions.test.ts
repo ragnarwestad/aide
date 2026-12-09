@@ -227,6 +227,23 @@ describe("runCronPreview / scheduleCronPreview", () => {
     expect(target.textContent).toBe("");
   });
 
+  test("an answer that arrives after the field was cleared does not write a Next-run line", async () => {
+    const input = fakeCronInput("0 3 * * *");
+    const target = fakeTarget();
+    let answer!: () => void;
+    const fetchImpl = (async () => {
+      await new Promise<void>((resolve) => { answer = resolve; });
+      return { ok: true, json: async () => ({ next: "2026-08-30T03:00:00.000Z" }) } as Response;
+    }) as unknown as typeof fetch;
+    const old = runCronPreview(input, target, fetchImpl);
+    await Promise.resolve();
+    input.value = "";
+    await runCronPreview(input, target, fetchImpl);
+    answer();
+    await old;
+    expect(target.textContent).toBe("");
+  });
+
   test("rapid successive calls only fetch once, after the debounce settles", async () => {
     const input = fakeCronInput("0 3 * * *");
     const target = fakeTarget();

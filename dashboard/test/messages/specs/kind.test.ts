@@ -7,6 +7,8 @@ import { describe, expect, test } from "bun:test";
 import { HELD_BACK_INFO_KEYS } from "../../../src/messages/jobs/holds.ts";
 import { getSpecMessage } from "../../../src/render/ui/job-state/index.ts";
 import type { QueueRowView } from "../../../src/render/index.ts";
+import { t } from "../../../src/i18n/index.ts";
+import { stepLabel } from "../../../src/format/step-label.ts";
 
 const lead = (over: Partial<QueueRowView> = {}): QueueRowView => ({
   id: "j1",
@@ -58,6 +60,19 @@ describe("getSpecMessage's held-back branch tells self-resolving reasons from on
     const notice = getSpecMessage(lead({ error: { key: "runner.notAnalyzed" }, errorReason: "held-back" }));
     expect(notice?.variant).toBe("waiting");
   });
+});
+
+// Archive is the one phase whose "done" the job's own exit status cannot
+// answer, so a resting row reads the held-back reason from the file, after
+// any job that ended without an error of its own.
+test("an archive held back is said with its reason after a job that ended without an error", () => {
+  for (const state of ["done", "failed", "waiting", "cancelled"] as const) {
+    const notice = getSpecMessage(lead({ steps: ["archive"], state }), "the Slack webhook");
+    expect(notice).toEqual({
+      variant: "waiting",
+      text: t("en", "list.archiveHeldBack", { step: stepLabel("archive", "en"), reason: "the Slack webhook" }),
+    });
+  }
 });
 
 // Once every Acceptance row is ticked, the held-back sentence

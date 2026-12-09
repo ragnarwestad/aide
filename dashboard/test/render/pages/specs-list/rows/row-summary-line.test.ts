@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { renderSpecsRows } from "../../../../../src/render";
 import { openKeys, row, specTarget, openRowsAt } from "../../fixtures.ts";
+import { t } from "../../../../../src/i18n/index.ts";
 
 // Split out of listing-and-units.test.ts by theme.
 describe("one line per row for what is going on and what is next", () => {
@@ -10,12 +11,6 @@ describe("one line per row for what is going on and what is next", () => {
   // opens. The head line this describe is about is drawn the same way
   // either way.
   const rows = openRowsAt("2026-08-18T12:00:00Z");
-  const stateCell = (html: string) => {
-    const head = html.match(/<tr class="[^"]*spechead[\s\S]*?<\/tr>\s*<tr class="specstate"[\s\S]*?<\/tr>/)?.[0] ?? "";
-    // By its COLUMN, not its position: the header is two rows now and
-    // the chevron has a cell of its own, so counting cells says nothing.
-    return head.match(/<td[^>]*data-col="state"[\s\S]*?<\/td>/)?.[0] ?? "";
-  };
   /** The FIRST line — the badge itself. Once nothing is
    *  running it carries the whole sentence. */
   const chip = (html: string) => {
@@ -54,40 +49,15 @@ describe("one line per row for what is going on and what is next", () => {
     expect(withoutJobs).not.toContain('/?q=aide%3A102');
   });
 
-  // Archive is the one phase whose "done" the job's own exit
-  // status cannot answer, so the sentence reads the file instead.
-  test("a finished archive job keeps its held-back reason in the notice", () => {
-    const html = rows(
-      [row({ specFolder: "101-a", steps: ["archive"], state: "done" })],
-      [target("101-a", { archiveHeldBack: { reason: "the Slack webhook" } })],
-    );
-    // The badge keeps the WORD — it is `nowrap`, and the
-    // reason is a sentence — and the row's panel says the reason.
-    expect(chip(html)).toBe("Held back");
-    expect(chip(html)).not.toContain("nothing waiting on you");
-    // Once, not twice: the badge says it, so the line below has nothing
-    // left to add.
-    expect(html.match(/the Slack webhook/g)).toHaveLength(1);
-    expect(html.match(/<tr class="specnotice"[\s\S]*?<\/tr>/)?.[0] ?? "").toContain(
-      "Archive held back: the Slack webhook",
-    );
-  });
-
-  // For the four states that stopped short the file's reason is said in
-  // the row's panel, not on the line below the badge — the same sentence,
-  // in the one place on the row that has the width for it. The line
-  // below says what to press.
-  test("a run that stopped short says the held-back reason in the row's panel", () => {
-    for (const state of ["failed", "waiting", "cancelled"] as const) {
+  // Which sentence a held-back archive gets is getSpecMessage's rule
+  // (test/messages/specs/kind.test.ts); the row only has to say it, once.
+  test("a held-back archive's reason is said on the row once", () => {
+    for (const state of ["done", "failed"] as const) {
       const html = rows(
         [row({ specFolder: "101-a", steps: ["archive"], state })],
         [target("101-a", { archiveHeldBack: { reason: "the Slack webhook" } })],
       );
-      expect(html.match(/<tr class="specnotice"[\s\S]*?<\/tr>/)?.[0] ?? "").toContain(
-        "Archive held back: the Slack webhook",
-      );
-      // And nothing under the badge at all any more.
-      expect(stateCell(html)).not.toContain('<div class="muted small">');
+      expect(html).toContain(t("en", "list.archiveHeldBack", { step: "Archive", reason: "the Slack webhook" }));
       expect(html.match(/the Slack webhook/g)).toHaveLength(1);
     }
   });

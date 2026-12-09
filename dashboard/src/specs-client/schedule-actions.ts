@@ -229,6 +229,9 @@ export async function runCronPreview(
       headers: { accept: "application/json" },
     });
     const body = (await res.json().catch(() => null)) as { next?: string; error?: string } | null;
+    // An answer for a value the field no longer holds is dropped: the
+    // preview of the field's current value is written by its own call.
+    if (input.value.trim() !== cron) return;
     if (res.ok && body?.next) {
       target.textContent = (target.dataset?.template ?? "Next run: {at}").replace("{at}", () => body.next!);
       target.classList.remove("err");
@@ -237,6 +240,7 @@ export async function runCronPreview(
       target.classList.add("err");
     }
   } catch {
+    if (input.value.trim() !== cron) return;
     target.textContent = "";
     target.classList.remove("err");
   }

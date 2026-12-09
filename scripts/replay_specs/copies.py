@@ -100,9 +100,18 @@ def default_branch(repo):
 
 
 def manifest_value(project_dir, key):
+    """A top-level scalar, read as aide_manifest_get in core/scripts/_aide-spec-lib.sh reads it: a value quoted
+    as a whole loses its quotes and any comment after them, a plain value is cut where a `#` follows a space."""
     path = Path(project_dir) / ".aide" / "project.yaml"
     found = re.search(rf"^{re.escape(key)}:[ \t]*(.*?)[ \t]*$", path.read_text() if path.exists() else "", re.M)
-    return found.group(1).strip("'\"") if found else ""
+    if not found:
+        return ""
+    value = found.group(1)
+    if quoted := re.fullmatch(r'"((?:[^"\\]|\\.)*)"(?:\s+#.*)?', value):
+        return re.sub(r"\\(.)", r"\1", quoted.group(1))
+    if quoted := re.fullmatch(r"'((?:[^']|'')*)'(?:\s+#.*)?", value):
+        return quoted.group(1).replace("''", "'")
+    return re.sub(r"(^|\s+)#.*$", "", value)
 
 
 def set_identity(repo):

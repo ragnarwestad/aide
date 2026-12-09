@@ -63,3 +63,24 @@ test("New group is off, and its dialog offers no project, while no project has t
   expect(editor(two)).toContain('<option value="atlas">');
   expect(editor(two)).not.toContain('<option value="aide">');
 });
+
+test("a spec whose job is still merging is not offered to a group", () => {
+  const spec = (specFolder: string, extra: Record<string, unknown> = {}) => ({ project: "aide", specFolder, title: specFolder, done: ["create"], ...extra });
+  const merging = { ...running, id: "job-2", specFolder: "3-merging", steps: ["create"], state: "done", landing: { startedAt: "2026-11-11T12:00:30Z" } } as QueueRowView;
+  const html = renderJobsRows({
+    shown: [], specJobs: [merging],
+    list: {
+      runnerAvailable: true,
+      targets: [
+        spec("1-first", { group: { name: "Release", position: 1 } }),
+        spec("2-second", { group: { name: "Release", position: 2 } }),
+        spec("3-merging"),
+        spec("4-free"),
+      ],
+    },
+  });
+  const card = html.slice(html.indexOf('data-spec-group="aide\nRelease"'));
+  const dialog = card.slice(card.indexOf('<dialog class="formdialog"'), card.indexOf("</dialog>"));
+  expect(dialog).toContain('value="4-free"');
+  expect(dialog).not.toContain('value="3-merging"');
+});

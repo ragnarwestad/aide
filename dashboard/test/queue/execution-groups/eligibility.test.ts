@@ -16,6 +16,14 @@ test("offers only current same-project members without conflicting work (AC-4)",
   expect(offered.map((item) => item.specFolder)).toEqual(["1-ready"]);
 });
 
+test("a spec whose job is still merging is neither offered nor free to move", () => {
+  const merging = [{ project: "aide", specFolder: "2-merging", state: "done", landing: {} }];
+  const offered = eligibleGroupMembers({ project: "aide", targets: [target("1-ready"), target("2-merging")], groups: [], jobs: merging });
+  expect(offered.map((item) => item.specFolder)).toEqual(["1-ready"]);
+  const group = { id: "g", project: "aide", name: "G", members: ["1-ready", "2-merging"], branch: "group/1", state: "prepared", completedMembers: [], jobs: [] } as never;
+  expect([...lockedGroupMembers({ group, targets: [target("1-ready"), target("2-merging")], jobs: merging })]).toEqual(["2-merging"]);
+});
+
 test("a removed group no longer owns a spec with only a cancelled attempt", () => {
   const offered = eligibleGroupMembers({
     project: "aide",

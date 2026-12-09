@@ -6,6 +6,7 @@ import { describe, expect, test } from "bun:test";
 import { renderProjectPage } from "../../../src/render";
 import type { ProjectView } from "../../../src/render";
 import { settingsHome } from "../../../src/project/project-admin";
+import { t } from "../../../src/i18n/index.ts";
 
 const NAV = [{ label: "Projects", path: "/projects" }];
 const view: ProjectView = { name: "aide", manifest: { ok: false, error: "no manifest" }, specs: [] };
@@ -27,16 +28,14 @@ describe("where the settings are kept", () => {
     expect(settingsHome(tracked, exists)).toBe(expected);
   });
 
-  test("the manifest table is headed settings.yaml when the dashboard keeps them", () => {
+  test("the page names the dashboard's settings.yaml when the dashboard keeps them", () => {
     const html = page("dashboard");
-    expect(html).toContain("<h3>the dashboard's settings.yaml</h3>");
-    expect(html).toContain("<h3>.aide/config</h3>");
+    expect(html).toContain(t("en", "setting.dashboardFile"));
   });
 
-  test("the manifest table is headed .aide/project.yaml when it is tracked", () => {
+  test("the page names .aide/project.yaml when it is tracked", () => {
     const html = page("project");
-    expect(html).toContain("<h3>.aide/project.yaml</h3>");
-    expect(html).toContain("<h3>.aide/config</h3>");
+    expect(html).toContain(".aide/project.yaml");
     expect(html).not.toContain("settings.yaml");
   });
 

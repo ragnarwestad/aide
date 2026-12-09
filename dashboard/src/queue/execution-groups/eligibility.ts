@@ -1,7 +1,8 @@
 import type { GroupFacts } from "../../project/spec-facts.ts";
 import type { ExecutionGroup } from "./types.ts";
+import { inFlight } from "../job-rules/activity.ts";
 
-interface GroupJob { project: string; specFolder: string; state: string }
+interface GroupJob { project: string; specFolder: string; state: string; landing?: unknown }
 interface EligibilityInput<T extends GroupFacts> {
   project: string;
   targets: T[];
@@ -15,13 +16,11 @@ interface LockInput<T extends GroupFacts> {
   jobs: GroupJob[];
 }
 
-const active = (state: string): boolean => state === "queued" || state === "running";
-
 export function eligibleGroupMembers<T extends GroupFacts>(input: EligibilityInput<T>): T[] {
   const owned = new Set(input.groups
     .filter((group) => !group.removedAt && group.state !== "completed")
     .flatMap((group) => group.members.map((folder) => `${group.project}/${folder}`)));
-  const busy = new Set(input.jobs.filter((job) => active(job.state)).map((job) => `${job.project}/${job.specFolder}`));
+  const busy = new Set(input.jobs.filter(inFlight).map((job) => `${job.project}/${job.specFolder}`));
   return input.targets.filter((target) => {
     const key = `${target.project}/${target.specFolder}`;
     return target.project === input.project && !target.group && !owned.has(key) && !busy.has(key) &&
@@ -38,12 +37,12 @@ export function groupableProjects(offered: readonly { project: string }[]): stri
 
 export function lockedGroupMembers<T extends GroupFacts>(input: LockInput<T>): Set<string> {
   const targetByFolder = new Map(input.targets.filter((target) => target.project === input.group.project).map((target) => [target.specFolder, target]));
-  const inFlight = new Set(input.jobs.filter((job) => job.project === input.group.project && active(job.state)).map((job) => job.specFolder));
+  const busy = new Set(input.jobs.filter((job) => job.project === input.group.project && inFlight(job)).map((job) => job.specFolder));
   return new Set(input.group.members.filter((folder) => {
     const target = targetByFolder.get(folder);
     if (!target) return true;
     const done = [...(target.done ?? []), ...(target.historyDone ?? [])];
-    return input.group.completedMembers.includes(folder) || inFlight.has(folder) ||
+    return input.group.completedMembers.includes(folder) || busy.has(folder) ||
       done.some((step) => step === "implement" || step === "archive");
   }));
 }
