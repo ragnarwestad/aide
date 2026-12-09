@@ -58,10 +58,14 @@ review works from `core/scripts/lib/run-spec/turn/review-prompts.sh`. A
 change to that text is measured before its Merge when it changes what the
 step writes or finds. Measure it with the tool for that step:
 
-- **analyze:** `scripts/plan_eval`. Make a `run` on the Aide commit before
-  the change and one on the commit with it, then `compare` the two. An
-  earlier run with the same cases, judge and repeat count can be the first
-  run. See [Measuring the analysis and the plan](#measuring-the-analysis-and-the-plan).
+- **analyze:** a round of `scripts/replay_specs` with analyze, on the
+  commit before the change and on the commit with it, while no case in
+  `scripts/plan_eval/cases/` is approved. `plan_eval` refuses a case that
+  a person has not approved. Once one is, use `scripts/plan_eval`: make a
+  `run` on the commit before the change and one on the commit with it,
+  then `compare` the two. An earlier run with the same cases, judge and
+  repeat count can be the first run. See
+  [Measuring the analysis and the plan](#measuring-the-analysis-and-the-plan).
 - **implement:** a round of `scripts/replay_specs` with implement, on the
   commit before the change and on the commit with it.
 - **the review and its verification:** `scripts/review_eval`. See
