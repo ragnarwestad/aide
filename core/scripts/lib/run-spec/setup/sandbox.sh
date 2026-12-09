@@ -116,12 +116,15 @@ ${claude_config_dir:-}"
 } 2>/dev/null
 # What a step may not read besides the fixed list: each Codex folder's
 # `auth.json`, the credential of that provider's login, as `~/.codex/auth.json`
-# is above. Written the way sandbox_runtime_write_denied is.
+# is above. And the X API token everywhere but a scheduled job: the news
+# check reads the X list with it (scripts/news/fetch-x-list.py), and no
+# spec step has a use for it. Written the way sandbox_runtime_write_denied is.
 sandbox_runtime_read_denied() {
   local dir
   while IFS= read -r dir; do
     [ -n "$dir" ] && printf '%s\n' "$dir/auth.json"
   done <<< "${AIDE_CODEX_HOMES:-}"
+  [ "${command_name:-}" = "schedule" ] || printf '%s\n' "$HOME/.aide/x-bearer-token"
 }
 sandbox_rule_path() {
   # shellcheck disable=SC2088  # a literal `~/`, as above

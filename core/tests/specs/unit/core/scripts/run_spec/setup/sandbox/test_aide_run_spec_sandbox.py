@@ -354,3 +354,11 @@ def test_every_codex_folder_is_denied_for_writing_and_its_login_for_reading(work
         assert directory in filesystem["denyWrite"], directory
         assert f"Edit({directory}/**)" in rules, directory
         assert f"{directory}/auth.json" in filesystem["denyRead"], directory
+
+
+@pytest.mark.parametrize("command, denied", [("implement", True), ("analyze", True), ("schedule", False)])
+def test_only_a_scheduled_job_may_read_the_x_token(workspace_root, tmp_path, command, denied):
+    """The news check, a scheduled job, reads the X list with it; a spec step has no use for it."""
+    filesystem, rules = _account_settings(workspace_root, tmp_path / "home", before=f"command_name={command};")
+    assert ("~/.aide/x-bearer-token" in filesystem["denyRead"]) is denied
+    assert ("Read(~/.aide/x-bearer-token)" in rules) is denied

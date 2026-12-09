@@ -181,19 +181,30 @@ def _scheduled_codex(runner, workspace, fake_codex):
     assert rc == 0, out
     turns = _turns(workspace)
     assert turns, out
-    return [settings["network"]["allowedDomains"] for _, settings in turns]
+    return [settings for _, settings in turns]
 
 
 def test_a_scheduled_job_reaches_every_site_the_news_check_reads(runner, workspace, fake_codex, workspace_root):
     hosts = _news_hosts(workspace_root)
     assert {"x.com", "api.x.com", "www.youtube.com", "code.claude.com", "agents.md"} <= hosts, hosts
-    for domains in _scheduled_codex(runner, workspace, fake_codex):
+    for settings in _scheduled_codex(runner, workspace, fake_codex):
+        domains = settings["network"]["allowedDomains"]
         assert [h for h in sorted(hosts) if not _reaches(h, domains)] == []
 
 
 def test_a_spec_step_does_not_reach_the_sites_only_a_scheduled_job_reads(runner, workspace, fake_codex):
     _, settings = _codex(runner, workspace, fake_codex)
     assert not _reaches("x.com", settings["network"]["allowedDomains"])
+
+
+def test_a_spec_step_cannot_read_the_x_token(runner, workspace, fake_codex):
+    _, settings = _codex(runner, workspace, fake_codex)
+    assert "~/.aide/x-bearer-token" in settings["filesystem"]["denyRead"]
+
+
+def test_a_scheduled_job_reads_the_x_token_the_news_check_needs(runner, workspace, fake_codex):
+    for settings in _scheduled_codex(runner, workspace, fake_codex):
+        assert "~/.aide/x-bearer-token" not in settings["filesystem"]["denyRead"]
 
 
 @pytest.mark.parametrize("mode, home, writes", [("bypassPermissions", True, True), ("acceptEdits", False, True),

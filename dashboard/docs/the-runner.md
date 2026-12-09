@@ -320,7 +320,8 @@ merge it by hand in the checkout on the serving host.
 **A Claude step runs in Claude Code's own sandbox, with a fixed list of paths it may not read or write.** The list is
 the credentials on the serving host and the board's own secrets: `~/.ssh`, `~/.gnupg`, `~/.aws`, `~/.config/gh`, the
 macOS keychains, Docker's, npm's and netrc's credentials, the Codex, OpenCode and Antigravity logins (every Codex provider's `auth.json` too), and the board's tokens and
-push key. It lives in `run-spec/setup/sandbox.sh`, and no project setting changes it.
+push key. The X API token (`~/.aide/x-bearer-token`) is on it too, except for a scheduled job: the news check reads the
+X list with it. It lives in `run-spec/setup/sandbox.sh`, and no project setting changes it.
 
 **A second list may be read but not written**: what something outside the sandbox later runs or reads as its settings.
 
