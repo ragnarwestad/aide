@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-10](#2026-12-10)
   - [2026-12-09](#2026-12-09)
   - [2026-12-08](#2026-12-08)
   - [2026-12-07](#2026-12-07)
@@ -176,6 +177,81 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-10
+
+Review period: December 9–10, 2026. Same-day releases already reviewed on December 9 are identified as overlap.
+
+**Claude Code (Dec 9–10):**
+
+| Date  | Version                       | News                                                                                                                                                                                                     | Source                                                                                                                  |
+| ----- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Dec 9 | 2.1.341                       | Sandboxed commands hide saved SSH/cloud logins by default; new gateway header helper, account-switch and folder-trust requirements; headless, scheduling, worktree and managed-policy fixes.             | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.341)                                               |
+| Dec 9 | cookbooks                     | New Agent SDK and Managed Agents PR review recipes: code runs proofs on clean old/new copies or controls before accepting fixes; agent commands and tests share an isolated environment.                 | [Source](https://github.com/anthropics/claude-cookbooks/blob/main/claude_agent_sdk/pr_review_crew/pr_review_crew.ipynb) |
+| Dec 9 | API / GA; Managed Agents beta | Async tools let unrelated work continue while results are pending; custom-tool auto policy requires the application to enforce evaluated_permission. These are API features, not a new local CLI switch. | [Source](https://claude.com/resources/articles/async-tools)                                                             |
+| Dec 9 | apps / informative            | Explore artifact discovery and remixing, plus enterprise sensitivity-label support; no local CLI configuration change established.                                                                       | [Source](https://claude.com/resources/articles)                                                                         |
+
+**GitHub Copilot CLI (Dec 9–10):**
+
+| Date     | Version                                | News                                                                                                                                                            | Source                                                                                                    |
+| -------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Dec 9    | 1.0.124                                | Per-OS sandbox filesystem rules; remote MCP oauthScopes without oauthClientId; Linux Computer Use; ACP Fusion tiers; headless refusal and policy-refresh fixes. | [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.124)                                     |
+| Dec 9–10 | 1.0.124-2–3; 1.0.125-0–1 (pre-release) | Preview releases only; assess their changes when stable.                                                                                                        | [Source](https://github.com/github/copilot-cli/releases)                                                  |
+| Dec 9    | GitHub code review                     | Repository administrators can filter comments by severity; default remains all comments. No CLI instruction or review-policy change required.                   | [Source](https://github.blog/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/) |
+
+**OpenAI Codex CLI (Dec 9–10):**
+
+| Date     | Version                                                       | News                                                                                                                                                                         | Source                                                               |
+| -------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Dec 9    | 0.175.0                                                       | Stable release already assessed on Dec 9: exec --cloud, plugin-declared hooks, legacy-only -c/--config and removal of cloud/apply; no new stable release in this collection. | [Source](https://github.com/openai/codex/releases/tag/rust-v0.175.0) |
+| Dec 9–10 | 0.176.0-alpha.10.1, alpha.45; 0.177.0-alpha.1–4 (pre-release) | Preview releases only; overlapping releases remain visible without new follow-up.                                                                                            | [Source](https://github.com/openai/codex/releases)                   |
+
+**OpenCode (Dec 9–10):**
+
+| Date  | Version                               | News                                                                                                                                                                                           | Source                                                                                                              |
+| ----- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Dec 9 | 2.5.0                                 | Stricter plugin.use policy for Git/URL sources and aliases; remote MCP connection pooling with pool: false opt-out; Copilot Auto tiers and managed-config fixes.                               | [Source](https://github.com/anomalyco/opencode/releases/tag/v2.5.0)                                                 |
+| Dec 9 | 2.5.1                                 | Structured OpenAI refusals finish as content-filter results; Claude Agent quota limits report reset time rather than retry; Code Mode and interrupted-call fixes.                              | [Source](https://github.com/anomalyco/opencode/releases/tag/v2.5.1)                                                 |
+| Dec 9 | cli-rs-v0.1.0-preview.4 (pre-release) | Rust terminal client preview only; no stable client migration proposed.                                                                                                                        | [Source](https://github.com/anomalyco/opencode/releases)                                                            |
+| Dec 9 | Google AI Ultra pilot                 | Official personal-plan connection in eligible apps including OpenCode, through Jan 9, 2027; separate allowance and inference-only access. Work/commercial code requires a paid Gemini API key. | [Source](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/) |
+
+**Across tools (Dec 9–10):**
+
+| Date              | Version             | News                                                                                                                                                                                              | Source                                                      |
+| ----------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Dec 10 (observed) | watched pages       | Hook examples block unreadable JSON with exit 2; Fable/Opus add cryptanalysis category and clarify fallback availability. agents.md changes only counters.                                        | [Source](https://code.claude.com/docs/en/hooks-guide)       |
+| Dec 9             | X / engineering     | Kent Beck distinguishes shared reasons to change from textual duplication; Warp describes explicit workflow states and sampled scoring. These are advice, not measured gains for this repository. | [Source](https://x.com/KentBeck/status/2130742056754774285) |
+| Dec 9             | video               | AFK Engineering part 1: provide context, a definition of good work and reusable tools; audit corrections and compare models on actual tasks.                                                      | [Source](https://www.youtube.com/watch?v=GURwzKssTnk)       |
+| Dec 9             | video               | AFK Engineering part 2: reusable PR-review skills and credential references replaced by an egress proxy, outside the agent sandbox.                                                               | [Source](https://www.youtube.com/watch?v=8y9S9nh60zQ)       |
+| Dec 9             | video / informative | AFK Engineering part 3: Live API can start remote work and inject results while the conversation continues; a voice application example, not a required board feature.                            | [Source](https://www.youtube.com/watch?v=G1vNAkHrKIQ)       |
+| Dec 9             | video / informative | Ben AI demonstrates Claude app projects, memory and connector skills. Its Dream skill is presented as something his team built; no new CLI support guarantee follows.                             | [Source](https://www.youtube.com/watch?v=s5QNBNHzFEw)       |
+| Dec 9             | video / informative | Netlify describes previewing on copies before publishing, consistent with existing Test server and Merge controls; adoption counts are customer statements.                                       | [Source](https://www.youtube.com/watch?v=q3b7xJ_6svY)       |
+
+**Relevance for aide:**
+
+- ⚠️ Claude Code 2.1.341 changes saved-login access in sandboxed commands. Review headless authentication assumptions before granting any exception. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.341)
+- ⭐ Claude Code adds gateway header generation and new account-switch, folder-trust and MCP callback controls. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.341)
+- ⚠️ Copilot 1.0.124 adds per-OS sandbox configuration and Linux Computer Use side effects; MCP OAuth scopes no longer require a client ID. [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.124)
+- ⚠️ OpenCode 2.5.0 tightens plugin.use checks against actual package sources, including aliases. [Source](https://github.com/anomalyco/opencode/releases/tag/v2.5.0)
+- ⭐ OpenCode pools remote MCP connections and reports structured refusals and quota limits differently. [Source](https://github.com/anomalyco/opencode/releases/tag/v2.5.1)
+- ⚠️ The watched hooks guide now blocks malformed hook input. scripts/guard-push currently returns 0 when json.load raises ValueError, so this input error permits the call. [Source](https://code.claude.com/docs/en/hooks-guide)
+- ⭐ Fable 5.2 and Opus 5.5 prompting guidance adds cryptanalysis refusal classification; Opus clarifies beta server-side fallback platforms. [Source](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2)
+- ⭐ New PR-review cookbooks turn findings into code-checked proofs before patching. They distinguish regressions, new code with a control, and broken promises. [Source](https://github.com/anthropics/claude-cookbooks/blob/main/claude_agent_sdk/pr_review_crew/pr_review_crew.ipynb)
+- ⭐ Google confirms a time-limited official Ultra route for OpenCode, with personal-account eligibility and a separate allowance. [Source](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/)
+- ⭐ Ivan Leo’s captions advise outcome-based prompts, durable context and turning repeated corrections into deterministic tools. [Source](https://www.youtube.com/watch?v=GURwzKssTnk)
+- ⭐ Philipp Schmid’s captions demonstrate a PR-review agent whose real credentials stay outside the sandbox and are substituted by a proxy. [Source](https://www.youtube.com/watch?v=8y9S9nh60zQ)
+- ⭐ Kent Beck’s original X post says duplication is about things that must change together. Aide’s eight-line textual-duplication rule deserves a measured comparison. [Source](https://x.com/KentBeck/status/2130742056754774285)
+- ✅ Async tool results and custom-tool permission outcomes are confirmed in platform docs. Aide currently orchestrates installed CLIs; no direct Messages API integration or automatic permission-policy opt-in is required. [Source](https://platform.claude.com/docs/en/managed-agents/permission-policies)
+- ✅ Warp’s original posts on explicit workflow states and sampled efficiency/test-quality scoring reinforce existing queue states and replay evaluation. The scheduled self-improvement idea needs calibrated evidence, not automatic edits; the scoring-doc URL attempted here was unavailable. [Source](https://x.com/BHolmesDev/status/2130735556640362575)
+- ℹ The other three captioned videos concern voice UI, Claude app features and Netlify adoption/preview practices; they establish no additional required change. [Source](https://www.youtube.com/watch?v=G1vNAkHrKIQ)
+- ℹ X model-launch rumors, unverified benchmark rankings, copied harness prompts and spec-regeneration essays do not establish new tool capabilities. No model switch or spec-as-source rewrite is proposed. [Source](https://x.com/omarsar0/status/2130693415792742404)
+- Supporting primary sources: [Managed Agents review recipe](https://github.com/anthropics/claude-cookbooks/blob/main/managed_agents/CMA_review_pull_requests.ipynb); [Opus fallback guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5); [MCP pooling and plugin policy](https://github.com/anomalyco/opencode/releases/tag/v2.5.0).
+
+**Coverage:** All 16 Sources addresses and all 28 watched pages (including linked model pages) were fetched successfully. Four watched pages changed; agents.md changed counters only. MyAI: 2026-12-09 04:30:56 UTC–2026-12-10 04:30:56 UTC; 414 collected, 9 retained for this assessment. This X interval does not cover the full review period. All 14 YouTube channels were listed, yielding 13 videos; captions were read for five, with no selected video missing captions.
+
+**Unavailable supporting source:** https://docs.warp.dev/agent-platform/agent/agent-scoring returned HTTP 403; the web tool also could not access it. The original Warp X article was read. Google’s pilot article returned HTTP 403 directly but was read through the web tool. An initially guessed GitHub severity article returned HTTP 404; its correct linked address was then fetched successfully. No listed source or channel was skipped.
+
+---
 
 ### 2026-12-09
 
