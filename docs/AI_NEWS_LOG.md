@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-11](#2026-12-11)
   - [2026-12-10](#2026-12-10)
   - [2026-12-09](#2026-12-09)
   - [2026-12-08](#2026-12-08)
@@ -177,6 +178,75 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-11
+
+Review period: December 10–11, 2026. Social posts can repeat earlier findings; such overlap is identified.
+
+**Claude Code (Dec 10–11):**
+
+| Date   | Version                | News                                                                                                                                                                                                    | Source                                                                      |
+| ---    | ---                    | ---                                                                                                                                                                                                     | ---                                                                         |
+| Dec 10 | 2.1.345                | Auto mode no longer accepts approvals from skill/command/agent hooks or sandbox.autoAllowBashIfSandboxed; new managed sandbox/fetch controls, hook model/context metadata, headless and worktree fixes. | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.345)   |
+| Dec 10 | Duet / apps            | Duet leaves research preview; starts or messages Claude Code sessions. Same plan allowance; EEA, UK and Switzerland not yet supported. No local runner replacement established.                         | [Source](https://claude.com/resources/articles/claude-duet-waitlist-lifted) |
+| Dec 10 | changelog              | New unified product changelog with product/stage filters and RSS.                                                                                                                                       | [Source](https://claude.com/changelog)                                      |
+| Dec 11 | watched documentation  | Best practices clarifies Stop-hook exceptions and shell-edit coverage; hooks guide adds Interrupt timeout and test permission details. Interrupt itself was already documented in Aide.                 | [Source](https://code.claude.com/docs/en/best-practices)                    |
+| Dec 10 | research / informative | Updated alignment and automated AI R&D risk assessments; no new local CLI setting established.                                                                                                          | [Source](https://www.anthropic.com/news)                                    |
+
+**GitHub Copilot CLI (Dec 10–11):**
+
+| Date      | Version                   | News                                                                                                                                                             | Source                                                                                          |
+| ---       | ---                       | ---                                                                                                                                                              | ---                                                                                             |
+| Dec 10    | 1.0.123+ / public preview | Opt-in programmatic tool calling chains calls in restricted JavaScript via run_program; existing permissions, hooks and sandbox remain in force. Off by default. | [Source](https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/) |
+| Dec 10–11 | 1.0.125-1–4 (pre-release) | Preview releases only; assess their changes when stable. No new stable CLI release in this collection.                                                           | [Source](https://github.com/github/copilot-cli/releases)                                        |
+| Dec 10    | apps / informative        | Image generation GA, Desktop 4.0 and Office-file workflows; these announcements do not establish a local instruction-loading change.                             | [Source](https://github.blog/changelog/label/copilot/)                                          |
+
+**OpenAI Codex CLI (Dec 10–11):**
+
+| Date      | Version                                                  | News                                                                                                                                                                                                    | Source                                                               |
+| ---       | ---                                                      | ---                                                                                                                                                                                                     | ---                                                                  |
+| Dec 11    | 0.177.0                                                  | Cloud installed-plugin discovery/mentions, live conversation switching and managed-gateway telemetry; instruction loading timeout raised to five minutes, compaction steering and worker sandbox fixes. | [Source](https://github.com/openai/codex/releases/tag/rust-v0.177.0) |
+| Dec 10–11 | 0.177.0-alpha.2.1, .4–7; 0.178.0-alpha.1–3 (pre-release) | Preview releases only; stable changes assessed separately.                                                                                                                                              | [Source](https://github.com/openai/codex/releases)                   |
+
+**OpenCode (Dec 10–11):**
+
+| Date      | Version                                       | News                                                                                                                                                                      | Source                                                                               |
+| ---       | ---                                           | ---                                                                                                                                                                       | ---                                                                                  |
+| Dec 10    | opencode-native 0.1.0-preview.5 (pre-release) | Native client preview adds its own bundled-client/server updater; preview only. No new stable server release in the period returned by GitHub.                            | [Source](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.5) |
+| Dec 10–11 | rolling changelog / undated                   | Quota error reporting, MCP resource filtering, refusal handling and interrupted Code Mode call fixes. Listing has no release dates; not assigned to a new stable version. | [Source](https://opencode.ai/changelog)                                              |
+
+**Cross-tool sources and videos (Dec 10–11):**
+
+| Date   | Version                | News                                                                                                                                                                   | Source                                                    |
+| ---    | ---                    | ---                                                                                                                                                                    | ---                                                       |
+| Dec 10 | Open Factory Spec v0.1 | Warp publishes versioned workers, blueprints, environments and evaluation definitions; useful comparison with existing board and replay, no format migration proposed. | [Source](https://github.com/warpdotdev/open-factory-spec) |
+| Dec 10 | video                  | Chase AI: remove obsolete process scaffolding and mandatory delegation through measured audits; revisits the Dec 8 Anthropic article.                                  | [Source](https://www.youtube.com/watch?v=dr85dWcd5z4)     |
+| Dec 10 | video                  | Claude Code Review: evaluate incident detection, acted-on findings and review rounds; after fixes, focus on what changed.                                              | [Source](https://www.youtube.com/watch?v=ghg9q7ptPtg)     |
+| Dec 10 | video                  | Sonar: base merge decisions on evidence and risk; also verify deployments and curate operational knowledge.                                                            | [Source](https://www.youtube.com/watch?v=c3Zw3I_aowU)     |
+| Dec 10 | video                  | Netlify: evaluate goal achievement, environment, service and agent decisions; compare traces and configuration variants.                                               | [Source](https://www.youtube.com/watch?v=3wXJbjV6YAE)     |
+| Dec 10 | video                  | Exa: retrieval must satisfy every constraint, use current sources and return grounded excerpts; vendor benchmark claims are not an independent ranking.                | [Source](https://www.youtube.com/watch?v=4P4T9fvAsmA)     |
+
+**Relevance for aide:**
+
+- ⚠️ Claude Code changes auto-mode approvals. Update the matrix/reference distinction between auto mode and the board’s configured permission modes; verify applicability before changing sandbox.sh. New managed settings and hook payload fields also need documentation. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.345)
+- ⭐ Watched best-practices changes affect hook guidance: Stop checks have structured-output exceptions, and file-edit hooks alone do not cover shell edits. The hooks guide adds a 30-second Interrupt default and requires permissions for tests run by agent hooks; do not present Interrupt as a newly discovered mechanism. [Source](https://code.claude.com/docs/en/best-practices)
+- ⭐ Copilot programmatic tool calling needs a capability/config reference entry with its minimum version, opt-in setting and unchanged permission boundaries; do not enable it globally. [Source](https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/)
+- ✅ Codex 0.177.0 improves headless instruction loading, queued steering and resumed-worker protections. Document the five-minute internal timeout and Cloud-only installed-plugin discovery separately from local skills. [Source](https://github.com/openai/codex/releases/tag/rust-v0.177.0)
+- ⭐ The unified Claude changelog is an additional official news source to add to the Sources table in a session. [Source](https://claude.com/changelog)
+- ✅ Open Factory Spec is a useful comparison for the existing board and replay; no adoption or file-format change follows from its publication. [Source](https://github.com/warpdotdev/open-factory-spec)
+- ⭐ Video — Chase AI: compare simpler step/rule instructions with replay cases, retaining tests and enforced boundaries. Its general claim that modern agents verify everything is not proof that coding checks can be removed; use the vendor’s claude-api audit commands. [Source](https://www.youtube.com/watch?v=dr85dWcd5z4)
+- ⭐ Video — Claude Code Review: extend review evaluation with incident-based cases, acted-on/incorrect/ignored finding outcomes and rounds; assess reviewing only new changes after each fix. [Source](https://www.youtube.com/watch?v=ghg9q7ptPtg)
+- ⭐ Video — Building a Safe Software Factory: examine recording post-deployment evidence and curated incident lessons alongside existing Merge checks; retain human control for risky changes and recovery. [Source](https://www.youtube.com/watch?v=c3Zw3I_aowU)
+- ⭐ Video — Beyond Pass/Fail: extend replay diagnostics to distinguish environment, service and agent failures, with traces and configuration variants; retain the existing outcome checks. [Source](https://www.youtube.com/watch?v=3wXJbjV6YAE)
+- ✅ Video — What Your AI Doesn’t Know: current primary sources and complete constraint checks support news/research quality. Assess adding an explicit per-claim constraint/evidence check without adopting a search vendor. [Source](https://www.youtube.com/watch?v=4P4T9fvAsmA)
+- ℹ All 16 Sources addresses and all 28 watched addresses (including model pages) were fetched. Three watched pages changed: the two Claude guides above and agents.md, whose diff only updates repository counts. No unavailable required source; no new Cookbook commit since Dec 9. [Source](https://agents.md)
+- ℹ Fresh MyAI: 345 collected, 14 retained as supporting leads; all supplied post text, quote references and article data assessed. Google Ultra access was already reviewed on Dec 10; the official article does not establish the stronger privacy claims in social posts. Its direct fetch returned HTTP 403, then the web fetch succeeded. [Source](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/)
+- ℹ All 14 YouTube channels listed successfully: 15 videos; five selected and all five captions read. No chosen video lacks captions. Unselected videos were screened by title/description only. [Source](https://www.youtube.com/)
+- ℹ Artificial Analysis text/methodology was read; rendered scores and rankings are unavailable in the fetched page and are not inferred. No in-period developer-blog or martinfowler.com article was identified. [Source](https://artificialanalysis.ai/agents/coding-agents)
+
+X coverage: 2026-12-10T04:30:53+00:00 to 2026-12-11T04:30:53+00:00 (UTC), exactly the collector’s 24-hour interval, not the full review period.
+
+---
 
 ### 2026-12-10
 
