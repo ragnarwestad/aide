@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-12](#2026-12-12)
   - [2026-12-11](#2026-12-11)
   - [2026-12-10](#2026-12-10)
   - [2026-12-09](#2026-12-09)
@@ -178,6 +179,81 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-12
+
+Review period: December 11–12, 2026. Same-day overlap with the previous review is identified.
+
+**Claude Code (Dec 11–12):**
+
+| Date      | Version           | News                                                                                                                                                                                           | Source                                                                                              |
+| ---       | ---               | ---                                                                                                                                                                                            | ---                                                                                                 |
+| Dec 11    | 2.1.346           | New repository sandbox option; Linux system bwrap/socat selection changes; headless prompt-build errors exit 1; mcp get redacts secrets. Worktree, instruction-loading and long-command fixes. | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.346)                           |
+| Dec 11–12 | documentation     | Sandbox documentation clarifies shell-only scope and lack of a security boundary. Best-practices and hooks-guide diffs mostly reword existing guidance; auto-mode hook links added.            | [Source](https://code.claude.com/docs/en/sandboxing)                                                |
+| Dec 11    | security guidance | Reduce exposed systems, prioritize critical patches and rehearse incident analysis with read-only log access; treat log contents as untrusted.                                                 | [Source](https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition) |
+| Dec 11    | status reporting  | Availability now measures successful requests in five-minute buckets, with separate API, apps and Code series; no runner integration proposed.                                                 | [Source](https://x.com/ClaudeDevs/status/2131425756920304017)                                       |
+
+**GitHub Copilot CLI (Dec 11–12):**
+
+| Date      | Version                                | News                                                                                                                                                    | Source                                                                                      |
+| ---       | ---                                    | ---                                                                                                                                                     | ---                                                                                         |
+| Dec 11    | 1.0.125                                | Stable: sessions list --json, ACP follow-ups, MCP wait timeouts and secret isolation; remote creation and installation-token telemetry defaults change. | [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.125)                       |
+| Dec 11–12 | 1.0.125-3–5; 1.0.126-0–2 (pre-release) | Preview releases only; changes assessed when stable.                                                                                                    | [Source](https://github.com/github/copilot-cli/releases)                                    |
+| Dec 11    | GPT-6.3 Astra                          | Available in CLI and other clients with gradual rollout and administrator model policy; not a reason to change the board model automatically.           | [Source](https://github.blog/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/)         |
+| Dec 11    | usage reporting                        | Cloud-agent attribution and code-review session counts corrected from Dec 10; billing and token totals unchanged.                                       | [Source](https://github.blog/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/) |
+
+**OpenAI Codex CLI (Dec 11–12):**
+
+| Date   | Version                       | News                                                                                                                                                  | Source                                                               |
+| ---    | ---                           | ---                                                                                                                                                   | ---                                                                  |
+| Dec 11 | 0.177.3                       | Bundled catalog defaults to GPT-6.3 Astra; Bedrock and Vertex supported, but Persistent unavailable on both and Fast unavailable on Vertex.           | [Source](https://github.com/openai/codex/releases/tag/rust-v0.177.3) |
+| Dec 11 | 0.176.1; 0.177.1              | Patch releases link comparisons without descriptive notes; no additional capability inferred.                                                         | [Source](https://github.com/openai/codex/releases)                   |
+| Dec 11 | 0.177.0 (overlap)             | Already reviewed Dec 11: five-minute instruction loading, Cloud plugin discovery and compaction/worker fixes.                                         | [Source](https://github.com/openai/codex/releases/tag/rust-v0.177.0) |
+| Dec 11 | 0.178.0-alpha.3 (pre-release) | Preview only; assess with stable release.                                                                                                             | [Source](https://github.com/openai/codex/releases)                   |
+| Dec 11 | GPT-6.3 Astra / guide         | Native audio/video and optional Persistent; API migration drops Pro/Ultrafast. Test removing broad prompt rules individually on representative tasks. | [Source](https://developers.openai.com/api/docs/guides/latest-model) |
+
+**OpenCode (Dec 11–12):**
+
+| Date      | Version                                       | News                                                                                                                                        | Source                                                                               |
+| ---       | ---                                           | ---                                                                                                                                         | ---                                                                                  |
+| Dec 11    | @opencode/pty 0.6.1                           | Process-daemon package release, protocol 9; not a new stable OpenCode server.                                                               | [Source](https://github.com/anomalyco/opencode/releases/tag/process-daemon-v0.6.1)   |
+| Dec 11    | opencode-native 0.1.0-preview.6 (pre-release) | Native client preview only; bundled server remains 2.5.1.                                                                                   | [Source](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.6) |
+| Dec 12    | watched skills documentation                  | MCP skills advertised as server:skill; per-digest approvals and managed skill.use deny policy documented. No minimum stable version stated. | [Source](https://opencode.ai/docs/skills)                                            |
+| Dec 11–12 | rolling changelog / undated                   | Read current quota, refusal and Code Mode fixes; no dates or version boundary establish new stable changes.                                 | [Source](https://opencode.ai/changelog)                                              |
+
+**Cross-tool sources and videos (Dec 11–12):**
+
+| Date   | Version          | News                                                                                                                                                               | Source                                                                               |
+| ---    | ---              | ---                                                                                                                                                                | ---                                                                                  |
+| Dec 11 | AAIF / AgenticOS | Short routed instructions, shared context, checks across every skill consumer and visible missing-tool coverage; local examples, not a general measured guarantee. | [Source](https://aaif.io/blog/from-agents-md-to-shared-context-and-mcp-in-agenticos) |
+| Dec 11 | video            | Lucas Meijer: demand reproducible review findings; put planning decisions first and prepare the exact state for human evaluation.                                  | [Source](https://www.youtube.com/watch?v=-ZQHi-OiED0)                                |
+| Dec 11 | video            | Kiro Crew: classify blocking review findings, inspect the review record, subtract unnecessary code and test install/run flows before release.                      | [Source](https://www.youtube.com/watch?v=dhlpFrzDyoU)                                |
+| Dec 11 | video            | Claude Code Review, explained: severity and surrounding context; self-reported historical review outcomes, overlapping earlier coverage.                           | [Source](https://www.youtube.com/watch?v=FGnR--LaNJM)                                |
+| Dec 11 | video            | Chase AI: Astra cost/time and Persistent trade-offs; vendor comparisons do not prove performance on Aide tasks.                                                    | [Source](https://www.youtube.com/watch?v=k55Ol4E_hFY)                                |
+| Dec 11 | video            | OpenAI: audio-aware multi-angle video editing in Codex; demonstration, not evidence that caption collection can be removed.                                        | [Source](https://www.youtube.com/watch?v=DGDYHz6j2-8)                                |
+
+**Relevance for aide:**
+
+- ⚠️ Claude Code 2.1.346 changes headless failure status, secret output and sandbox behavior. Check runner assumptions and document the Linux executable paths and macOS repository option. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.346)
+- ⭐ Sandbox guidance explicitly says it is not a security boundary; distinguish shell limits, file-tool permissions, hooks and MCP servers in the matrix/reference. [Source](https://code.claude.com/docs/en/sandboxing)
+- ⚠️ Copilot 1.0.125 changes remote-session creation and installation-token telemetry defaults and limits repository MCP secret access. Update its capability/config reference; do not apply preview notes as stable. [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.125)
+- ⭐ Codex 0.177.3 changes the bundled default model. Update model guidance with provider-specific Persistent/Fast restrictions, separate from board model choices. [Source](https://github.com/openai/codex/releases/tag/rust-v0.177.3)
+- ⭐ Watched Codex best-practices now recommends GPT-6.3 Astra for changes spanning packages; update model advice alongside the provider limits, then evaluate on representative work. [Source](https://developers.openai.com/codex/learn/best-practices)
+- ⭐ GPT-6.3 Astra guidance calls for measured prompt simplification and verification of unattended results; assess shared rules and step prompts with replay, preserving required output formats and permission boundaries. [Source](https://developers.openai.com/api/docs/guides/latest-model)
+- ⭐ OpenCode documents MCP skill discovery, content-digest approvals and managed skill.use policy. Extend the matrix/reference beyond local skill directories; do not infer a minimum stable version. [Source](https://opencode.ai/docs/skills)
+- ⭐ Security article advises read-only incident-log access, untrusted-log handling and rehearsals. Compare hosting/incident guidance and replay cases; no standing access or plugin installation is authorized. [Source](https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition)
+- ⭐ AAIF describes per-consumer checks for shared skill changes and visible unknown coverage; apply that comparison to shared rules/skills and replay without adopting the platform. [Source](https://aaif.io/blog/from-agents-md-to-shared-context-and-mcp-in-agenticos)
+- ⭐ Video — Lucas Meijer: test reproducible user impact for review findings, decisions-first planning and prepared human evaluation; keep Merge and existing tests. [Source](https://www.youtube.com/watch?v=-ZQHi-OiED0)
+- ⭐ Video — Kiro Crew: compare blocking/non-blocking findings, a review record and install/run verification after merge with current review and Deploy behavior. [Source](https://www.youtube.com/watch?v=dhlpFrzDyoU)
+- ✅ Video — Claude Code Review, explained: useful context/severity and outcome measures; historical vendor numbers overlap earlier coverage and do not establish Aide review accuracy. [Source](https://www.youtube.com/watch?v=FGnR--LaNJM)
+- ✅ Video — Chase AI: useful candidate for model/effort replay comparisons; its speed/cost and Persistent claims were checked against the official launch and release notes. [Source](https://www.youtube.com/watch?v=k55Ol4E_hFY)
+- ✅ Video — OpenAI audio/video: useful evidence for recording-based evaluation where sound and motion matter; captions remain the news-check evidence in this run. [Source](https://www.youtube.com/watch?v=DGDYHz6j2-8)
+- ✅ Fresh X posts led to the verified Astra guide, sandbox clarification, AAIF article and two assessed talks. Status-page changes need no software change. [Source](https://x.com/lydiahallie/status/2131464844360716666)
+- ℹ No new cookbook commit since Dec 11; Martin Fowler has no newly dated article in the period. Artificial Analysis charts expose no scores to this fetch. Anthropic listing promotes Fable/Mythos 5.2 but the article dates itself Nov 9: not a new launch. [Source](https://www.anthropic.com/claude-fable-and-mythos-5-2)
+
+**Coverage:** All 16 source addresses and 28 watched pages (19 listed, nine followed model pages) fetched. Five watched pages changed: Claude best practices (wording/notification text), hooks guide (auto-mode cross-references), Codex best practices (Astra model recommendation), OpenCode skills (MCP skills), and agents.md (counters only). No unavailable listed source or watched page. A guessed Copilot usage-article URL returned HTTP 404; the actual linked article was then read.
+
+MyAI: complete, December 11 04:30:39–December 12 04:30:39 UTC; 482 collected, 16 retained, all posts assessed from the supplied text/quote/article fields. Referenced posts without supplied full text and image-only content were not independently read. X does not cover the hours before that interval. All 14 YouTube channels listed 20 videos; five feeds returned HTTP 503 but yt-dlp recovered every channel. Captions read for all five chosen videos listed above; none unassessed. The other 15 were screened by title/description only; the OpenSandbox stream is scheduled for Dec 17. Full source/channel coverage and session actions are in the run report.
 
 ### 2026-12-11
 
