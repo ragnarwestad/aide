@@ -65,6 +65,7 @@ export const nb: Record<TranslationKey, string> = {
   "shell.storageFaultQueueWrite": "{file} kunne ikke lagres ({reason}); de siste endringene i køen finnes bare i minnet og forsvinner ved en omstart. Rett mappen på maskinen som kjører dashbordet; neste endring lagrer dem.",
   "shell.storageFaultGroupWrite": "{file} kunne ikke lagres ({reason}); endringen i gruppen ble ikke gjort. Rett mappen på maskinen som kjører dashbordet, og gjør endringen på nytt.",
   "shell.storageFaultPendingWrite": "{file} kunne ikke lagres ({reason}); valget ble ikke lagret. Rett mappen på maskinen som kjører dashbordet, og gjør valget på nytt.",
+  "shell.storageFaultTestServersWrite": "{file} kunne ikke lagres ({reason}); de siste endringene i testserverne finnes bare i minnet og forsvinner ved en omstart. Rett mappen på maskinen som kjører dashbordet; neste endring lagrer dem.",
   "deploy.title": "Deployer…",
   "deploy.stepFetch": "Hent fra origin",
   "deploy.stepInstall": "Installer",

@@ -1,6 +1,7 @@
 import { jobKind, type Job, type JobPatch, type QueueStore, type TransitionResult } from "../queue.ts";
 import { automaticProviderWait } from "../job-rules/activity.ts";
 import { endStep } from "../runner/step-result.ts";
+import { isUsageLimitHoldKey } from "../../messages/usage-limit/catalog.ts";
 
 export const scheduleCancellationFields = {
   usageLimitWait: undefined, usageLimitProbe: undefined, retry: undefined,
@@ -11,15 +12,12 @@ export function canCancelScheduleWait(job: Pick<Job, "steps" | "stepIndex" | "sp
   return jobKind(job) === "schedule" && !job.landing && automaticProviderWait(job);
 }
 
-/** The sentences `usageLimitHolds` holds a queued job with. */
-const USAGE_LIMIT_HOLDS = new Set(["runner.usageLimitHeld", "runner.usageLimitHeldNoReset", "runner.usageLimitHeldProbe"]);
-
 /** A scheduled job still queued because its provider's usage limit holds it
  *  back: the runner writes the hold's sentence on the job each tick. */
 export function heldByUsageLimit(job: Pick<Job, "steps" | "stepIndex" | "specFolder" | "state" | "landing" | "error" | "errorReason">): boolean {
   const key = job.error && typeof job.error === "object" && !Array.isArray(job.error) ? job.error.key : undefined;
   return jobKind(job) === "schedule" && !job.landing && job.state === "queued" && job.errorReason === "held-back" &&
-    typeof key === "string" && USAGE_LIMIT_HOLDS.has(key);
+    isUsageLimitHoldKey(key);
 }
 
 /** Whether the schedule's next run, once due, ends this attempt as failed:

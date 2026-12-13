@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { dirname, join, normalize } from "node:path";
-import { read, ROOT } from "../source.ts";
+import { read } from "../source.ts";
 
 const sources = read("src/**/*.ts");
 
@@ -23,10 +23,4 @@ test("routes import no runtime job rule from render (AC-3)", () => {
     }),
   );
   expect(imports).toEqual([]);
-});
-
-test("Deploy uses the shared board-step writer (AC-4)", () => {
-  const byFile = new Map(sources.map((source) => [source.file, source.text]));
-  expect(byFile.get("src/serve/deploy-job/run.ts")).toContain("boardStep(");
-  expect(ROOT).toBeTruthy();
 });

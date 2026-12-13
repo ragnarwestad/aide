@@ -4,7 +4,7 @@
 // is a wrapper and not a second implementation of the round.
 
 import { readFileSync, rmSync } from "node:fs";
-import { signalGroup, signalProcess } from "../serve-helpers/signal-group.ts";
+import { signalGroup, signalProcess } from "../../integrations/signal-group.ts";
 import { join } from "node:path";
 import type { GitRunner } from "../../git/process/index.ts";
 import { specBranch } from "../../project/spec-names.ts";

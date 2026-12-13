@@ -40,6 +40,13 @@ describe("dashboardSpecDir", () => {
     const checkout = { code: "/owned/aide/code", specs: "/owned/aide/specs/aide", specsRepo: "/owned/aide/specs" };
     expect(dashboardSpecDir(checkout, "/home/dev/aide-specs/aide", "/somewhere/else/205-two-checkouts")).toBeNull();
   });
+
+  test("a folder whose name begins with two dots is still inside the specs root", () => {
+    const checkout = { code: "/owned/aide/code", specs: "/owned/aide/specs/aide", specsRepo: "/owned/aide/specs" };
+    expect(dashboardSpecDir(checkout, "/home/dev/aide-specs/aide", "/home/dev/aide-specs/aide/..drafts")).toBe(
+      "/owned/aide/specs/aide/..drafts",
+    );
+  });
 });
 
 // A run starts from a checkout that is current.

@@ -9,7 +9,7 @@ import { runProjectSuiteBeforePush } from "../../../../src/serve/land-branch/tes
 import { namingRecorder } from "../../../helpers/naming-recorder.ts";
 
 import { cancelLanding, landingProcessGroups, readLandingCancelsFrom } from "../../../../src/serve/land-branch/cancel-landing.ts";
-import { signalGroup } from "../../../../src/serve/serve-helpers/signal-group.ts";
+import { signalGroup } from "../../../../src/integrations/signal-group.ts";
 import { gateTemps, git, mergedRepo } from "./gate-fixtures.ts";
 
 const { temp } = gateTemps();

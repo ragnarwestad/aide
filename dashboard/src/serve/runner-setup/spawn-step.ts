@@ -15,7 +15,7 @@ import { runnerArgv } from "../serve-helpers";
 import { analysisSessionToResume, archiveFailureContext, launchProviders, previousAttemptContext, stepTool } from "../serve-helpers/runner-argv.ts";
 import { openRunLog } from "../../queue/runner/run-log-path.ts";
 import { noteStartedGroup } from "../../queue/job-rules/started-groups.ts";
-import { isSignallablePid } from "../serve-helpers/signal-group.ts";
+import { isSignallablePid } from "../../integrations/signal-group.ts";
 import { PICK_PARTS } from "../../queue/providers/side-tools.ts";
 import { forProject } from "../../queue/providers/project-defaults.ts";
 import { jobWorktreeBase } from "./paths.ts";

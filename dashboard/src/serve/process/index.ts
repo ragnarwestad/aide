@@ -3,7 +3,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { scriptArgv } from "../../integrations/script-argv.ts";
 import { spawnEnv } from "../tool-path.ts";
-import { stopGroup } from "../serve-helpers/signal-group.ts";
+import { stopGroup } from "../../integrations/signal-group.ts";
 
 export interface ProcessHooks {
   started?: (pid: number) => void;

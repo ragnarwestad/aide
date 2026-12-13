@@ -143,6 +143,18 @@ describe("GET /projects", () => {
   });
 });
 
+// --- A path no route answers --------------------------------------
+describe("a path no route answers", () => {
+  const harness = queueHarness("aide-unknown-path-");
+  afterEach(() => harness.cleanup());
+
+  test("GET and HEAD both answer 404", async () => {
+    const { base } = harness.start();
+    expect((await fetch(`${base}/no-such-file`)).status).toBe(404);
+    expect((await fetch(`${base}/no-such-file`, { method: "HEAD" })).status).toBe(404);
+  });
+});
+
 // --- Which folder a `Depends on:` entry means ----------------------
 //
 // The scheduling gate needs the same answer `aide-run-spec`'s own

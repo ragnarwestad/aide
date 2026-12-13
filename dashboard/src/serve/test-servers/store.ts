@@ -1,10 +1,21 @@
-// The board registry: one entry per project/specFolder,
-// persisted to a small JSON sidecar the same way `pending-models.json`
-// is (`src/queue/persist.ts`'s own shape) — loaded once at construction,
-// kept in memory, written back on every change.
+// The board registry: one entry per project/specFolder, persisted to a
+// small JSON sidecar — loaded once at construction, kept in memory,
+// written back on every change. It follows the pending-choice files'
+// rules (`src/queue/store/pending-tables.ts`): a missing file is a first
+// start; one that cannot be read or parsed is reported and not written
+// for the life of the process; a failed write is reported until a later
+// one succeeds. Memory keeps every entry either way, so Stop still finds
+// the process it started.
 
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
+import {
+  clearStorageFault,
+  isMissing,
+  removeTemp,
+  setStorageFault,
+  storageReason,
+} from "../../queue/store/storage-faults.ts";
 
 // A board's lifecycle, not a queue job's: it shares two words with a
 // job's state ("running", "failed") and nothing else. The field is
@@ -81,6 +92,8 @@ function parseTestServers(raw: unknown): Record<string, TestServer> {
 export class TestServerStore {
   private readonly path: string | undefined;
   private readonly entries: Record<string, TestServer> = {};
+  /** Set when the file could not be read: nothing is written to it. */
+  private locked = false;
 
   constructor(opts: { path?: string } = {}) {
     this.path = opts.path;
@@ -125,25 +138,34 @@ export class TestServerStore {
   }
 
   private load(): void {
-    if (!this.path || !existsSync(this.path)) return;
+    if (!this.path) return;
     try {
       const raw = JSON.parse(readFileSync(this.path, "utf-8")) as unknown;
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+        this.locked = true;
+        setStorageFault({ file: this.path, store: "test-servers", action: "read", reason: "not a table of test servers" });
+        return;
+      }
       Object.assign(this.entries, parseTestServers(raw));
-    } catch {
-      // A malformed file starts empty, the same fail-closed rule
-      // `parseQueueProjects`/`parsePendingModels` follow.
+    } catch (error) {
+      if (isMissing(error)) return;
+      this.locked = true;
+      setStorageFault({ file: this.path, store: "test-servers", action: "read", reason: storageReason(error) });
     }
   }
 
   private persist(): void {
-    if (!this.path) return;
+    if (!this.path || this.locked) return;
+    const tmp = `${this.path}.tmp`;
     try {
       mkdirSync(dirname(this.path), { recursive: true });
-      const tmp = `${this.path}.tmp`;
       writeFileSync(tmp, JSON.stringify(this.entries, null, 2));
       renameSync(tmp, this.path);
-    } catch {
-      // Best effort, like every other sidecar this dashboard writes.
+    } catch (error) {
+      removeTemp(tmp);
+      setStorageFault({ file: this.path, store: "test-servers", action: "write", reason: storageReason(error) });
+      return;
     }
+    clearStorageFault(this.path);
   }
 }

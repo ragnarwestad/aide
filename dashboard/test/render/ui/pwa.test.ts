@@ -14,7 +14,8 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { t } from "../../../src/i18n";
 import { LOADING_CSS, TOKENS_CSS } from "../../../src/render/ui/css";
 import { NEW_SPEC_ROUTE } from "../../../src/render/pages/projects-page/routes.ts";
-import { APP_START_ROUTE, PWA_FILES, SERVICE_WORKER, serviceWorker, THEME_COLORS, WAIT_SCRIPT, WEBMANIFEST, webmanifest } from "../../../src/render/ui/pwa.ts";
+import { APP_ICON, APP_START_ROUTE, APPLE_TOUCH_ICON, PWA_FILES, SERVICE_WORKER, serviceWorker, THEME_COLORS, WAIT_SCRIPT, WEBMANIFEST, webmanifest } from "../../../src/render/ui/pwa.ts";
+import { rasterizeIcon } from "../../../src/render/ui/icon-png.ts";
 import { queueHarness } from "../../helpers/queue-server.ts";
 
 const harness = queueHarness("aide-pwa-");
@@ -185,6 +186,10 @@ describe("the icons", () => {
     // which only the service worker asks for.
     ["/badge-96.png", "image/png"],
   ];
+
+  test("the apple-touch-icon is the app icon drawn at 180 pixels", () => {
+    expect(APPLE_TOUCH_ICON.equals(rasterizeIcon(APP_ICON, 180))).toBe(true);
+  });
 
   for (const [path, type] of cases) {
     test(`${path} answers with ${type}`, async () => {

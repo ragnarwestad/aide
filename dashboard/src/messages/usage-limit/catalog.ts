@@ -58,3 +58,18 @@ export const USAGE_LIMIT_CATALOG = {
     statement: "starts again by itself when the limit resets — nothing to press",
   },
 } as const satisfies Record<string, MessageEntry>;
+
+/** The sentences a queued job is held with while its provider's usage
+ *  limit holds it back (`usageLimitHolds`): the one list every reader that
+ *  asks "is this job held by a usage limit?" checks a job's key against. */
+export const USAGE_LIMIT_HOLD_KEYS = [
+  "runner.usageLimitHeld", "runner.usageLimitHeldNoReset", "runner.usageLimitHeldProbe",
+] as const satisfies readonly (keyof typeof USAGE_LIMIT_CATALOG)[];
+
+/** One of the sentences a usage-limit hold puts on a queued job. */
+export type UsageLimitHoldKey = (typeof USAGE_LIMIT_HOLD_KEYS)[number];
+
+/** Whether a job's message key is one a usage-limit hold writes. */
+export function isUsageLimitHoldKey(key: unknown): key is UsageLimitHoldKey {
+  return (USAGE_LIMIT_HOLD_KEYS as readonly unknown[]).includes(key);
+}

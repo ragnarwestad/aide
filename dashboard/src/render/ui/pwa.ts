@@ -109,59 +109,9 @@ export const webmanifest = (lang: Language): string =>
 /** The manifest in English: the published copy, which no request asks for in a language. */
 export const WEBMANIFEST = webmanifest("en");
 
-// iOS's home-screen icon: the one thing this site serves that is a
-// file's BYTES rather than a string built from the source above.
-// Safari will not rasterize an SVG for `apple-touch-icon` the way it
-// accepts one as a favicon. It was rendered once, at 180×180, from
-// `appIcon()` itself, in a scratch directory rather than as a
-// dependency here (`icon-png.ts` now draws the manifest's PNGs, but
-// these bytes predate it and stay as they are):
-//
-//     bun add @resvg/resvg-js
-//     new Resvg(appIcon("#EFECE5"), { fitTo: { mode: "width", value: 180 } })
-//         .render().asPng()
-//
-// It is therefore the one icon that cannot regenerate itself: change
-// `LIGHT` in `brand.ts` or `--bg` in `css.ts` and these bytes have to
-// be re-rendered with the command above. No test can see that they
-// have drifted — this comment is the whole of the warning.
-const APPLE_TOUCH_ICON_BASE64 = [
-  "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",
-  "W37/W+88PCIAAAAASUVORK5CYII=",
-].join("");
-
-export const APPLE_TOUCH_ICON = Buffer.from(APPLE_TOUCH_ICON_BASE64, "base64");
+/** iOS's home-screen icon, at the 180 pixels it asks for: Safari will
+ *  not rasterize an SVG for `apple-touch-icon`. */
+export const APPLE_TOUCH_ICON = rasterizeIcon(APP_ICON, 180);
 
 /** What the worker answers a page load with when the server cannot be
  *  reached after a submission. The browser must not repeat that submission. */

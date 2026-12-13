@@ -65,6 +65,7 @@ export const es: Record<TranslationKey, string> = {
   "shell.storageFaultQueueWrite": "No se pudo guardar {file} ({reason}); los últimos cambios de la cola solo están en memoria y se pierden al reiniciar. Repara la carpeta en el servidor; el próximo cambio los guarda.",
   "shell.storageFaultGroupWrite": "No se pudo guardar {file} ({reason}); el cambio en el grupo no se hizo. Repara la carpeta en el servidor y vuelve a hacer el cambio.",
   "shell.storageFaultPendingWrite": "No se pudo guardar {file} ({reason}); la elección no se guardó. Repara la carpeta en el servidor y vuelve a hacer la elección.",
+  "shell.storageFaultTestServersWrite": "No se pudo guardar {file} ({reason}); los últimos cambios de los servidores de prueba solo están en memoria y se pierden al reiniciar. Repara la carpeta en el servidor; el próximo cambio los guarda.",
   "deploy.title": "Desplegando…",
   "deploy.stepFetch": "Traer desde origin",
   "deploy.stepInstall": "Instalar",

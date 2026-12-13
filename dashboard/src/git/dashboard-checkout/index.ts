@@ -27,7 +27,7 @@
 //  - Nothing here runs a git command in the person's directory except
 //    the two read-only questions above.
 
-import { realPathOrAbsolute as real } from "../real-path.ts";
+import { realPathOrAbsolute as real, relInside } from "../real-path.ts";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
@@ -142,7 +142,7 @@ export function dashboardSpecDir(
   personSpecDir: string,
 ): string | null {
   const rel = relative(resolve(personSpecsRoot), resolve(personSpecDir));
-  if (rel.startsWith("..")) return null;
+  if (!relInside(rel)) return null;
   return rel ? join(checkout.specs, rel) : checkout.specs;
 }
 

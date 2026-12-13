@@ -82,17 +82,38 @@ export function currentAcceptancePhase(state: SpecState): string | null {
 export function parseSpecStateText(text: string): SpecState | null {
   try {
     const parsed = JSON.parse(text);
-    if (!parsed || typeof parsed !== "object") return null;
+    if (!isObject(parsed)) return null;
     return {
       completedPhases: Array.isArray(parsed.completedPhases) ? parsed.completedPhases : [],
-      archived: parsed.archived ?? null,
-      reopened: parsed.reopened ?? null,
-      acceptanceCriteria: Array.isArray(parsed.acceptanceCriteria) ? parsed.acceptanceCriteria : [],
-      phaseCounts: parsed.phaseCounts && typeof parsed.phaseCounts === "object" ? parsed.phaseCounts : {},
+      archived: (parsed.archived ?? null) as SpecState["archived"],
+      reopened: (parsed.reopened ?? null) as SpecState["reopened"],
+      acceptanceCriteria: Array.isArray(parsed.acceptanceCriteria) ? parsed.acceptanceCriteria.filter(isAcceptanceRow) : [],
+      phaseCounts: isObject(parsed.phaseCounts) ? validPhaseCounts(parsed.phaseCounts) : {},
     };
   } catch {
     return null;
   }
+}
+
+// A JSON object, not an array or null: the shape every level of the state
+// file is read as. Anything else at a level counts as absent, so one bad
+// entry is dropped rather than thrown on by the callers that count rows.
+function isObject(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === "object" && !Array.isArray(value);
+}
+
+function isAcceptanceRow(row: unknown): row is SpecStateAcceptanceRow {
+  return isObject(row) && typeof row.task === "string" && typeof row.done === "boolean";
+}
+
+function validPhaseCounts(counts: Record<string, unknown>): Record<string, SpecStatePhaseCount> {
+  const valid: Record<string, SpecStatePhaseCount> = {};
+  for (const [heading, count] of Object.entries(counts)) {
+    if (isObject(count) && typeof count.done === "number" && typeof count.total === "number") {
+      valid[heading] = { done: count.done, total: count.total };
+    }
+  }
+  return valid;
 }
 
 /** `dir`'s own `4-status.json`, parsed. `null` covers every way there is

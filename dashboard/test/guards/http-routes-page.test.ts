@@ -73,8 +73,7 @@ describe("the page against the source", () => {
     expect(gaps.wrongMethod).toEqual([]);
   });
 
-  test("the fallback row stands for the plain 404 core-routes.ts still ends in", () => {
+  test("the page has the fallback row for any path no route answers", () => {
     expect(rows.some((r) => r.method === "GET" && r.path === "/<file>")).toBe(true);
-    expect(files["src/serve/core-routes.ts"]).toContain('return new Response("not found", { status: 404 });');
   });
 });

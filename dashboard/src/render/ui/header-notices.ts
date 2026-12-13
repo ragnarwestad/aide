@@ -156,9 +156,10 @@ const WRITE_SENTENCE = {
   queue: "shell.storageFaultQueueWrite",
   groups: "shell.storageFaultGroupWrite",
   pending: "shell.storageFaultPendingWrite",
+  "test-servers": "shell.storageFaultTestServersWrite",
 } as const;
 
-/** A queue, groups or pending-choice file the board could not read or write: one line per
+/** A queue, groups, pending-choice or test-server file the board could not read or write: one line per
  *  file, saying what the failure left behind, until a write succeeds. */
 function storageFaultNotices(lang: Language): string {
   return storageFaults()

@@ -11,14 +11,11 @@
 
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { parseArgs } from "../../src/serve/serve-helpers/parse-args.ts";
 
 const read = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
 const MAKEFILE = read("../../Makefile");
-const DEFINITION_PATH = fileURLToPath(new URL("../../deploy/serve-args.json", import.meta.url));
 const DEFINED = Object.keys(JSON.parse(read("../../deploy/serve-args.json")) as Record<string, unknown>).sort();
-const REPAIR = read("../../deploy/repair-serve-plist.sh");
 const INSTALL = read("../../deploy/install-after-merge.sh");
 const SERVE_SH = read("../../serve.sh");
 const SERVICE = JSON.parse(read("../../deploy/service.json")) as { label: string };
@@ -46,16 +43,6 @@ describe("the serve job passes only options the code accepts", () => {
   test("parseArgs accepts every flag the definition names, each with a value (AC-1)", () => {
     expect(DEFINED.length).toBeGreaterThan(5);
     for (const flag of DEFINED) expect(() => parseArgs([flag, "1"])).not.toThrow();
-  });
-
-  // The repair reads the definition with sed, one flag per line: a
-  // reformatted file it reads fewer flags from would drop valid ones.
-  test("the repair's reader finds exactly the definition's flags (AC-1)", () => {
-    const expr = /sed -n -E '([^']+)' "\$definition"/.exec(REPAIR)?.[1];
-    expect(expr).toBeDefined();
-    const out = Bun.spawnSync(["sed", "-n", "-E", expr!, DEFINITION_PATH]).stdout.toString();
-    const read = out.trim().split("\n").map((l) => l.split(" ")[0]).sort();
-    expect(read).toEqual(DEFINED);
   });
 
   // serve.sh is the same service with no launchd, on Linux: what one

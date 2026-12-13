@@ -57,6 +57,11 @@ e2eBrowser(harness, async (browser) => {
   });
   base = started.base;
   page = await browser.newPage();
+  // The link's new tab is answered here, so the test does not depend on
+  // the internet: a failed fetch leaves the tab on chrome-error://.
+  await page.context().route("https://example.com/**", (route) =>
+    route.fulfill({ contentType: "text/html", body: "<html><body>example</body></html>" }),
+  );
 });
 
 test("a script in the report does not run, and a click on its link opens a new tab", async () => {

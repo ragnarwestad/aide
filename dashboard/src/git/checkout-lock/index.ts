@@ -92,7 +92,7 @@ export function takeOverGone(lock: string, ino: number | undefined): void {
 
 /** A pid that is certainly not a process any more. `EPERM` is a process
  *  of another user, alive. A pid below 2 is never signalled at all — 1 is
- *  launchd, and the rule in `serve-helpers/signal-group.ts` holds here
+ *  launchd, and the rule in `integrations/signal-group.ts` holds here
  *  too — so a lock naming one is waited for, never taken over. */
 function gone(pid: number | undefined): boolean {
   if (pid === undefined || pid < 2) return false;

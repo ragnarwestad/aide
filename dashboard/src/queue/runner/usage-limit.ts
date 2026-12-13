@@ -16,6 +16,7 @@
 
 import { automaticProviderWait } from "../job-rules/activity.ts";
 import type { BoardMessage } from "../../messages/types.ts";
+import type { UsageLimitHoldKey } from "../../messages/usage-limit/catalog.ts";
 import { type Job, type QueueStore } from "../queue.ts";
 import { requireWorkflowStep } from "../../workflow-steps.ts";
 import { providerLimit } from "./types.ts";
@@ -31,6 +32,10 @@ export type ProviderOf = (job: Job) => string;
 
 /** What a hold key is called in a sentence: the provider's name. */
 export type NameOf = (key: string) => string;
+
+/** The sentence a usage-limit hold puts on a queued job: its key is always
+ *  one of `USAGE_LIMIT_HOLD_KEYS`, the list every reader checks against. */
+export type UsageLimitHold = BoardMessage & { key: UsageLimitHoldKey };
 
 type Wait = NonNullable<Job["usageLimitWait"]>;
 
@@ -124,8 +129,8 @@ export function usageLimitHolds(
   jobs: readonly Job[],
   providerOf: ProviderOf,
   nameOf: NameOf = (key) => key,
-): Map<string, BoardMessage> {
-  const held = new Map<string, BoardMessage>();
+): Map<string, UsageLimitHold> {
+  const held = new Map<string, UsageLimitHold>();
   const holds = heldAis(jobs, providerOf);
   if (holds.size === 0) return held;
   for (const job of jobs) {

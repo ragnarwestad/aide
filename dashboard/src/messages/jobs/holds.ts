@@ -1,5 +1,6 @@
 import type { MessageKey } from "../catalog.ts";
 import type { QueueRowView } from "../../render/ui/job-state/types.ts";
+import { USAGE_LIMIT_HOLD_KEYS } from "../usage-limit/catalog.ts";
 
 /** The held-back reasons that resolve on their own — the queue
  *  starts the work itself the moment the thing in front of it finishes,
@@ -16,9 +17,7 @@ export const HELD_BACK_INFO_KEYS = new Set<MessageKey>([
   "runner.waitingForMerge",
   "runner.archiveWaitsForSpecWork",
   "runner.dependencyNotArchived",
-  "runner.usageLimitHeld",
-  "runner.usageLimitHeldNoReset",
-  "runner.usageLimitHeldProbe",
+  ...USAGE_LIMIT_HOLD_KEYS,
 ]);
 
 /** Whether a queued job's own hold resolves on its own, read off the

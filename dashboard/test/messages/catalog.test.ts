@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { MESSAGES, type MessageEntry, type MessageKey } from "../../src/messages/catalog.ts";
 import { formatMessage } from "../../src/messages/format.ts";
+import { USAGE_LIMIT_HOLD_KEYS } from "../../src/messages/usage-limit/catalog.ts";
 import { en } from "../../src/i18n/en.ts";
 import { nb } from "../../src/i18n/nb.ts";
 import { es } from "../../src/i18n/es.ts";
@@ -62,8 +63,7 @@ const LANGS = ["en", "nb", "es", "de", "fr"] as const;
 // about the wait asks the reader to act: each has no solution and says why.
 describe("the sentences about a used-up usage limit ask for no press", () => {
   const KEYS: (keyof typeof MESSAGES)[] = [
-    "runner.usageLimitHeld", "runner.usageLimitHeldNoReset", "runner.usageLimitHeldProbe",
-    "wordPhase.stopProviderLimit",
+    ...USAGE_LIMIT_HOLD_KEYS, "wordPhase.stopProviderLimit",
   ];
 
   test.each(KEYS)("%s is a statement and says why", (key) => {

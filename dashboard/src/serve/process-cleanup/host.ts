@@ -3,7 +3,7 @@ import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { writing, type Job } from "../../queue/queue.ts";
-import { signalProcess } from "../serve-helpers/signal-group.ts";
+import { signalProcess } from "../../integrations/signal-group.ts";
 import { TEST_SERVER_PORTS } from "../test-servers/lifecycle.ts";
 import { portHolder } from "../test-servers/port-owner.ts";
 import type { TestServerStore } from "../test-servers/store.ts";

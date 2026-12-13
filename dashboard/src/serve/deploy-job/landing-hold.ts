@@ -10,7 +10,7 @@ import { landingCancelRequested, sendLanding } from "../../queue/landing/machine
  *  server, and a landing the restart catches is cut short. The queue's
  *  order decides only which of a deploy and a Merge not yet started goes
  *  first. */
-export function deployWaitsFor(jobs: Job[], exceptJobId?: string, _admitted?: ReadonlySet<string>): Job[] {
+export function deployWaitsFor(jobs: Job[], exceptJobId?: string): Job[] {
   const deploy = jobs.find((job) => job.id === exceptJobId);
   return jobs.filter((job) => job.id !== exceptJobId && job.landing &&
     (deploy?.state === "queued" || !deploy?.deployWaitForLandings || deploy.deployWaitForLandings.includes(job.id)));
@@ -38,8 +38,8 @@ function landingMessage(job: Job): BoardMessage {
  *  ahead of it start before it does, so the hold names its place too.
  *  It names one landing, one merging now if there is one, and counts the
  *  rest, so the sentence stays one line however many are in flight. */
-export function deployHold(jobs: Job[], exceptJobId?: string, admitted?: ReadonlySet<string>, position?: number): BoardMessage {
-  const waitsFor = deployWaitsFor(jobs, exceptJobId, admitted);
+export function deployHold(jobs: Job[], exceptJobId?: string, position?: number): BoardMessage {
+  const waitsFor = deployWaitsFor(jobs, exceptJobId);
   const first = waitsFor.find((job) => MERGING_NOW.has(job.landing ?? "")) ?? waitsFor[0];
   const inner: BoardMessage = !first ? { key: "runner.landingUnnamed" }
     : waitsFor.length > 1 ? { key: "runner.landingAndMore", values: { count: waitsFor.length - 1 }, inner: landingMessage(first) }

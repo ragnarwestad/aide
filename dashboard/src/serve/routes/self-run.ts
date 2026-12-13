@@ -14,7 +14,7 @@
 // Not scoped to a project/specFolder, like `self-stop.ts`: a test board
 // serves exactly one project, the round's own.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { groupAlive, isSignallablePid, signalGroup } from "../serve-helpers/signal-group.ts";
+import { groupAlive, isSignallablePid, signalGroup } from "../../integrations/signal-group.ts";
 import { basename, join } from "node:path";
 import { isRoundBoard } from "../../render/ui/board-info.ts";
 import { configSpecsPath } from "../../project/discover/config.ts";

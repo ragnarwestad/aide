@@ -7,7 +7,7 @@ import { existsSync, lstatSync, readFileSync, renameSync, rmSync, writeFileSync 
 
 export interface StorageFault {
   file: string;
-  store: "queue" | "groups" | "pending";
+  store: "queue" | "groups" | "pending" | "test-servers";
   action: "read" | "write";
   reason: string;
 }

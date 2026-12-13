@@ -21,7 +21,7 @@ import {
   settledCreateFolder,
 } from "../../../src/serve/routes/self-run.ts";
 import { QueueStore, type QueueDefaults } from "../../../src/queue/queue.ts";
-import { groupAlive, signalGroup } from "../../../src/serve/serve-helpers/signal-group.ts";
+import { groupAlive, signalGroup } from "../../../src/integrations/signal-group.ts";
 import { clearStartedGroups, noteStartedGroup } from "../../../src/queue/job-rules/started-groups.ts";
 import { heldLock, watchLock } from "../../helpers/held-lock.ts";
 

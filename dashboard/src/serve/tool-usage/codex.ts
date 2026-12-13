@@ -7,7 +7,7 @@
 
 import { spawnEnv } from "../tool-path.ts";
 import { scriptArgv } from "../../integrations/script-argv.ts";
-import { signalGroup } from "../serve-helpers/signal-group.ts";
+import { signalGroup } from "../../integrations/signal-group.ts";
 import type { ToolUsage, UsageWindow } from "../../render";
 
 /** A window's name from its length in minutes. The same rule as

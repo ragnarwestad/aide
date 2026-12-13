@@ -65,6 +65,7 @@ export const de: Record<TranslationKey, string> = {
   "shell.storageFaultQueueWrite": "{file} konnte nicht gespeichert werden ({reason}); die letzten Änderungen an der Warteschlange sind nur im Speicher und gehen bei einem Neustart verloren. Repariere den Ordner auf dem Host; die nächste Änderung speichert sie.",
   "shell.storageFaultGroupWrite": "{file} konnte nicht gespeichert werden ({reason}); die Änderung an der Gruppe wurde nicht vorgenommen. Repariere den Ordner auf dem Host, dann nimm die Änderung erneut vor.",
   "shell.storageFaultPendingWrite": "{file} konnte nicht gespeichert werden ({reason}); die Auswahl wurde nicht gespeichert. Repariere den Ordner auf dem Host, dann triff die Auswahl erneut.",
+  "shell.storageFaultTestServersWrite": "{file} konnte nicht gespeichert werden ({reason}); die letzten Änderungen an den Testservern sind nur im Speicher und gehen bei einem Neustart verloren. Repariere den Ordner auf dem Host; die nächste Änderung speichert sie.",
   "deploy.title": "Wird bereitgestellt…",
   "deploy.stepFetch": "Von origin holen",
   "deploy.stepInstall": "Installieren",

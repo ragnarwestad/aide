@@ -101,16 +101,24 @@ def prompt(function, *args):
 
 
 def turn(tool, model, text, cwd, out):
-    """One session in `cwd`; its reply, also written to `out`.txt with the raw output beside it."""
+    """One session in `cwd`; its reply, also written to `out`.txt with the raw output beside it. A session still
+    running after probe.LIMIT_SEC is stopped and replies nothing, so one stuck session cannot hold up the whole run."""
+    try:
+        if tool == "codex":
+            ran = subprocess.run(["codex", "exec", "-m", model, "-s", "read-only", "-C", str(cwd),
+                                  "--skip-git-repo-check", "--json", "-o", f"{out}.txt", text],
+                                 stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=probe.LIMIT_SEC)
+        else:
+            ran = subprocess.run(["claude", "-p", "--model", model, "--output-format", "json", "--permission-mode",
+                                  "bypassPermissions", "--disallowedTools", "Edit", "Write", "NotebookEdit"],
+                                 input=text, cwd=cwd, capture_output=True, text=True, timeout=probe.LIMIT_SEC)
+    except subprocess.TimeoutExpired:
+        Path(f"{out}.err").write_text(f"stopped after {probe.LIMIT_SEC} seconds\n")
+        return ""
     if tool == "codex":
-        ran = subprocess.run(["codex", "exec", "-m", model, "-s", "read-only", "-C", str(cwd), "--skip-git-repo-check",
-                              "--json", "-o", f"{out}.txt", text], stdin=subprocess.DEVNULL, capture_output=True, text=True)
         Path(f"{out}.jsonl").write_text(ran.stdout)
         reply = Path(f"{out}.txt").read_text() if Path(f"{out}.txt").exists() else ""
     else:
-        ran = subprocess.run(["claude", "-p", "--model", model, "--output-format", "json", "--permission-mode",
-                              "bypassPermissions", "--disallowedTools", "Edit", "Write", "NotebookEdit"],
-                             input=text, cwd=cwd, capture_output=True, text=True)
         Path(f"{out}.json").write_text(ran.stdout)
         try:
             reply = json.loads(ran.stdout).get("result") or ""

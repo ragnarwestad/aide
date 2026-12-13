@@ -3,6 +3,7 @@
 // spawn nothing; `createGitRunner` is the real one.
 
 import { NO_GIT_HOOKS } from "../../integrations/no-git-hooks.ts";
+import { stopGroup } from "../../integrations/signal-group.ts";
 
 /** One git invocation. Injected so tests spawn no subprocess, and so a
  *  failure is a value (`code`) rather than an exception to be guessed at.
@@ -65,14 +66,19 @@ export function createGitRunner(timeoutMs = DEFAULT_TIMEOUT_MS): GitRunner {
         // diverged" are the same exit code with different words.
         stderr: "pipe",
         env: { ...process.env, GIT_TERMINAL_PROMPT: "0", ...env },
+        // A group of its own, so a timeout stops what git started too: an
+        // alias's shell, ssh, a credential helper. Left running, any of
+        // them holds the pipes open and the read below waits for it.
+        detached: true,
       });
     } catch (e) {
       return { code: 128, stdout: "", stderr: `cannot run git in ${dir}: ${String(e)}`, unfinished: "not-started" };
     }
     let timedOut = false;
+    let stopping = () => {};
     const killer = setTimeout(() => {
       timedOut = true;
-      proc.kill();
+      stopping = stopGroup(proc.pid);
     }, callTimeoutMs ?? timeoutMs);
     try {
       const [stdout, stderr] = await Promise.all([
@@ -84,6 +90,7 @@ export function createGitRunner(timeoutMs = DEFAULT_TIMEOUT_MS): GitRunner {
       return unfinished ? { code, stdout, stderr, unfinished } : { code, stdout, stderr };
     } finally {
       clearTimeout(killer);
+      stopping();
     }
   };
 }

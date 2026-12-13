@@ -5,7 +5,7 @@ import { canCancelScheduleWait, cancelScheduleWait, scheduleCancellationFields }
 import { stopLand } from "../../land-job/control.ts";
 import { groupStartPlan, readGroupPhaseChoices } from "../../../queue/execution-groups/phase-plan.ts";
 import { lockedGroupMembers, orderGroupMembers, validateExecutionGroupEdit } from "../../../queue/execution-groups/eligibility.ts";
-import { signalGroup } from "../../serve-helpers/signal-group.ts";
+import { signalGroup } from "../../../integrations/signal-group.ts";
 import { cancelLanding } from "../../land-branch/cancel-landing.ts";
 import { inFlight, jobKind, type Job } from "../../../queue/queue.ts";
 import { endStep } from "../../../queue/runner/step-result.ts";

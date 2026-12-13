@@ -6,11 +6,12 @@ import { specFileText } from "../discover";
 import { parseStatus } from "../parse-status";
 import { specPhaseOutcome, type PhaseOutcome } from "../parse-phase-outcome.ts";
 import { DESCRIPTION_FILE, ANALYSIS_FILE, SOLUTION_FILE, STATUS_FILE } from "../spec-names.ts";
+import { workflowArc } from "../../workflow-steps.ts";
 
 interface RecordFacts { done: string[]; outcomes: Record<string, PhaseOutcome> }
 const records = new Map<string, { stamp: string; value: RecordFacts }>();
 const fields = [DESCRIPTION_FILE, ANALYSIS_FILE, SOLUTION_FILE, STATUS_FILE];
-const steps = ["create", "analyze", "implement", "archive"];
+const steps = workflowArc().map((s) => s.name);
 export function phaseRecords(dir: string): RecordFacts {
   const stamp = fields.map((file) => {
     try { const stat = statSync(join(dir, file)); return `${stat.ino}:${stat.size}:${stat.mtimeMs}:${stat.ctimeMs}`; }

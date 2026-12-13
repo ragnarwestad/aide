@@ -111,6 +111,26 @@ describe("parseSpecStateText", () => {
       phaseCounts: {},
     });
   });
+
+  test("null for a JSON array, the same answer as a missing file", () => {
+    expect(parseSpecStateText("[]")).toBeNull();
+  });
+
+  test("a phase count that is not two numbers is dropped, so currentPhase does not throw", () => {
+    const state = parseSpecStateText(
+      JSON.stringify({ phaseCounts: { "Phase 1": null, "Phase 2": { done: "1", total: 2 }, "Phase 3": { done: 0, total: 1 } } }),
+    )!;
+    expect(state.phaseCounts).toEqual({ "Phase 3": { done: 0, total: 1 } });
+    expect(currentPhase(state)).toBe("Phase 3");
+    expect(currentAcceptancePhase(state)).toBeNull();
+  });
+
+  test("an acceptance row that is not an object with a task and a done flag is dropped", () => {
+    const state = parseSpecStateText(
+      JSON.stringify({ acceptanceCriteria: [null, { done: true }, { task: "AC-1: a", done: false }] }),
+    )!;
+    expect(state.acceptanceCriteria).toEqual([{ task: "AC-1: a", done: false }]);
+  });
 });
 
 const emptyState = (): SpecState => ({

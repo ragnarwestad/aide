@@ -218,7 +218,7 @@ export function waitingForApproachChoice(ctx: ScheduleContext): Set<string> {
 export function deployWaitingForLanding(ctx: ScheduleContext): Set<string> {
   const jobs = ctx.queue.list();
   return new Set(jobs.filter((job) => job.state === "queued" && jobKind(job) === "deploy" &&
-    deployWaitsFor(jobs, job.id, ctx.queue.waiting.admitted).length > 0).map((job) => job.id));
+    deployWaitsFor(jobs, job.id).length > 0).map((job) => job.id));
 }
 
 /** Queued jobs held because Analyze has not run. */
@@ -240,7 +240,7 @@ export function deployLandingHolds(ctx: ScheduleContext): Map<string, BoardMessa
     const index = entries.findIndex((entry) => entry.jobId === id);
     return index < 0 ? undefined : index + 1;
   };
-  return new Map([...ids].map((id) => [id, deployHold(ctx.queue.list(), id, ctx.queue.waiting.admitted, place(id))]));
+  return new Map([...ids].map((id) => [id, deployHold(ctx.queue.list(), id, place(id))]));
 }
 
 /** Which queued `archive` jobs `aide-archive-spec` would only refuse,

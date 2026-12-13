@@ -7,7 +7,7 @@
 import { afterEach, beforeEach, describe, expect, spyOn, test } from "bun:test";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { groupAlive, isSignallablePid, signalGroup, signalProcess } from "../../src/serve/serve-helpers/signal-group.ts";
+import { groupAlive, isSignallablePid, signalGroup, signalProcess } from "../../src/integrations/signal-group.ts";
 
 let calls: { pid: number; signal: unknown }[];
 let killSpy: ReturnType<typeof spyOn>;
@@ -85,7 +85,7 @@ function sources(dir: string): string[] {
 test("no file under src negates a pid for process.kill except signal-group.ts", () => {
   const root = join(import.meta.dir, "..", "..", "src");
   const offenders = sources(root).filter(
-    (path) => !path.endsWith("serve-helpers/signal-group.ts") && /process\.kill\(\s*-/.test(readFileSync(path, "utf8")),
+    (path) => !path.endsWith("integrations/signal-group.ts") && /process\.kill\(\s*-/.test(readFileSync(path, "utf8")),
   );
   expect(offenders).toEqual([]);
 });

@@ -60,6 +60,37 @@ describe("one call can ask for longer than the default", () => {
   }, 20_000);
 });
 
+// A timeout stops what git started as well as git: a process left
+// behind holds the output pipes open, and the call would wait for it
+// however short its timeout.
+describe("a timeout stops everything git started", () => {
+  test("a call whose alias leaves a sleep behind returns at its timeout, and the sleep is gone", async () => {
+    const leaves = ["-c", "alias.leave-sleep=!sleep 3 & printf %s $!; wait; true", "leave-sleep"];
+    const started = Date.now();
+    const res = await createGitRunner(500)(process.cwd(), leaves);
+    expect(Date.now() - started).toBeLessThan(1_500);
+    expect(res.unfinished).toBe("timed-out");
+    const sleepPid = Number(res.stdout);
+    expect(sleepPid).toBeGreaterThan(1);
+    expect(await goneWithin(sleepPid, 1_000)).toBe(true);
+  }, 10_000);
+});
+
+/** Whether `pid` stops answering signal 0 within `ms`: a process that has
+ *  just exited may still be waiting for its parent to reap it. */
+async function goneWithin(pid: number, ms: number): Promise<boolean> {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    try {
+      process.kill(pid, 0);
+    } catch {
+      return true;
+    }
+    await Bun.sleep(50);
+  }
+  return false;
+}
+
 // Exit codes alone cannot distinguish a stopped call from git's answer.
 // The timeout case is covered by the controlled workload above.
 describe("a call that did not finish says so", () => {

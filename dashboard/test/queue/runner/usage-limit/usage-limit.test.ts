@@ -7,6 +7,8 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { join } from "node:path";
 import { QueueStore, type Job } from "../../../../src/queue/queue.ts";
 import { restartAfterUsageLimit, usageLimitHolds, usageLimitWait } from "../../../../src/queue/runner/usage-limit.ts";
+import { heldByUsageLimit } from "../../../../src/queue/schedule-attempt/index.ts";
+import type { BoardMessage } from "../../../../src/messages/types.ts";
 import { cleanupHarness, DEFAULTS, dir, enqueue, resetHarness, store } from "../runner-fixtures.ts";
 
 beforeEach(resetHarness);
@@ -468,5 +470,34 @@ describe("a stop its spec has taken over", () => {
       });
     }
     expect(store.get(newer.id)?.state).toBe("done");
+  });
+});
+
+// Whether a scheduled attempt may be replaced reads the sentence the hold
+// wrote on it, so every sentence a hold can write must count as a hold there.
+describe("every sentence a hold writes marks a scheduled attempt as held", () => {
+  /** The sentence `usageLimitHolds` gives a queued job, for each state a provider can be held in. */
+  function holdSentences(): BoardMessage[] {
+    const sentences: BoardMessage[] = [];
+    const [claudeSpec, codexSpec] = ["81-queue-and-runner", "91-parallel-spec-runs"];
+    stopped(job({ steps: ["implement"], specFolder: claudeSpec }), "10:00", { until: "14:00", resetKnown: true });
+    const known = job({ steps: ["analyze"], specFolder: claudeSpec });
+    sentences.push(usageLimitHolds(store.list(), toolOf).get(known.id)!);
+
+    stopped(job({ steps: ["implement"], specFolder: codexSpec }, "codex"), "10:00", { until: "11:00", resetKnown: false });
+    const behindNoReset = job({ steps: ["analyze"], specFolder: codexSpec }, "codex");
+    sentences.push(usageLimitHolds(store.list(), toolOf).get(behindNoReset.id)!);
+    restartAfterUsageLimit(store, toolOf, at("11:00"));
+    sentences.push(usageLimitHolds(store.list(), toolOf).get(behindNoReset.id)!);
+    return sentences;
+  }
+
+  test("a held-back schedule job carrying any of them is held by the usage limit", () => {
+    const sentences = holdSentences();
+    expect(new Set(sentences.map((s) => s.key)).size).toBe(3);
+    for (const error of sentences) {
+      const attempt = { steps: ["schedule"], stepIndex: 0, specFolder: "schedule-nightly", state: "queued" as const, errorReason: "held-back" as const, error };
+      expect(heldByUsageLimit(attempt), error.key).toBe(true);
+    }
   });
 });

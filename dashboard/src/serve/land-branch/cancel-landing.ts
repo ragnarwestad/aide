@@ -6,7 +6,7 @@
 // id, since a process belongs to this server and nothing else.
 
 import { landingCancelRequested, sendLanding, type LandingStore } from "../../queue/landing/machine.ts";
-import { signalGroup } from "../serve-helpers/signal-group.ts";
+import { signalGroup } from "../../integrations/signal-group.ts";
 
 const running = new Map<string, Set<number>>();
 let jobs: Pick<LandingStore, "get"> | undefined;

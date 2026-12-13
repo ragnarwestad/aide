@@ -10,8 +10,8 @@
 // rows for one spec), and the cached open-branch set still names the
 // branch (the archived row reads "still on origin — re-run archive").
 
-import { realPathOrOriginal as real } from "../../git/real-path.ts";
-import { isAbsolute, join, relative, resolve, sep } from "node:path";
+import { realPathOrOriginal as real, relInside } from "../../git/real-path.ts";
+import { join, relative, resolve, sep } from "node:path";
 
 import type { CreateFinalizer } from "../../git/create-finalizer.ts";
 import type { LandingGate } from "../../git/branch-merge/index.ts";
@@ -181,7 +181,7 @@ export function specsLiveInside(root: string, specsRoot: string | undefined): bo
 function specPathsIn(root: string, specsRoot: string | undefined, folder: string): string[] | undefined {
   if (!specsRoot) return undefined;
   const rel = relative(real(root), real(specsRoot));
-  if (rel.startsWith("..") || isAbsolute(rel)) return undefined;
+  if (!relInside(rel)) return undefined;
   const prefix = rel ? `${rel.split(sep).join("/")}/` : "";
   return [`${prefix}${folder}`, `${prefix}archive/${folder}`];
 }

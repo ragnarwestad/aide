@@ -72,17 +72,7 @@ export function reviewModelArgs(
     if (!name) return [];
     const choice = o.modelChoices?.[name];
     const sideTool = choice?.tool ?? "claude";
-    const ownProvider = o.sideProviders?.[part];
-    const configuredProvider = o.provider?.[part];
-    // A switched-off provider is passed over, as it is for a step's own
-    // fallback: the review is best-effort and holds no step back.
-    const usable = (key: string | undefined): key is string =>
-      key !== undefined && o.providers?.[key] !== undefined && o.providers[key]!.enabled !== false;
-    const providerKey = usable(ownProvider) ? ownProvider : (
-      usable(configuredProvider) && runsModel(o.providers![configuredProvider]!, choice)
-        ? configuredProvider
-        : Object.entries(o.providers ?? {}).find(([, provider]) => provider.enabled !== false && runsModel(provider, choice))?.[0]
-    );
+    const providerKey = sideProvider(part, choice, o);
     const provider = providerKey ? o.providers?.[providerKey] : undefined;
     const home = o.home ?? homedir();
     const env = provider ? providerLoginEnv(provider, home) : undefined;
@@ -92,6 +82,26 @@ export function reviewModelArgs(
     const bin = provider?.binary && sideTool !== "fake-claude" ? [`--${part}-bin`, expandDir(provider.binary, home)] : [];
     return [`--${part}-model`, choice?.model ?? name, `--${part}-tool`, sideTool, ...account, ...bin];
   });
+}
+
+/** The provider a side run (`part`: an implement's Review or Verify, an
+ *  analyze's plan review) runs on: the one chosen beside the spec's pick,
+ *  else the phase defaults' provider for the part when it runs the model,
+ *  else the first enabled provider that runs it. A switched-off provider is
+ *  passed over, as it is for a step's own fallback: the review is
+ *  best-effort and holds no step back. Undefined: no provider runs it. */
+function sideProvider(
+  part: string,
+  choice: ModelChoice | undefined,
+  o: { sideProviders?: Record<string, string>; providers?: Record<string, Provider>; provider?: Record<string, string> },
+): string | undefined {
+  const usable = (key: string | undefined): key is string =>
+    key !== undefined && o.providers?.[key] !== undefined && o.providers[key]!.enabled !== false;
+  const own = o.sideProviders?.[part];
+  if (usable(own)) return own;
+  const configured = o.provider?.[part];
+  if (usable(configured) && runsModel(o.providers![configured]!, choice)) return configured;
+  return Object.entries(o.providers ?? {}).find(([, provider]) => provider.enabled !== false && runsModel(provider, choice))?.[0];
 }
 
 /** Provider keys fixed at launch time for the main step and its enabled
@@ -116,16 +126,7 @@ export function launchProviders(
     const name = resolveSidePick(part, o.sidePicks, o.model ?? {}, Object.keys(o.modelChoices ?? {}));
     if (!name) continue;
     const choice = o.modelChoices?.[name];
-    const usable = (key: string | undefined): key is string =>
-      key !== undefined && o.providers?.[key] !== undefined && o.providers[key]!.enabled !== false;
-    const own = o.sideProviders?.[part];
-    const configured = o.provider?.[part];
-    const key = usable(own) ? own : (
-      usable(configured) && runsModel(o.providers![configured]!, choice)
-        ? configured
-        : Object.entries(o.providers ?? {}).find(([, provider]) => provider.enabled !== false && runsModel(provider, choice))?.[0]
-    );
-    result[part] = key ?? "";
+    result[part] = sideProvider(part, choice, o) ?? "";
   }
   return result;
 }

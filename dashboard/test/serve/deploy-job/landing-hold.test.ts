@@ -54,7 +54,7 @@ describe("a {doing} value", () => {
 test("queued Deploy waits for every landing under way, admitted at its repository or not, and ignores historical capture (AC-6)", () => {
   const deploy = job({ id: "deploy", specFolder: "deploy", steps: ["deploy"], stepIndex: 0, state: "queued", deployWaitForLandings: ["first"] });
   const jobs = [deploy, job({ id: "first", landing: "merging" }), job({ id: "later", landing: "merging" })];
-  expect(deployWaitsFor(jobs, deploy.id, new Set(["later"])).map((j) => j.id)).toEqual(["first", "later"]);
+  expect(deployWaitsFor(jobs, deploy.id).map((j) => j.id)).toEqual(["first", "later"]);
   for (const landing of jobs.slice(1)) landing.landing = undefined;
   expect(deployWaitsFor(jobs, deploy.id)).toEqual([]);
 });

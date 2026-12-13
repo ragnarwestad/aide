@@ -40,6 +40,18 @@ test("malformed and duplicate records identify the invalid entry (AC-4)", () => 
     .toThrow("same");
 });
 
+test("a record without a non-empty string name, or an empty steps list, is refused", () => {
+  const step = {
+    runBy: "runner", runsModel: true, writesStatus: true,
+    receivesConflict: false, runsTests: false, runsReview: false, takesSlot: true,
+    ownRow: false, phaseOrder: null, phaseControl: false, dependencyGated: false,
+  };
+  expect(() => parseWorkflowSteps({ steps: [step], workflowArcRetired: [] })).toThrow("entry 1");
+  expect(() => parseWorkflowSteps({ steps: [{ ...step, name: "" }], workflowArcRetired: [] })).toThrow("entry 1");
+  expect(() => parseWorkflowSteps({ steps: [{ ...step, name: 17 }], workflowArcRetired: [] })).toThrow("entry 1");
+  expect(() => parseWorkflowSteps({ steps: [], workflowArcRetired: [] })).toThrow();
+});
+
 // --- Reopening is a step like any other ---------------------------
 //
 // The dashboard's Reopen control and `/aide-reopen` in a terminal are

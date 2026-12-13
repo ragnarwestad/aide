@@ -11,7 +11,7 @@
 // `_aide-spec-lib.sh`) stay the one place either rule is computed.
 
 import { join, relative } from "node:path";
-import { realPathOrAbsolute } from "../../git/real-path.ts";
+import { realPathOrAbsolute, relInside } from "../../git/real-path.ts";
 import type { Sentence } from "../../messages/types.ts";
 import { NO_GIT_HOOKS_ENV } from "../../integrations/no-git-hooks.ts";
 import { runScript, scriptFor } from "./run-script.ts";
@@ -36,7 +36,7 @@ export async function assignSpecNumberAfterMerge(
   opts: { scriptDir?: string } = {},
 ): Promise<FinalizeCreateResult> {
   const rel = relative(realPathOrAbsolute(repoRoot), realPathOrAbsolute(specsRootAbs));
-  const specsRootInWork = rel && !rel.startsWith("..") ? join(work, rel) : work;
+  const specsRootInWork = rel && relInside(rel) ? join(work, rel) : work;
   // The runner's own directory first (`--runner-bin`), never PATH alone:
   // see `scriptFor`.
   const script = scriptFor("aide-create-spec", { beside: opts.scriptDir, override: process.env.AIDE_CREATE_SPEC_BIN });

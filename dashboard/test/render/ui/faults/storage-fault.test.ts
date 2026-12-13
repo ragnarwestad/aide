@@ -22,7 +22,12 @@ afterEach(() => {
 const resolve = () => ({ specFolders: ["81-queue-and-runner"] });
 const DEFAULTS = { timeoutSec: { default: 60 }, permissionMode: { default: "acceptEdits" }, model: { default: "sonnet" } };
 
-type FaultKey = "shell.storageFaultRead" | "shell.storageFaultQueueWrite" | "shell.storageFaultGroupWrite" | "shell.storageFaultPendingWrite";
+type FaultKey =
+  | "shell.storageFaultRead"
+  | "shell.storageFaultQueueWrite"
+  | "shell.storageFaultGroupWrite"
+  | "shell.storageFaultPendingWrite"
+  | "shell.storageFaultTestServersWrite";
 const sentence = (key: FaultKey, fault: StorageFault) => esc(t("en", key, { file: fault.file, reason: fault.reason }));
 
 describe("headerNotices: a storage fault", () => {
@@ -42,6 +47,12 @@ describe("headerNotices: a storage fault", () => {
     const fault: StorageFault = { file: "/state/pending-models.json", store: "pending", action: "write", reason: "EACCES: permission denied" };
     setStorageFault(fault);
     expect(headerNotices("en")).toContain(sentence("shell.storageFaultPendingWrite", fault));
+  });
+
+  test("a test-server registry that could not be saved shows the test-servers write sentence", () => {
+    const fault: StorageFault = { file: "/state/test-servers.json", store: "test-servers", action: "write", reason: "EACCES: permission denied" };
+    setStorageFault(fault);
+    expect(headerNotices("en")).toContain(sentence("shell.storageFaultTestServersWrite", fault));
   });
 
   test("a queue file that cannot be read is in the header from the moment the store is built (AC-2)", () => {

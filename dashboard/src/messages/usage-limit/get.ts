@@ -10,6 +10,7 @@ import { formatMessage } from "../format.ts";
 import type { ProviderLimit } from "../../queue/queue.ts";
 import { stepLabel } from "../../format/step-label.ts";
 import { currentStep } from "../jobs/context.ts";
+import { isUsageLimitHoldKey } from "./catalog.ts";
 import type { QueueRowView } from "../../render/ui/job-state/types.ts";
 import { SHORT_TOOL_NAMES, asProviderTool } from "../../queue/providers/tools.ts";
 
@@ -74,8 +75,6 @@ export function getProviderLimitMessage(
   return { variant: "waiting", text: parts.join(" ") };
 }
 
-const HELD_FOR_USAGE_LIMIT = new Set(["runner.usageLimitHeld", "runner.usageLimitHeldNoReset", "runner.usageLimitHeldProbe"]);
-
 /** The one sentence a used-up usage limit puts on a job, when it has one:
  *  the stopped job that starts again by itself, or a queued job held
  *  behind it. The times are stored plain and put in the reader's language
@@ -105,7 +104,7 @@ export function getUsageLimitMessage(
     });
   }
   const error = view.error;
-  if (view.state === "queued" && error && typeof error === "object" && !Array.isArray(error) && HELD_FOR_USAGE_LIMIT.has(error.key)) {
+  if (view.state === "queued" && error && typeof error === "object" && !Array.isArray(error) && isUsageLimitHoldKey(error.key)) {
     return getMessage(lang, {
       key: error.key,
       values: { provider: String(error.values?.provider ?? ""), at: when(String(error.values?.at ?? ""), now, lang, timeZone) },
