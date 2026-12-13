@@ -520,6 +520,20 @@ Use these as references for evaluating rules and skills, and for comparing model
 quality, cost and elapsed time together. The methods can inform Aide's existing replay; they do not require adopting
 the examples' direct API integration.
 
+An [article by @zachlloydtweets](https://x.com/zachlloydtweets/status/2130381209163170159) (2026-12-08) adds a
+cheaper measure: a judge scores a sample of the real runs after they finish, with one judge per question, and the
+scores are followed over time. Replay, `plan_eval` and `review_eval` score fixed, archived cases, and a round is
+expensive. A sample of the board's own runs costs only the judge, since the runs happen anyway, and it shows whether
+a rule change helps on real work. The questions could be ones Aide already has rules for:
+
+- whether the change grew past what the spec asked for
+- whether implement wrote tests the testing rules forbid
+- whether the analysis follows the writing rules of the analyze step
+
+The article also has an agent rewrite the instructions from the scores. Aide keeps that out: a change to a step or a
+rule is made in a session, measured and sent through Merge. The weekly setup review could read the scores when it
+proposes changes.
+
 Open questions:
 
 - Which changes are worth a round. A round costs money and hours, and most rule changes are small.
