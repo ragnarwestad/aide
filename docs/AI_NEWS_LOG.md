@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-13](#2026-12-13)
   - [2026-12-12](#2026-12-12)
   - [2026-12-11](#2026-12-11)
   - [2026-12-10](#2026-12-10)
@@ -58,7 +59,6 @@
   - [2026-10-24](#2026-10-24)
   - [2026-10-23](#2026-10-23)
   - [2026-10-19](#2026-10-19)
-  - [2026-10-12](#2026-10-12)
 
 ---
 
@@ -179,6 +179,68 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-13
+
+Review period: December 12–13, 2026. Older research resurfaced by fresh X posts is identified by its original date.
+
+**Claude Code (Dec 12–13):**
+
+| Date      | Version                 | News                                                                                                                                                     | Source                                                       |
+| ---       | ---                     | ---                                                                                                                                                      | ---                                                          |
+| Dec 12–13 | no new CLI release      | No release since Dec 12. Vendor articles still end Dec 11; the Fable/Mythos headline is dated Nov 9 in the listing.                                      | [Source](https://github.com/anthropics/claude-code/releases) |
+| Dec 12    | video / earlier article | Chase AI summarizes the Dec 8 harness article; its /doctor prompt-audit advice differs from the primary source’s /claude-api prompt-audit.               | [Source](https://www.youtube.com/shorts/YqFgQoJkxuE)         |
+| Dec 12    | video                   | Simon Scrapes recommends real examples, checkable outcomes and paired skill/no-skill trials; avoid maintaining generic features vendors already provide. | [Source](https://www.youtube.com/watch?v=I513fFJkXYY)        |
+
+**GitHub Copilot CLI (Dec 12–13):**
+
+| Date   | Version                          | News                                                                                                                                                                                    | Source                                                                                            |
+| ---    | ---                              | ---                                                                                                                                                                                     | ---                                                                                               |
+| Dec 12 | decision models / public preview | Headless copilot -p --decision returns structured boolean or multiple-choice decisions; SDK decisions.ask supports up to 32 shared-context questions. Not in interactive model pickers. | [Source](https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/) |
+| Dec 12 | 1.0.126-2 (pre-release)          | Preview only: managed-settings approval guard, compaction and pasted attachment fixes. Assess changes when stable.                                                                      | [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.126-2)                           |
+
+**OpenAI Codex CLI (Dec 12–13):**
+
+| Date      | Version                         | News                                                                                                                                                                      | Source                                                                          |
+| ---       | ---                             | ---                                                                                                                                                                       | ---                                                                             |
+| Dec 12    | 0.177.4                         | Stable patch. Linked comparison removes source-turn access-program inheritance from composer predictions; no new runner setting established.                              | [Source](https://github.com/openai/codex/compare/rust-v0.177.3...rust-v0.177.4) |
+| Dec 12    | 0.178.0-alpha.4–5 (pre-release) | Preview releases only; assess with stable release.                                                                                                                        | [Source](https://github.com/openai/codex/releases)                              |
+| Dec 12–13 | X / earlier model guidance      | Time-budget advice and independent judgment agree with existing guidance; social speed, refusal and benchmark anecdotes do not establish a general regression or ranking. | [Source](https://developers.openai.com/api/docs/guides/latest-model)            |
+
+**OpenCode (Dec 12–13):**
+
+| Date      | Version        | News                                                                                                                                    | Source                                  |
+| ---       | ---            | ---                                                                                                                                     | ---                                     |
+| Dec 12–13 | no new release | No release since Dec 12. Rolling changelog is undated: quota, refusal, MCP and Code Mode notes cannot be assigned a new stable version. | [Source](https://opencode.ai/changelog) |
+
+**Cross-tool sources and videos (Dec 12–13):**
+
+| Date                            | Version                  | News                                                                                                                                                                      | Source                                                |
+| ---                             | ---                      | ---                                                                                                                                                                       | ---                                                   |
+| Dec 12                          | video / Composio         | Focused security/SRE agents report to humans, monitor deployment changes and prune duplicate agents; connectivity/firewall claims are a vendor case study.                | [Source](https://www.youtube.com/watch?v=UexsaUJzmjg) |
+| Dec 12                          | video / Factory          | Earn autonomy from measured merge outcomes; judge policy comes from mainline, and repeated adversarial review can expand scope.                                           | [Source](https://www.youtube.com/watch?v=PEkRWqhBbl4) |
+| Dec 12                          | video / blind comparison | Bart Slodyczka ranks ten builds blind with isolated starts and shared prompts; published costs are estimates, visual rankings are not repository correctness tests.       | [Source](https://www.youtube.com/watch?v=Ik-qFyGGBN4) |
+| Dec 12 resurfaced; Oct 22 paper | stale instructions       | Controlled Python-project study finds stale instructions can override observed conventions; evaluate conflict handling without overriding deliberate requirements.        | [Source](https://arxiv.org/abs/2610.30571)            |
+| Dec 12 resurfaced; Sep 20 paper | XYEval                   | Misleading user suggestions hurt agent outcomes; general system instructions provide only partial mitigation, unlike the social post’s simple-fix framing.                | [Source](https://arxiv.org/abs/2609.23939)            |
+| Dec 12 resurfaced; Dec 3 paper  | HarnessTax               | Fixed-model comparisons show substantial cost differences across harnesses; benchmark results motivate measured cost per successful task, not automatic tool replacement. | [Source](https://arxiv.org/abs/2612.05657)            |
+
+**Relevance for aide:**
+
+- ⭐ Copilot decision models need a public-preview capability entry in the matrix/reference, including headless-only discovery and output; no minimum stable CLI version is given. [Source](https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/)
+- ⭐ Factory video bears on Merge validation and replay: compare trusted mainline policy and tracking reverts/follow-up repairs before changing autonomy. [Source](https://www.youtube.com/watch?v=PEkRWqhBbl4)
+- ⭐ Composio video bears on hosting/Deploy guidance: evaluate a bounded post-deployment observation with human escalation and restricted access; do not install its firewall or expand credentials from the talk. [Source](https://www.youtube.com/watch?v=UexsaUJzmjg)
+- ⭐ Simon Scrapes video bears on skills and replay: compare the same task with and without a skill and preserve real examples/checkable outcomes; claims that all custom scheduling is obsolete are not established for Aide. [Source](https://www.youtube.com/watch?v=I513fFJkXYY)
+- ✅ Chase AI video repeats the already-reviewed Dec 8 article. The reference already has /claude-api prompt-audit; use that primary-source command for a measured audit of step prompts, not the video’s /doctor spelling. [Source](https://www.youtube.com/shorts/YqFgQoJkxuE)
+- ✅ Bart’s blind comparison offers an evaluation method for replay, not a basis for changing board models. The repository confirms ten builds, identical prompts and estimated API costs; no builds were executed in this check. [Source](https://www.youtube.com/watch?v=Ik-qFyGGBN4)
+- ⭐ Fresh X resurfaced the October stale-instruction study: add replay cases for code/documentation convention conflicts and assess a narrowly scoped clarification to shared coding rules. The existing rule already says to follow surrounding style. [Source](https://arxiv.org/abs/2610.30571)
+- ✅ XYEval supports the existing rule to question assumptions. Its primary text says mitigation is partial; the X post overstates a one-line cure. No shared-rule change proposed from this alone. [Source](https://arxiv.org/abs/2609.23939)
+- ⭐ HarnessTax bears on replay reporting: compare cost per successful accepted task and tool/context overhead at fixed model/effort. Its benchmarks do not prove every Aide review or delegation is redundant. [Source](https://arxiv.org/abs/2612.05657)
+- ℹ Codex 0.177.4 fixes composer prediction access-program inheritance; no change to the installed runner or reference established from this patch. [Source](https://github.com/openai/codex/commit/3700437a8c31432d7179ec8f7bc90b57125691fc)
+- ℹ No cookbook commit since Dec 9 and no new dated Martin Fowler article. Artificial Analysis exposes methodology but no chart scores; X ranking screenshots were not used as verified numbers. [Source](https://artificialanalysis.ai/agents/coding-agents)
+
+**Coverage:** All 16 listed source addresses and 28 watched pages (19 listed plus nine followed model pages) fetched. Only agents.md changed; its whole diff contains repository counters only. No listed source, watched page, channel or chosen caption fetch failed. A guessed Copilot decision-article URL returned HTTP 404; the actual linked article was then read. Factory’s supplementary Workstreams documentation returned HTTP 403; its talk was assessed from captions. The web reader could not open the Codex comparison, but GitHub’s compare API supplied the commits and changed files.
+
+MyAI: complete, December 12 04:30:47–December 13 04:30:47 UTC; 322 collected, 11 retained as substantive candidates, including claims not established or rejected after verification. All supplied post text, quote and article fields were screened; linked-only posts and images are not independently assessed. The interval does not cover all of December 12. All 14 YouTube channels listed nine videos. Captions were read for the five videos above; none chosen is unassessed. The other four were screened by title/description only. Full per-source/channel coverage, exact fetch outcomes and session actions are in the run report.
 
 ### 2026-12-12
 
@@ -3388,50 +3450,3 @@ Copilot CLI v1.0.97, the second half of the Codex changelog, the X list digest o
   no keys.
 - ✅ Copilot `.github/instructions` auto-applied; Claude Code hook limits — no action.
 - ℹ Codex GPT-5.5 retirement, OpenCode 2.x beside 1.x, Codex v0.163.0, Code Review GA — no Aide action.
-
-### 2026-10-12
-
-Oct 5 – Oct 12. Claude Haiku 5.5 arrived (default Haiku in Claude Code v2.1.293, selectable in Copilot CLI v1.0.94).
-Not read in full: Copilot CLI v1.0.92–1.0.93 (Oct 4–7), the last third of the Codex changelog.
-
-**Claude Code (Oct 5 – Oct 9, v2.1.290 → v2.1.296):**
-
-| Date  | Version      | News                                                                                                                        | Source                                                         |
-|-------|--------------|-----------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|
-| Oct 5 | v2.1.290     | `agentId` on `tool.check`; `claude attach`/`claude logs`; symlinked CLAUDE.md/rules fix                                     | [Releases](https://github.com/anthropics/claude-code/releases) |
-| Oct 6 | v2.1.291–292 | Regression fixes; `claude plugin install --marketplace`; `effort` on Agent tool; MCP tool names over 128 characters dropped | [Releases](https://github.com/anthropics/claude-code/releases) |
-| Oct 7 | v2.1.293     | Haiku 5.5 default Haiku; path-scoped rules load via Bash `cat`/`sed -n`/`grep`                                              | [Releases](https://github.com/anthropics/claude-code/releases) |
-| Oct 8 | v2.1.294–295 | Instruction-style `prompt`/`agent` hooks fixed; `onFailure: "block"` for hooks; remote MCP backoff                          | [Releases](https://github.com/anthropics/claude-code/releases) |
-| Oct 9 | v2.1.296     | `autoCompactWindow` in subagent frontmatter; MCP description limit 2,048 → 4,096 characters; Read `allow_large`             | [Releases](https://github.com/anthropics/claude-code/releases) |
-| Oct 7 | —            | Claude Haiku 5.5: 1M context, $0.10/$0.50 per Mtok                                                                          | [News](https://www.anthropic.com/news)                         |
-
-**GitHub Copilot CLI (Oct 7 – Oct 10, v1.0.94 → v1.0.96 pre):**
-
-| Date     | Version            | News                                                                                   | Source                                                     |
-|----------|--------------------|----------------------------------------------------------------------------------------|------------------------------------------------------------|
-| Oct 8    | v1.0.94            | Claude Haiku 5.5 in model selection; MCP enable/disable before discovery               | [Releases](https://github.com/github/copilot-cli/releases) |
-| Oct 9    | v1.0.95            | Entra broker auth on macOS; sandbox `injectHosts`; managed plugin setup retries hourly | [Releases](https://github.com/github/copilot-cli/releases) |
-| Oct 9–10 | v1.0.96-0…-2 (pre) | `/add-dir` grants sandbox access; sandbox secret masking hosts                         | [Releases](https://github.com/github/copilot-cli/releases) |
-| Oct 7    | —                  | Local sandboxing generally available; local models in Copilot CLI                      | [Changelog](https://github.blog/changelog/label/copilot/)  |
-
-**OpenAI Codex CLI (Oct 8 – Oct 9, v0.162.0 → v0.162.1):**
-
-| Date  | Version  | News                                                                                                                   | Source                                                |
-|-------|----------|------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------|
-| Oct 8 | v0.162.0 | Managed Git worktree tools; custom-provider web access and remote compaction settings; ranked tool search in Code Mode | [Releases](https://github.com/openai/codex/releases)  |
-| Oct 9 | v0.162.1 | TUI crash and startup failure fixes                                                                                    | [Releases](https://github.com/openai/codex/releases)  |
-| Oct 8 | —        | GPT-6.1 Sol Ultrafast in Codex                                                                                         | [Changelog](https://learn.chatgpt.com/docs/changelog) |
-
-**OpenCode (Oct 6 – Oct 11, v1.18.35 → v1.19.0):**
-
-| Date   | Version  | News                                                                                                     | Source                                                     |
-|--------|----------|----------------------------------------------------------------------------------------------------------|------------------------------------------------------------|
-| Oct 6  | v1.18.35 | Agent-readable stats formats; xAI image tool results                                                     | [Releases](https://github.com/anomalyco/opencode/releases) |
-| Oct 11 | v1.19.0  | `opencode upgrade --major` to OpenCode 2; OpenAI ultrafast tier; updates no longer automatic (`/update`) | [Releases](https://github.com/anomalyco/opencode/releases) |
-
-**Relevance for Aide:**
-
-- ⭐ Haiku 5.5 in Claude Code and Copilot CLI: add to the Current models table.
-- ✅ Path-scoped rules via Bash reads, hook `onFailure`, subagent `autoCompactWindow`: no action.
-- ⚠️ MCP description limit 4,096; MCP tool names over 128 characters dropped: no Aide MCP server affected.
-- ℹ Copilot sandboxing GA, Codex worktree tools, OpenCode 2 upgrade path.
