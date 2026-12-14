@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-14](#2026-12-14)
   - [2026-12-13](#2026-12-13)
   - [2026-12-12](#2026-12-12)
   - [2026-12-11](#2026-12-11)
@@ -179,6 +180,66 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-14
+
+Review period: December 13–14, 2026. Older findings resurfaced by fresh X posts are identified below.
+
+**Claude Code (Dec 13–14):**
+
+| Date                                | Version                   | News                                                                                                                                            | Source                                                                      |
+| ---                                 | ---                       | ---                                                                                                                                             | ---                                                                         |
+| Dec 13–14                           | no new CLI release        | No release since Dec 13; vendor listings contain no new dated article in the period.                                                            | [Source](https://github.com/anthropics/claude-code/releases)                |
+| Dec 13 resurfaced; existing feature | feedbackDrafts / 2.1.238+ | User/managed setting controls local feedback drafts; quiet still drafts, off removes SendFeedback. Non-interactive -p runs do not get the tool. | [Source](https://code.claude.com/docs/en/settings-reference#feedbackdrafts) |
+
+**GitHub Copilot CLI (Dec 13–14):**
+
+| Date   | Version                   | News                                                                                                                                               | Source                                                   |
+| ---    | ---                       | ---                                                                                                                                                | ---                                                      |
+| Dec 13 | 1.0.126-3–4 (pre-release) | Preview only: model picker, reasoning summaries, Browser Use, MCP OAuth/timeouts and sandbox fixes. Stable changes assessed with a stable release. | [Source](https://github.com/github/copilot-cli/releases) |
+
+**OpenAI Codex CLI (Dec 13–14):**
+
+| Date                                 | Version                         | News                                                                                                                                       | Source                                                                       |
+| ---                                  | ---                             | ---                                                                                                                                        | ---                                                                          |
+| Dec 13–14                            | no new CLI release              | No release since Dec 13; official product changelog still ends Dec 12 with 0.177.4, already reviewed.                                      | [Source](https://learn.chatgpt.com/docs/changelog)                           |
+| Dec 13 resurfaced; existing guidance | Persistent reasoning / beta API | API time budget differs from cross-turn Goals; already covered in Dec 12 review. Personal model/cost anecdotes do not establish a ranking. | [Source](https://developers.openai.com/api/docs/guides/persistent-reasoning) |
+
+**OpenCode (Dec 13–14):**
+
+| Date      | Version        | News                                                                                                                                                 | Source                                  |
+| ---       | ---            | ---                                                                                                                                                  | ---                                     |
+| Dec 13–14 | no new release | No GitHub release since Dec 13. Rolling changelog remains undated; do not assign its quota, refusal, MCP or Code Mode notes to a new stable version. | [Source](https://opencode.ai/changelog) |
+
+**Cross-tool sources and videos (Dec 13–14):**
+
+| Date                             | Version            | News                                                                                                                                                                     | Source                                                              |
+| ---                              | ---                | ---                                                                                                                                                                      | ---                                                                 |
+| Dec 13 resurfaced; Dec 8 article | search query bias  | Dan Shapiro reports guessed prices in 579/1,075 runs; higher effort increased searches and exposed more runs to biased sampling. Inspect queries as well as citations.   | [Source](https://www.danshapiro.com/blog/2026/12/search-smuggling/) |
+| Dec 13                           | X / planning       | Thariq recommends interviews, interactive mockups, incremental implementation and iteration; separates independent work threads from splitting one task into subagents.  | [Source](https://x.com/trq212/status/2132202069406994826)           |
+| Dec 13                           | third-party plugin | Context Mode keeps raw output in a local index; README confirms Node 24.15+ and separate hook setup. Byte savings are project benchmarks, not proven task-quality gains. | [Source](https://github.com/mksglu/context-mode)                    |
+| Dec 13                           | video / Omnigent   | Configurable review priorities, bounded human-requested repairs and regression tests; hook policies are not an OS sandbox.                                               | [Source](https://www.youtube.com/watch?v=TqWEJhxcWzk)               |
+| Dec 13                           | video / vLLM       | Client tools and server tools have separate execution boundaries; compaction should preserve constraints, unfinished work and evidence.                                  | [Source](https://www.youtube.com/watch?v=8qaJcrhTraA)               |
+| Dec 14                           | video / Chase AI   | Use cheap drafts and revise only affected shots. C++ timing excludes building the renderer; the demonstration is not an Aide benchmark.                                  | [Source](https://www.youtube.com/watch?v=ezoixH2YtUQ)               |
+| Dec 13                           | video / Uber       | Fixed plans and deterministic context collection reduce unnecessary model calls for known operational steps; not advice to remove planning for novel tasks.              | [Source](https://www.youtube.com/shorts/3JV_8rx8d2A)                |
+
+**Relevance for aide:**
+
+- ⭐ Document feedbackDrafts and SendFeedback in the matrix/reference, including user/managed scope, quiet versus off and exclusion from headless -p runs. The X quota-cost claim is not established by the fetched official text. [Source](https://code.claude.com/docs/en/settings-reference#feedbackdrafts)
+- ⭐ Search Smuggling bears on research rules and news verification: test neutral search queries and audit guessed answers embedded in queries. The Dec 8 study was resurfaced by fresh X; its one-question experiment does not prove a universal cure. [Source](https://www.danshapiro.com/blog/2026/12/search-smuggling/)
+- ✅ Thariq’s planning thread supports interviews, incremental work and tangible feedback. Existing exploration forbids writing files; a prototype would need an explicitly authorized session. Personal subagent advice alone does not justify removing independent reviewers. [Source](https://x.com/trq212/status/2132202069406994826)
+- ✅ Context Mode is a possible way to inspect large outputs without filling context. No installation or hook replacement follows from byte-saving claims alone. [Source](https://github.com/mksglu/context-mode)
+- ✅ Video — Omnigent: useful for review priorities and tested repairs. Existing rules already require evidence and regression tests; keep native sandbox boundaries distinct from hook policy. [Source](https://www.youtube.com/watch?v=TqWEJhxcWzk)
+- ✅ Video — vLLM: useful for provider compatibility and compaction evaluation; retaining a CLI does not establish identical server-side tools, permissions or state behavior. [Source](https://www.youtube.com/watch?v=8qaJcrhTraA)
+- ✅ Video — Chase AI: cheap drafts and bounded revision are useful evaluation ideas. Report setup cost separately from execution cost; do not infer model speed on repository tasks from a video-rendering demo. [Source](https://www.youtube.com/watch?v=ezoixH2YtUQ)
+- ✅ Video — Uber: supports deterministic collection and fixed execution for known steps, as the runner already does; no blanket removal of model planning is warranted. [Source](https://www.youtube.com/shorts/3JV_8rx8d2A)
+- ℹ Persistent reasoning and Goals are different mechanisms; fresh X repeats existing model guidance, already reviewed on Dec 12. No automatic model/effort or runner change follows. [Source](https://developers.openai.com/api/docs/guides/persistent-reasoning)
+- ℹ All 16 Sources addresses and 28 watched addresses were fetched. Only agents.md changed, adding one to a repository counter; no changed recommendation. No new Cookbook commit since Dec 9 or dated Fowler article in the period. Artificial Analysis exposes methodology, not chart scores. [Source](https://agents.md)
+- ℹ Additional verification gaps: GitHub Projections returned HTTP 403 and the web reader could not open it; Activation Contexts research could not be identified from the supplied post and subject search, so its numbers are unverified. Neither establishes a change for Aide. [Source](https://x.com/omarsar0/status/2132199382548394262)
+
+**Coverage:** All 16 Sources addresses and 28 watched pages (19 listed plus nine followed model pages) fetched. Only agents.md changed: one repository counter, no recommendation. All 14 YouTube channels listed six videos; all four chosen captions were read, none unassessed. The other two were screened by title/description only. No required source, watched page, channel or chosen caption fetch failed.
+
+MyAI: complete, December 13 04:30:46–December 14 04:30:46 UTC; 240 collected, 22 retained as substantive candidates, including overlapping, unverified and rejected claims. All supplied post text, quote references and article fields were screened; linked-only content and images were not independently assessed. X does not cover the hours before that interval. Search Smuggling was read through the web reader after direct HTTP 403. Supplementary Projections returned HTTP 403; a guessed feedback guide returned HTTP 404, then the linked tools reference was read. Full fetch outcomes, verification limits and session actions are in the run report.
 
 ### 2026-12-13
 
