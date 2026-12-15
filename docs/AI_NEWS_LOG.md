@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-15](#2026-12-15)
   - [2026-12-14](#2026-12-14)
   - [2026-12-13](#2026-12-13)
   - [2026-12-12](#2026-12-12)
@@ -180,6 +181,83 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-15
+
+Review period: December 14–15, 2026. Resurfaced findings carry their original dates.
+
+**Claude Code (Dec 14–15):**
+
+| Date                              | Version            | News                                                                                                                                                                                                                       | Source                                                                                             |
+| ---                               | ---                | ---                                                                                                                                                                                                                        | ---                                                                                                |
+| Dec 14                            | 2.1.347            | Breaking: alternate CLAUDE_CONFIG_DIR stops loading default global instructions; xargs no longer inherits Bash allow rules. SDK/Actions read-only shell syntax needs permission. Hook, compaction, MCP and subagent fixes. | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)                          |
+| Dec 14                            | /eval-builder beta | Build review evals from past buggy and healthy PRs; test REVIEW.md changes. Subscription, telemetry and full history required; API keys unsupported.                                                                       | [Source](https://code.claude.com/docs/en/eval-builder)                                             |
+| Dec 14                            | local compaction   | Fresh official X rollout: precomputed summaries reduce compaction waits, consume usage and can be disabled. Settings reference describes supported local/background sessions, not headless -p.                             | [Source](https://code.claude.com/docs/en/settings-reference#precomputecompactionenabled)           |
+| Dec 14                            | vendor guidance    | Build realistic frozen eval data, versioned transcripts, expert feedback and held-out cases before scaling a custom agent.                                                                                                 | [Source](https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build) |
+| Dec 14 resurfaced; Nov 17 article | chaos loop         | Staging-only failure injection with measurable invariants and human decisions for hard-to-undo changes; published cost estimates are not measured small-service results.                                                   | [Source](https://claude.dev/blog/chaos-loop-claude-docs-launch/)                                   |
+| Dec 14                            | apps / enterprise  | Phone widgets beta, Enterprise router and partner reseller announcements; no CLI installation change follows.                                                                                                              | [Source](https://claude.com/resources/articles)                                                    |
+
+**GitHub Copilot CLI (Dec 14–15):**
+
+| Date      | Version                 | News                                                                                                                                                                                                                                | Source                                                                |
+| ---       | ---                     | ---                                                                                                                                                                                                                                 | ---                                                                   |
+| Dec 14    | 1.0.126 stable          | reasoningSummary; shared-home headless MCP OAuth; request-limit handling; MCP timeouts; plugin-skill file access; Browser Use 0.4.0. Sandbox now isolates GH_CONFIG_DIR and requires sandbox.auth.gh for GitHub CLI authentication. | [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.126) |
+| Dec 14–15 | 1.0.127-0…2 pre-release | Preview only: ACP read-only approvals, headless empty-response handling, managed policy queues, context estimates and host-environment project IDs. Assess with a stable release.                                                   | [Source](https://github.com/github/copilot-cli/releases)              |
+
+**OpenAI Codex CLI (Dec 14–15):**
+
+| Date                                  | Version                                | News                                                                                                                                                                       | Source                                                               |
+| ---                                   | ---                                    | ---                                                                                                                                                                        | ---                                                                  |
+| Observed Dec 15; applies from 0.176.0 | skill discovery                        | Watched guide now explicitly documents names/locations only by default; implicit selection depends on names. features.omit_skill_descriptions=false restores descriptions. | [Source](https://learn.chatgpt.com/docs/build-skills)                |
+| Dec 14–15                             | 0.178.0-alpha.5.1…7; 0.179.0-alpha.2…3 | Pre-release builds only; no new stable CLI release in fetched period.                                                                                                      | [Source](https://github.com/openai/codex/releases)                   |
+| Dec 14                                | ChatGPT / desktop                      | Chat and Work converge, with shared ChatGPT/Codex allowance on listed plans. Skydive launches for macOS with plan/region limits; these are app changes, not a new CLI.     | [Source](https://learn.chatgpt.com/docs/changelog)                   |
+| Dec 14 resurfaced; Dec 11 guide       | GPT-6.3 Astra migration                | X repeats removal of Pro/Ultrafast and advice to test prompt simplification; primary guide confirms it, already reviewed Dec 12.                                           | [Source](https://developers.openai.com/api/docs/guides/latest-model) |
+
+**OpenCode (Dec 14–15):**
+
+| Date      | Version               | News                                                                                                                                                                                                          | Source                                                            |
+| ---       | ---                   | ---                                                                                                                                                                                                           | ---                                                               |
+| Dec 14–15 | no new GitHub release | Rolling changelog remains undated: quota errors, refusals, Code Mode and MCP connection pooling cannot be assigned to a newly released stable version.                                                        | [Source](https://opencode.ai/changelog)                           |
+| Dec 14    | X / provider claims   | DeepSeek Go availability, 47 parallel calls and model-cost comparisons are user reports; no independent confirmation of those numbers in fetched official release notes. No model or provider default change. | [Source](https://x.com/yuhasbeentaken/status/2132532328706572560) |
+
+**Cross-tool sources and videos (Dec 14–15):**
+
+| Date                            | Version                       | News                                                                                                                                                             | Source                                                                                    |
+| ---                             | ---                           | ---                                                                                                                                                              | ---                                                                                       |
+| Dec 14                          | OpenEnv evaluation            | Separate successful completion, attempted policy violations and truncation; a blocked unsafe attempt remains a failed policy result.                             | [Source](https://aaif.io/blog/beyond-task-success-evaluating-agent-behavior-with-openenv) |
+| Dec 14 resurfaced; Dec 10 paper | MemCtrl                       | Primary abstract confirms imperfect Incognito/Forget/Withhold control across tested memory systems and chatbots. This is not a measurement of the board runner.  | [Source](https://arxiv.org/abs/2612.16892)                                                |
+| Dec 14                          | video / multiplayer factories | Test combined intent, isolate data/context as well as branches, keep changes small, and account for review/CI costs.                                             | [Source](https://www.youtube.com/watch?v=jff02Et8VvA)                                     |
+| Dec 14                          | video / Devin                 | Persistent shared context, explicit delegated access and outcome ownership; human grading remains essential for evaluating model verifiers.                      | [Source](https://www.youtube.com/watch?v=G5HSZdJKzCQ)                                     |
+| Dec 14                          | video / model comparison      | Blind output review plus cost/time is useful; creative demos and anecdotal plan usage do not rank models for repository maintenance.                             | [Source](https://www.youtube.com/watch?v=1I2_bRY01Cw)                                     |
+| Dec 14                          | video / local tools           | Sponsored local-tool tour demonstrates coding with a local model, with hardware, quality and speed tradeoffs; no evidence to replace installed CLIs.             | [Source](https://www.youtube.com/watch?v=pTFwEUe2d30)                                     |
+| Dec 14                          | video / Higgsfield            | Sponsored content workflow: prove one output before scaling, separate template cost from marginal generation cost; human judgment still chooses what to publish. | [Source](https://www.youtube.com/watch?v=TBDy_Wi40xw)                                     |
+
+**Relevance for aide:**
+
+- ⭐ Codex skill discovery needs a matrix/reference correction and a review of task-specific skill names or explicit invocations. The watched guide now says 0.176.0 omits descriptions by default; do not silently change the installer setting. [Source](https://learn.chatgpt.com/docs/build-skills)
+- ⚠️ Claude 2.1.347 changes global instruction loading with CLAUDE_CONFIG_DIR. The runner exports that variable for alternate accounts; verify each account receives intended global rules and document/import them explicitly. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)
+- ⚠️ Claude 2.1.347 changes Bash permission matching for xargs and SDK/Actions read-only shell syntax. Check applicable allow rules and headless refusals; do not broaden permissions globally. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)
+- ⭐ Document /eval-builder and its requirements; compare past-bug/healthy-case evaluation with the existing review and replay process before choosing an optional trial. [Source](https://code.claude.com/docs/en/eval-builder)
+- ⭐ Document precomputeCompactionEnabled, plan/session scope and usage cost. The official X rollout is fresh, but the setting has older version history; do not claim it speeds up claude -p. [Source](https://code.claude.com/docs/en/settings-reference#precomputecompactionenabled)
+- ⭐ Document Copilot 1.0.126 reasoningSummary and shared-COPILOT_HOME MCP OAuth behavior; credential reuse is not per-run isolation. [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.126)
+- ⚠️ Document Copilot sandbox GH_CONFIG_DIR isolation and sandbox.auth.gh migration for people relying on GitHub CLI authentication; no automatic authentication grant. [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.126)
+- ⭐ The new infrastructure article bears on replay and evaluation: frozen realistic inputs, versioned traces, expert-readable evidence and held-out cases. Aide has replay and run records; compare missing evidence and grader checks, rather than adding an enterprise gateway to every project. [Source](https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build)
+- ⭐ The Nov 17 chaos-loop article, resurfaced by Dec 14 official X, bears on verification and runner experiments: isolated staging, telemetry and invariants before repeated repairs. A bounded opt-in experiment differs from ordinary unit/browser checks. [Source](https://claude.dev/blog/chaos-loop-claude-docs-launch/)
+- ⭐ OpenEnv bears on replay acceptance: completion alone must not erase prohibited attempts or an exhausted budget. Its deterministic simulator does not establish the security of real MCP services. [Source](https://aaif.io/blog/beyond-task-success-evaluating-agent-behavior-with-openenv)
+- ✅ Video — multiplayer factories: the board already tests merged results; evaluate whether a regression can catch semantic cross-change errors such as dollars versus cents, and document ownership of shared test data. [Source](https://www.youtube.com/watch?v=jff02Et8VvA)
+- ✅ Video — Devin: shared context and outcome ownership are useful ideas; use human-calibrated verifiers, preserve explicit access boundaries and existing review/Deploy decisions. No Slack integration or automatic merging is authorized by this demo. [Source](https://www.youtube.com/watch?v=G5HSZdJKzCQ)
+- ✅ Video — model comparison: useful evaluation method, not a model recommendation for Aide. Compare equivalent task configurations and include cost/time; the video initially excludes skills but later supplies an editing skill. [Source](https://www.youtube.com/watch?v=1I2_bRY01Cw)
+- ℹ Video — local tools: hardware-sponsored overview, not a validated replacement for Aide-supported CLIs. No installed-tool change is established. [Source](https://www.youtube.com/watch?v=pTFwEUe2d30)
+- ℹ Video — Higgsfield: useful creative workflow, with no required Aide change; cheap marginal reels exclude the work and credits spent finding a template. [Source](https://www.youtube.com/watch?v=TBDy_Wi40xw)
+- ✅ Fresh AAIF AGENTS.md advice supports exact commands, package-specific instructions and importing into CLAUDE.md, as this repository already does. No new rule is needed. [Source](https://x.com/AgenticAIFdn/status/2132558746983559372)
+- ℹ MemCtrl distinguishes avoiding storage, deleting memory and temporarily withholding it. The abstract corroborates the X claim, but its chatbot results do not show an Aide runner defect. [Source](https://arxiv.org/abs/2612.16892)
+- ℹ RustXNG and anydoc are optional third-party tools. Primary READMEs confirm MCP search and local parsing; anydoc hosted OCR uploads the whole document. No automatic installation or speed/accuracy conclusion follows. [Source](https://github.com/firecrawl/anydoc)
+- ℹ X advice to allow 128 subagents is not a requirement. Current primary config calls agents.max_threads a legacy alias for agents.max_concurrent_threads_per_session and does not establish a universal default of four. No concurrency change follows. [Source](https://learn.chatgpt.com/docs/config-file/config-reference)
+- ℹ All 16 source addresses and 28 watched addresses fetched. Only build-skills changed substantive advice; Anthropic prompting changed wording, agents.md changed repository counters. No new dated Fowler article or Cookbook commit since the last review. Chart scores are not exposed in the fetched Artificial Analysis text. [Source](https://agents.md)
+
+**Coverage:** All 16 Sources addresses and all 28 watched addresses fetched (19 listed pages plus nine followed model pages). All 14 YouTube channels listed 19 videos. Convex and Chase AI feeds returned HTTP 503; yt-dlp fallback succeeded. All five chosen English captions were read; none unassessed. The other 14 videos were screened by title and description only. No required source, watched page, channel or selected caption remained unread.
+
+MyAI: complete, December 14 04:30:38–December 15 04:30:38 UTC; 443 collected, 38 retained as substantive candidates, including overlapping, previously reviewed and rejected claims. All supplied post text, quote references and article text were screened. Referenced-only posts and images were not independently read; X does not cover the hours before this interval. Primary verification and session actions are recorded in the run report.
 
 ### 2026-12-14
 

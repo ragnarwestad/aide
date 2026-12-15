@@ -29,11 +29,11 @@ and which configuration files each tool reads.
 
 | Tool               | Version | Last verified | Status       |
 |--------------------|---------|---------------|--------------|
-| Claude Code        | 2.1.346 | 2026-12-14    | ✅ Supported |
-| GitHub Copilot CLI | 1.0.125 | 2026-12-14    | ✅ Supported |
-| Codex CLI          | 0.177.4 | 2026-12-14    | ✅ Supported |
-| OpenCode           | 2.5.1   | 2026-12-14    | ✅ Supported |
-| Antigravity CLI    | 1.5.30  | 2026-12-14    | ✅ Supported |
+| Claude Code        | 2.1.347 | 2026-12-15    | ✅ Supported |
+| GitHub Copilot CLI | 1.0.125 | 2026-12-15    | ✅ Supported |
+| Codex CLI          | 0.177.4 | 2026-12-15    | ✅ Supported |
+| OpenCode           | 2.5.1   | 2026-12-15    | ✅ Supported |
+| Antigravity CLI    | 1.5.31  | 2026-12-15    | ✅ Supported |
 
 **The Version and Last verified columns are stamped from probing — do not
 edit them by hand.** Run:
