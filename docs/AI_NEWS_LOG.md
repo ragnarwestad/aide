@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-16](#2026-12-16)
   - [2026-12-15](#2026-12-15)
   - [2026-12-14](#2026-12-14)
   - [2026-12-13](#2026-12-13)
@@ -181,6 +182,78 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-16
+
+Review period: December 15–16, 2026. Older material is identified by its original date.
+
+**Claude Code (Dec 15–16):**
+
+| Date      | Version              | News                                                                                                                                                                                                  | Source                                                                        |
+| ---       | ---                  | ---                                                                                                                                                                                                   | ---                                                                           |
+| Dec 15    | 2.1.348              | Prompt-hook attachments, opt-in config recovery and managed-hook stderr warnings; account-switch and piped-skill behavior changes. MCP, process cleanup, subagent instructions and concurrency fixes. | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.348)     |
+| Dec 15    | MCP events beta      | Opt-in local terminal event subscriptions from 2.1.345, on Pro/Max/Ultra; no evidence of headless support.                                                                                            | [Source](https://claude.com/changelog/mcp-event-subscriptions-in-claude-code) |
+| Dec 15    | voice / SSH          | Web/desktop voice beta and Desktop SSH generally available; remote commands run as the signed-in user. No voice CLI installer change.                                                                 | [Source](https://claude.com/changelog/voice-conversations-in-claude-code)     |
+| Dec 15    | Cookbooks            | PR-review recipes now require SDK 0.2.192; replace gateway workaround with pass-through guidance and warn that demo isolation is insufficient for hostile PRs.                                        | [Source](https://github.com/anthropics/claude-cookbooks/commit/6456e20)       |
+| Dec 15–16 | apps / older feature | Science and Salesforce app updates; Fable/Mythos 5.2 news-card is an older Nov 9 article, not a new release.                                                                                          | [Source](https://www.anthropic.com/claude-fable-and-mythos-5-2)               |
+
+**GitHub Copilot CLI (Dec 15–16):**
+
+| Date      | Version                         | News                                                                                                                                                                                                  | Source                                                                                                                   |
+| ---       | ---                             | ---                                                                                                                                                                                                   | ---                                                                                                                      |
+| Dec 15    | 1.0.127 stable                  | ACP manual-mode read-only approvals; successful empty final responses no longer fail headless runs; automatic review failure reasons visible in -p. Context, policy queue and resumed-call fixes.     | [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.127)                                                    |
+| Dec 15–16 | 1.0.127-2; 1.0.128-0…2 previews | Pre-release notes only: model retirement fallback, recurring denial limits and Agent Plugins 1.1 among preview changes.                                                                               | [Source](https://github.com/github/copilot-cli/releases)                                                                 |
+| Dec 15    | models                          | Kimi K3.1 Pro rolls out to usage-billed plans including CLI; Business/Enterprise disabled by default. Several models retired Dec 14; Kimi K3 retirement is Dec 18.                                    | [Source](https://github.blog/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/)                     |
+| Dec 15    | cloud / review                  | Cloud computer use, terminal/files/ports/Tailscale; automation sharing/artifacts/branches; Agent Merge review fixes; Noodles invitation preview. These are cloud features, not local CLI equivalence. | [Source](https://github.blog/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/)                 |
+| Dec 15    | review GA / billing             | Saved preview review settings now apply more widely; default effort changes to Adaptive Jan 14, 2027. Scans are optional and can add credits.                                                         | [Source](https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/) |
+| Dec 15    | Fusion analysis                 | Energy savings are modeled benchmark estimates, not measured developer electricity. Advice to compare own repeated tasks, review burden and cost agrees with replay.                                  | [Source](https://github.blog/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/)  |
+
+**OpenAI Codex CLI (Dec 15–16):**
+
+| Date      | Version                              | News                                                                                                                                                                                                                                             | Source                                                               |
+| ---       | ---                                  | ---                                                                                                                                                                                                                                              | ---                                                                  |
+| Dec 15    | 0.178.0 stable                       | Conditional Astra default; Persistent controls; exec JSON adds tool/hook/subagent activity and warning labels. Resume/fork preserve model/effort and append piped stdin; active goals delay exec exit. Sandbox and MCP descendant cleanup fixes. | [Source](https://github.com/openai/codex/releases/tag/rust-v0.178.0) |
+| Dec 15–16 | 0.178.0-alpha.5.2; 0.179.0-alpha.3…5 | Pre-releases only; no additional stable release identified.                                                                                                                                                                                      | [Source](https://github.com/openai/codex/releases)                   |
+| Dec 15–16 | blog                                 | Newest developer article remains Dec 13; no new article in the review period.                                                                                                                                                                    | [Source](https://developers.openai.com/blog)                         |
+
+**OpenCode (Dec 15–16):**
+
+| Date      | Version           | News                                                                                                                                                                                          | Source                                  |
+| ---       | ---               | ---                                                                                                                                                                                           | ---                                     |
+| Dec 15–16 | no GitHub release | No GitHub release since Dec 15. Rolling undated changelog includes desktop tab/picker fixes; quota, refusal and MCP pooling items remain undated and are not assigned a fresh stable version. | [Source](https://opencode.ai/changelog) |
+
+**Cross-tool sources and videos (Dec 15–16):**
+
+| Date      | Version                  | News                                                                                                                                                                                                     | Source                                                |
+| ---       | ---                      | ---                                                                                                                                                                                                      | ---                                                   |
+| Dec 15    | video / PostHog          | Use task rubrics, incident-derived review cases, isolated validation, small evidence reports and post-merge outcome checks. Scale and savings are speaker claims, not an Aide benchmark.                 | [Source](https://www.youtube.com/watch?v=bQp756z71R0) |
+| Dec 15    | video / PR evidence      | Tie command results to directory, order and submitted contents; deterministic evidence briefs precede focused review. Project-local cost results do not establish universal savings.                     | [Source](https://www.youtube.com/watch?v=8DEN90VhnRo) |
+| Dec 15    | video / evals            | Replace vague checks, use real inputs, measure noise, reserve unseen cases and enforce a quality floor while optimizing cost. Linked article is Sep 28, resurfaced by the video.                         | [Source](https://www.youtube.com/watch?v=rjI-Xieb9v8) |
+| Dec 16    | video / voice            | Hands-free session steering and feedback demonstration; primary announcement confirms web/desktop beta and plans, not headless orchestration support.                                                    | [Source](https://www.youtube.com/watch?v=rhnN-UX8SOc) |
+| Dec 15    | video / screen recording | Real-device test exposed a matching-threshold assumption; missing audio and invisible implementation details limit a recording as a complete requirement.                                                | [Source](https://www.youtube.com/watch?v=rcIb7pp4VgU) |
+| Dec 15–16 | watched / other sources  | Four watched diffs: added language examples, SDK spelling and repository counters; no changed recommendation. Fowler tag has no new dated item. Artificial Analysis numbers remain browser placeholders. | [Source](https://agents.md)                           |
+
+**Relevance for aide:**
+
+- ⭐ Claude 2.1.348 adds prompt attachments and config-recovery controls, and makes managed-hook failures visible on stderr. Update the reference and check runner diagnostics without silently enabling recovery. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.348)
+- ⚠️ Claude 2.1.348 changes account continuation, piped skill shell expansion and memory instruction priority. Check account fallback/resume paths and strict-rule placement before changing flags. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.348)
+- ⭐ Document MCP event subscriptions as an opt-in terminal beta from 2.1.345, not a headless runner capability. [Source](https://claude.com/changelog/mcp-event-subscriptions-in-claude-code)
+- ⭐ The updated PR-review recipes retract a gateway workaround and explicitly limit demo isolation to trusted PRs. This bears on runner isolation, verification and documentation of recipe reuse. [Source](https://github.com/anthropics/claude-cookbooks/commit/6456e20)
+- ⭐ Copilot 1.0.127 changes headless success and ACP approval behavior; preserve the distinction between no final text and missing task evidence. [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.127)
+- ⚠️ Copilot retires several models and adds Kimi K3.1 Pro with plan/policy limits. Check configured model names rather than silently substituting them. [Source](https://github.blog/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/)
+- ⚠️ Copilot review GA activates saved preview settings more broadly; the January default-effort change may alter review costs. Cloud facilities do not establish local CLI support. [Source](https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/)
+- ⭐ Codex 0.178.0 changes exec JSON activity, warnings, resume/fork input and Persistent completion. Update stale model-default text and verify reader assumptions against recorded output. [Source](https://github.com/openai/codex/releases/tag/rust-v0.178.0)
+- ✅ Fusion recommends testing repeated tasks with success, review burden and cost. Aide already has replay; estimated energy is not a reason to change defaults. [Source](https://github.blog/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/)
+- ⭐ Video — PostHog: scheduled scouts, incident-derived review benchmarks and post-merge outcome checks bear on scheduled runs and replay. Keep human shipping decisions and treat claimed scale as anecdotal. [Source](https://www.youtube.com/watch?v=bQp756z71R0)
+- ⭐ Video — PR evidence: relate each test claim to the exact submitted contents, command directory and execution order. This bears on runner records and generated review summaries. [Source](https://www.youtube.com/watch?v=8DEN90VhnRo)
+- ⭐ Video — evals: replay needs explicit grading claims, realistic inputs, repeated baselines, unseen cases and a quality floor. The older linked article supplies detail, not a new publication date. [Source](https://www.youtube.com/watch?v=rjI-Xieb9v8)
+- ✅ Video — voice: useful manual session steering; the official source confirms web/desktop beta. It does not demonstrate a CLI/headless interface. [Source](https://www.youtube.com/watch?v=rhnN-UX8SOc)
+- ✅ Video — screen recording: useful visual input plus a real-device check, with explicit gaps and a corrected threshold. Aide already requires requirements and meaningful tests; the demo supports that approach. [Source](https://www.youtube.com/watch?v=rcIb7pp4VgU)
+- ℹ OpenCode has no new dated release; no provider/model default change is established. [Source](https://github.com/anomalyco/opencode/releases)
+- ℹ All 16 source addresses and all 28 watched pages including linked model pages were fetched. Four diffs change examples/spelling/counters only. The Fable 5.2 article is Nov 9 despite the current news-card date. [Source](https://www.anthropic.com/claude-fable-and-mythos-5-2)
+- ⚠️ Source gap: fresh MyAI X collection failed with HTTP 402 Payment Required: credits depleted. complete=false; no posts assessed, and no older digest substituted. [Source](https://api.x.com/2/lists/1992629307080929379/tweets)
+
+YouTube: all 14 channels listed successfully, 25 videos found; five chosen caption files read, none missing. Six feeds returned HTTP 503 and were recovered through yt-dlp. X was unavailable, not quiet.
 
 ### 2026-12-15
 
