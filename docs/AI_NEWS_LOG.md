@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-17](#2026-12-17)
   - [2026-12-16](#2026-12-16)
   - [2026-12-15](#2026-12-15)
   - [2026-12-14](#2026-12-14)
@@ -182,6 +183,57 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-17
+
+Review period: December 16–17, 2026.
+
+**Claude Code (Dec 16–17):**
+
+| Date   | Version     | News                                                                                                                                                                                | Source                                                                                  |
+| ---    | ---         | ---                                                                                                                                                                                 | ---                                                                                     |
+| Dec 16 | 2.1.349–351 | MCP events beta, interactive Platform plugin and web-search model setting; fixes for resumed calls, forked skills and hooks. Sandbox startup and background-output behavior change. | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.349)               |
+| Dec 16 | article     | Reassess instructions, enforce irreversible boundaries outside prompts, protect checks and verify long-running work.                                                                | [Source](https://claude.dev/blog/rethinking-claude-code-best-practices/)                |
+| Dec 16 | article     | Separate disposable review artifacts from maintained dashboards; preserve useful prompts.                                                                                           | [Source](https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts) |
+
+**GitHub Copilot CLI (Dec 16–17):**
+
+| Date      | Version              | News                                                                                                                                                | Source                                                                                                         |
+| ---       | ---                  | ---                                                                                                                                                 | ---                                                                                                            |
+| Dec 16    | 1.0.128              | Agent Plugins 1.1 portable hooks/skills, MCP profiles/extensions; model fallback, eight-denial schedule stop and host policies for remote sessions. | [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.128)                                          |
+| Dec 16–17 | 1.0.129-0…2 previews | Pre-releases only; project skill/MCP paths and sandbox changes are not assessed as stable.                                                          | [Source](https://github.com/github/copilot-cli/releases)                                                       |
+| Dec 16    | article              | Evaluate skill discovery and outcomes on real inputs before tuning; compare repeated runs across models.                                            | [Source](https://github.blog/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/) |
+
+**OpenAI Codex CLI (Dec 16–17):**
+
+| Date      | Version             | News                                                                 | Source                                             |
+| ---       | ---                 | ---                                                                  | ---                                                |
+| Dec 16–17 | 0.179 / 0.180 alpha | Only alpha builds in release feed; no new stable release identified. | [Source](https://github.com/openai/codex/releases) |
+
+**OpenCode (Dec 16–17):**
+
+| Date      | Version | News                             | Source                                                   |
+| ---       | ---     | ---                              | ---                                                      |
+| Dec 16–17 | —       | No new dated release identified. | [Source](https://github.com/anomalyco/opencode/releases) |
+
+**Relevance for aide:**
+
+- Claude sandbox/startup and background hook output changes require checking runner assumptions; reliability fixes also affect unattended runs.
+- Claude practice article bears on instruction size, deterministic enforcement and protected verification; measure changes before adopting them.
+- Copilot stable Agent Plugins 1.1 requires a reference and installer compatibility review.
+- GitHub skill-evaluation article bears on replay, skill discovery and repeated real-input evaluation.
+- Artifacts article agrees with disposable reports and maintained board views; no immediate change.
+- Hooks watched page now clarifies idle_prompt applies in terminal/background sessions and adds startup|resume|clear|fork to a SessionStart example; check reference examples when updating hooks.
+- Gitar video: business-intent checks complement passing CI; applies to review and acceptance rules.
+- Migration video: equivalent behavior, telemetry and continuous comparison support existing rewrite rules.
+- Brex video: human validation of security findings supports existing review practice.
+- Telekom video: realistic edge cases and early testers support meaningful tests.
+- ℹ Other watched diffs are copy controls, Rust examples and repository counters; no changed prompting recommendation.
+- ℹ Other fetched news concerns apps, hardware, Xcode and cloud facilities; no local CLI installer change established.
+- ⚠️ Source gap: MyAI X returned HTTP 402 Payment Required, credits depleted; complete=false, no posts assessed.
+
+Sources: all 16 addresses and 28 watched pages fetched successfully. YouTube: all 14 channels listed, 25 videos; four chosen caption files read, none missing. Video links and session follow-ups are in the run report.
+
 
 ### 2026-12-16
 
