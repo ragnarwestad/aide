@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-18](#2026-12-18)
   - [2026-12-17](#2026-12-17)
   - [2026-12-16](#2026-12-16)
   - [2026-12-15](#2026-12-15)
@@ -183,6 +184,54 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-18
+
+Review period: December 17–18, 2026.
+
+**Claude Code (Dec 17–18):**
+
+| Date   | Version | News                                                                                                                        | Source                                                                                               |
+| ---    | ---     | ---                                                                                                                         | ---                                                                                                  |
+| Dec 17 | 2.1.352 | MCP parameter deny/ask rules, localhost port allowlist; headless resume/output and subagent fixes; changed review defaults. | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)                            |
+| Dec 17 | article | ✅ Evaluate models on real work, effort, quality, cost and consistency; relevant to existing replay evaluations.             | [Source](https://claude.com/resources/articles/how-teams-evaluate-new-models)                        |
+| Dec 17 | article | ⭐ Build an incident-based evaluation set and measure the longest wait before expanding automation.                          | [Source](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start) |
+
+**GitHub Copilot CLI (Dec 17–18):**
+
+| Date      | Version              | News                                                                                                        | Source                                                   |
+| ---       | ---                  | ---                                                                                                         | ---                                                      |
+| Dec 17–18 | 1.0.129-2…5 previews | ℹ Pre-releases only; not assessed as stable changes.                                                        | [Source](https://github.com/github/copilot-cli/releases) |
+| Dec 17–18 | cloud/metrics        | ℹ Cloud dotfiles, Xcode general availability and usage metrics updates; no CLI installer change identified. | [Source](https://github.blog/changelog/label/copilot/)   |
+
+**OpenAI Codex CLI (Dec 17–18):**
+
+| Date      | Version                   | News                                                                                                                   | Source                                                               |
+| ---       | ---                       | ---                                                                                                                    | ---                                                                  |
+| Dec 17    | 0.179.0                   | ✅ Fresh approval for unsandboxed retries, symlink read-only enforcement and MCP recovery; TUI navigation improvements. | [Source](https://github.com/openai/codex/releases/tag/rust-v0.179.0) |
+| Dec 17–18 | 0.180 alpha / 0.179 alpha | ℹ Pre-releases only; not assessed as stable changes.                                                                   | [Source](https://github.com/openai/codex/releases)                   |
+
+**OpenCode (Dec 17–18):**
+
+| Date   | Version     | News                                                                                                               | Source                                                              |
+| ---    | ---         | ---                                                                                                                | ---                                                                 |
+| Dec 17 | 2.6.0–2.6.3 | ⚠️ Context caps, automation timeout defaults and foreground shell wait change; Desktop/Web UI migration and fixes. | [Source](https://github.com/anomalyco/opencode/releases/tag/v2.6.0) |
+
+**Relevance for aide:**
+
+- ⭐ Claude Code 2.1.352: document MCP parameter rules and sandbox.network.allowLocalPorts in the reference and support matrix; check whether runner hook handling depends on command output.
+- ⚠️ OpenCode 2.6.0: verify runner timeout assumptions and document provider context caps and overrides; GUI plugin migration does not affect the thin CLI installer.
+- ✅ Codex 0.179.0 fixes sandbox isolation and transient MCP startup failures; useful for unattended runs, no configuration change required.
+- ✅ Model evaluation article supports the existing replay approach: real tasks, repeated runs and quality/cost comparisons.
+- ⭐ SDLC article: extend review evaluation cases with incident/revert examples and measure board waiting time before choosing further automation.
+- ℹ Watched pages changed: navigation/share controls, an agents.md project count and Rust SDK example syntax; no changed agent-work recommendation identified.
+- X unavailable: HTTP 402 Payment Required, credits depleted. No posts assessed. All official source addresses and watched pages were fetched successfully.
+- ✅ Chase AI video: ambitious optimization goals are useful only with a measured baseline and explicit scope; reported 315x gain is anecdotal.
+- ⭐ Simon Scrapes video: compare skills with and without the skill on real jobs, and remove or trim those that do not improve results; touches skill evaluation.
+- ✅ Convex Threadbear video: explicit decision requests and retained project decisions bear on board handoffs; account pooling and claimed transcript deletion are not adopted or verified.
+- ✅ OpenAI CodeRabbit video: cross-file review cases and duplicate findings bear on review evaluation; reported improvement is a vendor testimonial.
+- ✅ OpenAI MIXI video: retaining failures as context bears on regression tests and reusable evaluation cases; game QA is outside the CLI installer.
+
 
 ### 2026-12-17
 
