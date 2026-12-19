@@ -118,6 +118,9 @@ its name. Every retry below is bounded in one place, `LANDING_RETRIES` in `src/g
   A Merge holds it while pushing to the default branch and rebuilds on the newer base if Create got there first.
 - **A lost lock is not a conflict.** When the merge in the merge's own worktree fails and git's stderr names a lock
   (`index.lock`, `packed-refs.lock`, a ref lock), it is retried up to five times, 400 ms apart.
+- **A branch the fetch cannot get is not a conflict.** A fetch made seconds after the branch's push can miss it on
+  origin. The fetch is tried again after one second and after three more; if it still fails, the merge refuses as
+  not fetched, with git's own lines as the detail, and Start on the row tries again.
 - **A refused merge is repeated by what it was.** A spec's folder merged alone is tried again twice, 700 ms and then
   1400 ms after the first; a number that could not be assigned, once; any other refusal, a conflict included, not at
   all. A red test gate is never repeated this way. Git's own words are kept as the row's detail.

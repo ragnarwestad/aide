@@ -227,6 +227,20 @@ export const LANDING_CATALOG = {
       fr: "mergez-le à la main, dans le checkout sur le serveur",
     },
   },
+  "landing.branchNotFetched": {
+    en: "could not fetch the branch from origin, so nothing was merged ({ref} in {root})",
+    nb: "klarte ikke å hente grenen fra origin, så ingenting ble merget ({ref} i {root})",
+    es: "no se pudo traer la branch desde origin, así que no se mergeó nada ({ref} en {root})",
+    de: "der Branch konnte nicht von origin geholt werden, daher wurde nichts gemergt ({ref} in {root})",
+    fr: "impossible de récupérer la branch depuis origin, donc rien n'a été mergé ({ref} dans {root})",
+    solution: {
+      en: "check that the branch is pushed to origin, then press Start again",
+      nb: "sjekk at grenen er pushet til origin, og trykk Start igjen",
+      es: "comprueba que la branch está en origin y pulsa Start de nuevo",
+      de: "prüfe, dass der Branch auf origin gepusht ist, und drücke dann erneut Start",
+      fr: "vérifiez que la branch est poussée sur origin, puis appuyez de nouveau sur Start",
+    },
+  },
   "landing.squashFailed": {
     en: "tests passed, but git could not make the single commit for {base} ({ref} in {root})",
     nb: "testene var grønne, men git klarte ikke å lage den ene commiten til {base} ({ref} i {root})",

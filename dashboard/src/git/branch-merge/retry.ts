@@ -27,6 +27,9 @@ export const LANDING_RETRIES = {
    *  than the lock wait, since a network blip takes longer to clear than
    *  a lock held by a sibling git process on the same machine. */
   pushWaitsMs: [1000],
+  /** A fetch of the branch that failed is tried again after each wait: a
+   *  fetch made seconds after the branch's push can miss it on origin. */
+  branchFetchWaitsMs: [1000, 3000],
   /** Main moved on origin under the landing: the merge is rebuilt on the
    *  new base this often, and a further move is refused. */
   baseMovedRebuilds: 1,

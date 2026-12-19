@@ -154,6 +154,19 @@ async function squashIfAsked(l: Landing, preMergeHead: string): Promise<RepoMerg
   return refuse(l.root, l.branch, { key: "landing.squashFailed", values: { base: l.base } }, gitErrorDetail(failed) || undefined);
 }
 
+/** Fetches the base and the branch, and returns what git said when the
+ *  last try still failed. */
+async function fetchBaseAndBranch(l: Landing): Promise<string | null> {
+  let said = "";
+  for (const ms of [0, ...LANDING_RETRIES.branchFetchWaitsMs]) {
+    if (ms) await l.wait(ms);
+    const fetched = await l.run(l.work, ["fetch", "--quiet", "origin", l.base, l.branch]);
+    if (fetched.code === 0) return null;
+    said = `${fetched.stdout ?? ""}\n${fetched.stderr ?? ""}`.trim();
+  }
+  return said;
+}
+
 /** One attempt: merge, finalize a create, gate, squash. Null when it is
  *  ready to push, or when `l.repaired` asks for another attempt. */
 export async function mergeAndGate(l: Landing): Promise<RepoMergeResult | null> {
@@ -162,7 +175,10 @@ export async function mergeAndGate(l: Landing): Promise<RepoMergeResult | null> 
   // branch that adds nothing to THIS repo can be told apart from one
   // that does.
   const preMergeHead = l.gate || hooks?.squashMessage ? (await run(work, ["rev-parse", "HEAD"])).stdout.trim() : "";
-  await run(work, ["fetch", "--quiet", "origin", base, branch]);
+  const unfetched = await fetchBaseAndBranch(l);
+  if (unfetched !== null) {
+    return refuse(root, branch, { key: "landing.branchNotFetched" }, gitErrorDetail(unfetched) || unfetched || undefined);
+  }
   if (hooks?.squashMessage) l.sourceTip = (await run(work, ["rev-parse", l.ref])).stdout.trim();
   const merged = await mergeRef(l);
   if (merged === "repaired") return null;

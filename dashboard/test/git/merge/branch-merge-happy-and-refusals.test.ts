@@ -161,6 +161,34 @@ describe("mergeBranchIntoDefault: the refusals", () => {
     expect(result.reason).toBe("conflict");
   });
 
+  // `ls-remote` can see a branch that a fetch right after a push cannot
+  // yet: the merge then names a ref that does not exist, which is no
+  // conflict and has no conflict's remedy.
+  test("a branch the fetch cannot get is refused as not fetched, not as a conflict", async () => {
+    const git = fakeGit({
+      [`fetch --quiet origin master ${BRANCH}`]: { code: 128, stderr: `fatal: couldn't find remote ref ${BRANCH}` },
+      ...MERGE_CONFLICTS,
+    });
+    const result = await mergeBranchIntoDefault(git.run, ROOT, BRANCH, "master", noWait);
+    expect(result.ok).toBe(false);
+    expect(result.reason).toBeUndefined();
+    expect((result.error as { key: string }).key).toBe("landing.branchNotFetched");
+    expect(sentence(result.error)).toContain(BRANCH);
+    expect(result.detail).toContain("couldn't find remote ref");
+    expect(ran(git.calls, "merge -q")).toBe(false);
+  });
+
+  test("a branch the first fetch misses is merged when a later fetch gets it", async () => {
+    const fetchBranch = `fetch --quiet origin master ${BRANCH}`;
+    const git = fakeGit({
+      [fetchBranch]: [{ code: 128, stderr: "fatal: couldn't find remote ref" }, { code: 0 }],
+      ...MERGE_GOES_THROUGH,
+    });
+    const result = await mergeBranchIntoDefault(git.run, ROOT, BRANCH, "master", noWait);
+    expect(result.ok).toBe(true);
+    expect(argv(git.calls).filter((a) => a === fetchBranch)).toHaveLength(2);
+  });
+
   // The landing works from `origin/<base>` and pushes past whatever the
   // shared checkout happens to hold — so a checkout carrying commits of
   // its own, never pushed, is refused before anything is merged.
