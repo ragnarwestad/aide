@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-19](#2026-12-19)
   - [2026-12-18](#2026-12-18)
   - [2026-12-17](#2026-12-17)
   - [2026-12-16](#2026-12-16)
@@ -184,6 +185,48 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-19
+
+Review period: December 18–19, 2026.
+
+**Claude Code (Dec 18–19):**
+
+| Date   | Version | News                                                                                                                                                  | Source                                                                                                         |
+| ------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Dec 18 | 2.1.353 | Warning: MCP skills GA; earlier_results in headless JSON; hook failure and user-setting precedence changes; native rollback policy changes January 6. | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.353)                                      |
+| Dec 18 | article | Action: Required security review and a maintained threat model; evaluate against past vulnerabilities.                                                | [Source](https://claude.com/resources/articles/seven-security-projects-defenders-start-now)                    |
+| Dec 18 | article | Useful: Safeguards belong in architecture; review privacy, retention and access.                                                                      | [Source](https://claude.com/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture) |
+
+**GitHub Copilot CLI (Dec 18–19):**
+
+| Date   | Version           | News                                                                                                                  | Source                                                                |
+| ------ | ----------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Dec 18 | 1.0.129           | Action: Project skills and MCP paths; Warning: malformed JSON fails non-interactive runs; sandbox isolates SSH agent. | [Source](https://github.com/github/copilot-cli/releases/tag/v1.0.129) |
+| Dec 18 | 1.0.129-5 preview | Info: Pre-release only, not assessed as stable.                                                                       | [Source](https://github.com/github/copilot-cli/releases)              |
+
+**OpenAI Codex CLI (Dec 18–19):**
+
+| Date   | Version         | News                                                | Source                                             |
+| ------ | --------------- | --------------------------------------------------- | -------------------------------------------------- |
+| Dec 18 | 0.180 alpha.4–8 | Info: Alpha builds only; no new stable CLI release. | [Source](https://github.com/openai/codex/releases) |
+
+**OpenCode (Dec 18–19):**
+
+| Date   | Version | News                                                                                                          | Source                                                              |
+| ------ | ------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Dec 18 | 2.6.4   | Useful: Middle truncation preserves output ends; non-interactive shell defaults and persistent-shell cleanup. | [Source](https://github.com/anomalyco/opencode/releases/tag/v2.6.4) |
+
+**Relevance for aide:**
+
+- ⭐ Claude Code and Copilot stable changes require reference and compatibility updates.
+- ⭐ Security article recommends required security review and a threat model maintained with code changes.
+- ✅ Salesforce article reinforces architecture-level controls; examine report retention.
+- ✅ Four captioned videos inform model evaluation, review cases, measurable goals and persistent-mode documentation; see session follow-ups.
+- ✅ OpenCode 2.6.4 changes shell defaults and truncation; review reference guidance.
+- ℹ Watched pages: seven changed; agents.md only counters, model pages mainly wording, navigation and clarification. No newly reversed coding recommendation identified.
+- ⚠️ X unavailable: HTTP 402 Payment Required, credits depleted. No posts assessed.
+
 
 ### 2026-12-18
 
