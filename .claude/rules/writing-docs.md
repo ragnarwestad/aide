@@ -4,6 +4,7 @@ paths:
   - "/DEVELOPING.md"
   - "/AGENTS.md"
   - ".claude/rules/*.md"
+  - "docs/AGENT_APPS.md"
   - "docs/AGENTS_AND_LOOPS.md"
   - "docs/AI_SUPPORT_MATRIX.md"
   - "docs/COMPARISON.md"

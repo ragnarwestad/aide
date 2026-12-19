@@ -39,6 +39,9 @@ does not state something, the entry says so rather than guessing.
 The tools compared here are a selection. A longer list of tools and resources for spec-driven development is kept
 at [awesome-spec-driven-development](https://github.com/Engineering4AI/awesome-spec-driven-development).
 
+The apps a person uses to run coding agents beside the board, T3 Code among them, are compared on their own
+page: [Apps for working with coding agents beside Aide](AGENT_APPS.md).
+
 
 ## The criteria
 
@@ -81,7 +84,7 @@ tool.
 | Cursor's Plan Mode | One plan per task, not kept                            | The Cursor editor                                               | By hand                                         | You merge                                    | `.cursor/rules/`, if rules are used                                        |
 | Augment Code       | None; it supplies context to other tools               | Its own service                                                 | Not applicable                                  | Not applicable                               | Nothing                                                                    |
 | Claude Projects    | Threads in a project, with a shared memory             | Claude only, as Claude Code cloud sessions                      | Unattended: a coordinator hands work to threads | Opens pull requests; runs tests              | Nothing required in the repo; branches and pull requests                   |
-| T3 Code            | None; a thread per task, kept as its events            | 6 agent CLIs, through their server protocols                    | By hand, one thread per task, in parallel       | Opens pull requests; tests not stated        | An optional `t3.json`; branches, worktrees and hidden checkpoint refs      |
+| T3 Code            | None; a thread per task, kept as its events            | Agent CLIs, through their server protocols                      | By hand, one thread per task, in parallel       | Opens pull requests; tests not stated        | An optional `t3.json`; branches, worktrees and hidden checkpoint refs      |
 | Threadbear         | Threads and events; no prescribed spec files           | Claude Code and Codex; experimental ACP agents                  | Interactive threads, schedules and subagents    | Opt-in worktrees and checked local landing   | Optional `.threadbear/patches/`; worktrees, branches and commits           |
 | PDD Kit            | A formal spec in Verus, approved before the code       | Not stated; works with Chopin, GitHub Next's planning tool      | Not stated                                      | Proves the code meets the spec; ends in a PR | Not stated                                                                 |
 
@@ -464,9 +467,9 @@ to that turn.
 **Workflow.** None of its own. A person writes a message, the agent works, and the person reads the diff and writes
 the next one; the model can be changed in the middle of a thread.
 
-**AI tool support.** Claude Code, Codex, OpenCode, Cursor, Grok CLI and Antigravity, each through its own server mode
-where it has one (`codex app-server` for Codex), turned into one shared stream of events. Each runs on the user's
-own subscription.
+**AI tool support.** Each agent runs through its own server mode where it has one (`codex app-server` for Codex),
+turned into one shared stream of events, on the user's own subscription. Which agents it runs is listed in
+[Apps for working with coding agents beside Aide](AGENT_APPS.md#t3-code).
 
 **Execution.** By hand: a person starts each thread, and can send it to the background to start the next, so several
 run at once, each in its own worktree. Permissions run from asking before every edit and command to full access, and

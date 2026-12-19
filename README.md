@@ -188,4 +188,5 @@ tools that run AI coding agents through the same criteria.
 - [Configuration](docs/CONFIGURATION.md) — every per-project and per-machine setting, such as keeping a project's
   specs in a repository of their own
 - [How Aide compares](docs/COMPARISON.md) — the other spec-driven tools and agent runners, on the same criteria
+- [Apps beside Aide](docs/AGENT_APPS.md) — the apps for running coding agents beside the board, compared
 - [Developing Aide](DEVELOPING.md) — the repository's layout, and adding a skill or a rule
