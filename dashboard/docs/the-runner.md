@@ -329,8 +329,8 @@ X list with it. It lives in `run-spec/setup/sandbox.sh`, and no project setting 
 - `~/Library/LaunchAgents`, `~/.local/bin` and mise's tools and settings;
 - git's own settings (`~/.gitconfig`, `~/.config/git`);
 - the AI tools' settings, hooks, skills, agents and rules (`~/.claude.json`, and those under `~/.claude`, `~/.agents`,
-  `~/.codex`, `~/.config/opencode`), and the same files under the config folder of every Claude Code provider the board
-  has configured; the folder itself stays writable, since Claude Code keeps its sessions there;
+  `~/.codex`, `~/.copilot`, `~/.config/opencode`), and the same files under the config folder of every Claude Code
+  provider the board has configured; the folder itself stays writable, since Claude Code keeps its sessions there;
 - every Codex provider's `CODEX_HOME` and shadow home, whole, as `~/.codex` is;
 - the board's `queue-config.json`, where a scheduled job may turn the sandbox off;
 - the `.git/hooks` and `.git/config` of the step's own main checkouts and of every checkout under

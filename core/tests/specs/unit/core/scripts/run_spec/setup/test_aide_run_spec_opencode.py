@@ -29,6 +29,10 @@ from ..run_spec_results import (
     emits,
 )
 
+# OpenCode's tools that start, steer or change another session.
+SESSION_TOOLS = ("opencode_session_create", "opencode_session_prompt", "opencode_session_interrupt",
+                 "opencode_session_move", "opencode_session_rename")
+
 
 REVIEW_MARKER = "Read this spec's own description"
 
@@ -171,11 +175,14 @@ def test_a_read_only_mode_denies_opencode_every_tool_that_changes_a_file(
     shell command, and can start a subagent that does both. A config passed
     in the environment outranks the project's own `opencode.json`, but a
     project's rule for one agent outranks a general one, so the deny is
-    written for the plan agent as well, and `task` is denied with it."""
+    written for the plan agent as well, and `task` is denied with it. The
+    cross-session tools start and steer other sessions, which are not
+    bound by this turn's rules, so they are denied too."""
     config = _config_seen(fake_opencode, tmp_path, runner, workspace, mode)
     assert config is not None
     for rules in (config["permission"], config["agent"]["plan"]["permission"]):
-        assert rules == {"edit": "deny", "bash": "deny", "task": "deny"}, config
+        assert rules == {"edit": "deny", "bash": "deny", "task": "deny",
+                         **{tool: "deny" for tool in SESSION_TOOLS}}, config
 
 
 # The OpenCode whose plan behaviour this check answers for: 2.4.2 moved the
@@ -249,7 +256,9 @@ def test_a_real_opencode_keeps_the_plan_agent_read_only_under_aides_config_ac_1(
     edited += [rule["resource"] for rule in rules if rule["action"] == "edit" and rule["effect"] == "allow"]
     for resource in edited:
         assert _effect(rules, "edit", resource) == "deny", (resource, rules)
-    for action in ("shell", "subagent"):
+    # OpenCode hides a tool whose own id is denied for every resource; the
+    # cross-session tools carry no permission name of their own.
+    for action in ("shell", "subagent", *SESSION_TOOLS):
         assert _effect(rules, action, "anything") == "deny", (action, rules)
     for action in ("read", "glob", "grep", "webfetch", "websearch", "skill", "todowrite"):
         assert _effect(rules, action, "src/app.py") == "allow", (action, rules)

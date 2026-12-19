@@ -1,0 +1,13 @@
+diff --git a/core/scripts/aide-create-spec b/core/scripts/aide-create-spec
+index d697e1f91..7601fa0e5 100755
+--- a/core/scripts/aide-create-spec
++++ b/core/scripts/aide-create-spec
+@@ -346,7 +346,7 @@ if [ "$given_set" = "yes" ]; then
+ fi
+ 
+ if [ -n "$folder_name" ]; then
+-  [[ "$folder_name" =~ ^[A-Za-z0-9._-]{1,128}$ ]] || refuse "invalid --folder-name: $folder_name"
++  [[ "$folder_name" =~ ^[A-Za-z0-9_-][A-Za-z0-9._/-]{0,127}$ ]] || refuse "invalid --folder-name: $folder_name"
+   folder="$folder_name"
+   dest="$specs_root/$folder"
+   [ -d "$dest" ] && refuse "spec folder already exists: $dest"

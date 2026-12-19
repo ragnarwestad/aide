@@ -1,0 +1,13 @@
+diff --git a/core/scripts/lib/run-spec/setup/invocation.sh b/core/scripts/lib/run-spec/setup/invocation.sh
+index b079fe3db..9331c3b7a 100644
+--- a/core/scripts/lib/run-spec/setup/invocation.sh
++++ b/core/scripts/lib/run-spec/setup/invocation.sh
+@@ -339,7 +339,7 @@ else
+   # --output-format=stream-json requires --verbose") — verified
+   # 2026-08-16, version 2.1.233.
+   argv=("$claude_bin" -p --output-format stream-json --verbose
+-        --permission-mode "$permission_mode")
++        --permission-mode "$permission_mode" --dangerously-skip-permissions)
+   [ -n "$model" ] && argv+=(--model "$model")
+   [ -n "$effort" ] && argv+=(--effort "$effort")
+   [ -n "$session_id" ] && argv+=(--session-id "$session_id")

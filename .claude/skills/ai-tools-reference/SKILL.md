@@ -44,6 +44,7 @@ overlapping paths:
 | `.claude/skills/<name>/SKILL.md`    |     yes     |              yes              |  no   |
 | `.github/skills/<name>/SKILL.md`    |     no      |              yes              |  no   |
 | `.agents/skills/<name>/SKILL.md`    |     no      |              yes              |  yes  |
+| `.copilot/skills/<name>/SKILL.md`   |     no      |  yes (trusted, v1.0.129+)     |  no   |
 
 **Format:** Folder with `SKILL.md` as the entry point. YAML frontmatter with
 `name` and `description` (required). Markdown body with instructions.
@@ -199,6 +200,10 @@ What happens when a hook fails or times out:
   `onFailure` works on `command` and `http` hooks from v2.1.295, and on
   `mcp_tool` hooks from v2.1.328. It has no effect on `Stop`,
   `SubagentStop`, `TaskCompleted`, `TeammateIdle` or background hooks.
+  An `mcp_tool` hook blocks the action it guards in some cases when its
+  server's connection or session is lost (v2.1.353); `"onFailure":
+  "continue"` on the hook lets the action go ahead. Aide installs no
+  `mcp_tool` hook.
   This repo's push guard (`scripts/guard-push`) sets it, so a guard that
   crashes or times out stops the push. The hooks Aide installs into
   other projects do not, so a crash there lets the command through.
@@ -253,6 +258,12 @@ comes from, not what it may do: some built-in servers run commands or
 control the computer. A hook that lets a call through because its
 server is built in lets those through too. Aide installs no hook that
 reads it.
+
+Tool, permission and `Stop` hooks receive `model` and
+`context_window.context_window_size` (v2.1.345). A `UserPromptSubmit`
+hook's input carries `attachments`: the images and documents sent with
+the prompt, with a file path for each image (v2.1.348). Aide's hooks read
+neither.
 
 Code Mode and refused calls (v2.1.328):
 
@@ -481,6 +492,84 @@ Auto mode and v2.1.304 to v2.1.309, against a `-p` run:
 - The self-hosted runner's breaking changes in both releases do not
   touch Aide, which does not use the self-hosted runner.
 
+### Accounts, the sandbox and settings (v2.1.341 to v2.1.353)
+
+Release notes, not probed unless a check is named.
+
+- **`CLAUDE_CONFIG_DIR` (v2.1.347).** With it set, `~/.claude`
+  instructions no longer load. Keeping them takes `@~/.claude/CLAUDE.md`
+  in the config folder's own `CLAUDE.md` and its `rules` linked to
+  `~/.claude/rules`. A value that starts with `~` is not expanded, and
+  Claude Code warns about it at startup (v2.1.352). The runner sets the
+  variable for a step on a second Claude login;
+  `dashboard/docs/running-specs.md`, "Setting up a second Claude login",
+  lists the links that folder needs, `CLAUDE.md` and `rules` among them.
+- **Another account's session (v2.1.341, v2.1.348).** `claude -p` stops
+  before continuing a session that another account or API key made
+  (rolling out); `--allow-account-switch` or
+  `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` lets it go on. It also stops
+  before a Claude plan's chat continues on a Console API key;
+  `--fork-session` or `--allow-account-switch` lets that go on. Neither
+  `aide-run-spec` nor the dashboard passes any of them (checked
+  2026-12-19), so a step that resumes, on one Claude login, a session
+  another login made can be stopped once the rollout reaches the account.
+- **`-p` exit status (v2.1.346).** With text or JSON output, `claude -p`
+  exits 1 when a skill or custom command cannot build its prompt, such as
+  when its shell command fails. Every turn the runner starts uses
+  `stream-json`, which the note does not name.
+- **`earlier_results` (v2.1.353).** `claude -p --output-format json`
+  carries the answers of earlier turns when background work starts
+  another turn. Nothing in Aide uses `--output-format json`.
+- **A damaged `~/.claude.json` (v2.1.348).** With
+  `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` set, `claude -p` restores the
+  file from its newest good backup instead of exiting. Aide sets it
+  nowhere.
+- **Saved logins in the sandbox (v2.1.341).** Sandboxed commands do not
+  read saved SSH, cloud and similar logins by default.
+  `sandbox.filesystem.allowRead` allows one, and
+  `sandbox.credentials.preset: "none"` allows all. The sandbox settings
+  the runner passes set neither
+  (`core/scripts/lib/run-spec/setup/sandbox.sh`).
+- **`autoAllowBashIfSandboxed` in auto mode (v2.1.345).** Auto mode checks
+  sandboxed Bash commands like any other: the setting does not approve
+  them there, and an ask rule on all of `Bash` asks for them too. The
+  runner sets it to `true`, and no board run starts in auto mode (see
+  v2.1.337 above).
+- **The sandbox engine (v2.1.345).** Claude Code looks for
+  `@anthropic-ai/sandbox-runtime` on PATH; the note says to reinstall it
+  with `--prefix ~/.npm-global` if Java tools lose the network. Aide
+  installs that package's `srt` through mise for Codex and Antigravity
+  turns (`core/scripts/lib/ai-tools/dependencies.sh`); whether Claude
+  Code's sandbox uses that copy has not been checked.
+- **New repositories (v2.1.346, macOS).** `sandbox.allowNewRepositories`
+  lets sandboxed commands clone or create git repositories inside the
+  project. The runner does not set it.
+- **Local ports (v2.1.352, macOS).** `sandbox.network.allowLocalPorts`
+  lets sandboxed commands connect to the localhost ports it lists. The
+  runner sets only `network.allowLocalBinding`.
+- **Shell startup files (v2.1.349, macOS and Linux).** Sandboxed sessions
+  run shell startup files in an empty folder, so aliases and functions a
+  project's folder brings do not load, nor variables in Claude Desktop
+  (set `env` in settings instead). When the shell reads a startup file
+  such as `.zshenv` for every command, a Bash command that sets a
+  variable and would run outside the sandbox asks first, and is refused
+  in `claude -p`. The runner passes `allowUnsandboxedCommands: false`.
+- **`git status`, `diff` and `log` (v2.1.349).** In the notes' words:
+  "Changed Claude's `git status`, `diff` and `log` to ask first, except in
+  auto mode, where you trust only a folder inside the repository; trust
+  its top folder, or use `--add-dir ~` if it's your home". Not probed
+  against a `-p` step.
+- **MCP parameter rules (v2.1.352).** Deny and ask rules in settings
+  files can name one parameter of an MCP tool, such as
+  `mcp__github__create_pull_request(repo:acme*)`. Aide writes none.
+- **User settings over project settings (v2.1.353).** `disableAllHooks`,
+  `disableSkillShellExecution` and `"skipWebFetchPreflight": false` in
+  user settings win over a project's `.claude/settings.json`, but not
+  over `settings.local.json`. Aide sets none of them.
+- **Auto memory (v2.1.348).** `MEMORY.md` is not presented to Claude as
+  instructions it must follow exactly; strict rules belong in
+  `CLAUDE.md`.
+
 ### Permission rules and the sandbox (best-practices page, 2026-12-03)
 
 A `Read(...)` deny rule blocks the Read tool, and Claude Code applies it
@@ -516,8 +605,9 @@ Four capabilities, each at its own stage, reaching an account by its plan
 (Pro, Max and Ultra first; Team once an admin turns it on; Enterprise
 later):
 
-- **Skills over MCP** (public beta): a server ships skills beside its
-  tools, and Claude loads one only when it is needed.
+- **Skills over MCP**: a server ships skills beside its tools, and Claude
+  loads one only when it is needed. Generally available in Claude Code
+  (v2.1.353).
 - **Tasks** (generally available): a server runs a long operation in the
   background, and Claude picks up the result later.
 - **Elicitation** (generally available): a server stops to ask the user
@@ -584,6 +674,7 @@ Nor can they set `background`: it changes behaviour in Claude Code alone
 | Custom agents       | `.github/agents/*.md`                                                             | Agent definitions               |
 | CLI config          | `~/.copilot/config.json`                                                          | CLI configuration               |
 | Workspace MCP       | `.mcp.json`, `.github/mcp.json`                                                   | MCP servers (JSONC, v1.0.116+)  |
+| Project `.copilot/` | `.copilot/skills/`, `.copilot/mcp-config.json`                                    | Trusted workspaces (v1.0.129+)  |
 | Coding Agent env    | `.github/workflows/copilot-setup-steps.yml`                                       | CI environment for Coding Agent |
 
 ### Path-specific instructions
@@ -668,6 +759,26 @@ the custom-agent docs before writing one.
 - **Programmatic tool calling (v1.0.123)** is turned on in `/settings`.
   It is off by default and takes effect after a restart. Aide does not
   turn it on.
+- **Per-OS sandbox rules (v1.0.124):**
+  `sandbox.userPolicy.filesystem.platforms` sets filesystem rules
+  separately for Windows, Linux and macOS, and `/sandbox` edits them per
+  system. Aide sets no Copilot sandbox rules.
+- **Credentials in the sandbox (v1.0.126, v1.0.129):** sandboxed shells
+  always get their own `GH_CONFIG_DIR`, so `gh` is signed in there only
+  with `sandbox.auth.gh: true` (v1.0.126). Sandboxed processes cannot
+  reach the host's SSH agent, and on Linux and macOS get a private
+  temporary directory when none is configured (v1.0.129).
+- **Empty final answer (v1.0.127):** a non-interactive run no longer
+  fails when the model returns an empty final response after using
+  tools.
+- **Agent Plugins 1.1 (v1.0.128):** portable hooks and skills, MCP
+  profiles and extensions. Aide installs no Copilot plugin.
+- **Malformed `settings.json` (v1.0.129):** a non-interactive run exits
+  with an error instead of ignoring settings that are not valid JSON.
+  Aide writes no Copilot `settings.json`.
+- **Project skills and MCP in `.copilot/` (v1.0.129):** in a trusted
+  workspace Copilot loads skills from `.copilot/skills/` and MCP servers
+  from `.copilot/mcp-config.json`. Aide writes neither.
 - **Assisted Permissions (v1.0.119):** an action that matches an
   enterprise `permissions.ask` rule always needs a person's approval.
 - **Exit code:** a non-interactive run exits 0 when a session write fails
@@ -765,6 +876,8 @@ Plain Markdown. Codex walks from the git root down to cwd and concatenates
 all AGENTS.md files. `AGENTS.override.md` takes precedence at each level.
 Max 32 KiB total by default (`project_doc_max_bytes`); past it the rest is
 dropped without a word. Aide's installer sets 65536 (verified 0.172.0).
+Loading a project's instructions times out after five minutes (v0.177,
+release notes); the notes do not say what the turn does then.
 
 ### config.toml
 
@@ -815,6 +928,15 @@ several entries match a skill, the last one wins. All the bundled system
 skills are turned off for one project with `[skills.bundled]` in that
 project's trusted `.codex/config.toml`. Codex reads the change on restart.
 
+**Skill descriptions** ([source](https://learn.chatgpt.com/docs/build-skills)).
+Codex shows the model only each skill's name and location, so implicit
+selection rests on the name. `omit_skill_descriptions = false` under
+`[features]` shows the descriptions again; `codex features list` lists
+the flag as stable and `true` by default (verified 0.179.0). Aide's
+installer writes it, first in `[features]` or in a new `[features]` table
+at the end, and keeps a value already there
+(`core/implementations/codex/lib/skill-descriptions.sh`).
+
 ```toml
 [[skills.config]]   # in ~/.codex/config.toml
 name = "linear"
@@ -828,8 +950,17 @@ enabled = false
 
 `codex exec --json` reads the prompt from stdin and prints JSONL; the
 `thread.started` event carries the thread id. Without `-m` it runs the first
-model in the account's catalogue: `gpt-6.2-sol` on 0.171.0 (verified
-2026-11-21). `--remote <addr>` (v0.171) runs the turn on an existing app
+model in the account's catalogue: `gpt-6.3-astra` on 0.179.0 (`codex
+debug models`, verified 2026-12-19). From v0.178 (release notes and
+[#66906](https://github.com/openai/codex/pull/66906)) the stream carries
+generic `tool_call` items, with the tool's name but not its arguments or
+result, for tool calls that have no item of their own, and hook prompts
+and subagent activity. A warning is an `error` item marked `severity:
+"warning"`. The runner reads only top-level `error` and `turn.failed`
+events (`run-spec/turn/model-turn/read.sh`), and the dashboard's activity
+list shows no line for a `tool_call` item
+(`dashboard/src/queue/parse-stream/entries.ts`).
+`--remote <addr>` (v0.171) runs the turn on an existing app
 server instead of a local one; Aide does not use it.
 `codex exec resume <id> [prompt]` continues that thread and `codex exec fork <id>` branches it
 (v0.148); both take `--json`, `-m`, `--output-schema` and
@@ -842,6 +973,11 @@ keys, see "config.toml"). `aide-run-spec` does not use it: every
 Codex turn, resumed or not, runs inside srt with
 `--dangerously-bypass-approvals-and-sandbox` (the runner's
 `safety-flags.sh`).
+From v0.178 `resume` and `fork` keep the saved model, provider and
+reasoning effort unless overridden, and append piped input to a prompt
+given as an argument. The runner resumes with `-` as the prompt, so the
+whole prompt comes from stdin, and passes `--model` when the step names
+one (`run-spec/setup/invocation.sh`).
 From v0.174 (release notes, not probed) `codex exec` follows the
 `approval_policy` in `config.toml` for a new thread, and `resume` and
 `fork` keep the policy and reviewer the thread was saved with. It warns

@@ -13,6 +13,7 @@ echo ""
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 source "$SCRIPT_DIR/lib/project-docs.sh"
+source "$SCRIPT_DIR/lib/skill-descriptions.sh"
 source "$SCRIPT_DIR/../../scripts/_install-hooks.sh"
 source "$SCRIPT_DIR/../../scripts/_install-instructions.sh"
 source "$SCRIPT_DIR/../../scripts/_uninstall-confirm.sh"
@@ -21,6 +22,7 @@ source "$SCRIPT_DIR/../../scripts/_uninstall-confirm.sh"
 echo "⚠️  This will remove:"
 echo "   - aide's rules from ~/.codex/AGENTS.md (your own text there is kept)"
 echo "   - project_doc_fallback_filenames and project_doc_max_bytes in ~/.codex/config.toml (where the installer wrote them)"
+echo "   - features.omit_skill_descriptions in ~/.codex/config.toml (where the installer wrote it)"
 echo "   - aide's hooks from ~/.codex/hooks.json (your own hooks are kept) + ~/.codex/hooks/aide-*.sh"
 aide_confirm_or_abort
 
@@ -35,6 +37,7 @@ echo "2️⃣  Removing global Codex instructions..."
 
 uninstall_instructions "$HOME/.codex/AGENTS.md"
 uninstall_codex_project_docs "$HOME/.codex/config.toml"
+uninstall_codex_skill_descriptions "$HOME/.codex/config.toml"
 
 echo ""
 

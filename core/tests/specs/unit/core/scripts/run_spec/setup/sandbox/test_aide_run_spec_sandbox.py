@@ -72,7 +72,7 @@ def test_what_runs_outside_the_sandbox_may_be_read_but_not_written(runner, works
     rules = settings["permissions"]["deny"]
     for path in ("~/.zshrc", "~/.zshenv", "~/.bashrc", "~/Library/LaunchAgents",
                  "~/.local/bin", "~/.gitconfig", "~/.claude/settings.json",
-                 "~/.claude/hooks", "~/.claude/skills", "~/.agents",
+                 "~/.claude/hooks", "~/.claude/skills", "~/.agents", "~/.copilot",
                  "~/.aide/dashboard/queue-config.json"):
         assert path in fs["denyWrite"] and path not in fs["denyRead"], path
         assert f"Edit({path})" in rules and f"Edit({path}/**)" in rules, path

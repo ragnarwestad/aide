@@ -102,7 +102,7 @@ an allowlist test. See the frontmatter table in the ai-tools reference.
 |--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Claude Code        | Claude Fable 5.1 (default Fable, v2.1.257); Opus 5 (v2.1.219) and Sonnet 5 (v2.1.197); Claude Haiku 5.5 (`claude-haiku-5-5`, default Haiku, v2.1.293) |
 | GitHub Copilot CLI | `auto` (chooses itself); Claude Fable 5.1, Sonnet 5, Haiku 5.5, GPT-6 Astra and GPT-5.6 available                                                     |
-| OpenAI Codex CLI   | GPT-6.2 Sol (default on 0.171.0); GPT-6.1 Sol before it                                                                                               |
+| OpenAI Codex CLI   | GPT-6.3 Astra (`gpt-6.3-astra`, first in the catalogue on 0.179.0)                                                                                    |
 | OpenCode           | None of its own: every model is its provider's, named `provider/model`                                                                                |
 | Antigravity CLI    | Gemini 4 Hydrogen at four efforts (`gemini-4-hydrogen-low`, `-medium`, `-high`, `-xhigh`), signed in with a Google account                           |
 
@@ -205,7 +205,7 @@ a local review also follows a `REVIEW.md` in each folder above a committed chang
   goes on (verified 2.1.310). `aide-run-spec` therefore does not deny
   elicitation: no headless run waits for an answer.
 - **MCP capabilities, each at its own stage (2026-11-24):** skills shipped
-  by an MCP server are in public beta; Tasks (a server works in the
+  by an MCP server are generally available in Claude Code (2.1.353); Tasks (a server works in the
   background) and Elicitation (a server asks the user through a form or a
   link) are generally available; file uploads to a server are not out yet.
   The plan decides when each reaches an account. Elicitation being
@@ -254,6 +254,19 @@ a local review also follows a `REVIEW.md` in each folder above a committed chang
   binaries of 2.1.339 and the 64 KB frontmatter limit, are in the
   `ai-tools-reference` skill, "`mv` in acceptEdits, compiled binaries and
   auto mode".
+- **A second Claude login (2.1.347):** with `CLAUDE_CONFIG_DIR` set,
+  `~/.claude` instructions no longer load, so the second login's folder
+  needs `CLAUDE.md` and `rules` from `~/.claude`, as
+  `dashboard/docs/running-specs.md` describes. From 2.1.341 `claude -p`
+  also stops before continuing a session another account made, unless
+  passed `--allow-account-switch`, which the runner does not pass (rolling
+  out).
+- **Sandbox and settings (2.1.341 to 2.1.353):** sandboxed commands no
+  longer read saved SSH and cloud logins; `autoAllowBashIfSandboxed` does
+  not approve in auto mode; shell startup files run in an empty folder;
+  `git status`, `diff` and `log` ask first in some folders. The details,
+  with the new settings and hook fields, are in the `ai-tools-reference`
+  skill, "Accounts, the sandbox and settings".
 - **Remote MCP servers as connectors (2.1.335):** `claude mcp add --web`
   adds one as a claude.ai connector, on paid plans. A step on the board
   does not load claude.ai connectors (`ENABLE_CLAUDEAI_MCP_SERVERS=false`).
@@ -350,6 +363,15 @@ Aide installs its skills in `~/.agents/skills/`, which Copilot reads, so nothing
 - **Skill budget:** from 1.0.123 Copilot warns when skill information is
   shortened to fit the prompt budget; `SKILL_CHAR_BUDGET` raises it.
   Whether Aide's skills reach it has not been checked.
+- **Project `.copilot/` folder:** from 1.0.129, in a trusted workspace,
+  Copilot loads skills from `.copilot/skills/` and MCP servers from
+  `.copilot/mcp-config.json`. Aide writes neither.
+- **Sandbox and settings (1.0.124 to 1.0.129):** sandbox filesystem rules
+  per operating system; no host SSH agent and a separate `GH_CONFIG_DIR`
+  in the sandbox (`sandbox.auth.gh` signs `gh` in); a malformed
+  `settings.json` fails a non-interactive run; an empty final answer no
+  longer does; Agent Plugins 1.1. The details are in the
+  `ai-tools-reference` skill, "Sandbox, approvals and `-p`".
 - **No child processes:** from 1.0.118, `COPILOT_ALLOW_PROCESS_SPAWN=0`
   stops Copilot from launching shell commands, Git or any other process.
   Aide does not set it.
@@ -398,7 +420,10 @@ core/implementations/copilot/
 
 ### Features
 
-- **Aide skills** — read from `~/.agents/skills/`, where the installer puts `core/skills/`
+- **Aide skills** — read from `~/.agents/skills/`, where the installer puts `core/skills/`.
+  Codex shows the model only each skill's name unless
+  `features.omit_skill_descriptions` is false, which the installer sets
+  (verified 0.179.0)
 - **MCP:** Support via `~/.codex/config.toml`. From 0.172.0 an optional
   stdio server with a cached tool list starts on its first tool call, and
   from 0.173.0 MCP connections are shared by default
@@ -422,6 +447,11 @@ core/implementations/copilot/
   the approval policy in `config.toml`, and a resumed or forked thread
   keeps the one it was saved with. The bypass flag every step passes
   skips approvals, so no policy reaches a step.
+- **`codex exec --json` and `resume`:** from 0.178.0 the stream carries
+  `tool_call` items and marks a warning as an `error` item with
+  `severity: "warning"`, and `exec resume` keeps the saved model and
+  effort. The details are in the `ai-tools-reference` skill, "Headless
+  runs (`codex exec`)".
 - **`-c` and `--config`:** from 0.175.0 they are deprecated and take only
   legacy keys, and `codex cloud` and `codex apply` are removed. Aide
   passes neither flag and calls neither command.
@@ -556,8 +586,13 @@ reads the prompt from stdin and prints one JSON event per line; OpenCode
   prints each agent's resolved rules without calling a model, with `bash`
   and `task` named `shell` and `subagent`; under the config above the plan
   agent's last matching rule denies edit, shell and subagent and allows
-  the read tools (verified 2.4.1). A test asks the installed OpenCode the
-  same question when it is 2.4.2 or later, and skips on an older one.
+  the read tools (verified 2.4.1). From 2.6.0 every local session also has
+  the cross-session tools `opencode_session_create`, `_prompt`,
+  `_interrupt`, `_move` and `_rename`, which start, steer or change another
+  session that these rules do not bind; the config denies them by tool id, and OpenCode
+  hides a tool whose id is denied for every resource (verified 2.6.3). A
+  test asks the installed OpenCode the same question when it is 2.4.2 or
+  later, and skips on an older one.
 - Web-fetch approvals — from 2.4.2 a new "Always allow" for a web fetch is
   stored for that one site, not for every fetch; grants stored before 2.4.2
   are kept as they were. Only a person grants one: the config Aide passes
@@ -668,6 +703,55 @@ runner reads none of the renamed or removed names (checked 2026-12-03):
   selector are removed. Aide used none of them (checked 2026-12-09).
 - The `read` tool reads audio and video files on Gemini's native APIs.
   No step reads audio or video.
+
+### Changes in 2.5.1
+
+[Source](https://github.com/anomalyco/opencode/releases/tag/v2.5.1):
+
+- An OpenAI structured refusal ends the step as a content-filter result,
+  shown as "Provider blocked the response", instead of as ordinary text.
+  The runner reads no content-filter result of its own.
+
+### Changes in 2.6.0
+
+[Source](https://github.com/anomalyco/opencode/releases/tag/v2.6.0):
+
+- Cross-session tools are on by default in local sessions; what the
+  runner denies is under "Headless use" above.
+- Subagents may start subagents of their own, two levels deep, and the
+  `general` agent may start them.
+- A foreground `shell` call waits at most 10 minutes before it moves to
+  the background. A step's own test run can therefore end in the
+  background; an implement ends only on the test run the runner makes
+  itself afterwards.
+- Claude models above 432k tokens are capped at 432,000 on every
+  provider, Claude Agent subscriptions included, and compact near
+  367,200. On direct OpenAI API keys GPT-6.1 and later Sol and Terra are
+  capped at 500,000 input tokens and older ones at 272,000. The config
+  can turn the caps off.
+- Skills from connected MCP servers (`<server>:<skill>`) are on without a
+  flag. Aide installs no OpenCode MCP server.
+- `model`, `default_agent`, `compaction`, `tool_output`, `media`,
+  `warming` and `agents` sent by OpenCode Console apply automatically;
+  user and project config override them.
+
+### Changes in 2.6.4
+
+[Source](https://github.com/anomalyco/opencode/releases/tag/v2.6.4).
+Newer than the version under "Supported versions":
+
+- Persistent shells are cancelled when `opencode run` exits, so a
+  command a step left running in the background ends with the turn.
+- Pipe-backed shell commands run with non-interactive defaults:
+  `TERM=dumb`, `NO_COLOR=1`, an empty `COLORTERM`, `cat` as pager,
+  `GIT_TERMINAL_PROMPT=0`, `GIT_EDITOR=false`, `GIT_SEQUENCE_EDITOR=false`,
+  `DEBIAN_FRONTEND=noninteractive` and quiet Cargo and pip flags. A
+  `git commit` without a message or a `git rebase -i` fails instead of
+  waiting for an editor. Hooks and variables set on the command line
+  still override them.
+- Long tool output, shell output and Code Mode `execute` output are cut
+  from the middle, keeping the start and the end, with a marker naming
+  the range left out and where the full output was saved.
 
 ---
 

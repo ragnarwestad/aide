@@ -8,6 +8,7 @@
 - [What to know about Codex](#what-to-know-about-codex)
   - [A project's CLAUDE.md](#a-projects-claudemd)
   - [The size of AGENTS.md](#the-size-of-agentsmd)
+  - [Skill descriptions](#skill-descriptions)
   - [Hooks](#hooks)
   - [MCP servers](#mcp-servers)
 - [Resources](#resources)
@@ -45,6 +46,7 @@ On top of [what every installer puts in place](../../../docs/INSTALLATION.md#wha
 | Aide's rules (`core/AGENTS.md`)                               | `~/.codex/AGENTS.md`, in a marked block                                |
 | `project_doc_fallback_filenames = ["CLAUDE.md"]`              | The top of `~/.codex/config.toml`                                      |
 | `project_doc_max_bytes = 65536`                               | The top of `~/.codex/config.toml`                                      |
+| `omit_skill_descriptions = false`                             | The `[features]` table of `~/.codex/config.toml`                       |
 | The hooks                                                     | `~/.codex/hooks.json`, beside your own, and `~/.codex/hooks/aide-*.sh` |
 | Every skill in `core/skills/`                                 | `~/.agents/skills/`, shared with Copilot                               |
 | On request, the MCP servers in `mcp/*.toml`                   | Appended to `~/.codex/config.toml`                                     |
@@ -83,6 +85,14 @@ under that comment (verified 0.172.0: with the default, a sentence past the limi
 `core/AGENTS.md` still fits inside the default, so it is read whole on a machine that keeps its own lower value. It
 holds only the rules that apply to every turn; the task-specific guidance is in the skills, which Codex reads when
 they are relevant.
+
+### Skill descriptions
+
+Codex shows the model only each skill's name and location unless `features.omit_skill_descriptions` is false, and the
+model then seldom picks Aide's skills. The installer writes `omit_skill_descriptions = false` first in the `[features]`
+table of `~/.codex/config.toml`, or in a new `[features]` table at the end, under the same comment as the
+`project_doc_*` keys. A value already set there is left as it is, and `uninstall.sh` removes the line only while it
+stands under that comment (verified 0.179.0 with `codex features list`).
 
 ### Hooks
 

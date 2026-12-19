@@ -38,8 +38,11 @@
 # OPENCODE_CONFIG_CONTENT. That config outranks the project's own
 # `opencode.json`, but a project's rule for ONE agent outranks a general
 # rule, which is why the deny is written for the plan agent too and `task`
-# is denied with it. The plan agent is then left with glob, grep, read,
-# skill, todowrite, webfetch and websearch.
+# is denied with it. The cross-session tools (`opencode_session_create`,
+# `_prompt`, `_interrupt`, `_move`, `_rename`) start, steer or change another
+# session, which these rules do not bind, so they are denied by their tool ids: OpenCode hides a
+# tool whose id is denied for every resource. The plan agent is then left
+# with glob, grep, read, skill, todowrite, webfetch and websearch.
 # `opencode debug agents --standalone` prints each agent's resolved rules:
 # OpenCode 2 names `bash` and `task` there `shell` and `subagent`, and
 # under this config the plan agent's last matching rule denies edit (its
@@ -52,7 +55,7 @@
 # command later, after the turn and outside its boundaries.
 opencode_config=""
 opencode_safety_flags() {
-  local deny='{"edit":"deny","bash":"deny","task":"deny"}'
+  local deny='{"edit":"deny","bash":"deny","task":"deny","opencode_session_create":"deny","opencode_session_prompt":"deny","opencode_session_interrupt":"deny","opencode_session_move":"deny","opencode_session_rename":"deny"}'
   opencode_config='{"automations":false}'
   case "$1" in
     bypassPermissions) safety_flags=(--agent build --auto) ;;

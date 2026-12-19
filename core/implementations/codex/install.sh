@@ -9,6 +9,7 @@ SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 source "$SCRIPT_DIR/../../scripts/_install-steps.sh"
 source "$SCRIPT_DIR/lib/optional-mcp.sh"
 source "$SCRIPT_DIR/lib/project-docs.sh"
+source "$SCRIPT_DIR/lib/skill-descriptions.sh"
 source "$SCRIPT_DIR/lib/retired-hooks.sh"
 source "$SCRIPT_DIR/../../scripts/_install-hooks.sh"
 install_steps_begin codex
@@ -43,6 +44,7 @@ echo ""
 echo "4️⃣  Installing skills to ~/.agents/skills/..."
 
 install_skills "$HOME/.agents/skills"
+install_codex_skill_descriptions "$HOME/.codex/config.toml"
 
 echo ""
 
@@ -83,6 +85,7 @@ echo ""
 echo "📋 Installed:"
 echo "   ~/.codex/AGENTS.md"
 echo "   ~/.codex/config.toml: project_doc_fallback_filenames (CLAUDE.md where a project has no AGENTS.md) and project_doc_max_bytes (64 KiB of a project's AGENTS.md files)"
+echo "   ~/.codex/config.toml: features.omit_skill_descriptions = false (the model sees each skill's description)"
 echo "   ~/.codex/hooks.json + ~/.codex/hooks/aide-*.sh"
 echo "   ~/.agents/skills/ (all core/skills/)"
 echo ""

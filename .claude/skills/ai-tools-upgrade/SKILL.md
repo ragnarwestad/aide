@@ -17,6 +17,10 @@ The CLI tools are kept up to date automatically:
 - **Claude Code** is updated by the job's `claude update`. Its own
   background updater is off on both machines (`"autoUpdates": false` in
   `~/.claude.json`), so a machine without the job stays on the version it has.
+  From 6 January 2027 a native install stays on its version when a release
+  channel moves back to a release before 2.1.353, so `claude update` does
+  not undo a bad release; going back takes `claude install <version>` by
+  hand.
 - **Copilot and Codex** are managed by [mise](https://mise.jdx.dev/), pinned to
   `latest` in `~/.config/mise/config.toml`.
 

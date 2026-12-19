@@ -1,0 +1,21 @@
+diff --git a/dashboard/src/render/pages/jobs-page/job-row.ts b/dashboard/src/render/pages/jobs-page/job-row.ts
+index 43a132873..e6bc8eec3 100644
+--- a/dashboard/src/render/pages/jobs-page/job-row.ts
++++ b/dashboard/src/render/pages/jobs-page/job-row.ts
+@@ -14,6 +14,7 @@
+ // shut, and the line ends with a Log link to the job's own page; a deploy held
+ // back has its waiting line there, with no link.
+ 
++import { capitalizeFirst } from "../../../format/error-sentence.ts";
+ import { t, type Language } from "../../../i18n";
+ import { askButton, badge, confirmDialog, foldArrow, rowMessage, stepLabel, type ProgressStepState } from "../../ui/components";
+ import { projectLink } from "../../ui/components/spec-name.ts";
+@@ -98,7 +99,7 @@ function messageLine(row: QueueRowView, lang: Language): string {
+   const m = jobMessage(row, lang);
+   if (!m) return "";
+   const log = m.log ? `<a data-goto href="${esc(m.log)}">${esc(t(lang, "job.tabLog"))}</a>` : "";
+-  return `<tr class="specnotice"><td colspan="${LIST_COLUMNS}">${rowMessage(m.variant, m.text, { actions: log })}</td></tr>`;
++  return `<tr class="specnotice"><td colspan="${LIST_COLUMNS}">${rowMessage(m.variant, m.text, { html: capitalizeFirst(m.text), actions: log })}</td></tr>`;
+ }
+ 
+ /** A step's state, in the badge a phase line uses; a step not reached yet in a muted word. */

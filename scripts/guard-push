@@ -203,9 +203,15 @@ def main():
     if any(arg in ("-h", "--help") for arg in sys.argv[1:]):
         print("usage: guard-push < <a Claude Code PreToolUse payload on stdin>\n\n" + __doc__.strip())
         return 0
+    raw = sys.stdin.buffer.read().decode("utf-8", "replace")
     try:
-        payload = json.load(sys.stdin)
-    except ValueError:
+        payload = json.loads(raw)
+    except ValueError as error:
+        # The payload still holds the command as text: a push in it is not let through unread.
+        if push_words_after_git(raw):
+            print(f"Blocked: the hook's payload is not JSON ({error}), so this push could not be checked "
+                  "against the board's queue. Run it again.", file=sys.stderr)
+            return 2
         return 0
     command = (payload.get("tool_input") or {}).get("command") or ""
     if not push_words_after_git(command):

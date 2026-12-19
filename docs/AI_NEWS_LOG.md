@@ -104,7 +104,7 @@ generative AI tag on martinfowler.com lists articles out of date order, each wit
 
 | Tool               | Changelog                                                                                          | News                                                                                                         |
 |--------------------|----------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
-| Claude Code        | <https://github.com/anthropics/claude-code/releases>                                               | <https://claude.com/blog/><br><https://claude.com/resources/articles><br><https://www.anthropic.com/news>    |
+| Claude Code        | <https://github.com/anthropics/claude-code/releases><br><https://claude.com/changelog>             | <https://claude.com/blog/><br><https://claude.com/resources/articles><br><https://www.anthropic.com/news>    |
 | GitHub Copilot CLI | <https://github.com/github/copilot-cli/releases><br><https://github.blog/changelog/label/copilot/> | <https://github.blog/ai-and-ml/github-copilot/>                                                              |
 | OpenAI Codex CLI   | <https://github.com/openai/codex/releases><br><https://learn.chatgpt.com/docs/changelog>           | <https://developers.openai.com/blog>                                                                         |
 | OpenCode           | <https://github.com/anomalyco/opencode/releases><br><https://opencode.ai/changelog>                | —                                                                                                            |

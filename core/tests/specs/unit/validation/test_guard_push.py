@@ -210,6 +210,16 @@ def test_a_queue_that_cannot_be_read_blocks_the_push_and_says_so(tmp_path):
     assert guard(tmp_path, "git push").returncode == 2  # no board here, and no host named to read it from
 
 
+def test_a_payload_that_is_not_json_blocks_only_when_its_text_holds_a_push(tmp_path):
+    def raw(text):
+        return subprocess.run([sys.executable, str(SCRIPT)], input=text, capture_output=True, text=True,
+                              env={"HOME": str(tmp_path), "PATH": "/usr/bin:/bin"})
+    pushing = raw('{"tool_input": {"command": "git push origin main"')
+    assert pushing.returncode == 2
+    assert "not JSON" in pushing.stderr
+    assert raw('{"tool_input": {"command": "git status -sb"').returncode == 0
+
+
 def test_the_hook_is_wired_to_bash_calls_for_a_session_started_at_the_root_or_in_dashboard():
     # Claude Code reads a project's settings from the folder the session starts in, not from the folders above it.
     for folder, script in ((WORKSPACE, "$CLAUDE_PROJECT_DIR/scripts/guard-push"),

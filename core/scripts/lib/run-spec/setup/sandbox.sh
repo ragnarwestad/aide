@@ -55,6 +55,7 @@ sandbox_write_denied=(
   .claude.json
   .agents
   .codex
+  .copilot
   .config/opencode
   .gemini/config
   .gemini/AGENTS.md
