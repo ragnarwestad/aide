@@ -157,7 +157,7 @@ export function analysisSessionToResume(
     }
   }
   if (!latest?.sessionId || (latest.tool ?? "claude") !== tool) return undefined;
-  if (provider?.key && latest.provider && !sharesSessions(latest.provider.key, provider.key, provider.providers)) {
+  if (provider?.key && latest.provider && !sharesSessions(latest.provider.key, provider.key, provider.providers, homedir())) {
     return undefined;
   }
   return now - Date.parse(latest.at!) <= RESUME_ANALYSIS_WITHIN_MS ? latest.sessionId : undefined;

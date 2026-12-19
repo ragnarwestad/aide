@@ -8,16 +8,13 @@ import subprocess
 
 import pytest
 
+from .tool_list import REPO_ROOT, read_tools
+
 SYSTEM_PATH = "/usr/bin:/bin"
 
-# The table's name for an AI, and the folder its installer lives in.
-INSTALLERS = {
-    "claude": "claude-code",
-    "codex": "codex",
-    "copilot": "copilot",
-    "opencode": "opencode",
-    "antigravity": "antigravity",
-}
+# The catalogue's id for an AI, which is the table's name for it, and the
+# folder its installer lives in.
+INSTALLERS = {tool["id"]: tool["implementation"] for tool in read_tools(REPO_ROOT)}
 
 
 def _table(workspace_root):
@@ -81,9 +78,11 @@ class TestPreflightReadsTheTable:
     @pytest.mark.parametrize("ai", sorted(INSTALLERS))
     def test_prints_every_place_of_the_ai(self, workspace_root, tmp_path, ai):
         script = workspace_root / "core" / "scripts" / "aide-preflight"
+        rows = _rows(workspace_root, ai)
+        assert rows, f"the table names no place aide installs for {ai}"
         result = _preflight(script, ai, tmp_path)
         assert result.returncode == 0, result.stderr
-        for _place, _source, to in _rows(workspace_root, ai):
+        for _place, _source, to in rows:
             assert to in result.stdout, f"the preflight for {ai} does not name {to}"
 
     def test_a_changed_table_changes_what_it_prints(self, workspace_root, tmp_path):

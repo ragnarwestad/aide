@@ -4,9 +4,11 @@
 // mirroring src/'s top-level structure. Picked up by `bun test`'s own
 // discovery with no separate registration.
 import { describe, expect, test } from "bun:test";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
-import { tsFilesUnder } from "./source-files.ts";
+import {
+  FOLDER_FILE_LIMIT, SOURCE_LINE_LIMIT, filesPerFolder, sourceFilesIn, tsFilesUnder,
+} from "./source-files.ts";
 
 /** Every file under `dir`, whatever its extension — `tsFilesUnder` below
  *  sees only `.ts`, and what this guard looks for is the file nobody
@@ -16,16 +18,6 @@ function allFilesUnder(dir: string): string[] {
     const full = join(dir, name);
     return statSync(full).isDirectory() ? allFilesUnder(full) : [full];
   });
-}
-
-function filesUnder(dir: string, suffix: string): string[] {
-  return allFilesUnder(dir).filter((file) => file.endsWith(suffix));
-}
-
-function lineCount(file: string): number {
-  // Matches `wc -l`: counts newline characters, not array elements — a
-  // file ending in a trailing newline must not count one line too many.
-  return readFileSync(file, "utf-8").replace(/\n$/, "").split("\n").length;
 }
 
 const ROOT = join(import.meta.dir, "..", "..");
@@ -47,10 +39,6 @@ const SPLIT_FILE =
   `and make a module in several files a folder named after it with an index.ts (${RULE})`;
 const SPLIT_FOLDER = `split it into subfolders named for what their files are about (${RULE})`;
 
-// Rule 3: directories already over the 15-.ts-file limit, keyed by their
-// path relative to the dashboard root, with the count measured when this
-// list was written.
-
 // Rule 4: top-level test/ directories that group tests by feature rather
 // than by a matching src/ directory name — a deliberate, existing
 // pattern, not drift to clean up.
@@ -66,49 +54,34 @@ function relPath(file: string): string {
 
 describe("dashboard code health", () => {
   const srcFiles = tsFilesUnder(SRC);
-  const testFiles = tsFilesUnder(TEST);
+  // Every source and test file under dashboard/, by the repository's
+  // definition of source: core's test_code_health.py leaves dashboard/ to
+  // this file.
+  const sources = sourceFilesIn(ROOT);
 
   test("the scan visits at least 200 files under src and 300 under test", () => {
-    expect(srcFiles.length).toBeGreaterThanOrEqual(200);
-    expect(testFiles.length).toBeGreaterThanOrEqual(300);
+    expect(sources.filter((f) => f.rel.startsWith("src/")).length).toBeGreaterThanOrEqual(200);
+    expect(sources.filter((f) => f.rel.startsWith("test/")).length).toBeGreaterThanOrEqual(300);
   });
 
-  test("every source file under src is at most 500 lines, unless exempt", () => {
+  test("every source file is at most 500 lines and every test file at most 800, unless exempt", () => {
     const bad: string[] = [];
-    // The stylesheets are source too: the limit is the repository's, for every kind of source.
-    for (const file of [...srcFiles, ...filesUnder(SRC, ".css")]) {
-      const rel = relPath(file);
-      if (EXEMPT_BY_FILENAME.includes(basename(file))) continue;
-      const lines = lineCount(file);
+    for (const { rel, lines, limit } of sources) {
+      if (limit === SOURCE_LINE_LIMIT && EXEMPT_BY_FILENAME.includes(basename(rel))) continue;
       const recorded = OVER_LINE_LIMIT[rel];
       if (recorded !== undefined) {
         if (lines !== recorded) bad.push(`${rel}: ${lines} lines (recorded ${recorded} — update or remove the exception)`);
         continue;
       }
-      if (lines > 500) bad.push(`${rel}: ${lines} lines (limit 500) — ${SPLIT_FILE}`);
+      if (lines > limit) bad.push(`${rel}: ${lines} lines (limit ${limit}) — ${SPLIT_FILE}`);
     }
     expect(bad).toEqual([]);
   });
 
-  test("every test file under test is at most 800 lines", () => {
+  test("every folder holds at most 15 source or test files directly inside it", () => {
     const bad: string[] = [];
-    for (const file of testFiles) {
-      const lines = lineCount(file);
-      if (lines > 800) bad.push(`${relPath(file)}: ${lines} lines (limit 800) — ${SPLIT_FILE}`);
-    }
-    expect(bad).toEqual([]);
-  });
-
-  test("every directory holds at most 15 .ts and .css files directly inside it, unless exempt", () => {
-    const dirs = new Set<string>();
-    for (const file of [...srcFiles, ...testFiles, ...filesUnder(SRC, ".css")]) {
-      dirs.add(join(file, ".."));
-    }
-    const bad: string[] = [];
-    for (const dir of dirs) {
-      const count = readdirSync(dir).filter((name) => /\.(ts|css)$/.test(name) && statSync(join(dir, name)).isFile()).length;
-      const rel = relPath(dir);
-      if (count > 15) bad.push(`${rel}: ${count} files (limit 15) — ${SPLIT_FOLDER}`);
+    for (const [folder, count] of filesPerFolder(sources)) {
+      if (count > FOLDER_FILE_LIMIT) bad.push(`${folder}: ${count} files (limit ${FOLDER_FILE_LIMIT}) — ${SPLIT_FOLDER}`);
     }
     expect(bad).toEqual([]);
   });

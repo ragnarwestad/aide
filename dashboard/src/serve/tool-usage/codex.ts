@@ -23,13 +23,18 @@ const isObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** The windows in `result.rateLimits`: `primary` and `secondary`, each
- *  of which may be null. Both null is an account with no window. */
-export function parseCodexRateLimits(result: unknown): UsageWindow[] {
+ *  of which may be null. Both null is an account with no window. A reply
+ *  with no `rateLimits` object, or a window that is not null and has no
+ *  numeric `usedPercent`, is not a reading: the error says which. */
+export function parseCodexRateLimits(result: unknown): { windows: UsageWindow[] } | { error: string } {
   const limits = isObject(result) ? result.rateLimits : undefined;
-  if (!isObject(limits)) return [];
+  if (!isObject(limits)) return { error: "codex app-server answered account/rateLimits/read without rateLimits." };
   const windows: UsageWindow[] = [];
-  for (const window of [limits.primary, limits.secondary]) {
-    if (!isObject(window) || typeof window.usedPercent !== "number") continue;
+  for (const [label, window] of [["primary", limits.primary], ["secondary", limits.secondary]] as const) {
+    if (window === null || window === undefined) continue;
+    if (!isObject(window) || typeof window.usedPercent !== "number") {
+      return { error: `codex app-server answered a ${label} usage window it could not be read from: ${JSON.stringify(window)}` };
+    }
     const minutes = typeof window.windowDurationMins === "number" ? window.windowDurationMins : 0;
     windows.push({
       name: codexWindowName(minutes),
@@ -37,7 +42,7 @@ export function parseCodexRateLimits(result: unknown): UsageWindow[] {
       ...(typeof window.resetsAt === "number" ? { resetsAt: new Date(window.resetsAt * 1000).toISOString() } : {}),
     });
   }
-  return windows;
+  return { windows };
 }
 
 export type ExchangeReply = { answer: Record<string, unknown> } | { timedOut: true } | { error: string };
@@ -125,8 +130,9 @@ export const RATE_LIMITS_MESSAGES = [
   { id: RATE_LIMITS_REQUEST_ID, method: "account/rateLimits/read" },
 ];
 
-/** The reading. A JSON-RPC error, or no answer in time, is a reading
- *  that failed — never one with no windows. */
+/** The reading. A JSON-RPC error, no answer in time, or an answer whose
+ *  windows cannot be read is a reading that failed — never one with no
+ *  windows. */
 export async function readCodexUsage(
   exchange: UsageExchange,
   bin: string,
@@ -142,5 +148,6 @@ export async function readCodexUsage(
     const message = typeof answer.error.message === "string" ? answer.error.message : JSON.stringify(answer.error);
     return { ...base, windows: [], error: `codex app-server refused account/rateLimits/read: ${message}` };
   }
-  return { ...base, windows: parseCodexRateLimits(answer.result) };
+  const parsed = parseCodexRateLimits(answer.result);
+  return "error" in parsed ? { ...base, windows: [], error: parsed.error } : { ...base, windows: parsed.windows };
 }

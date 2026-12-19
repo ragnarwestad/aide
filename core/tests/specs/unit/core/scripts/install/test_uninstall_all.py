@@ -51,3 +51,23 @@ def test_a_failed_removal_keeps_the_shared_scripts_and_fails(workspace_root, tmp
     assert proc.returncode == 1
     assert shared.exists()
     assert "Failed: opencode" in proc.stdout
+
+
+@pytest.mark.parametrize("tool, config", [
+    ("claude-code", (".claude", "settings.json")),
+    ("codex", (".codex", "hooks.json")),
+])
+def test_hooks_that_cannot_be_removed_keep_what_they_run(workspace_root, tmp_path, tool, config):
+    cfg = tmp_path.joinpath(*config)
+    cfg.parent.mkdir(parents=True)
+    cfg.write_text("{ not json")
+    hook = tmp_path / ".codex" / "hooks" / "aide-guard.sh"
+    hook.parent.mkdir(parents=True)
+    hook.write_text("#!/bin/bash\n")
+    proc, shared = uninstall_all(workspace_root, tmp_path, ["y"] * TOOLS)
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    assert cfg.read_text() == "{ not json"
+    assert shared.exists()
+    assert f"Failed: {tool}" in proc.stdout
+    if tool == "codex":
+        assert hook.exists()

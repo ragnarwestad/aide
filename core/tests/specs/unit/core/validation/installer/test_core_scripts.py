@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from .tool_list import read_tools
 
 # Template placeholders such as {{DOMAIN}} — none may survive into core/scripts.
 PLACEHOLDER_PATTERN = re.compile(r"\{\{[A-Za-z_]+\}\}")
@@ -35,9 +36,10 @@ class TestCoreScriptsAreWellFormed:
         # check above — a syntax error in one of them would reach a user
         # before anything noticed.
         scripts = [workspace_root / "install-all.sh", workspace_root / "uninstall-all.sh"]
-        for tool in ("claude-code", "codex", "copilot"):
-            scripts.append(workspace_root / "core" / "implementations" / tool / "install.sh")
-            scripts.append(workspace_root / "core" / "implementations" / tool / "uninstall.sh")
+        for tool in read_tools(workspace_root):
+            implementation = workspace_root / "core" / "implementations" / tool["implementation"]
+            scripts.append(implementation / "install.sh")
+            scripts.append(implementation / "uninstall.sh")
         for script in scripts:
             assert script.is_file(), f"{script} is missing"
             result = subprocess.run(

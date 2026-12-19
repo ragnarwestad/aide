@@ -9,10 +9,11 @@ import subprocess
 
 import pytest
 
+from .tool_list import REPO_ROOT, read_tools
+
 SYSTEM_PATH = "/usr/bin:/bin"
 
-INSTALLERS = {"claude": "claude-code", "codex": "codex", "copilot": "copilot", "opencode": "opencode",
-              "antigravity": "antigravity"}
+INSTALLERS = {tool["id"]: tool["implementation"] for tool in read_tools(REPO_ROOT)}
 
 # The user's files each install must leave in place: path -> text.
 OWN = {
@@ -43,6 +44,7 @@ def _install(workspace_root, home, ai):
 @pytest.mark.validation
 @pytest.mark.parametrize("ai", sorted(INSTALLERS))
 def test_an_install_keeps_the_users_own_files(workspace_root, tmp_path, ai):
+    assert OWN.get(ai), f"no user files are listed for {ai}: add the ones its install must keep to OWN"
     for path, text in OWN[ai].items():
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / path).write_text(text)

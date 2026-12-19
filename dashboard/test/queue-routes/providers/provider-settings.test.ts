@@ -309,6 +309,16 @@ describe("what a provider's folders have to be", () => {
     expect(readFileSync(file, "utf-8")).toBe(before);
   });
 
+  test("a Codex provider logs in under its shadow home first: a CODEX_HOME that is another's shadow home is refused", async () => {
+    const { base } = serve();
+    const shared = folder();
+    const shadow = join(folder(), "a");
+    expect((await post(base, ADD, { tool: "codex", name: "Codex-a", codexHome: shared, shadowHome: shadow })).status).toBe(200);
+    const res = await post(base, ADD, { tool: "codex", name: "Codex-b", codexHome: shadow });
+    expect(res.status).toBe(400);
+    expect(await errorOf(res)).toContain(`Codex-a already logs in under ${shadow}`);
+  });
+
   test("a shadow home is prepared when it is saved, and two on one CODEX_HOME share its sessions (AC-16)", async () => {
     const { base } = serve();
     const shared = folder();

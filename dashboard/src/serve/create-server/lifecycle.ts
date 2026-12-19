@@ -124,7 +124,7 @@ export function startToolChecks(w: Wiring): void {
   ]);
   watchScheduleFaults({ projects: () => w.allowed, entries: (project) => w.scheduleStore.list(project), defaults: () => queue.defaults });
   if (!opts.checkToolsOnStart) return;
-  void checkAllTools(w.toolReadings, { providers: () => queue.defaults.providers, scriptDir: runnerScriptDir(opts) }).catch(() => {
+  void checkAllTools(w.toolReadings, { providers: () => queue.defaults.providers, scriptDir: runnerScriptDir(opts), run: opts.toolCheckRun }).catch(() => {
     // Same best effort: a check that could not run leaves the tab
     // reading "not checked yet", which is true.
   });

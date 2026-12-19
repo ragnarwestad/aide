@@ -1,7 +1,7 @@
 // A step's run log: what `aide-run-spec` writes to stderr, kept beside the
 // step's transcript. The write side (the spawn) and the read side
 // (`jobDetailView`) import this file, so the two cannot disagree about the name.
-import { writeFileSync } from "node:fs";
+import { openSync, writeFileSync } from "node:fs";
 
 export const RUN_LOG_MAX_BYTES = 1024 * 1024;
 
@@ -12,10 +12,12 @@ export const runLogPath = (streamFile: string): string => `${streamFile.replace(
  *  pictures an implement took of the pages it changed. `screenshots.sh` names it the same way. */
 export const screenshotsDir = (streamFile: string): string => `${streamFile.replace(/\.stream\.jsonl$/, "")}.screenshots`;
 
-/** Empty the step's log and open it for the spawn: Bun writes from byte 0
- *  without truncating, so a shorter log would end in the tail of an earlier one. */
-export function openRunLog(streamFile: string): ReturnType<typeof Bun.file> {
+/** Start the step's log with `lines` (what the board noted while setting
+ *  the step up) and open it for the spawn to append to: an earlier
+ *  attempt's text is gone, and the runner's own lines follow the board's.
+ *  The caller closes the descriptor once the spawn holds its own. */
+export function openRunLog(streamFile: string, lines: string[] = []): number {
   const path = runLogPath(streamFile);
-  writeFileSync(path, "");
-  return Bun.file(path);
+  writeFileSync(path, lines.map((line) => `${line}\n`).join(""));
+  return openSync(path, "a");
 }

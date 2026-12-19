@@ -203,7 +203,9 @@ def verify_one(args, case, labelled, scratch):
     with Case(args, case, scratch) as c:
         text = prompt("verify_prompt", str(c.description), c.fork, "main", replies.numbered([f["text"] for f in known]), HEADLESS)
         (c.out / "prompt-verify").write_text(text)
-        decided = replies.decisions(turn(args.tool, args.model, text, c.tree, c.out / "verify"), len(known))
+        decided = replies.measured_decisions(turn(args.tool, args.model, text, c.tree, c.out / "verify"), len(known))
+    if decided is None:
+        return c.spec, None
     return c.spec, {f["id"]: decided[n] for n, f in enumerate(known, 1)}
 
 
@@ -232,11 +234,13 @@ def report_review(args, labelled, results):
 
 def report_verify(args, labelled, results):
     by_id = {f["id"]: f for f in labelled}
-    decided = {fid: d for _, found in results for fid, d in found.items()}
+    decided = {fid: d for _, found in results if found is not None for fid, d in found.items()}
     score = replies.verify_score([by_id[i] for i in decided], decided)
     head = (f"Verify {args.tool} {args.model}: kept {score['real kept']} of {score['real']} real, dropped "
             f"{score['false dropped']} of {score['false']} false, kept {score['unclear kept']} of {score['unclear']} unclear.")
     lines = [f"- {by_id[i]['verdict']:7} {d[0]:4} {i}" + (f": {d[1]}" if d[1] else "") for i, d in sorted(decided.items())]
+    lines += [f"- {spec}: not measured, the reply is empty or has no keep or drop line"
+              for spec, found in results if found is None]
     return head, lines
 
 

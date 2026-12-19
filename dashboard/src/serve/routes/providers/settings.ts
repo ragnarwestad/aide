@@ -8,7 +8,7 @@ import { trimmedText as text } from "../../serve-helpers/http.ts";
 import { accessSync, constants, existsSync, mkdirSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import {
-  NORMAL_CLAUDE_DIR, NORMAL_CODEX_HOME, asProviderTool, autoCompactError, expandDir, providerFields, providerKeyFrom,
+  NORMAL_CLAUDE_DIR, NORMAL_CODEX_HOME, asProviderTool, autoCompactError, expandDir, loginFolder, providerFields, providerKeyFrom,
   providerNameError, providerUses, type Provider, type ProviderField,
 } from "../../../queue/providers/index.ts";
 import { PROVIDERS_ADD_ROUTE, PROVIDERS_EDIT_ROUTE, PROVIDERS_REMOVE_ROUTE, PROVIDERS_SWITCH_ROUTE } from "../../../render";
@@ -80,12 +80,15 @@ function readRuntime(tool: Provider["tool"], asked: Record<string, unknown>, hom
   return out;
 }
 
+/** The folder a tool logs in under when a provider names none. */
+const NORMAL_LOGIN_DIR: Partial<Record<Provider["tool"], string>> = { claude: NORMAL_CLAUDE_DIR, codex: NORMAL_CODEX_HOME };
+
 /** The folder a provider's login lives in, expanded: what two providers of
- *  one tool must not share. */
+ *  one tool must not share. The folder its login command is given, else
+ *  the tool's own; a tool with no login folder has one login, its name. */
 function loginOf(provider: Provider, home: string): string {
-  if (provider.tool === "claude") return expandDir(provider.configDir || NORMAL_CLAUDE_DIR, home);
-  if (provider.tool === "codex") return expandDir(provider.shadowHome || provider.codexHome || NORMAL_CODEX_HOME, home);
-  return provider.tool;
+  const dir = loginFolder(provider)?.path ?? NORMAL_LOGIN_DIR[provider.tool];
+  return dir ? expandDir(dir, home) : provider.tool;
 }
 
 /** The fields a tool has, read off the body and checked: written from `/`

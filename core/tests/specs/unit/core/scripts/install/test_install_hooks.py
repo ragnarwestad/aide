@@ -54,7 +54,7 @@ def _bash_groups(commands):
     return [{"matcher": "Bash", "hooks": [{"type": "command", "timeout": 10, "command": c}]} for c in commands]
 
 
-def _run(workspace_root, home, tool, function, existing=None):
+def _run(workspace_root, home, tool, function, existing=None, ok=True, path=None):
     spec = TOOLS[tool]
     cfg = home.joinpath(*spec["config"])
     if existing is not None:
@@ -63,11 +63,12 @@ def _run(workspace_root, home, tool, function, existing=None):
     aide = workspace_root.joinpath("core", "implementations", *spec["aide"])
     pattern = spec["pattern"]
     result = subprocess.run(
-        ["bash", "-c", f'set -e; source "$1"; {function} "$2" "$3" "${pattern}"', "bash",
+        [shutil.which("bash"), "-c", f'set -e; source "$1"; {function} "$2" "$3" "${pattern}"', "bash",
          str(workspace_root / "core" / "scripts" / "_install-hooks.sh"), str(aide), str(cfg)],
-        capture_output=True, text=True, env={**os.environ, "HOME": str(home)}, timeout=10,
+        capture_output=True, text=True, timeout=10,
+        env={**os.environ, "HOME": str(home), **({"PATH": path} if path else {})},
     )
-    assert result.returncode == 0, result.stderr
+    assert (result.returncode == 0) == ok, result.stdout + result.stderr
     return cfg, result
 
 
@@ -143,3 +144,21 @@ def test_uninstall_keeps_a_settings_file_with_other_keys_AC_3(workspace_root, tm
     _run(workspace_root, tmp_path, "claude", "install_aide_hooks", {"model": "opus"})
     cfg, _ = _run(workspace_root, tmp_path, "claude", "uninstall_aide_hooks")
     assert json.loads(cfg.read_text()) == {"model": "opus", "hooks": {}}
+
+
+# An uninstall that cannot take Aide's hooks out says so by failing: the
+# hooks left behind still run the scripts the caller would otherwise delete.
+def test_uninstall_fails_and_leaves_a_file_that_is_not_json(workspace_root, tmp_path):
+    cfg, result = _run(workspace_root, tmp_path, "codex", "uninstall_aide_hooks", "{ not json,\n", ok=False)
+    assert cfg.read_text() == "{ not json,\n"
+    assert "⚠️" in result.stdout
+
+
+def test_uninstall_fails_and_leaves_the_file_without_jq(workspace_root, tmp_path):
+    tools = tmp_path / "tools"
+    tools.mkdir()
+    for name in ("cmp", "rm"):
+        (tools / name).symlink_to(shutil.which(name))
+    home = tmp_path / "home"
+    cfg, _ = _run(workspace_root, home, "codex", "uninstall_aide_hooks", USER, ok=False, path=str(tools))
+    assert json.loads(cfg.read_text()) == USER

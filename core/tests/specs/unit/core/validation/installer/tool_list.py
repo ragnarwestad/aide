@@ -4,6 +4,10 @@ import shutil
 
 FIELDS = ("id", "implementation", "cli", "name", "row", "upgrade", "install")
 
+# The repository this test file sits in, for tests that parametrize over the
+# catalogue when they are collected, before any fixture exists.
+REPO_ROOT = Path(__file__).resolve().parents[7]
+
 
 def read_tools(root: Path):
     rows = []

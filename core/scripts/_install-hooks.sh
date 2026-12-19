@@ -8,7 +8,8 @@
 # out and adds the current ones from the repository; an uninstall takes them
 # out. Every other hook and every other key stays as the user wrote it.
 # The merge needs jq; without it, or when the file is not JSON, the file is
-# left untouched.
+# left untouched. An install then goes on; an uninstall fails, since the
+# hooks left in the file still run the scripts its caller would remove.
 
 # Codex: the shared command rules, and the scripts an earlier install put in
 # ~/.codex/hooks/.
@@ -30,8 +31,8 @@ _AIDE_HOOKS_STRIP='
 _aide_hooks_readable() {
   local config="$1" label="$2"
   if ! command -v jq &> /dev/null; then
-    echo "   ⚠️  $label has content of your own, and merging aide's hooks needs jq;"
-    echo "      left as it is (brew install jq, then install again)"
+    echo "   ⚠️  $label has content of your own, and changing aide's hooks there needs jq;"
+    echo "      left as it is (brew install jq, then run this again)"
     return 1
   fi
   if ! jq -e 'type == "object"' "$config" &> /dev/null; then
@@ -66,6 +67,7 @@ install_aide_hooks() {
 # uninstall_aide_hooks <aide hooks file> <config> <pattern>
 #
 # A file left with no hooks and nothing but a description is removed.
+# Returns 1 when aide's hooks could not be taken out of the file.
 uninstall_aide_hooks() {
   local aide="$1" config="$2" pattern="$3" label stripped
   label="$(_aide_hooks_label "$config")"
@@ -78,7 +80,7 @@ uninstall_aide_hooks() {
     echo "   ✅ Removed: $label"
     return 0
   fi
-  _aide_hooks_readable "$config" "$label" || return 0
+  _aide_hooks_readable "$config" "$label" || return 1
   stripped="$(jq --arg pattern "$pattern" "$_AIDE_HOOKS_STRIP" "$config")"
   if [ "$(jq '(.hooks | length) == 0 and ((keys - ["hooks", "description"]) | length) == 0' <<< "$stripped")" = true ]; then
     rm "$config"

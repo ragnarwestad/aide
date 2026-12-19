@@ -2,7 +2,7 @@
 // under `sessions/` in CODEX_HOME, else in `.codex` in the home folder. The
 // rule `codex_provider_limit` follows in bash
 // (`core/scripts/lib/run-spec/turn/provider-limit.sh`), pinned by
-// `test/serve/spec-views/codex-sessions.test.ts`, which reads both sides.
+// `test/serve/spec-views/codex-sessions.test.ts`, which runs both sides.
 import { readdirSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, join } from "node:path";

@@ -6,7 +6,7 @@ import { dirname } from "node:path";
 import { spawnEnv } from "../tool-path.ts";
 import { scriptArgv } from "../../integrations/script-argv.ts";
 import { homedir } from "node:os";
-import { mkdirSync } from "node:fs";
+import { closeSync, mkdirSync } from "node:fs";
 import { DEFAULT_SCHEDULE_OUTPUT_ROOT, scheduleRunOutputDir } from "../../queue/schedule.ts";
 import type { Job, WorkflowStep } from "../../queue/queue.ts";
 import type { SpawnResult, Spawner } from "../../queue/runner";
@@ -14,6 +14,7 @@ import { groupBranchForJob } from "../../queue/execution-groups";
 import { runnerArgv } from "../serve-helpers";
 import { analysisSessionToResume, archiveFailureContext, launchProviders, previousAttemptContext, stepTool } from "../serve-helpers/runner-argv.ts";
 import { openRunLog } from "../../queue/runner/run-log-path.ts";
+import { formatRunLogLine } from "../../queue/parse-stream/step-log.ts";
 import { noteStartedGroup } from "../../queue/job-rules/started-groups.ts";
 import { isSignallablePid } from "../../integrations/signal-group.ts";
 import { PICK_PARTS } from "../../queue/providers/side-tools.ts";
@@ -61,25 +62,34 @@ function startStep(ctx: RunnerSetupContext, runnerBin: string, l: StepLaunch): S
 
 /** Starts `aide-run-spec` for the step, detached in its own group. */
 function spawnRunner(ctx: RunnerSetupContext, runnerBin: string, l: StepLaunch): SpawnResult {
-  const env = stepEnv(ctx, l);
-  const proc = Bun.spawn({
-    cmd: scriptArgv(runnerArgv(l.launchJob, l.step, l.resultFile, runnerOptions(ctx, runnerBin, l), l.sessionId, l.streamFile)),
-    env,
-    detached: true,
-    // stdout is ignored (the result FILE is the contract), but
-    // stderr goes to the step's own run log: when the runner died
-    // mid-job the first time, nothing on this machine said why, and
-    // the job page shows it in the step's Log.
-    stdio: ["ignore", "ignore", openRunLog(l.streamFile)],
-  });
+  const notes: string[] = [];
+  const env = stepEnv(ctx, l, notes);
+  const clock = new Date().toTimeString().slice(0, 8);
+  const log = openRunLog(l.streamFile, notes.map((note) => formatRunLogLine(clock, 0, note)));
+  let proc: ReturnType<typeof Bun.spawn>;
+  try {
+    proc = Bun.spawn({
+      cmd: scriptArgv(runnerArgv(l.launchJob, l.step, l.resultFile, runnerOptions(ctx, runnerBin, l), l.sessionId, l.streamFile)),
+      env,
+      detached: true,
+      // stdout is ignored (the result FILE is the contract), but
+      // stderr goes to the step's own run log: when the runner died
+      // mid-job the first time, nothing on this machine said why, and
+      // the job page shows it in the step's Log.
+      stdio: ["ignore", "ignore", log],
+    });
+  } finally {
+    closeSync(log);
+  }
   proc.unref();
   if (isSignallablePid(proc.pid)) noteStartedGroup(l.job.project, proc.pid);
   return { pid: proc.pid, pgid: proc.pid };
 }
 
 /** The step's environment: this server's own reporting address, the
- *  folders its sandbox protects, and a schedule run's output folder. */
-function stepEnv(ctx: RunnerSetupContext, l: StepLaunch): Env {
+ *  folders its sandbox protects, and a schedule run's output folder.
+ *  What the step's run log should say about its setup goes in `notes`. */
+function stepEnv(ctx: RunnerSetupContext, l: StepLaunch, notes: string[]): Env {
   const { job, step } = l;
   // `aide-emit-run` reports each TDD phase and is
   // inert unless `AIDE_RUN_URL` says where — so a headless step
@@ -116,12 +126,12 @@ function stepEnv(ctx: RunnerSetupContext, l: StepLaunch): Env {
     ...(ctx.dashboardCheckoutRoot ? { AIDE_CHECKOUT_ROOT: ctx.dashboardCheckoutRoot } : {}),
     ...(ctx.queueMirrorPath ? { AIDE_QUEUE_MIRROR: ctx.queueMirrorPath } : {}),
   };
-  addProviderHomes(env, l);
+  addProviderHomes(env, l, notes);
   if (step === "schedule") env.AIDE_SCHEDULE_OUTPUT_DIR = makeScheduleOutputDir(ctx, job);
   return env;
 }
 
-function addProviderHomes(env: Env, l: StepLaunch): void {
+function addProviderHomes(env: Env, l: StepLaunch, notes: string[]): void {
   const { defaults } = l;
   // Every folder a provider keeps a login in, so the runner's sandbox
   // keeps a step from writing to any of their settings.
@@ -129,11 +139,13 @@ function addProviderHomes(env: Env, l: StepLaunch): void {
   if (folders.claude.length) env.AIDE_CLAUDE_CONFIG_DIRS = folders.claude.join("\n");
   if (folders.codex.length) env.AIDE_CODEX_HOMES = folders.codex.join("\n");
   // A Codex step on a provider with a shadow home links in whatever the
-  // shared CODEX_HOME gained since it was saved. A conflict is left: the
-  // step runs on its login without the shared sessions.
+  // shared CODEX_HOME gained since it was saved. A conflict is written to
+  // the step's run log and left: the step runs on its login without the
+  // shared sessions.
   const provider = defaults.providers?.[l.providers[l.step] ?? ""];
   if (provider?.tool === "codex" && provider.shadowHome) {
-    prepareShadowHome(expandDir(provider.codexHome || NORMAL_CODEX_HOME, homedir()), expandDir(provider.shadowHome, homedir()));
+    const conflict = prepareShadowHome(expandDir(provider.codexHome || NORMAL_CODEX_HOME, homedir()), expandDir(provider.shadowHome, homedir()));
+    if (conflict) notes.push(`the shadow home of ${provider.name} was not prepared, so the step runs without the shared sessions: ${conflict}`);
   }
 }
 

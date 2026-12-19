@@ -170,27 +170,20 @@ install_mise_declared_tools() {
   done
 }
 
+# Removes what the current checkout lists and what the installed manifest
+# records, so a file an older install wrote goes too; a recorded path that
+# is absolute or climbs out with .. is never followed.
 uninstall_common_bin() {
-  local s
-  for s in $COMMON_BIN_SCRIPTS; do
-    if [ -f "$HOME/.local/bin/$s" ]; then
-      rm "$HOME/.local/bin/$s"
-      echo "   ✅ Removed: ~/.local/bin/$s"
-    fi
-  done
-  for s in $COMMON_BIN_HOOK_SCRIPTS; do
-    if [ -f "$HOME/.local/bin/hooks/$s" ]; then
-      rm "$HOME/.local/bin/hooks/$s"
-      echo "   ✅ Removed: ~/.local/bin/hooks/$s"
-    fi
-  done
-  for s in $COMMON_BIN_LIB_SCRIPTS; do
-    if [ -f "$HOME/.local/bin/lib/$s" ]; then
-      rm "$HOME/.local/bin/lib/$s"
-      echo "   ✅ Removed: ~/.local/bin/lib/$s"
-    fi
-  done
-  rm -f "$HOME/.local/bin/$_BIN_MANIFEST_NAME"
+  local bin="$HOME/.local/bin" path
+  while IFS= read -r path; do
+    [ -n "$path" ] || continue
+    case "$path" in /*|*..*) continue ;; esac
+    [ -f "$bin/$path" ] || continue
+    rm -f "$bin/$path"
+    echo "   ✅ Removed: ~/.local/bin/$path"
+  done < <({ _bin_installed_paths; _bin_previous_paths; } | awk '!seen[$0]++')
+  [ -d "$bin/lib" ] && find "$bin/lib" -mindepth 1 -type d -empty -delete
+  rm -f "$bin/$_BIN_MANIFEST_NAME"
 }
 
 # --- PATH for non-interactive shells ------------------------------

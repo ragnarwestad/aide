@@ -75,6 +75,9 @@ export interface ServerOptions {
    *  provider's usage, at start, on `usagePollMs` and when a provider is
    *  saved. */
   checkToolsOnStart?: boolean;
+  /** Test seam: the process launcher the tool checks run their commands
+   *  with, at start and before a job. Unset runs the real commands. */
+  toolCheckRun?: typeof import("./process").runProcess;
   queueDefaults?: QueueDefaults;
   /** Path to `aide-run-spec`. Without it the queue only stores jobs —
    *  nothing is ever started, and the page says so. */

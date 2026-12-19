@@ -146,16 +146,27 @@ describe("what uses a provider", () => {
 
 describe("whether two providers share sessions", () => {
   test("one provider shares with itself; two Codex providers share on one CODEX_HOME (AC-16)", () => {
-    expect(sharesSessions("Claude", "Claude", PROVIDERS)).toBe(true);
-    expect(sharesSessions("Codex-a", "Codex-b", PROVIDERS)).toBe(true);
-    expect(sharesSessions("Codex-a", "Codex-own", PROVIDERS)).toBe(false);
-    expect(sharesSessions("Claude", "Claude-Capra", PROVIDERS)).toBe(false);
-    expect(sharesSessions("Claude", "Codex", PROVIDERS)).toBe(false);
+    expect(sharesSessions("Claude", "Claude", PROVIDERS, "/home/me")).toBe(true);
+    expect(sharesSessions("Codex-a", "Codex-b", PROVIDERS, "/home/me")).toBe(true);
+    expect(sharesSessions("Codex-a", "Codex-own", PROVIDERS, "/home/me")).toBe(false);
+    expect(sharesSessions("Claude", "Claude-Capra", PROVIDERS, "/home/me")).toBe(false);
+    expect(sharesSessions("Claude", "Codex", PROVIDERS, "/home/me")).toBe(false);
   });
 
   test("a provider no longer configured shares with nothing (AC-16)", () => {
-    expect(sharesSessions("Gone", "Codex", PROVIDERS)).toBe(false);
-    expect(sharesSessions(undefined, "Codex", PROVIDERS)).toBe(false);
+    expect(sharesSessions("Gone", "Codex", PROVIDERS, "/home/me")).toBe(false);
+    expect(sharesSessions(undefined, "Codex", PROVIDERS, "/home/me")).toBe(false);
+  });
+
+  test("two spellings of one CODEX_HOME share; two folders do not", () => {
+    const codex = (name: string, codexHome?: string): Provider => ({ name, tool: "codex", ...(codexHome ? { codexHome } : {}) });
+    const shares = (first?: string, second?: string): boolean =>
+      sharesSessions("A", "B", { A: codex("A", first), B: codex("B", second) }, "/home/me");
+    expect(shares("~/.codex", "/home/me/.codex")).toBe(true);
+    expect(shares("~/.codex", "~/.codex/")).toBe(true);
+    expect(shares(undefined, "/home/me//.codex")).toBe(true);
+    expect(shares("~/.codex", "~/.codex-other")).toBe(false);
+    expect(shares("~/.codex", "/elsewhere/.codex")).toBe(false);
   });
 });
 

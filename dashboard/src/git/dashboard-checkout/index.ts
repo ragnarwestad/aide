@@ -157,7 +157,8 @@ export async function ensureDashboardCheckout(run: GitRunner, req: EnsureRequest
   const target = { dir: code, label: "checkout", ownTop: req.personDir, personEntry: req.personDir };
   const prepared = await prepareClone(run, target, req.mayClone ?? false, false);
   if (typeof prepared !== "string") return prepared;
-  await excludeDerivedManifest(run, code);
+  const unexcluded = await excludeDerivedManifest(run, code, req.project);
+  if (unexcluded) return { ok: false, error: unexcluded, cloned: prepared === "cloned" };
   if (prepared === "usable") await bringUpToDate(run, code, req.wait);
   // `.aide/config` is gitignored, so `git clone` never carries it —
   // without this the dashboard's own checkout would have no
@@ -177,7 +178,10 @@ export async function ensureDashboardCheckout(run: GitRunner, req: EnsureRequest
   // path out of it and run archive against the wrong checkout.
   const personConfig = join(req.personDir, ".aide", "config");
   const personConfigText = existsSync(personConfig) ? readFileSync(personConfig, "utf-8") : null;
-  await carryManifest(run, { code, personDir: req.personDir, settingsFile: dashboardSettingsFile(req.base, req.project) });
+  const uncarried = await carryManifest(run, {
+    code, personDir: req.personDir, settingsFile: dashboardSettingsFile(req.base, req.project), project: req.project,
+  });
+  if (uncarried) return { ok: false, error: uncarried, cloned: prepared === "cloned" };
   linkWorktreePaths(req.personDir, code);
 
   const located = await locateSpecs(run, req, code, prepared === "cloned");

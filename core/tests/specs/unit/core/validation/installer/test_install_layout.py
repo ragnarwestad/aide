@@ -254,3 +254,32 @@ class TestInstallRemovesWhatItNoLongerHas:
 
         assert result.returncode == 0, result.stderr
         assert not stale.parent.exists()
+
+
+class TestUninstallRemovesWhatWasInstalled:
+    def test_the_installed_record_decides_and_unsafe_or_unrelated_files_stay(
+        self, workspace_root, tmp_path,
+    ):
+        assert _source_install_bin(workspace_root, tmp_path, "install_common_bin").returncode == 0
+        bin_dir = tmp_path / ".local" / "bin"
+        retired = bin_dir / "aide-retired"
+        retired_lib = bin_dir / "lib" / "retired" / "part.sh"
+        outside = tmp_path / ".local" / "outside.sh"
+        absolute = tmp_path / "absolute.sh"
+        unrelated = bin_dir / "someone-elses-tool"
+        retired_lib.parent.mkdir(parents=True)
+        for f in (retired, retired_lib, outside, absolute, unrelated):
+            f.write_text("#!/bin/bash\n")
+        manifest = bin_dir / ".aide-installed-manifest"
+        manifest.write_text(
+            manifest.read_text() + f"aide-retired\nlib/retired/part.sh\n../outside.sh\n{absolute}\n"
+        )
+
+        result = _source_install_bin(workspace_root, tmp_path, "uninstall_common_bin")
+
+        assert result.returncode == 0, result.stderr
+        assert not retired.exists()
+        assert not retired_lib.parent.exists()
+        assert not (bin_dir / "aide-run-spec").exists()
+        assert not manifest.exists()
+        assert outside.is_file() and absolute.is_file() and unrelated.is_file()

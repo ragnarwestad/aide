@@ -44,6 +44,16 @@ def decisions(text, count):
     return decided
 
 
+def measured_decisions(text, count):
+    """As decisions(), or None for a reply that measures nothing: one with no keep or drop line for any of defects
+    1..count, as a timed-out, empty or unreadable reply is. A reply that decides some of them is measured, and the
+    rest keep the runner's NO_LINE default."""
+    decided = decisions(text, count)
+    if all(decision == NO_LINE for decision in decided.values()):
+        return None
+    return decided
+
+
 def verify_score(findings, decided):
     """Counts of what a verification did with labelled findings: real kept, false dropped, and the rest."""
     score = {"real": 0, "real kept": 0, "false": 0, "false dropped": 0, "unclear": 0, "unclear kept": 0}

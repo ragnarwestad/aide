@@ -9,7 +9,7 @@ import time
 
 import pytest
 
-from .conftest import SCRIPT_DIR, WORKSPACE, git, judge_says, snapshot, write
+from .conftest import SCRIPT_DIR, WORKSPACE, commit, git, judge_says, snapshot, write
 
 PLAN = """# Plan
 
@@ -139,6 +139,15 @@ def test_an_aide_commit_whose_runner_has_no_worktree_base_is_refused_before_anyt
     old = make_aide_repo(takes_worktree_base=False, name="aide-old")
 
     refused(world, capsys, replay_main, world.argv("4-replayed", commit_=old.new, extra=("--aide-repo", str(old.path))), "--worktree-base")
+
+
+def test_a_tool_the_aide_commits_runner_cannot_run_is_refused_before_any_model_runs(world, replay_main, capsys):
+    tools = world.aide.path / "core" / "scripts" / "lib" / "runnable-tools.json"
+    write(tools, json.dumps({"runnableTools": ["claude"]}))
+    sha = commit(world.aide.path, message="Aide v3")
+
+    refused(world, capsys, replay_main, world.argv("4-replayed", analyze=("codex", "gpt-6.1-sol"), implement=None,
+                                                   commit_=sha), "codex")
 
 
 def test_an_aide_commit_the_repository_does_not_know_is_refused_before_anything_is_copied(world, replay_main, capsys):

@@ -46,11 +46,6 @@ def suites_after_repair(paths):
     return suites_for(paths)
 
 
-def commands_for(paths):
-    suites = suites_for(paths)
-    return None if suites == FULL else [SUITES[name] for name in suites]
-
-
 def _names_the_dashboard_folder(tree):
     # A bare string statement is a docstring or a comment in disguise, never code.
     bare = {id(node.value) for node in ast.walk(tree) if isinstance(node, ast.Expr)}

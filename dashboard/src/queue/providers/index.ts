@@ -182,19 +182,33 @@ export function providerUses(
 
 /** Whether a step on `a` can continue a session `b` started: the same
  *  provider, or two Codex providers with one `CODEX_HOME`, which a shadow
- *  home lets each have a login of its own beside. A provider no longer
- *  configured shares with nothing. */
+ *  home lets each have a login of its own beside. The homes are compared
+ *  as folders, `~/` read against `home`, so two spellings of one folder
+ *  share. A provider no longer configured shares with nothing. */
 export function sharesSessions(
   a: string | undefined,
   b: string | undefined,
   providers: Record<string, Provider> | undefined,
+  home: string,
 ): boolean {
   const first = a ? providers?.[a] : undefined;
   const second = b ? providers?.[b] : undefined;
   if (!a || !b || !first || !second) return false;
   if (a === b) return true;
-  return first.tool === "codex" && second.tool === "codex"
-    && (first.codexHome || NORMAL_CODEX_HOME) === (second.codexHome || NORMAL_CODEX_HOME);
+  const folder = (p: Provider): string => normalDir(expandDir(p.codexHome || NORMAL_CODEX_HOME, home));
+  return first.tool === "codex" && second.tool === "codex" && folder(first) === folder(second);
+}
+
+/** An absolute path with `.`, `..`, doubled and trailing slashes taken
+ *  out, by text alone: nothing on disk is read or made. */
+function normalDir(dir: string): string {
+  const parts: string[] = [];
+  for (const part of dir.split("/")) {
+    if (part === "" || part === ".") continue;
+    if (part === "..") parts.pop();
+    else parts.push(part);
+  }
+  return `/${parts.join("/")}`;
 }
 
 /** Every provider's own folders, expanded, for the sandbox to protect: the

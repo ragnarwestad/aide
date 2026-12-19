@@ -40,6 +40,18 @@ def export_aide(aide_repo, commit, dest):
     return core, sha
 
 
+def check_runnable_tools(core, commit, tools):
+    """Refusal when the exported runner's runnable-tools.json does not list one of `tools`."""
+    listing = Path(core) / "scripts" / "lib" / "runnable-tools.json"
+    # A runner from before runnable-tools.json takes every tool replay supports.
+    if not listing.is_file():
+        return
+    missing = sorted(set(tools) - set(json.loads(listing.read_text()).get("runnableTools", [])))
+    if missing:
+        raise Refusal(f"the runner of the Aide commit {commit} cannot run {', '.join(missing)}: its runnable-tools.json "
+                      "does not list it")
+
+
 def copy_skills(core, dest, skip=()):
     for skill in sorted((core / "skills").iterdir()):
         if skill.is_dir() and skill.name not in skip:

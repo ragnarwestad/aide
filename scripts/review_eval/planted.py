@@ -81,15 +81,6 @@ def _judged(answer, count):
     return {n for n, m in replies.matches(answer, count, {JUDGE_ID}).items() if m == JUDGE_ID}
 
 
-def _decided(reply, count):
-    """What the verification decided for findings 1..count, or None for a reply with no keep or drop line for any
-    of them: an error or an empty reply decides nothing."""
-    decided = replies.decisions(reply, count)
-    if all(decision == replies.NO_LINE for decision in decided.values()):
-        return None
-    return decided
-
-
 def score_case(case, review_reply, verify_reply=None, judge_answer=None):
     """A case's figures from what the review, the verification and the judge answered; `error` says why a figure is
     NOT_MEASURED, or, alone, why the case has none."""
@@ -99,7 +90,7 @@ def score_case(case, review_reply, verify_reply=None, judge_answer=None):
     errors = []
     verified = None
     if defects:
-        verified = _decided(verify_reply, len(defects))
+        verified = replies.measured_decisions(verify_reply, len(defects))
         if verified is None:
             errors.append("the verification's reply is empty or has no keep or drop line")
     if case["kind"] == "clean":

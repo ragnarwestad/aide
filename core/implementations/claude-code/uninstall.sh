@@ -58,8 +58,14 @@ echo ""
 # 8. Remove aide's hooks from ~/.claude/settings.json
 echo "8️⃣  Removing aide's hooks from ~/.claude/settings.json..."
 
-uninstall_aide_hooks "$SCRIPT_DIR/hooks.json" "$HOME/.claude/settings.json" \
-  "$AIDE_HOOKS_PATTERN_CLAUDE"
+if ! uninstall_aide_hooks "$SCRIPT_DIR/hooks.json" "$HOME/.claude/settings.json" \
+  "$AIDE_HOOKS_PATTERN_CLAUDE"; then
+  echo ""
+  echo "⚠️  Uninstall not complete: aide's hooks are still in ~/.claude/settings.json,"
+  echo "   and they run the shared scripts in ~/.local/bin/. Fix the file (or install jq),"
+  echo "   then run this again."
+  exit 1
+fi
 
 echo ""
 

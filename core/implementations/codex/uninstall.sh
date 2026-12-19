@@ -41,11 +41,15 @@ echo ""
 # 3. Remove Codex hooks
 echo "3️⃣  Removing Codex hooks..."
 
-uninstall_aide_hooks "$SCRIPT_DIR/hooks/hooks.json" "$HOME/.codex/hooks.json" \
-  "$AIDE_HOOKS_PATTERN_CODEX"
-
-rm -f "$HOME/.codex/hooks/"aide-*.sh
-echo "   ✅ Removed: ~/.codex/hooks/aide-*.sh"
+hooks_kept=""
+if uninstall_aide_hooks "$SCRIPT_DIR/hooks/hooks.json" "$HOME/.codex/hooks.json" \
+  "$AIDE_HOOKS_PATTERN_CODEX"; then
+  rm -f "$HOME/.codex/hooks/"aide-*.sh
+  echo "   ✅ Removed: ~/.codex/hooks/aide-*.sh"
+else
+  hooks_kept=1
+  echo "   ⚠️  Kept: ~/.codex/hooks/aide-*.sh, which the hooks left in ~/.codex/hooks.json still run"
+fi
 
 echo ""
 
@@ -68,6 +72,12 @@ echo ""
 echo "   Codex config:"
 echo "      rm -rf ~/.codex"
 echo ""
+
+if [ -n "$hooks_kept" ]; then
+  echo "⚠️  Uninstall not complete: aide's hooks are still in ~/.codex/hooks.json."
+  echo "   Fix the file (or install jq), then run this again."
+  exit 1
+fi
 
 echo "✅ Uninstallation complete!"
 echo ""

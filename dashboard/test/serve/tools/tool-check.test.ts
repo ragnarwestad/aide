@@ -590,26 +590,17 @@ describe("the check before a job starts", () => {
 });
 
 describe("when a server runs the checks at all", () => {
-  // The guard this file exists to keep. A default of "on" had every
-  // served fixture in the suite spawn four real CLIs; a test that never
-  // mentions these tools must not be able to start them.
-  test("createServer runs nothing unless it was asked", async () => {
+  // Whether a server checks is proven by what it runs, in
+  // tool-check-opt-in.test.ts. This guard is about how it decides: by its
+  // one flag, never by sniffing the environment, since `BUN_TEST` is not
+  // set the way one would assume.
+  test("the decision reads no BUN_TEST", async () => {
     const read = (file: string) => Bun.file(new URL(`../../../src/serve/${file}`, import.meta.url)).text();
-    const [serve, lifecycle, services] = await Promise.all([
+    const sources = await Promise.all([
       read("serve.ts"),
       read("create-server/lifecycle.ts"),
       read("create-server/services.ts"),
     ]);
-    // Asked for by one flag and nothing else: no environment sniffing,
-    // since `BUN_TEST` is not set the way one would assume.
-    expect(lifecycle).toContain("if (!opts.checkToolsOnStart) return;");
-    // The check before a job starts is behind the same one flag.
-    expect(services).toMatch(/opts\.checkToolsOnStart \? toolRechecker\(/);
-    for (const source of [serve, lifecycle, services]) expect(source).not.toContain("BUN_TEST");
-  });
-
-  test("the CLI is the one caller that asks", async () => {
-    const cli = await Bun.file(new URL("../../../src/serve/cli.ts", import.meta.url)).text();
-    expect(cli).toContain("checkToolsOnStart: true");
+    for (const source of sources) expect(source).not.toContain("BUN_TEST");
   });
 });

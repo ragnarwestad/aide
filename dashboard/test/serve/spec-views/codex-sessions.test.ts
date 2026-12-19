@@ -1,13 +1,13 @@
 // Where a Codex session file is found: under CODEX_HOME, else `.codex` in
 // the home folder, as `codex_provider_limit` in bash finds it. The two are
-// edited by hand together, so this reads the bash side's own text.
+// edited by hand together, so the last cases run both sides.
 
-import { mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "bun:test";
 import { codexHome, codexSessionReader, readCodexSession } from "../../../src/serve/spec-views/codex-sessions.ts";
-import { feasibility, lines, S, sessionPath, T, writeSessions } from "../../helpers/codex-fixtures.ts";
+import { feasibility, lines, providerLimitBash, S, sessionPath, T, writeSessions } from "../../helpers/codex-fixtures.ts";
 
 const tempHome = () => mkdtempSync(join(tmpdir(), "codex-home-"));
 
@@ -61,21 +61,47 @@ describe("readCodexSession", () => {
     expect(readCodexSession(S, home)).toBeUndefined();
     expect(readCodexSession(S, join(home, "nowhere"))).toBeUndefined();
   });
+});
 
-  // The same rule `codex_provider_limit` follows in bash, read from its own text.
-  test("the rule is provider-limit.sh's: the same home, folder and file name", async () => {
-    const bash = await Bun.file(new URL("../../../../core/scripts/lib/run-spec/turn/provider-limit.sh", import.meta.url)).text();
-    const fallback = /home="\$\{CODEX_HOME:-\$HOME\/([^}]+)\}"/.exec(bash)?.[1];
-    const folder = /\$home\/(\w+)\/"/.exec(bash)?.[1];
-    const name = /-name "(rollout-\*-)\$thread(\.jsonl)"/.exec(bash);
+// The same lookup `codex_session_file` makes in bash, for
+// `codex_provider_limit`: both are run on each case, and each must find
+// the session exactly when the case says it is there.
+describe("a session is found here as provider-limit.sh finds it", () => {
+  const found = (env: { HOME: string; CODEX_HOME?: string }, thread: string) => {
+    const printed = providerLimitBash("codex_session_file", [thread], env);
+    return {
+      typescript: readCodexSession(thread, codexHome(env)),
+      bash: printed ? readFileSync(printed, "utf-8") : undefined,
+    };
+  };
+  const session = lines(feasibility.child);
 
-    expect(fallback).toBe(".codex");
-    expect(folder).toBe("sessions");
-    expect(name).not.toBeNull();
-    expect(codexHome({ HOME: "/h" })).toBe(join("/h", fallback!));
+  test("under CODEX_HOME, when it is set", () => {
+    const codex = tempHome();
     const home = tempHome();
-    mkdirSync(join(home, folder!, "2026", "10", "05"), { recursive: true });
-    writeFileSync(join(home, folder!, "2026", "10", "05", `${name![1]!.replace("*", "2026-10-05T13-34-08")}${S}${name![2]}`), lines(feasibility.child));
-    expect(readCodexSession(S, home)).toBe(lines(feasibility.child));
+    writeSessions(codex, { [S]: feasibility.child });
+    writeSessions(join(home, ".codex"), { [T]: feasibility.child });
+    expect(found({ HOME: home, CODEX_HOME: codex }, S)).toEqual({ typescript: session, bash: session });
+    expect(found({ HOME: home, CODEX_HOME: codex }, T)).toEqual({ typescript: undefined, bash: undefined });
+  });
+
+  test("under .codex in the home folder, when CODEX_HOME is not set", () => {
+    const home = tempHome();
+    writeSessions(join(home, ".codex"), { [S]: feasibility.child });
+    expect(found({ HOME: home }, S)).toEqual({ typescript: session, bash: session });
+  });
+
+  test("nowhere, for a thread with no session", () => {
+    const home = tempHome();
+    writeSessions(home, { [S]: feasibility.child });
+    expect(found({ HOME: home, CODEX_HOME: home }, T)).toEqual({ typescript: undefined, bash: undefined });
+  });
+
+  test("through a sessions folder that is a link", () => {
+    const shared = tempHome();
+    const shadow = tempHome();
+    writeSessions(shared, { [S]: feasibility.child });
+    symlinkSync(join(shared, "sessions"), join(shadow, "sessions"));
+    expect(found({ HOME: tempHome(), CODEX_HOME: shadow }, S)).toEqual({ typescript: session, bash: session });
   });
 });

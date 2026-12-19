@@ -45,6 +45,7 @@ def check_inputs(args: argparse.Namespace, analyze: Optional[steps.Step], implem
 def prepare(args: argparse.Namespace, analyze: Optional[steps.Step], implement: Optional[steps.Step], tmp: Path):
     """The export, the tools' configuration folders and the run's folders; Refusal when the commit cannot be replayed with."""
     core, sha = copies.export_aide(args.aide_repo, args.aide_commit, tmp)
+    copies.check_runnable_tools(core, args.aide_commit, {s.tool for s in (analyze, implement) if s})
     home, configured = os.path.expanduser("~"), {}
     for tool in {s.tool for s in (analyze, implement) if s}:
         key = "claude" if tool == "fake-claude" else tool

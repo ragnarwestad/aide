@@ -66,3 +66,13 @@ def test_the_evaluation_reads_a_reply_as_the_runner_does_ac_1():
     assert replies.review_defects(review) == [text for _, text in runner_findings]
     assert replies.decisions(verify, 3) == runner_decided
     assert runner_decided == {1: ("keep", ""), 2: ("drop", "handled at y.ts:4"), 3: ("drop", "x")}
+
+
+def test_a_reply_with_no_keep_or_drop_line_for_any_defect_is_not_measured():
+    for reply in ("", None, "  \n", "Error: rate limit exceeded", "keep 9\n"):
+        assert replies.measured_decisions(reply, 2) is None, reply
+
+
+def test_a_partial_reply_is_measured_and_a_defect_without_a_line_is_kept():
+    assert replies.measured_decisions("drop 2. handled at y.ts:4\n", 2) == {
+        1: replies.NO_LINE, 2: ("drop", "handled at y.ts:4")}

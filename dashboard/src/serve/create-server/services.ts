@@ -140,7 +140,7 @@ export function wireSchedules(w: Wiring): Schedules {
     specsRoot: resolution.specsRoot,
     // Behind the same one flag as the check at start-up: a server nobody
     // asked to check anything never spawns a CLI to do it.
-    recheckTools: opts.checkToolsOnStart ? toolRechecker(w.toolReadings, { providers: () => queue.defaults.providers, scriptDir: runnerScriptDir(opts) }) : undefined,
+    recheckTools: opts.checkToolsOnStart ? toolRechecker(w.toolReadings, { providers: () => queue.defaults.providers, scriptDir: runnerScriptDir(opts), run: opts.toolCheckRun }) : undefined,
   });
   resolution.attachBranchFileSteps(schedules.branchFileSteps);
   return schedules;

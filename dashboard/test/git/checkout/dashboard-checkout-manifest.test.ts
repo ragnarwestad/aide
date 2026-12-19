@@ -7,7 +7,7 @@
 // of a working tree, and a fake would answer whatever the code asked.
 
 import { afterEach, describe, expect, test } from "bun:test";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createGitRunner } from "../../../src/git/process/index.ts";
@@ -143,5 +143,52 @@ describe("the dashboard's clone carries the settings file", () => {
     symlinkSync(w.code, link);
     await ensureDashboardCheckout(run, { base: w.base, project: "demo", personDir: link, mayClone: true });
     expect(git(w.personDir, "status", "--porcelain").trim()).toBe("");
+  });
+
+  test("a copy that cannot be written is a failure naming the project, and the stale copy is left", async () => {
+    const w = world();
+    writeFileSync(w.settings, SETTINGS);
+    expect((await w.ensure()).ok).toBe(true);
+    writeFileSync(w.settings, "name: demo\npreviewCmd: changed\n");
+    const aide = join(w.code, ".aide");
+    chmodSync(aide, 0o555);
+    try {
+      const res = await w.ensure();
+      expect(res.ok).toBe(false);
+      expect(res.error).toContain("demo");
+      expect(res.error).toContain("project.yaml");
+      expect(readFileSync(join(aide, "project.yaml"), "utf-8")).toBe(SETTINGS);
+    } finally {
+      chmodSync(aide, 0o755);
+    }
+  });
+
+  test("an unchanged copy is not rewritten, so an unwritable clone is still ready", async () => {
+    const w = world();
+    writeFileSync(w.settings, SETTINGS);
+    await w.ensure();
+    const aide = join(w.code, ".aide");
+    chmodSync(aide, 0o555);
+    try {
+      expect((await w.ensure()).ok).toBe(true);
+    } finally {
+      chmodSync(aide, 0o755);
+    }
+  });
+
+  test("an exclude file that cannot be written is a failure naming the project", async () => {
+    const w = world();
+    await w.ensure();
+    const exclude = join(w.code, ".git", "info", "exclude");
+    writeFileSync(exclude, "");
+    chmodSync(exclude, 0o444);
+    try {
+      const res = await w.ensure();
+      expect(res.ok).toBe(false);
+      expect(res.error).toContain("demo");
+      expect(res.error).toContain("exclude");
+    } finally {
+      chmodSync(exclude, 0o644);
+    }
   });
 });

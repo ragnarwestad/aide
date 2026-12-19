@@ -37,13 +37,14 @@ def test_pytest_is_two_suites_that_together_run_every_test_once():
 
 
 def test_core_change_and_unknown_paths_keep_full_suite():
-    assert module.commands_for(["core/scripts/aide-run-spec"]) is None
-    assert module.commands_for(["pytest.ini"]) is None
-    assert module.commands_for([]) is None
+    assert module.suites_for(["core/scripts/aide-run-spec"]) == module.FULL
+    assert module.suites_for(["pytest.ini"]) == module.FULL
+    assert module.suites_for([]) == module.FULL
 
 
 def test_docs_only_get_documentation_check():
-    assert module.commands_for(["docs/CONFIGURATION.md"]) == ["scripts/check-docs"]
+    assert module.suites_for(["docs/CONFIGURATION.md"]) == ["docs"]
+    assert module.SUITES["docs"] == "scripts/check-docs"
 
 
 def test_a_test_is_a_contract_test_when_its_code_names_the_dashboard_folder(tmp_path):

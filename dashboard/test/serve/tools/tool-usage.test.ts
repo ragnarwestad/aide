@@ -3,10 +3,14 @@
 // the checks the board runs on its own read no usage at all.
 
 import { describe, expect, test } from "bun:test";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { checkTool, CHECKABLE_TOOLS } from "../../../src/serve/tool-check.ts";
 import {
-  codexWindowName, parseClaudeUsage, readUsage, type UsageExchange,
+  parseClaudeUsage, readUsage, type UsageExchange,
 } from "../../../src/serve/tool-usage";
+import { providerLimitBash, sCount, T, writeSessions } from "../../helpers/codex-fixtures.ts";
 
 type RunResult = { code: number; stdout: string; stderr: string; timedOut: boolean };
 
@@ -138,6 +142,23 @@ describe("Codex's usage", () => {
     expect(usage.error).toBeUndefined();
   });
 
+  test("an answer with no result or no rateLimits is a reading that failed, not none", async () => {
+    for (const answer of [{ id: 2 }, { id: 2, result: {} }, { id: 2, result: { rateLimits: null } }]) {
+      const usage = await readUsage("codex", opts({ exchange: fakeExchange({ answer }) }));
+      expect(usage.windows).toEqual([]);
+      expect(usage.error).toContain("rateLimits");
+    }
+  });
+
+  test("a window that is not null and cannot be read is a reading that failed, not left out", async () => {
+    for (const primary of [{ usedPercent: "51" }, "five hours", { windowDurationMins: 300 }]) {
+      const answer = { id: 2, result: { rateLimits: { primary, secondary: { usedPercent: 8, windowDurationMins: 10080 } } } };
+      const usage = await readUsage("codex", opts({ exchange: fakeExchange({ answer }) }));
+      expect(usage.windows).toEqual([]);
+      expect(usage.error).toContain("primary");
+    }
+  });
+
   test("an exchange that timed out is a reading that failed", async () => {
     const usage = await readUsage("codex", opts({ exchange: fakeExchange({ timedOut: true }) }));
     expect(usage.error).toBeTruthy();
@@ -149,20 +170,26 @@ describe("Codex's usage", () => {
     expect(usage.error).toContain("method not found");
   });
 
-  // The same decision `codex_provider_limit` makes in bash, read from its
-  // own text, so the two cannot drift apart unnoticed.
-  test("a window is named from its length as provider-limit.sh names it", async () => {
-    const bash = await Bun.file(
-      new URL("../../../../core/scripts/lib/run-spec/turn/provider-limit.sh", import.meta.url),
-    ).text();
-    const def = /def name\(\$m\):(.*?)end;/.exec(bash)?.[1] ?? "";
-    const named = new Map([...def.matchAll(/\$m == (\d+) then "(\w+)"/g)].map((m) => [Number(m[1]), m[2]!]));
-    const otherwise = /else "(.*?)"/.exec(def)?.[1] ?? "";
-    expect(named.size).toBe(2);
-    expect(otherwise).toContain("\\($m)");
-    for (const minutes of [300, 10080, 60]) {
-      const bashName = named.get(minutes) ?? otherwise.replace("\\($m)", String(minutes));
-      expect(codexWindowName(minutes)).toBe(bashName);
+  // The same decision `codex_provider_limit` makes in bash, from a spent
+  // session file: both are run on each window length, so the two cannot
+  // drift apart unnoticed.
+  describe("a window is named from its length, here and in provider-limit.sh", () => {
+    const NAMES: [number, string][] = [[300, "five_hour"], [10080, "seven_day"], [60, "60_minutes"]];
+    for (const [minutes, name] of NAMES) {
+      test(`${minutes} minutes is ${name}`, async () => {
+        const answer = { id: 2, result: { rateLimits: { primary: { usedPercent: 100, windowDurationMins: minutes }, secondary: null } } };
+        const usage = await readUsage("codex", opts({ exchange: fakeExchange({ answer }) }));
+        expect(usage.windows.map((w) => w.name)).toEqual([name]);
+
+        const home = mkdtempSync(join(tmpdir(), "codex-window-"));
+        try {
+          writeSessions(home, { [T]: [sCount({ minutes, used: 100 })] });
+          const limit = JSON.parse(providerLimitBash("codex_provider_limit", [T], { HOME: home, CODEX_HOME: home }));
+          expect(limit.windows.map((w: { name: string }) => w.name)).toEqual([name]);
+        } finally {
+          rmSync(home, { recursive: true, force: true });
+        }
+      });
     }
   });
 });

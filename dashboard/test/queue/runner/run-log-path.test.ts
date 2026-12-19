@@ -2,7 +2,7 @@
 // its transcript so the write side (the spawn) and the read side (the job
 // page) cannot disagree.
 
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { closeSync, mkdtempSync, readFileSync, writeFileSync, writeSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "bun:test";
@@ -19,10 +19,19 @@ describe("openRunLog", () => {
   test("empties a file that already held text before the spawn writes into it", async () => {
     const stream = join(mkdtempSync(join(tmpdir(), "run-log-")), "job-1.implement.stream.jsonl");
     writeFileSync(runLogPath(stream), "an earlier attempt, and a long one\n");
-    const file = openRunLog(stream);
+    const fd = openRunLog(stream);
     expect(readFileSync(runLogPath(stream), "utf-8")).toBe("");
-    await Bun.write(file, "short\n");
+    writeSync(fd, "short\n");
+    closeSync(fd);
     expect(readFileSync(runLogPath(stream), "utf-8")).toBe("short\n");
+  });
+
+  test("starts with the lines it is handed, and what the spawn writes follows them", () => {
+    const stream = join(mkdtempSync(join(tmpdir(), "run-log-")), "job-1.implement.stream.jsonl");
+    const fd = openRunLog(stream, ["noted at setup"]);
+    writeSync(fd, "from the runner\n");
+    closeSync(fd);
+    expect(readFileSync(runLogPath(stream), "utf-8")).toBe("noted at setup\nfrom the runner\n");
   });
 });
 

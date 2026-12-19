@@ -18,20 +18,22 @@ const IGNORE_LINE = "/.aide/project.yaml";
  *
  *  Before any fast-forward, never after: git refuses to overwrite an
  *  untracked file with a tracked one, but overwrites an ignored one — so
- *  the day the team commits a manifest, the pull goes through. Idempotent. */
-export async function excludeDerivedManifest(run: GitRunner, code: string): Promise<void> {
+ *  the day the team commits a manifest, the pull goes through. Idempotent.
+ *  Answers why the exclude file could not be read or written, or null. */
+export async function excludeDerivedManifest(run: GitRunner, code: string, project: string): Promise<string | null> {
   const res = await run(code, ["rev-parse", "--git-path", "info/exclude"]);
-  if (res.code !== 0) return;
+  if (res.code !== 0) return null;
   const named = res.stdout.trim();
-  if (!named) return;
+  if (!named) return null;
   const file = isAbsolute(named) ? named : join(code, named);
   try {
     const text = existsSync(file) ? readFileSync(file, "utf-8") : "";
-    if (text.split("\n").includes(IGNORE_LINE)) return;
+    if (text.split("\n").includes(IGNORE_LINE)) return null;
     mkdirSync(dirname(file), { recursive: true });
     appendFileSync(file, `${text && !text.endsWith("\n") ? "\n" : ""}${IGNORE_LINE}\n`);
-  } catch {
-    /* a clone that cannot be written to is reported by the readiness check */
+    return null;
+  } catch (err) {
+    return `${project}: ${IGNORE_LINE} could not be listed in ${file} (${reason(err)})`;
   }
 }
 
@@ -39,21 +41,30 @@ export async function excludeDerivedManifest(run: GitRunner, code: string): Prom
  *
  *  Tracked in the clone, or git unable to say: nothing is done. With no
  *  settings file yet, an untracked manifest in the person's checkout or
- *  in the clone seeds one first, so what a person drafted is not lost. */
+ *  in the clone seeds one first, so what a person drafted is not lost.
+ *
+ *  Answers why the copy could not be made, or null when the clone holds
+ *  what the settings file says (an unchanged copy is not rewritten): a
+ *  copy left stale would have runs read settings the page no longer shows. */
 export async function carryManifest(
   run: GitRunner,
-  where: { code: string; personDir: string; settingsFile: string },
-): Promise<void> {
+  where: { code: string; personDir: string; settingsFile: string; project: string },
+): Promise<string | null> {
   const { tracked } = await manifestTracked(run, where.code);
-  if (tracked !== false) return;
+  if (tracked !== false) return null;
   const manifest = join(where.code, ".aide", "project.yaml");
   try {
     seedSettingsFile(where.settingsFile, [join(where.personDir, ".aide", "project.yaml"), manifest]);
-    if (!existsSync(where.settingsFile)) return;
+    if (!existsSync(where.settingsFile)) return null;
     const wanted = readFileSync(where.settingsFile, "utf-8");
-    if (existsSync(manifest) && readFileSync(manifest, "utf-8") === wanted) return;
+    if (existsSync(manifest) && readFileSync(manifest, "utf-8") === wanted) return null;
     writeAtomically(manifest, wanted);
-  } catch {
-    /* the readiness check says what is missing */
+    return null;
+  } catch (err) {
+    return `${where.project}: the settings in ${where.settingsFile} could not be copied to ${manifest} (${reason(err)})`;
   }
+}
+
+function reason(err: unknown): string {
+  return err instanceof Error ? err.message : String(err);
 }

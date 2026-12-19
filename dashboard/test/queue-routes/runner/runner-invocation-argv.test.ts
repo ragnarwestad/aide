@@ -383,6 +383,37 @@ describe("the provider folders handed to the runner's environment", () => {
   test("neither list is set when no provider has a folder of its own (AC-17)", async () => {
     expect(await envListFor(BASE)).toBe("<unset>\n<unset>");
   });
+
+  test("a shadow home that cannot be prepared is written to the step's run log, and the step still runs", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "aide-queue-shadow-"));
+    ownDirs.push(dir);
+    const codexHome = join(dir, "codex");
+    const shadowHome = join(dir, "shadow");
+    mkdirSync(codexHome);
+    mkdirSync(join(shadowHome, "sessions"), { recursive: true });
+    const bin = join(dir, "fake-run-spec");
+    writeFileSync(bin, `#!/usr/bin/env bash\necho "aide-run-spec 10:45:08 +0s runner started" >&2\n`, { mode: 0o755 });
+    const jobs = join(dir, "jobs");
+    const queueDefaults = {
+      ...BASE,
+      model: { implement: "gpt-6", default: "sonnet" },
+      modelChoices: { sonnet: {}, "gpt-6": { tool: "codex" } },
+      providers: { Shadow: { name: "Shadow", tool: "codex", codexHome, shadowHome } },
+      provider: { implement: "Shadow" },
+    };
+    const { base } = start({ queueRunnerBin: bin, queueResultDir: jobs, queuePush: "branch", queueDefaults } as never);
+    expect((await queueImplement(base)).status).toBe(200);
+    let log = "";
+    for (let i = 0; i < 200 && !log.includes("runner started"); i++) {
+      const name = existsSync(jobs) ? readdirSync(jobs).find((f) => f.endsWith(".implement.run.log")) : undefined;
+      log = name ? readFileSync(join(jobs, name), "utf-8") : "";
+      if (!log.includes("runner started")) await Bun.sleep(50);
+    }
+    const [setup, runner] = log.trimEnd().split("\n");
+    expect(setup).toContain("shadow home of Shadow");
+    expect(setup).toContain(`${shadowHome} has a sessions folder of its own`);
+    expect(runner).toBe("aide-run-spec 10:45:08 +0s runner started");
+  });
 });
 
 describe("a project's own choice for a side part", () => {
