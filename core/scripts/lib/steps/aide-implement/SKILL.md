@@ -348,13 +348,7 @@ Rules:
 
 Use the project's own test/lint/build commands — detect them, never assume
 a toolchain (see the "Project commands" section of the tools-and-scripts
-rules). Example for a pnpm/TypeScript project:
-
-```bash
-npx tsc --noEmit      # TypeScript check
-pnpm run eslint       # ESLint
-pnpm run build        # Build
-```
+rules).
 
 **The project's test command is the runner's to run.** It is the
 manifest's `AIDE_TEST_CMD` (the tools-and-scripts skill, "Project
