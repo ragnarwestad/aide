@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-21](#2026-12-21)
   - [2026-12-20](#2026-12-20)
   - [2026-12-19](#2026-12-19)
   - [2026-12-18](#2026-12-18)
@@ -178,13 +179,49 @@ Relevance markers in each review's `Relevance for aide` section:
 | Symbol | Meaning                                            |
 |--------|----------------------------------------------------|
 | ⭐     | Direct impact on Aide (requires action)            |
-| ✅     | Useful, but no immediate action                    |
-| ℹ      | Informative, low relevance                         |
-| ⚠️     | Breaking change or something that must be verified |
+| ✅  | Useful, but no immediate action                    |
+| ℹ  | Informative, low relevance                         |
+| ⚠️ | Breaking change or something that must be verified |
 
 ---
 
 ## News log
+
+### 2026-12-21
+
+Review period: December 20–21, 2026.
+
+**Claude Code (Dec 20–21):**
+
+| Date      | Version | News                                                                                                            | Source                                                   |
+| ---       | ---     | ---                                                                                                             | ---                                                      |
+| Dec 20–21 | —       | Action: Best-practices update: AGENTS.md fallback, explicit delegation, hook enforcement and worktree guidance. | [Source](https://code.claude.com/docs/en/best-practices) |
+
+**GitHub Copilot CLI (Dec 20–21):**
+
+| Date      | Version           | News                                        | Source                                                   |
+| ---       | ---               | ---                                         | ---                                                      |
+| Dec 20–21 | 1.0.130-0 preview | ℹ Pre-release only; not assessed as stable. | [Source](https://github.com/github/copilot-cli/releases) |
+
+**OpenAI Codex CLI (Dec 20–21):**
+
+| Date      | Version             | News                                          | Source                                             |
+| ---       | ---                 | ---                                           | ---                                                |
+| Dec 20–21 | 0.180.0 alpha.12–13 | ℹ Alpha releases only; no new stable release. | [Source](https://github.com/openai/codex/releases) |
+
+**OpenCode (Dec 20–21):**
+
+| Date      | Version | News                                                                            | Source                                                              |
+| ---       | ---     | ---                                                                             | ---                                                                 |
+| Dec 20–21 | 2.6.6   | ℹ Experimental GUI plugins on Web and remote servers; UI and performance fixes. | [Source](https://github.com/anomalyco/opencode/releases/tag/v2.6.6) |
+
+**Relevance for aide:**
+
+- ⭐ Review the support matrix and tool reference for AGENTS.md fallback: adding CLAUDE.md or CLAUDE.local.md requires importing AGENTS.md to keep both. [Source](https://code.claude.com/docs/en/best-practices)
+- ⭐ Review agent and worktree guidance: delegation is discretionary; the page drops worktree.symlinkDirectories and recommends installing dependencies. Hook failure blocking is explicitly scoped to events such as PreToolUse. [Source](https://code.claude.com/docs/en/best-practices)
+- ℹ Other watched changes are link-label edits and repository counters, not changed recommendations.
+- ℹ All 14 YouTube channels listed successfully (six through yt-dlp after feed HTTP 503); four videos listed, none selected for captions because their subjects are consumer demos, content production, robotics or general business security.
+- ⚠️ X unavailable: HTTP 402 Payment Required, credits depleted; no posts assessed.
 
 ### 2026-12-20
 
