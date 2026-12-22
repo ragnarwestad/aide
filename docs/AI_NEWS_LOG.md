@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-22](#2026-12-22)
   - [2026-12-21](#2026-12-21)
   - [2026-12-20](#2026-12-20)
   - [2026-12-19](#2026-12-19)
@@ -186,6 +187,55 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-22
+
+Review period: December 21–22, 2026.
+
+**Claude Code (Dec 21–22):**
+
+| Date      | Version | News                                                                                                                                                   | Source                                                                                                             |
+| ---       | ---     | ---                                                                                                                                                    | ---                                                                                                                |
+| Dec 21    | 2.1.354 | ⭐ Opus/Sonnet 5.6; medium effort resets, provider migration caveats, sandbox.filesystem.ask; headless/worktree fixes; structured-output hook reversal. | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)                                          |
+| Dec 21–22 | —       | ⭐ Prompting guidance adds 5.6; Sonnet formatting rules can suppress requested lists.                                                                   | [Source](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) |
+
+**GitHub Copilot CLI (Dec 21–22):**
+
+| Date      | Version             | News                                                                                          | Source                                                                                                              |
+| ---       | ---                 | ---                                                                                           | ---                                                                                                                 |
+| Dec 21–22 | 1.0.130-0–3 preview | ℹ Pre-releases only; not assessed as stable.                                                  | [Source](https://github.com/github/copilot-cli/releases)                                                            |
+| Dec 21    | —                   | ⭐ GitHub staff skill workflows: source evidence, explicit unknown cases and a teammate trial. | [Source](https://github.blog/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/) |
+| Dec 21    | —                   | ℹ Opus/Sonnet 5.6 announced in Copilot; GPT-Ada private preview.                              | [Source](https://github.blog/changelog/label/copilot/)                                                              |
+
+**OpenAI Codex CLI (Dec 21–22):**
+
+| Date      | Version             | News                                                                                                                               | Source                                                                                |
+| ---       | ---                 | ---                                                                                                                                | ---                                                                                   |
+| Dec 21–22 | 0.180.0 alpha.13–21 | ℹ Alpha releases only; latest stable changelog remains December 17.                                                                | [Source](https://github.com/openai/codex/releases)                                    |
+| Dec 21    | —                   | ℹ WebMCP booking example concerns website agents, not coding-agent work.                                                           | [Source](https://learn.chatgpt.com/blog/webmcp-with-dots)                             |
+| Dec 22    | —                   | ℹ Watched apply_patch examples replace GPT-5.1-Codex-Max with gpt-5.6-sol; no matching integration in this repository established. | [Source](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide) |
+
+**OpenCode (Dec 21–22):**
+
+| Date   | Version                | News                                                                | Source                                                   |
+| ---    | ---                    | ---                                                                 | ---                                                      |
+| Dec 21 | cli-rs 0.1.0-preview.7 | ℹ Preview release only; no stable change since the previous review. | [Source](https://github.com/anomalyco/opencode/releases) |
+
+**Relevance for aide:**
+
+- ⭐ Update model and effort guidance for Claude 5.6, including explicit model pins, provider availability and the breaking Sonnet thinking setting. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)
+- ⚠️ Structured-output enforcement must use PreToolUse on StructuredOutput; SubagentStop support introduced in 2.1.353 is reverted. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)
+- ⭐ Review MCP hook retry/failure policy and headless lifecycle assumptions; hooks can run twice and need onFailure:block to fail closed. [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)
+- ⭐ Add an unfamiliar-input example and an independent teammate trial to skill authoring guidance; retain source wording for substantive claims. [Source](https://github.blog/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/)
+- ⭐ Reconcile Sonnet 5.6 list formatting guidance with writing rules and evaluate effort before changing defaults. [Source](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- ✅ Captioned Mac mini setup demonstrates host separation and recovery testing; broad permissions and disabled disk encryption are not recommendations for Aide. [Source](https://www.youtube.com/watch?v=GVcnj-od6MI)
+- ✅ Captioned model comparison uses blind tasks plus time/cost; use repository replay rather than adopting its subjective ranking. [Source](https://www.youtube.com/watch?v=dvOIp3YK4gQ)
+- ✅ Captioned Qodo story highlights dependencies across repositories and actionable review findings; vendor uplift is not independently reproduced. [Source](https://www.youtube.com/watch?v=Q1ZCj4CJ8-o)
+- ⭐ Captioned Thomas Dohmke talk links session evidence to commits to support review of intent; assess traceability in review reports. [Source](https://www.youtube.com/watch?v=7XXHDXxkvLg)
+- ℹ Claude launch short captions contain only music/sound labels; product claims unassessed from captions. [Source](https://www.youtube.com/shorts/hSEQpCT99fA)
+- ℹ Other watched diffs clarify examples, update model links or counters; no further coding workflow change established. [Source](https://agents.md)
+- ⚠️ X not read: HTTP 402 Payment Required, credits depleted. [Source](https://api.x.com/2/lists/1992629307080929379/tweets)
+
 
 ### 2026-12-21
 
