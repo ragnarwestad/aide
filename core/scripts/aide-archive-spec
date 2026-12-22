@@ -183,16 +183,9 @@ esac
 # --- the conflict check ---------------------------------------------------
 # aide-run-spec's own update_branch_to_base leaves MERGE_HEAD set for an
 # archive step rather than aborting, so this can be running in a worktree
-# that is mid-merge. Checked in every directory the caller named — the
-# specs repo has a branch of its own and can conflict independently of
-# the project.
-check_dirs=("$project_dir")
-[ -n "$specs_dir" ] && [ -d "$specs_dir" ] && check_dirs+=("$specs_dir")
-for dir in "${check_dirs[@]}"; do
-  if git -C "$dir" rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1; then
-    aide_spec_emit_ok '{"terminalReason":"conflict-open"}'
-  fi
-done
+# that is mid-merge. The specs repo is checked too: it has a branch of
+# its own and can conflict independently of the project.
+aide_spec_emit_if_merge_open "$project_dir" "$specs_dir"
 
 # --- the status-table read -------------------------------------------------
 # Archiving does not read the Tasks tables at all — a

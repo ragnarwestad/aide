@@ -200,10 +200,10 @@ What happens when a hook fails or times out:
   `onFailure` works on `command` and `http` hooks from v2.1.295, and on
   `mcp_tool` hooks from v2.1.328. It has no effect on `Stop`,
   `SubagentStop`, `TaskCompleted`, `TeammateIdle` or background hooks.
-  An `mcp_tool` hook blocks the action it guards in some cases when its
-  server's connection or session is lost (v2.1.353); `"onFailure":
-  "continue"` on the hook lets the action go ahead. Aide installs no
-  `mcp_tool` hook.
+  An `mcp_tool` hook whose server restarts or keeps dropping the
+  connection is retried, so it may run twice; with `"onFailure":
+  "block"` the action is blocked when the retry fails too (v2.1.354).
+  Aide installs no `mcp_tool` hook.
   This repo's push guard (`scripts/guard-push`) sets it, so a guard that
   crashes or times out stops the push. The hooks Aide installs into
   other projects do not, so a crash there lets the command through.
@@ -569,6 +569,31 @@ Release notes, not probed unless a check is named.
 - **Auto memory (v2.1.348).** `MEMORY.md` is not presented to Claude as
   instructions it must follow exactly; strict rules belong in
   `CLAUDE.md`.
+
+### Models, effort and hooks (v2.1.354)
+
+Release notes, not probed unless a check is named.
+
+- **Opus 5.6 and Sonnet 5.6.** `opus` and `sonnet` name Claude Opus 5.6
+  (`claude-opus-5-6`) and Claude Sonnet 5.6 (`claude-sonnet-5-6`) on most
+  plans. The board's choices `Opus` and `Sonnet` are those aliases, so
+  every Claude step follows them without a change in Aide. A step pinned
+  to `claude-opus-5-5` stays there.
+- **Effort starts at medium on 5.6.** A level saved for Opus 5.5 or
+  Sonnet 5.5 does not carry over. The runner passes `--effort` only when
+  the job request names one, and no job the board makes names one; board
+  steps ran at medium before this version too (checked 2026-12-22 in the
+  steps' transcripts, `output_config.effort`).
+- **Sonnet 5.6 and `CLAUDE_CODE_EXTRA_BODY` (breaking).** Sonnet 5.6
+  refuses a request whose extra body sets thinking to `disabled` or
+  `between_tools`. Aide sets the variable nowhere.
+- **Structured output.** A `SubagentStop` hook can no longer block
+  structured output or read it in `last_assistant_message` (added in
+  v2.1.353, reverted); a `PreToolUse` hook on `StructuredOutput` does
+  that. Aide uses neither.
+- **`sandbox.filesystem.ask`.** Paths a sandboxed command cannot open
+  until a prompt allows them. A `-p` step has no one to answer, and the
+  runner does not set it.
 
 ### Permission rules and the sandbox (best-practices page, 2026-12-03)
 

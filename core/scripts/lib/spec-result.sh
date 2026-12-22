@@ -56,3 +56,17 @@ aide_spec_emit_line() {
   if [ -n "$result_file" ]; then printf '%s\n' "$1" > "$result_file"; fi
   return 0
 }
+
+# Ends the command with conflict-open when the project checkout, or the
+# specs checkout when one is named and exists, is in the middle of a
+# merge: a checkout a person left mid-merge is not one to stamp and move
+# a spec folder in.
+aide_spec_emit_if_merge_open() {   # $1 = project dir, $2 = specs dir (may be empty)
+  local dir
+  for dir in "$1" "$2"; do
+    [ -n "$dir" ] && [ -d "$dir" ] || continue
+    if git -C "$dir" rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1; then
+      aide_spec_emit_ok '{"terminalReason":"conflict-open"}'
+    fi
+  done
+}

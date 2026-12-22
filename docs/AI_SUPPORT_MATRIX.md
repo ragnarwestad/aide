@@ -100,7 +100,7 @@ an allowlist test. See the frontmatter table in the ai-tools reference.
 
 | Tool               | Default / recommended model                                                                                                                           |
 |--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Claude Code        | Claude Fable 5.1 (default Fable, v2.1.257); Opus 5 (v2.1.219) and Sonnet 5 (v2.1.197); Claude Haiku 5.5 (`claude-haiku-5-5`, default Haiku, v2.1.293) |
+| Claude Code        | Claude Fable 5.1 (default Fable, v2.1.257); Opus 5.6 (`claude-opus-5-6`) and Sonnet 5.6 (`claude-sonnet-5-6`), what `opus` and `sonnet` name from v2.1.354; Claude Haiku 5.5 (`claude-haiku-5-5`, default Haiku, v2.1.293) |
 | GitHub Copilot CLI | `auto` (chooses itself); Claude Fable 5.1, Sonnet 5, Haiku 5.5, GPT-6 Astra and GPT-5.6 available                                                     |
 | OpenAI Codex CLI   | GPT-6.3 Astra (`gpt-6.3-astra`, first in the catalogue on 0.179.0)                                                                                    |
 | OpenCode           | None of its own: every model is its provider's, named `provider/model`                                                                                |

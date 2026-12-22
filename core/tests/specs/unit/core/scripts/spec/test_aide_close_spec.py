@@ -162,6 +162,22 @@ def test_an_archived_spec_that_mentions_the_stamp_is_not_already_closed(script, 
     assert out["terminalReason"] == "already-archived", out
 
 
+def test_a_closed_stamp_from_an_earlier_round_is_not_already_closed(script, project, specs):
+    """A spec closed, reopened and then archived keeps its old stamp as
+    history: the reopen ends it, so close answers already-archived."""
+    configure(project, specs)
+    body = (
+        "# X - Status\n\n## Tracking info\n\n"
+        "**Closed:** 2026-09-01 — first reason\n"
+        "**Reopened:** 2026-09-02\n"
+        "**Archived:** 2026-09-10\n"
+    )
+    add_spec(specs, "83-x", body, archived=True)
+    rc, out, _ = run(script, project, "83-x")
+    assert rc == 0, out
+    assert out["terminalReason"] == "already-archived", out
+
+
 # --- conflict-open ----------------------------------------------------------
 
 
