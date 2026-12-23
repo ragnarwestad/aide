@@ -112,16 +112,18 @@ def test_no_effort_flag_at_all_when_none_is_chosen(runner, workspace, fake_claud
     argv = fake_claude.calls.read_text().split()
     assert "--effort" not in argv
 
-def test_effort_is_dropped_silently_for_a_codex_run(runner, workspace, fake_codex):
-    """Codex has no `--effort` equivalent, and a chosen effort for
-    a Codex-run phase is accepted and dropped, the same "ignored, not
-    refused" treatment the script already gives Codex's other
-    Claude-only knobs."""
+def test_effort_reaches_a_codex_run_as_its_reasoning_effort(runner, workspace, fake_codex):
     codex = fake_codex(emits(CODEX_STREAM_OK))
-    rc, out, _ = run(runner, workspace, tool="codex", codex=codex, effort="high")
+    rc, out, _ = run(runner, workspace, tool="codex", codex=codex, effort="max")
     assert rc == 0, out
     argv = fake_codex.calls.read_text().split()
-    assert "--effort" not in argv
+    assert argv[argv.index("-c") + 1] == "model_reasoning_effort=max"
+
+def test_no_reasoning_effort_for_a_codex_run_with_none_chosen(runner, workspace, fake_codex):
+    codex = fake_codex(emits(CODEX_STREAM_OK))
+    rc, out, _ = run(runner, workspace, tool="codex", codex=codex)
+    assert rc == 0, out
+    assert "model_reasoning_effort" not in fake_codex.calls.read_text()
 
 def test_a_codex_run_past_its_deadline_is_killed_the_same_way(runner, workspace, fake_codex):
     """The timeout loop operates on a PID and a process

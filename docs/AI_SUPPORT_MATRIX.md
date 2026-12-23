@@ -454,7 +454,8 @@ core/implementations/copilot/
   runs (`codex exec`)".
 - **`-c` and `--config`:** from 0.175.0 they are deprecated and take only
   legacy keys, and `codex cloud` and `codex apply` are removed. Aide
-  passes neither flag and calls neither command.
+  passes `-c model_reasoning_effort=<level>` for a step with an effort,
+  a key 0.179.0 still accepts, and calls neither command.
 
 ### Output and commands Aide reads
 

@@ -936,9 +936,12 @@ From v0.173 ([source](https://github.com/openai/codex/releases/tag/rust-v0.173.0
 From v0.175 ([source](https://github.com/openai/codex/releases/tag/rust-v0.175.0)):
 
 - `-c` and `--config` are deprecated and take only legacy configuration
-  keys; anything else goes in `config.toml` or a dedicated flag. Neither
-  `aide-run-spec` nor the dashboard passes either to Codex (checked
-  2026-12-09).
+  keys; anything else goes in `config.toml` or a dedicated flag.
+  `model_reasoning_effort` is still accepted, and an unknown key is
+  refused with `unknown configuration field` (verified on 0.179.0).
+  `aide-run-spec` passes `-c model_reasoning_effort=<level>` when a step
+  names an effort; the value is not checked, so a wrong one reaches the
+  thread as it is. Every level Aide offers is one of Codex's own.
 - `codex cloud` and `codex apply` are removed; `codex exec --cloud` runs
   a Cloud task from a script. Aide calls none of them.
 - A plugin can declare hooks in its `plugin.json`, through the same
@@ -1001,8 +1004,9 @@ Codex turn, resumed or not, runs inside srt with
 From v0.178 `resume` and `fork` keep the saved model, provider and
 reasoning effort unless overridden, and append piped input to a prompt
 given as an argument. The runner resumes with `-` as the prompt, so the
-whole prompt comes from stdin, and passes `--model` when the step names
-one (`run-spec/setup/invocation.sh`).
+whole prompt comes from stdin, and passes `--model` and
+`-c model_reasoning_effort` when the step names them
+(`run-spec/setup/invocation.sh`).
 From v0.174 (release notes, not probed) `codex exec` follows the
 `approval_policy` in `config.toml` for a new thread, and `resume` and
 `fork` keep the policy and reviewer the thread was saved with. It warns

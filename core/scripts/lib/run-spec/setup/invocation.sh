@@ -105,6 +105,10 @@ invocation_build() {  # <tool> <bin> <permission> <model> <effort> <requested-id
         invocation_argv=("$invocation_bin" exec --json "${safety_flags[@]}")
       fi
       [ -n "$invocation_model" ] && invocation_argv+=(--model "$invocation_model")
+      # Every level Aide offers is also one of Codex's own, so the name
+      # passes through. The key is one `-c` still accepts (verified on
+      # 0.179.0), and a resumed thread takes it over the saved effort.
+      [ -n "$invocation_effort" ] && invocation_argv+=(-c "model_reasoning_effort=$invocation_effort")
       [ -z "$invocation_resume" ] || invocation_argv+=("$invocation_resume" -)
       ;;
     opencode)
