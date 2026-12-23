@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-23](#2026-12-23)
   - [2026-12-22](#2026-12-22)
   - [2026-12-21](#2026-12-21)
   - [2026-12-20](#2026-12-20)
@@ -187,6 +188,47 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-23
+
+**Claude Code (December 22–23):**
+
+| Date      | Version     | News                                                                                 | Source                                                       |
+| --------- | ----------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| Dec 22–23 | 2.1.355–357 | Info: Bug fixes and reliability improvements; no detailed behavior change published. | [Source](https://github.com/anthropics/claude-code/releases) |
+
+**GitHub Copilot CLI (December 22–23):**
+
+| Date      | Version             | News                                             | Source                                                   |
+| --------- | ------------------- | ------------------------------------------------ | -------------------------------------------------------- |
+| Dec 22–23 | 1.0.130-2–6 preview | Info: Pre-releases only; not assessed as stable. | [Source](https://github.com/github/copilot-cli/releases) |
+
+**OpenAI Codex CLI (December 22–23):**
+
+| Date      | Version                       | News                                                                                                                                                              | Source                                                               |
+| --------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Dec 23    | 0.180.0                       | Warning: Automatic approval review defaults; Action: headless effort, service-tier, reviewer, search and memory controls; Useful: MCP tasks and compaction fixes. | [Source](https://github.com/openai/codex/releases/tag/rust-v0.180.0) |
+| Dec 22–23 | 0.180 alpha / 0.181 alpha.1–4 | Info: Pre-releases only; not assessed as stable.                                                                                                                  | [Source](https://github.com/openai/codex/releases)                   |
+
+**OpenCode (December 22–23):**
+
+| Date   | Version                | News                                                                                                                                                       | Source                                                              |
+| ------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Dec 22 | 2.6.7                  | Useful: Headless queued-prompt hang fix, MCP OAuth fixes and wider Persistent support; Warning: env_secrets, idle_compaction and wait experiments removed. | [Source](https://github.com/anomalyco/opencode/releases/tag/v2.6.7) |
+| Dec 22 | cli-rs 0.1.0-preview.8 | Info: Preview terminal client only.                                                                                                                        | [Source](https://github.com/anomalyco/opencode/releases)            |
+
+**Relevance for aide:**
+
+- ⚠️ Codex default approval review needs a runner/configuration compatibility check; document the new exec controls in the support matrix and reference. [Source](https://github.com/openai/codex/releases/tag/rust-v0.180.0)
+- ✅ OpenCode fixes queued headless prompts and MCP OAuth refresh; Persistent expands to supported Responses API models. [Source](https://github.com/anomalyco/opencode/releases/tag/v2.6.7)
+- ⚠️ OpenCode removes three opt-in experiments; check installed configuration and document their removal. [Source](https://github.com/anomalyco/opencode/releases/tag/v2.6.7)
+- ✅ Simon Scrapes: scoped context, measurable verification and fewer agent handoffs agree with existing rules; examine the remaining globally loaded instructions. [Source](https://www.youtube.com/watch?v=s7VmuWUpl-M)
+- ✅ Convex Threadbear walkthrough: explicit decision cards and one thread per task are relevant to board decisions and job isolation. [Source](https://www.youtube.com/watch?v=-PTJVVte2mw)
+- ✅ OpenAI/Qodo short: quality, governance and standards remain necessary when code generation gets easy; relevant to existing review and test requirements. [Source](https://www.youtube.com/shorts/XBz1yGo2NH4)
+- ℹ Ben AI plugin catalogue and Chase AI 3D workflow are optional application-specific integrations; no demonstrated change needed to the installers or rules. [Source](https://www.youtube.com/watch?v=3nFkl33KZDw)
+- ℹ agents.md changed only repository counters; no advice changed. [Source](https://agents.md)
+- ℹ X unavailable: HTTP 402 Payment Required, credits depleted. No posts assessed. [Source](https://api.x.com/2/lists/1992629307080929379/tweets)
+
 
 ### 2026-12-22
 
