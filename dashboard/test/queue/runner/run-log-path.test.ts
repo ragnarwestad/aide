@@ -41,8 +41,24 @@ describe("screenshotsDir", () => {
     expect(screenshotsDir("/jobs/job-1.analyze.stream.jsonl")).not.toBe(screenshotsDir("/jobs/job-1.implement.stream.jsonl"));
   });
 
-  test("names the folder the runner keeps: the bash side derives the same suffix from the stream file", () => {
-    const bash = readFileSync(join(import.meta.dir, "../../../../core/scripts/lib/run-spec/turn/screenshots.sh"), "utf-8");
-    expect(bash).toContain('${stream_file%.stream.jsonl}.screenshots');
+  test("names the folder the runner keeps: the bash side gives the same folder for the same stream file", () => {
+    for (const stream of ["/jobs/job-1.implement.stream.jsonl", "/tmp/a b/job-2.implement.stream.jsonl"]) {
+      expect(bashScreenshotsDir({ stream_file: stream })).toBe(screenshotsDir(stream));
+    }
+  });
+
+  test("on the bash side, a run with no stream file keeps its pictures in its work folder", () => {
+    expect(bashScreenshotsDir({ stream_file: "", work_dir: "/work/run-1" })).toBe("/work/run-1/screenshots");
   });
 });
+
+const SCREENSHOTS_SH = join(import.meta.dir, "../../../../core/scripts/lib/run-spec/turn/screenshots.sh");
+
+/** `screenshots_dir` from the runner's own script, with the variables it reads set. */
+function bashScreenshotsDir(vars: Record<string, string>): string {
+  const run = Bun.spawnSync(["bash", "-c", 'source "$1"; screenshots_dir', "bash", SCREENSHOTS_SH], {
+    env: { PATH: process.env.PATH ?? "/usr/bin:/bin", ...vars },
+  });
+  expect(run.exitCode).toBe(0);
+  return run.stdout.toString();
+}
