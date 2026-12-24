@@ -5,10 +5,8 @@
     "test/e2e/project-page/hide-asks-first.test.ts": 3,
     "test/e2e/project-page/icon-choice.test.ts": 1,
     "test/project/overlapping-specs.test.ts": 2,
-    "test/project/parse-phase-outcome.test.ts": 8,
     "test/project/parse-status/parse-status-boundaries.test.ts": 5,
     "test/project/parse-status/parse-status-checks.test.ts": 1,
-    "test/project/parse-status/parse-status-fields.test.ts": 6,
-    "test/project/parse-status/parse-status-steps.test.ts": 10
+    "test/project/parse-status/parse-status-fields.test.ts": 6
   }
 }

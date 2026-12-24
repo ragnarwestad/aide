@@ -2,7 +2,7 @@
 // function length and nesting, repeated blocks, and the rule that held
 // code fails only when it gets worse.
 import { describe, expect, test } from "bun:test";
-import { duplicateFailures, duplicates, functionFailures, MAX_DEPTH, MAX_LINES, tsFunctions } from "./measure.ts";
+import { duplicateFailures, duplicates, functionFailures, MAX_DEPTH, MAX_LINES, staleHeld, tsFunctions } from "./measure.ts";
 
 const statements = (count: number, indent = "  ") =>
   Array.from({ length: count }, (_, i) => `${indent}const v${i} = ${i};`).join("\n");
@@ -140,5 +140,25 @@ describe("the held comparison", () => {
     expect(duplicateFailures(found, { "a.ts": 2 })).toEqual([]);
     expect(duplicateFailures(found, { "a.ts": 1 })).toHaveLength(1);
     expect(duplicateFailures({}, { "gone.ts": 3 })).toEqual([]);
+  });
+
+  test("an entry that allows more than the code now needs is named, so it can be lowered or removed", () => {
+    const found = { "a.ts": [[1, "b.ts", 1]] as [number, string, number][] };
+    expect(staleHeld({}, {}, found, { "a.ts": 1 })).toEqual([]);
+    expect(staleHeld({}, {}, found, { "a.ts": 3, "gone.ts": 2 })).toEqual([
+      "held.json duplicates a.ts: held 3, now 1 — lower the entry to 1",
+      "held.json duplicates gone.ts: held 2, now 0 — remove the entry",
+    ]);
+    const measured = { "a.ts::f": { lines: 80, depth: 2 } };
+    expect(staleHeld(measured, { "a.ts::f": { lines: 80 } }, {}, {})).toEqual([]);
+    expect(staleHeld(measured, { "a.ts::f": { depth: 2 } }, {}, { "c.ts": 0 })).toEqual([
+      "held.json functions a.ts::f depth: held 2, now 2 — remove the entry",
+      "held.json duplicates c.ts: held 0, now 0 — remove the entry",
+    ]);
+    expect(staleHeld(measured, { "a.ts::f": { lines: 90, depth: 6 }, "a.ts::gone": { lines: 90 } }, {}, {})).toEqual([
+      "held.json functions a.ts::f lines: held 90, now 80 — lower the entry to 80",
+      "held.json functions a.ts::f depth: held 6, now 2 — remove the entry",
+      "held.json functions a.ts::gone lines: held 90, now gone — remove the entry",
+    ]);
   });
 });

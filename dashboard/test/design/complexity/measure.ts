@@ -328,3 +328,36 @@ export function duplicateFailures(found: Record<string, Repeat[]>, held: Record<
   }
   return bad;
 }
+
+/** One line per held.json entry that allows more than the code now needs:
+ *  a held level above what is measured lets the code grow back to it
+ *  unseen. The failure checks above still pass an improvement; this asks
+ *  for the entry to be lowered, or removed once nothing over the limit is
+ *  left, in the same change. */
+export function staleHeld(
+  measured: Record<string, Measure>,
+  heldFunctions: Record<string, Partial<Measure>>,
+  found: Record<string, Repeat[]>,
+  heldDuplicates: Record<string, number>,
+): string[] {
+  const stale: string[] = [];
+  const advice = (now: number, needed: boolean) => (needed ? `lower the entry to ${now}` : "remove the entry");
+  for (const key of Object.keys(heldFunctions).sort()) {
+    for (const measure of ["lines", "depth"] as const) {
+      const recorded = heldFunctions[key]![measure];
+      if (recorded === undefined) continue;
+      const now = measured[key]?.[measure];
+      if (now === undefined) {
+        stale.push(`held.json functions ${key} ${measure}: held ${recorded}, now gone — remove the entry`);
+      } else if (now < recorded || now <= LIMIT[measure]) {
+        stale.push(`held.json functions ${key} ${measure}: held ${recorded}, now ${now} — ${advice(now, now > LIMIT[measure])}`);
+      }
+    }
+  }
+  for (const path of Object.keys(heldDuplicates).sort()) {
+    const recorded = heldDuplicates[path]!;
+    const now = found[path]?.length ?? 0;
+    if (now < recorded || now === 0) stale.push(`held.json duplicates ${path}: held ${recorded}, now ${now} — ${advice(now, now > 0)}`);
+  }
+  return stale;
+}

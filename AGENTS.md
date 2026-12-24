@@ -380,7 +380,9 @@ that has its own name, not an arbitrary half.
 
 A function or file already over a threshold is held in a `held.json` at
 the level measured, and fails only when it gets worse; better or equal
-passes, so lower or remove its entry when you improve it. A repeated
+passes, so lower or remove its entry when you improve it. The dashboard's
+check also fails on an entry above what is measured, since the code could
+grow back to it unseen. A repeated
 block counts in every file it appears in, so a new copy fails both the
 file it came from and the one it went to: move it into one shared
 helper. Anything over a threshold with no entry fails.
