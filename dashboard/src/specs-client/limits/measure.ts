@@ -9,24 +9,11 @@ export type LimitState = "ok" | "near" | "over";
 export const limitState = (length: number, bound: number): LimitState =>
   length > bound ? "over" : length * 10 >= bound * NEAR_NUMERATOR ? "near" : "ok";
 
-/** The count's sentences, `{n}`, `{bound}` and `{left}` filled in. */
-export interface LimitWords {
-  limitCount: string;
-  limitLeft: string;
-  limitOverOne: string;
-  limitOver: string;
-  limitDiscardedOne: string;
-  limitDiscarded: string;
-}
+import { ENGLISH_LIMIT_WORDS, type LimitWords } from "./english.ts";
 
-const ENGLISH: LimitWords = {
-  limitCount: "{n} of {bound} characters",
-  limitLeft: "{n} of {bound} characters, {left} left",
-  limitOverOne: "{n} character too many — this field holds at most {bound}.",
-  limitOver: "{n} characters too many — this field holds at most {bound}.",
-  limitDiscardedOne: "{n} character did not fit and was discarded — this field holds at most {bound}.",
-  limitDiscarded: "{n} characters did not fit and were discarded — this field holds at most {bound}.",
-};
+export type { LimitWords };
+
+const ENGLISH: LimitWords = ENGLISH_LIMIT_WORDS;
 
 /** The words the page's `<body>` carries in the reader's language
  *  (`data-limit-*`), each one English where the page has none. */

@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { en } from "../../../src/i18n/en.ts";
 import { countText, discarded, discardedText, ended, limitState, limitWords, overText } from "../../../src/specs-client/limits/measure.ts";
 
 describe("the count", () => {
@@ -75,10 +76,13 @@ describe("the count's words", () => {
     expect(discardedText(1, 100, words)).toBe("1 tegn ble kastet (maks 100)");
   });
 
-  test("are today's English when the page gives none (AC-2)", () => {
-    const english = limitWords(undefined);
-    expect(countText(110, 120, english)).toBe("110 of 120 characters, 10 left");
-    expect(overText(1, 100, english)).toBe("1 character too many — this field holds at most 100.");
-    expect(discardedText(2, 100, english)).toBe("2 characters did not fit and were discarded — this field holds at most 100.");
+  test("are the catalogue's English when the page gives none, word by word where it gives some (AC-2)", () => {
+    const catalogue = {
+      limitCount: en["client.limitCount"], limitLeft: en["client.limitLeft"],
+      limitOverOne: en["client.limitOverOne"], limitOver: en["client.limitOver"],
+      limitDiscardedOne: en["client.limitDiscardedOne"], limitDiscarded: en["client.limitDiscarded"],
+    };
+    expect(limitWords(undefined)).toEqual(catalogue);
+    expect(limitWords({ limitCount: "{n} av {bound} tegn" })).toEqual({ ...catalogue, limitCount: "{n} av {bound} tegn" });
   });
 });

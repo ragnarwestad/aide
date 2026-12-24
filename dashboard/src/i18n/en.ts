@@ -4,6 +4,8 @@
 // missing from `nb.ts` fails `tsc`, not a test. Every value here is the
 // exact English text the covered surfaces already render — the
 // byte-identical default depends on that.
+import { ENGLISH_LIMIT_WORDS } from "../specs-client/limits/english.ts";
+
 export const en = {
   "queue.title": "Waiting queue",
   "queue.up": "Move up",
@@ -834,12 +836,12 @@ export const en = {
   "client.requestFailedHttp": "{action} failed with HTTP {status}",
   "client.theAction": "the action",
   "client.changeModel": "change the model",
-  "client.limitCount": "{n} of {bound} characters",
-  "client.limitLeft": "{n} of {bound} characters, {left} left",
-  "client.limitOverOne": "{n} character too many — this field holds at most {bound}.",
-  "client.limitOver": "{n} characters too many — this field holds at most {bound}.",
-  "client.limitDiscardedOne": "{n} character did not fit and was discarded — this field holds at most {bound}.",
-  "client.limitDiscarded": "{n} characters did not fit and were discarded — this field holds at most {bound}.",
+  "client.limitCount": ENGLISH_LIMIT_WORDS.limitCount,
+  "client.limitLeft": ENGLISH_LIMIT_WORDS.limitLeft,
+  "client.limitOverOne": ENGLISH_LIMIT_WORDS.limitOverOne,
+  "client.limitOver": ENGLISH_LIMIT_WORDS.limitOver,
+  "client.limitDiscardedOne": ENGLISH_LIMIT_WORDS.limitDiscardedOne,
+  "client.limitDiscarded": ENGLISH_LIMIT_WORDS.limitDiscarded,
   "schedule.cronInvalid": "not a valid cron expression",
   "pwa.notReachable": "not reachable",
   "pwa.notReachableBody": "The board did not answer. Check your connection or try opening it again.",
