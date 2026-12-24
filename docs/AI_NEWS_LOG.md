@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-24](#2026-12-24)
   - [2026-12-23](#2026-12-23)
   - [2026-12-22](#2026-12-22)
   - [2026-12-21](#2026-12-21)
@@ -67,7 +68,6 @@
   - [2026-10-26](#2026-10-26)
   - [2026-10-25](#2026-10-25)
   - [2026-10-24](#2026-10-24)
-  - [2026-10-23](#2026-10-23)
 
 ---
 
@@ -179,15 +179,73 @@ review from the channel's feed, which holds its newest 15 videos, or with yt-dlp
 Relevance markers in each review's `Relevance for aide` section:
 
 | Symbol | Meaning                                            |
-|--------|----------------------------------------------------|
+| ------ | -------------------------------------------------- |
 | ⭐     | Direct impact on Aide (requires action)            |
-| ✅  | Useful, but no immediate action                    |
-| ℹ  | Informative, low relevance                         |
-| ⚠️ | Breaking change or something that must be verified |
+| ✅     | Useful, but no immediate action                    |
+| ℹ      | Informative, low relevance                         |
+| ⚠️     | Breaking change or something that must be verified |
 
 ---
 
 ## News log
+
+### 2026-12-24
+
+Review period: December 23–24, 2026. Watched-page changes are dated when observed.
+
+**Claude Code (December 23–24):**
+
+| Date   | Version     | News                                                                                                                                                                     | Source                                                                    |
+| ------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| Dec 24 | 2.1.358     | ℹ Windows auto mode improves checks for Git Bash rm commands with implicit targets; no change to this macOS board, which does not run in auto mode.                      | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.358) |
+| Dec 23 | X thread    | ⭐ Boris Cherny: outcome-based requests, a verify skill, and explicit product/design/security principles; ✅ existing end-to-end verification and independent review.    | [Source](https://x.com/bcherny/status/2135821781680509089)                |
+| Dec 23 | Article     | ⭐ Golden-library engineering: independent acceptance evidence, locked requirements and adversarial tests; transfer the engineering checks, not the mathematical claims. | [Source](https://www.anthropic.com/research/tools-for-a-golden-library)   |
+| Dec 23 | X follow-up | ℹ Project messaging announcement points to a Dec 22 Claude-app beta; not a new CLI messaging interface.                                                                  | [Source](https://claude.com/changelog/projects-can-message-each-other)    |
+| Dec 23 | Videos      | ✅ Blind model comparisons, reference-based deliverables and fresh visual reviewers; three captioned videos offer workflow lessons.                                      | [Source](https://www.youtube.com/watch?v=sJKr_hRTdeg)                     |
+
+**GitHub Copilot CLI (December 23–24):**
+
+| Date   | Version           | News                                                                                 | Source                                                   |
+| ------ | ----------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| Dec 23 | 1.0.130-6 preview | ℹ Pre-release only; not assessed as stable. No newer in-period vendor article found. | [Source](https://github.com/github/copilot-cli/releases) |
+
+**OpenAI Codex CLI (December 23–24):**
+
+| Date            | Version            | News                                                                                                                                      | Source                                                                                |
+| --------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Dec 23          | 0.180.0            | ℹ Stable release was assessed in the Dec 23 review; no newer stable release found.                                                        | [Source](https://github.com/openai/codex/releases/tag/rust-v0.180.0)                  |
+| Dec 23–24       | 0.181.0 alpha.3–15 | ℹ Pre-releases only; not assessed as stable.                                                                                              | [Source](https://github.com/openai/codex/releases)                                    |
+| Dec 24 observed | Watched guide      | ⭐ Rewritten API guide replaces the long historical starter prompt with short, tool-matched instructions and application-enforced checks. | [Source](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide) |
+
+**OpenCode (December 23–24):**
+
+| Date   | Version                | News                                                                                                  | Source                                                                               |
+| ------ | ---------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Dec 23 | cli-rs 0.1.0-preview.9 | ℹ Preview terminal client; bundled stable server remains 2.6.7. No new stable release in this period. | [Source](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9) |
+
+**All four (December 23–24):**
+
+| Date          | Version  | News                                                                                                                            | Source                                                                                            |
+| ------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Dec 23 update | Security | ⚠️ LeaderboardCoup update: initially clean skills gained a Windows backdoor; passing directory audits did not establish safety. | [Source](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) |
+
+**Relevance for aide:**
+
+- ⭐ Codex guide changed its recommendations: keep instructions short and applicable to the supplied tools. Audit shared rules and step prompts, and record the current guidance in the reference; the older notebook is historical. [Source](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide)
+- ⭐ Boris Cherny recommends goals and success measures instead of prescribing every intermediate action, a project-local verify skill, and explicit product/design/threat context. These touch step instructions, verification guidance and project documentation. [Source](https://x.com/bcherny/status/2135821781680509089)
+- ⭐ Anthropic’s golden-library article separates requirement evidence from implementation and locks statements before proof work. Apply that engineering lesson to acceptance criteria, independent checks and review; existing RED and planted-review tests cover part of it. [Source](https://www.anthropic.com/research/tools-for-a-golden-library)
+- ⚠️ JFrog’s Dec 23 update shows that a previously clean skill repository can gain a backdoor while directory audits remain green. Review source pinning and script inspection in skill installation guidance; this is not evidence of an infection on this host. [Source](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)
+- ✅ Chase AI blind test: judge outputs before revealing the model and compare completed-task cost and time. The small creative-task sample and different native harnesses do not establish a universal coding ranking. [Source](https://www.youtube.com/watch?v=sJKr_hRTdeg)
+- ✅ Chase AI 3D workflow: agree on a reference and quality bar, then have a separate evaluator compare the delivered artifact with it. Relevant to task analysis and review; no Blender or paid rendering integration is needed. [Source](https://www.youtube.com/watch?v=JAK_xEmRack)
+- ✅ Bart Slodyczka: inspect actual output, ask a fresh reviewer to critique it, and make a bounded second pass. Relevant to browser/visual review guidance, without adding layout assertions. [Source](https://www.youtube.com/watch?v=ct_DHWdHhWQ)
+- ℹ Convex holiday interview gives brief tips on cache continuity and trying different models, but no demonstrated new mechanism or change to Aide. [Source](https://www.youtube.com/watch?v=3JDywUo7AR0)
+- ℹ Project messaging was announced Dec 22 and resurfaced on X Dec 23; it is a Claude-app beta with first-contact permission, not a headless runner interface. [Source](https://claude.com/changelog/projects-can-message-each-other)
+- ℹ Chrome DevTools context comments resurfaced on X Dec 23; the primary article is dated Dec 8, outside this review period. Do not report it as a new Dec 23 release. [Source](https://developer.chrome.com/blog/devtools-agents-context-comments?hl=en)
+- ℹ All 17 Sources addresses and all 30 watched addresses (including followed model pages) were fetched. agents.md changed only repository counters; the other watched pages were unchanged. Artificial Analysis exposes chart placeholders, so no rankings were inferred. No in-period cookbook commits or Fowler articles were found. [Source](https://agents.md)
+- ℹ Fresh X collection was complete. Third-party model/quota claims, audio-generation anecdotes and product demos do not justify runner or model-default changes without stronger evidence. [Source](https://api.x.com/2/lists/1992629307080929379/tweets)
+
+X coverage: 2026-12-23 04:30:50 UTC to 2026-12-24 04:30:50 UTC; 398 collected, 28 retained after relevance filtering. This interval is only the last 24 hours. All 14 YouTube channels were listed (6 videos); captions were read for 4 selected videos, with no selected video missing captions. Thirteen feeds returned HTTP 503 and were recovered through yt-dlp. No source or channel remained unavailable.
+
 
 ### 2026-12-23
 
@@ -236,18 +294,18 @@ Review period: December 21–22, 2026.
 
 **Claude Code (Dec 21–22):**
 
-| Date      | Version | News                                                                                                                                                   | Source                                                                                                             |
-| ---       | ---     | ---                                                                                                                                                    | ---                                                                                                                |
+| Date      | Version | News                                                                                                                                                    | Source                                                                                                             |
+| --------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | Dec 21    | 2.1.354 | ⭐ Opus/Sonnet 5.6; medium effort resets, provider migration caveats, sandbox.filesystem.ask; headless/worktree fixes; structured-output hook reversal. | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)                                          |
 | Dec 21–22 | —       | ⭐ Prompting guidance adds 5.6; Sonnet formatting rules can suppress requested lists.                                                                   | [Source](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) |
 
 **GitHub Copilot CLI (Dec 21–22):**
 
-| Date      | Version             | News                                                                                          | Source                                                                                                              |
-| ---       | ---                 | ---                                                                                           | ---                                                                                                                 |
-| Dec 21–22 | 1.0.130-0–3 preview | ℹ Pre-releases only; not assessed as stable.                                                  | [Source](https://github.com/github/copilot-cli/releases)                                                            |
+| Date      | Version             | News                                                                                           | Source                                                                                                              |
+| --------- | ------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Dec 21–22 | 1.0.130-0–3 preview | ℹ Pre-releases only; not assessed as stable.                                                   | [Source](https://github.com/github/copilot-cli/releases)                                                            |
 | Dec 21    | —                   | ⭐ GitHub staff skill workflows: source evidence, explicit unknown cases and a teammate trial. | [Source](https://github.blog/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/) |
-| Dec 21    | —                   | ℹ Opus/Sonnet 5.6 announced in Copilot; GPT-Ada private preview.                              | [Source](https://github.blog/changelog/label/copilot/)                                                              |
+| Dec 21    | —                   | ℹ Opus/Sonnet 5.6 announced in Copilot; GPT-Ada private preview.                               | [Source](https://github.blog/changelog/label/copilot/)                                                              |
 
 **OpenAI Codex CLI (Dec 21–22):**
 
@@ -339,8 +397,8 @@ Review period: December 19–20, 2026.
 
 **OpenCode (Dec 19–20):**
 
-| Date      | Version | News                                                                                                                        | Source                                                              |
-| ---       | ---     | ---                                                                                                                         | ---                                                                 |
+| Date      | Version | News                                                                                                                         | Source                                                              |
+| --------- | ------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | Dec 19–20 | 2.6.5   | ✅ Empty-stop continuation, stateless Code Mode llm calls, MCP OAuth headers; Gemini Helium default for new Google sessions. | [Source](https://github.com/anomalyco/opencode/releases/tag/v2.6.5) |
 
 **Relevance for aide:**
@@ -405,10 +463,10 @@ Review period: December 17–18, 2026.
 **Claude Code (Dec 17–18):**
 
 | Date   | Version | News                                                                                                                        | Source                                                                                               |
-| ---    | ---     | ---                                                                                                                         | ---                                                                                                  |
+| ------ | ------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | Dec 17 | 2.1.352 | MCP parameter deny/ask rules, localhost port allowlist; headless resume/output and subagent fixes; changed review defaults. | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)                            |
-| Dec 17 | article | ✅ Evaluate models on real work, effort, quality, cost and consistency; relevant to existing replay evaluations.             | [Source](https://claude.com/resources/articles/how-teams-evaluate-new-models)                        |
-| Dec 17 | article | ⭐ Build an incident-based evaluation set and measure the longest wait before expanding automation.                          | [Source](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start) |
+| Dec 17 | article | ✅ Evaluate models on real work, effort, quality, cost and consistency; relevant to existing replay evaluations.            | [Source](https://claude.com/resources/articles/how-teams-evaluate-new-models)                        |
+| Dec 17 | article | ⭐ Build an incident-based evaluation set and measure the longest wait before expanding automation.                         | [Source](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start) |
 
 **GitHub Copilot CLI (Dec 17–18):**
 
@@ -419,10 +477,10 @@ Review period: December 17–18, 2026.
 
 **OpenAI Codex CLI (Dec 17–18):**
 
-| Date      | Version                   | News                                                                                                                   | Source                                                               |
-| ---       | ---                       | ---                                                                                                                    | ---                                                                  |
+| Date      | Version                   | News                                                                                                                    | Source                                                               |
+| --------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | Dec 17    | 0.179.0                   | ✅ Fresh approval for unsandboxed retries, symlink read-only enforcement and MCP recovery; TUI navigation improvements. | [Source](https://github.com/openai/codex/releases/tag/rust-v0.179.0) |
-| Dec 17–18 | 0.180 alpha / 0.179 alpha | ℹ Pre-releases only; not assessed as stable changes.                                                                   | [Source](https://github.com/openai/codex/releases)                   |
+| Dec 17–18 | 0.180 alpha / 0.179 alpha | ℹ Pre-releases only; not assessed as stable changes.                                                                    | [Source](https://github.com/openai/codex/releases)                   |
 
 **OpenCode (Dec 17–18):**
 
@@ -3857,74 +3915,3 @@ Artificial Analysis (the harness comparison there is still "coming soon"). One X
 - ℹ Watched pages: wording-only changes on the Claude skill best-practices page and three Anthropic engineering articles.
 - ℹ Thariq left Anthropic's Claude Code team; "council" skill idea; Mythos 5 incident analysis; Claude Cowork and chat for Enterprise.
 - ℹ LiteLLM/PHP incident claims (X list, no primary source) carry over from the 2026-10-23 review.
-
-### 2026-10-23
-
-Oct 19 – Oct 23. Not read: Claude Code v2.1.304 and v2.1.309 in full (cut off on the releases page), Codex CLI v0.164.0
-alphas (no notes), the blogs of Claude, Anthropic, GitHub and OpenAI, and Artificial Analysis. The 19 watched pages
-were all `new` (no earlier copy), so none is compared yet. The X list digest of Oct 19 (first one) could not be
-read; digests of Oct 20–23 were read.
-
-**Claude Code (Oct 19 – Oct 22, v2.1.304 → v2.1.309):**
-
-| Date   | Version      | News                                                                                                                                                                              | Source                                                         |
-|--------|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|
-| Oct 19 | v2.1.304     | `/auto-mode-setup`; skill hooks capped at 1,024 per source; `updatedInput` from hooks validated; tool search on behind custom gateways                                            | [Releases](https://github.com/anthropics/claude-code/releases) |
-| Oct 20 | v2.1.305     | `allowedMcpServers` no longer filters `managed-mcp.json` stdio servers with `${VAR}` in `env`; `sandbox.allowNestedUserNamespaces`                                                | [Releases](https://github.com/anthropics/claude-code/releases) |
-| Oct 21 | v2.1.306     | `claude -p` "Not logged in" fix in cloud sessions                                                                                                                                 | [Releases](https://github.com/anthropics/claude-code/releases) |
-| Oct 21 | v2.1.307     | `claude_code.safety_event` OTel event; HTTP MCP retry only for idempotent tools; self-hosted checkout hooks time out at 30 min                                                    | [Releases](https://github.com/anthropics/claude-code/releases) |
-| Oct 22 | v2.1.308–309 | Sandbox hardening; `sed -i` now a normal Bash prompt; `claude ultrareview` needs `--trust-workspace` in scripts; skill name collision in `--add-dir` offered as `<folder>:<name>` | [Releases](https://github.com/anthropics/claude-code/releases) |
-
-**GitHub Copilot CLI (Oct 19 – Oct 22, v1.0.100 → v1.0.103):**
-
-| Date   | Version  | News                                                                                                                     | Source                                                     |
-|--------|----------|--------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------|
-| Oct 19 | v1.0.100 | Skills/plugins from GitHub install links; path-specific `.github/instructions` applied; `--trust-folder` for prompt mode | [Releases](https://github.com/github/copilot-cli/releases) |
-| Oct 20 | v1.0.101 | Structured output for subagents; `assistedApprovalInstructions` setting                                                  | [Releases](https://github.com/github/copilot-cli/releases) |
-| Oct 21 | v1.0.102 | Subagents honor custom and MCP tool approvals; plugin marketplaces accept git-subdir sources                             | [Releases](https://github.com/github/copilot-cli/releases) |
-| Oct 22 | v1.0.103 | ACP sessions honor sandbox settings; `--remote/--no-remote` flags retired                                                | [Releases](https://github.com/github/copilot-cli/releases) |
-
-**OpenAI Codex CLI (Oct 20 – Oct 23, v0.164.0):**
-
-| Date      | Version             | News                                                                                                               | Source                                               |
-|-----------|---------------------|--------------------------------------------------------------------------------------------------------------------|------------------------------------------------------|
-| Oct 23    | v0.164.0            | `/presets` slots; inline `/model` and `/permissions` arguments; enterprise MCP auth; macOS sandbox checks hardened | [Releases](https://github.com/openai/codex/releases) |
-| Oct 20–22 | v0.164.0-alpha.7…12 | Alpha builds, no notes                                                                                             | [Releases](https://github.com/openai/codex/releases) |
-
-**OpenCode (Oct 20 – Oct 22, v1.19.4; OpenCode 2 v2.1.0 → v2.1.3):**
-
-| Date   | Version         | News                                                                                                   | Source                                                     |
-|--------|-----------------|--------------------------------------------------------------------------------------------------------|------------------------------------------------------------|
-| Oct 20 | v2.1.0          | Public fields renamed to `native`; `Credential.Key.configuration` removed; `session.compacted` removed | [Changelog](https://opencode.ai/changelog)                 |
-| Oct 21 | v2.1.2          | `OPENCODE_DISABLE_FREE_MODELS`                                                                         | [Changelog](https://opencode.ai/changelog)                 |
-| Oct 22 | v1.19.4, v2.1.3 | Bundled Bun 1.4.4 with security fixes; skill/instruction updates sent as changes only                  | [Releases](https://github.com/anomalyco/opencode/releases) |
-
-**Relevance for Aide:**
-
-- ⭐ Agent Skills standard donated to the Agentic AI Foundation (X list, Oct 22); Skills over MCP (SEP-2640) is now an MCP
-  extension. Aide's skills rest on this standard. Proposed: note the neutral governance in `docs/AI_SUPPORT_MATRIX.md`
-  and check the spec for changes to frontmatter fields or discovery paths against the allowlist test.
-  [Post](https://x.com/ClaudeDevs/status/2113328526413996100)
-- ⭐ Claude web/desktop/mobile sessions go to auto mode by default next week (X list, Oct 22), and Claude Code v2.1.304
-  adds `/auto-mode-setup`. Proposed: check whether auto mode changes defaults for `claude -p` and compare with the
-  permission flags in `core/scripts/aide-run-spec`. [Post](https://x.com/claudeai/status/2113360845409583307)
-- ⭐ Codex prompt cache kept 12 h in the API and "forever" for logged-in users (X list, Oct 21); not yet confirmed in the
-  Codex changelog. Proposed: verify in the Codex docs, then note it in the Codex part of `docs/CONFIGURATION.md` if real.
-  [Post](https://x.com/theo/status/2112713481946570967)
-- ⭐ Anthropic OSS Scanner (X list, Oct 20): free scans of critical open source projects. Proposed: check whether Aide's
-  dependencies qualify. [Post](https://x.com/ClaudeDevs/status/2112299602510749992)
-- ⚠️ Claude Code v2.1.305: `allowedMcpServers` stops filtering `${VAR}`-in-env managed stdio servers; use `deniedMcpServers`.
-  Proposed: nothing in Aide sets this, check only on machines with a managed MCP file.
-- ⚠️ Claude Code v2.1.309: `claude ultrareview` needs `--trust-workspace` in scripts; `sed -i` no longer restored by `/rewind`;
-  stricter sandbox/Edit-deny handling. No Aide script calls `ultrareview`; verify that headless runs are not newly blocked.
-- ⚠️ Claude Code v2.1.304: `updatedInput` from PreToolUse hooks is validated; unknown keys dropped. Check `scripts/guard-push`
-  does not rely on rewriting input.
-- ⚠️ OpenCode v2.1.0 renames public SDK/plugin fields; Aide's OpenCode install uses none known. Copilot v1.0.103 retires
-  `--remote/--no-remote`; Aide uses neither.
-- ⚠️ Same-day incident claims on PHP, Node.js, GitLab, LiteLLM (X list, Oct 21–23, no primary source). Proposed: check
-  Node and bun versions on the dashboard host. OpenCode and Claude Code both ship Bun 1.4.4 security fixes (Oct 22).
-- ✅ Claude Code v2.1.307 `claude_code.safety_event`; Copilot `.github/instructions` and skill install links; Codex v0.164.0.
-- ✅ X list ideas: PDD Kit (GitHub Next), `/grill-me` question rounds versus `aide-explore`, "code, not spec, is the center"
-  debate, MCP-delivered skills — roadmap/comparison candidates, no change to the matrix.
-- ℹ Claude Duet, Claude Security beta, Claude on Google Cloud, Codex on Google Cloud Model Garden, Gemini API CLI.
-- ℹ X list digest of Oct 19: could not be read (X login).
