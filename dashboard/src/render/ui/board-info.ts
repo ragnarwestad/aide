@@ -49,3 +49,20 @@ export function getBoardInfo(): BoardInfo | undefined {
 export function isRoundBoard(board: BoardInfo | undefined): boolean {
   return board !== undefined && !isSpecFolder(board.specFolder);
 }
+
+/** What a board's header shows and offers, decided from its identity. */
+export interface BoardHeader {
+  /** `prod`: the service on main with the real specs. `spec`: a test board
+   *  started from a spec's branch, previewing that spec. `round`: a test
+   *  board started from a checkout, serving the round's own fixtures. */
+  kind: "prod" | "spec" | "round";
+  /** The Stop control, which stops this test server: every test board. */
+  stop: boolean;
+  /** The Run control, which runs the round's fixtures again: a round board only. */
+  run: boolean;
+}
+
+export function boardHeaderOf(board: BoardInfo | undefined): BoardHeader {
+  if (!board) return { kind: "prod", stop: false, run: false };
+  return isRoundBoard(board) ? { kind: "round", stop: true, run: true } : { kind: "spec", stop: true, run: false };
+}

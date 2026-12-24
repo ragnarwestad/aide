@@ -14,11 +14,10 @@ import { tabBar, tabBarHelp } from "./tabs.ts";
 import { buttonForm, confirmDialog, headerMenu, ICON_INFO, messageSlot, tabIcon, type SiteTab } from "./components";
 import { capitalizeFirst } from "../../messages/shared/written.ts";
 import { themeControl, languageControl, menuSettingRows } from "./header-controls.ts";
-import { getBoardInfo, isRoundBoard } from "./board-info.ts";
+import { boardHeaderOf, getBoardInfo } from "./board-info.ts";
 import { delayFile, nextDelay, readDelay } from "../../integrations/round-delay.ts";
 import { headerNotices, restartWaitingNotice } from "./header-notices.ts";
 import { specNumber } from "../../project/spec-folder.ts";
-import { isSpecFolder } from "../../project/spec-names.ts";
 import { t, type Language, type TranslationKey } from "../../i18n";
 import { SERVED_BY_META } from "../../page-contract.ts";
 import { HEAD_SCRIPT } from "../scripts/head-script.ts";
@@ -156,7 +155,7 @@ function boardRow(lang: Language): string {
 
 function boardTitle(): string {
   const board = getBoardInfo();
-  if (!board || !isSpecFolder(board.specFolder)) return "";
+  if (!board || boardHeaderOf(board).kind !== "spec") return "";
   return ` title="${esc(board.specFolder)} : ${esc(board.branch)}"`;
 }
 
@@ -168,7 +167,7 @@ function boardText(lang: Language): string {
   const board = getBoardInfo();
   const machine = esc(process.env.AIDE_DASH_HOST ?? hostname());
   if (!board) return `${machine} - Prod${deployMark(lang)}`;
-  const which = isSpecFolder(board.specFolder)
+  const which = boardHeaderOf(board).kind === "spec"
     ? ` - ${esc(specNumber(board.specFolder))}`
     : ` - ${esc(t(lang, "shell.testRound"))}`;
   return `${machine} - Test${which}${stopForm(lang)}${runForm(lang)}${delayForm(lang)}`;
@@ -181,7 +180,7 @@ function boardText(lang: Language): string {
  *  a prod board. The page script posts it and loads the page again;
  *  `actionform` is what the phone layout hides the header's copy by. */
 function runForm(lang: Language): string {
-  if (!isRoundBoard(getBoardInfo())) return "";
+  if (!boardHeaderOf(getBoardInfo()).run) return "";
   return buttonForm({
     action: "/api/self-run",
     hook: "actionform reloadform",
@@ -212,7 +211,7 @@ function delayForm(lang: Language): string {
 
 /** A test board's Stop control; nothing on a prod board. */
 function stopForm(lang: Language): string {
-  if (!getBoardInfo()) return "";
+  if (!boardHeaderOf(getBoardInfo()).stop) return "";
   return buttonForm({ action: "/api/self-stop", hook: "actionform", button: { icon: HEADER_MENU_ICONS.stop, label: t(lang, "shell.stopTestServer") } });
 }
 
