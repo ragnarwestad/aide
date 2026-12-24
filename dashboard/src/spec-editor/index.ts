@@ -31,6 +31,7 @@ import { unescapeMarkdown } from "./unescape-markdown.ts";
 import type { ToMdConvertorMap } from "@toast-ui/editor";
 import { scrollToApproach } from "./scroll-to-approach.ts";
 import { mountDescriptionCount } from "./description-count.ts";
+import { followTheme } from "./follow-theme.ts";
 
 // The library exposes no constructor option for the mode
 // switch's position, and its own CSS assumes it sits last (rounded at
@@ -197,28 +198,8 @@ if (host && raw) {
     lockedSurfaces.clear();
   }).observe(raw, { attributeFilter: ["disabled"] });
 
-  // The library's own `theme` option is construction-time
-  // only (2-analysis.md) — this dashboard's theme changes live, with no
-  // reload (`theme-script.ts`), so the dark class is managed by hand
-  // from mount time instead of passed to the constructor. The class
-  // lands on the `.toastui-editor-defaultUI` descendant of `host` this
-  // constructor builds, not on `host` itself (verified against the
-  // compiled bundle, 2-analysis.md).
+  // The dark class lands on the `.toastui-editor-defaultUI` descendant of
+  // `host` this constructor builds, not on `host` itself.
   const themedEl = host.querySelector(".toastui-editor-defaultUI");
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
-  // The same "auto" rule `theme-script.ts` encodes: an explicit
-  // `data-theme` on `<html>` wins, and its absence means "follow the
-  // system", never a hardcoded default.
-  const currentTheme = (): string =>
-    document.documentElement.dataset.theme ?? (prefersDark.matches ? "dark" : "light");
-  const applyTheme = (): void => {
-    themedEl?.classList.toggle("toastui-editor-dark", currentTheme() === "dark");
-  };
-  applyTheme();
-  // Two ways the theme can change while this tab stays open, with no
-  // reload: `theme-script.ts`'s own click handler sets `data-theme`
-  // directly, and — for a reader on "auto" — the OS's own preference
-  // can flip underneath the page.
-  new MutationObserver(applyTheme).observe(document.documentElement, { attributeFilter: ["data-theme"] });
-  prefersDark.addEventListener("change", applyTheme);
+  if (themedEl) followTheme(themedEl);
 }

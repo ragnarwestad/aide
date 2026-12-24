@@ -19,6 +19,7 @@ import viewerCss from "@toast-ui/editor/dist/toastui-editor-viewer.css" with { t
 import editorDarkCss from "@toast-ui/editor/dist/theme/toastui-editor-dark.css" with { type: "text" };
 import Viewer from "@toast-ui/editor/dist/toastui-editor-viewer";
 import { scrollToApproach } from "./spec-editor/scroll-to-approach.ts";
+import { followTheme } from "./spec-editor/follow-theme.ts";
 
 const host = document.getElementById("spec-editor-host");
 const raw = document.querySelector<HTMLElement>(".spec-editor-raw");
@@ -33,17 +34,7 @@ if (host && raw) {
   // A link from the Specs list to one approach of the plan.
   requestAnimationFrame(() => scrollToApproach(host, location.hash));
 
-  // The same live light/dark/auto wiring spec-editor/index.ts
-  // carries for the editable path — but the class lands on `host`
-  // itself here, since the Viewer renders no `.toastui-editor-defaultUI`
-  // wrapper to put it on instead.
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
-  const currentTheme = (): string =>
-    document.documentElement.dataset.theme ?? (prefersDark.matches ? "dark" : "light");
-  const applyTheme = (): void => {
-    host.classList.toggle("toastui-editor-dark", currentTheme() === "dark");
-  };
-  applyTheme();
-  new MutationObserver(applyTheme).observe(document.documentElement, { attributeFilter: ["data-theme"] });
-  prefersDark.addEventListener("change", applyTheme);
+  // The class lands on `host` itself here, since the Viewer renders no
+  // `.toastui-editor-defaultUI` wrapper to put it on.
+  followTheme(host);
 }
