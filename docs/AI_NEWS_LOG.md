@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-25](#2026-12-25)
   - [2026-12-24](#2026-12-24)
   - [2026-12-23](#2026-12-23)
   - [2026-12-22](#2026-12-22)
@@ -67,7 +68,6 @@
   - [2026-10-27](#2026-10-27)
   - [2026-10-26](#2026-10-26)
   - [2026-10-25](#2026-10-25)
-  - [2026-10-24](#2026-10-24)
 
 ---
 
@@ -188,6 +188,58 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-25
+
+Review period: December 24–25, 2026. Watched-page changes are dated when observed.
+
+**Claude Code (December 24–25):**
+
+| Date   | Version      | News                                                                                                                                             | Source                                                                         |
+| ------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| Dec 24 | 2.1.358      | Info: Windows Git Bash auto-mode rm checks; already assessed Dec 24, no new stable release.                                                      | [Source](https://github.com/anthropics/claude-code/releases/tag/v2.1.358)      |
+| Dec 24 | X / settings | Action: History-retention advice exposes a reference gap: document CLI transcript cleanup, Desktop/Cowork exceptions and valid retention values. | [Source](https://code.claude.com/docs/en/settings-reference#cleanupperioddays) |
+
+**GitHub Copilot CLI (December 24–25):**
+
+| Date      | Version             | News                                                                                                                    | Source                                                                                                         |
+| --------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Dec 24–25 | 1.0.130-7–9 preview | Info: Pre-releases only; not assessed as stable.                                                                        | [Source](https://github.com/github/copilot-cli/releases)                                                       |
+| Dec 24    | JetBrains plugin    | Info: Cron automations, remote sessions, MCP elicitation and assisted approvals; IDE features, not a new CLI scheduler. | [Source](https://github.blog/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/) |
+
+**OpenAI Codex CLI (December 24–25):**
+
+| Date      | Version             | News                                                                                                                                   | Source                                                |
+| --------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Dec 24–25 | 0.181.0 alpha.14–22 | Info: Pre-releases only; not assessed as stable.                                                                                       | [Source](https://github.com/openai/codex/releases)    |
+| Dec 24    | Video               | Useful: Combine source files around a question, expose calculations for checking, iterate and use Persistent mode for difficult tasks. | [Source](https://www.youtube.com/watch?v=0R96QvzoPfI) |
+
+**OpenCode (December 24–25):**
+
+| Date      | Version | News                                                                                                       | Source                                                   |
+| --------- | ------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Dec 24–25 | —       | Info: No new release in the period; undated website features are not evidence of a new stable CLI release. | [Source](https://github.com/anomalyco/opencode/releases) |
+
+**All four (December 24–25):**
+
+| Date   | Version           | News                                                                                                                                                                                            | Source                                                  |
+| ------ | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Dec 24 | X workflow advice | Useful: Reproduce historical failures in evals; measure tool/CI delays; challenge audit findings before deleting code. Existing replay, review evaluation and testing rules cover much of this. | [Source](https://x.com/theo/status/2136193760891724100) |
+
+**Relevance for aide:**
+
+- ⭐ Add transcript-retention semantics to .claude/skills/ai-tools-reference/SKILL.md and assess an explicit retention policy in the Claude installer. cleanupPeriodDays defaults to 30, requires a positive integer and rejects 0; Desktop/Cowork normally keep transcripts longer. This is existing behaviour raised by fresh X advice, not a new release. Do not silently impose six-month retention. [Source](https://code.claude.com/docs/en/settings-reference#cleanupperioddays)
+- ✅ Theo recommends reproducing failures from real agent history before improving prompts and tools; docs/REPLAY.md already describes fixed-defect review/verification cases. His measurement-first CI/tool advice and adversarial audit advice fit existing testing and untangle rules; do not adopt blanket ten-suite runs, automatic merges or unbounded parallelism. [Source](https://x.com/theo/status/2136193760891724100)
+- ✅ OpenAI video: work from a clear question across files, expose evidence and calculations, revise against results, and use Persistent mode for hard tasks. Relevant to task analysis and verification guidance; this is not evidence of a new headless CLI flag. [Source](https://www.youtube.com/watch?v=0R96QvzoPfI)
+- ℹ️ Independent-review, effort-level and model-ranking anecdotes on X are not controlled evidence for changing runner defaults. Existing replay evaluation is the appropriate way to compare them. [Source](https://x.com/theo/status/2136019536705200493)
+- ℹ️ The gh-secure repository confirms status and dry-run controls, but the repost does not establish a new CLI feature or a need to alter this repository. No security settings were changed. [Source](https://github.com/GitHubSecurityLab/gh-secure)
+- ℹ️ All 17 Sources addresses were fetched. All 30 watched addresses were fetched; agents.md changed only a repository counter (4942 to 4944), with no changed advice. Artificial Analysis chart values were unavailable in fetched text; no ranking was inferred. No in-period cookbook commit or Fowler article was found. [Source](https://agents.md)
+- ℹ️ All 14 YouTube channels were listed; 13 feeds returned HTTP 503 and succeeded through yt-dlp. Two videos were listed. OpenAI captions were read; Jas Wong’s creator/security vlog was excluded based on its title and description, rather than assessed from unwatched content. No chosen video lacked captions. [Source](https://www.youtube.com/watch?v=deIxyWooUyI)
+- ℹ️ Fresh X collection was complete: 295 collected posts, 11 retained as assessment context. Product demos, holiday quotas, reposts and unsupported model claims do not justify installer or runner changes. [Source](https://api.x.com/2/lists/1992629307080929379/tweets)
+
+X coverage: 2026-12-24T04:30:32Z to 2026-12-25T04:30:32Z (UTC), a 24-hour interval rather than the whole review period; 295 posts collected, 11 retained.
+
+---
 
 ### 2026-12-24
 
@@ -3861,57 +3913,3 @@ still "coming soon"). One X list digest (Oct 25) was read.
 - ℹ X list (Oct 25): Agent Skills, Open Responses, OpenEnv and OpenSandbox have joined the Agentic AI Foundation (already
   covered by the 2026-10-23 review); Google's Harness² framework for tuning an agent's harness; T3 Code remote work.
 - ℹ Watched pages: `agents.md` changed only in a repository star count.
-
-### 2026-10-24
-
-Oct 23 – Oct 24. Not read: Codex changelog page past its first 100,000 characters, the Codex v0.165.0-alpha.1 and
-v0.164.0-alpha.11.1 builds (no notes), Copilot v1.0.104-1 (no notes), the OpenAI developer blog (no dates shown),
-Artificial Analysis (the harness comparison there is still "coming soon"). One X list digest (Oct 24) was read.
-
-**Claude Code (Oct 23, v2.1.310):**
-
-| Date   | Version  | News                                                                                                                                                                  | Source                                                         |
-|--------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|
-| Oct 23 | v2.1.310 | Monitor tool on Bedrock/Vertex/Foundry; MCP tool timing out on an unanswered elicitation in `-p` now tells Claude not to repeat the call; Windows PreToolUse hook fix | [Releases](https://github.com/anthropics/claude-code/releases) |
-| Oct 23 | —        | Claude Cowork and chat come together for Enterprise; Claude Duet safety, privacy and security                                                                         | [Blog](https://claude.com/blog/)                               |
-
-**GitHub Copilot CLI (Oct 23 – Oct 24, v1.0.104-0 → v1.0.104-2 pre):**
-
-| Date   | Version    | News                                                                                       | Source                                                     |
-|--------|------------|--------------------------------------------------------------------------------------------|------------------------------------------------------------|
-| Oct 23 | v1.0.104-0 | Assisted Permissions without experimental mode; saved Auto preference fallback             | [Releases](https://github.com/github/copilot-cli/releases) |
-| Oct 24 | v1.0.104-2 | Autopilot waits for background tasks (not in `-p --autopilot`); managed model "fusion" fix | [Releases](https://github.com/github/copilot-cli/releases) |
-| Oct 23 | —          | Usage metrics API adds usage from tools like OpenCode; Copilot in Teams                    | [Changelog](https://github.blog/changelog/label/copilot/)  |
-
-**OpenAI Codex CLI (Oct 23, v0.164.0):**
-
-| Date   | Version  | News                                                    | Source                                               |
-|--------|----------|---------------------------------------------------------|------------------------------------------------------|
-| Oct 23 | v0.164.0 | Already in the 2026-10-23 review (stable release notes) | [Releases](https://github.com/openai/codex/releases) |
-
-**OpenCode (Oct 23, v2.1.4):**
-
-| Date   | Version | News                                                                                                                                     | Source                                     |
-|--------|---------|------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------|
-| Oct 23 | v2.1.4  | MCP input forms shown instead of the call timing out; `experimental.background_compaction`; experimental TUI tools; `connectClientMcp()` | [Changelog](https://opencode.ai/changelog) |
-
-**Relevance for Aide:**
-
-- ⭐ MCP elicitation: Claude Code CLI got MCP Tasks and Elicitations (X list, Oct 23), and v2.1.310 changes the error for a
-  tool call that times out on an unanswered elicitation in a non-interactive session; OpenCode v2.1.4 now shows MCP input
-  forms. Proposed: add to `docs/AI_SUPPORT_MATRIX.md` how elicitation behaves in `claude -p`, and check whether
-  `core/scripts/aide-run-spec` should deny it so a headless run cannot wait for an answer.
-  [Post](https://x.com/ClaudeDevs/status/2113698007892070527)
-- ⚠️ OpenCode docs for skills changed: the `opencode/slash` and `opencode/autoinvoke` metadata keys are gone and the page
-  now says OpenCode 1 does not use metadata to control skills (`https://opencode.ai/docs/skills`). Proposed: confirm in
-  `.claude/skills/ai-tools-reference/SKILL.md` that nothing there relies on these keys, and note the 1 versus 2 difference.
-- ⚠️ OpenCode docs for agents changed: the Scout subagent is no longer listed, and Plan may now edit only Markdown plan files
-  in `.opencode/plans/` (`https://opencode.ai/docs/agents`). Proposed: check the OpenCode part of the reference for the
-  built-in agents and the old `~/.opencode/plan/` path.
-- ⚠️ OpenAI reports an unauthenticated remote code execution flaw in Brotli, used by Node.js, Bun and Envoy (X list, Oct 23;
-  no CVE confirmed). Proposed: check Bun and Node versions on the serving host against fixed releases.
-  [Post](https://x.com/OpenAI/status/2113766354386084338)
-- ✅ Copilot CLI v1.0.104-0: Assisted Permissions out of experimental; Copilot usage metrics now count OpenCode.
-- ℹ Watched pages: wording-only changes on the Claude skill best-practices page and three Anthropic engineering articles.
-- ℹ Thariq left Anthropic's Claude Code team; "council" skill idea; Mythos 5 incident analysis; Claude Cowork and chat for Enterprise.
-- ℹ LiteLLM/PHP incident claims (X list, no primary source) carry over from the 2026-10-23 review.
