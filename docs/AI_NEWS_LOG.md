@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-26](#2026-12-26)
   - [2026-12-25](#2026-12-25)
   - [2026-12-24](#2026-12-24)
   - [2026-12-23](#2026-12-23)
@@ -67,7 +68,6 @@
   - [2026-10-28](#2026-10-28)
   - [2026-10-27](#2026-10-27)
   - [2026-10-26](#2026-10-26)
-  - [2026-10-25](#2026-10-25)
 
 ---
 
@@ -188,6 +188,64 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-26
+
+Review period: December 25–26, 2026. Watched-page changes are dated when observed.
+
+**Claude Code (December 25–26):**
+
+| Date      | Version | News                                                                                                                                | Source                                                       |
+| --------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Dec 25–26 | —       | Info: No new stable CLI release or in-period vendor article found. The news page’s current date is not an article publication date. | [Source](https://github.com/anthropics/claude-code/releases) |
+
+**GitHub Copilot CLI (December 25–26):**
+
+| Date      | Version              | News                                                            | Source                                                   |
+| --------- | -------------------- | --------------------------------------------------------------- | -------------------------------------------------------- |
+| Dec 25–26 | 1.0.130-9–12 preview | Info: Pre-releases only; changes are not assessed until stable. | [Source](https://github.com/github/copilot-cli/releases) |
+
+**OpenAI Codex CLI (December 25–26):**
+
+| Date            | Version             | News                                                                                                                                         | Source                                                                                |
+| --------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Dec 25          | 0.181.0 alpha.21–22 | Info: Pre-releases only; no newer stable release found.                                                                                      | [Source](https://github.com/openai/codex/releases)                                    |
+| Dec 26 observed | Watched guide       | Useful: New API integrations should use the current Python example with in-memory Agents SDK diffs; the standalone patch script is archived. | [Source](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide) |
+
+**OpenCode (December 25–26):**
+
+| Date      | Version | News                                                                                                              | Source                                                   |
+| --------- | ------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Dec 25–26 | —       | Info: No new release in the period. The undated website feature list does not establish a new stable CLI release. | [Source](https://github.com/anomalyco/opencode/releases) |
+
+**Antigravity (December 25–26):**
+
+| Date   | Version                   | News                                                                                                                                                           | Source                                                |
+| ------ | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Dec 25 | Video / existing features | Action: Clarify Orchestrator, App/Web automations versus conversation timers, and permissions; a project folder alone does not guarantee filesystem isolation. | [Source](https://www.youtube.com/watch?v=7biuovOF5b8) |
+
+**All four (December 25–26):**
+
+| Date   | Version              | News                                                                                                                                                                   | Source                                                           |
+| ------ | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Dec 25 | X / agent-evals      | Useful: Evaluate real side effects, repeat cases and test graders with bad-agent controls. Existing replay and planted-defect checks already cover the central advice. | [Source](https://x.com/sermakarevich/status/2136348398689403284) |
+| Dec 25 | X / outcome guidance | Useful: Give the agent a goal and a measure of success; existing goal-driven and verification rules already support this.                                              | [Source](https://x.com/addyosmani/status/2136566249249468429)    |
+
+**Relevance for aide:**
+
+- ⭐ Add a compact Antigravity capability note to docs/AI_SUPPORT_MATRIX.md beyond the version rows, with the verified links also available from .claude/skills/ai-tools-reference/SKILL.md. Orchestrator alternates planner and executor in one conversation, not independent reviewer agents. Distinguish persistent App/Web automations from conversation-scoped /schedule. Explain that file access depends on permissions and sandboxing, not merely the project folder. These are existing features surfaced by the captioned video, not a new release. [Source](https://www.youtube.com/watch?v=7biuovOF5b8) [Source](https://antigravity.google/docs/learn/choosing-an-agent-pattern/) [Source](https://antigravity.google/docs/commands/automation/) [Source](https://antigravity.google/docs/permissions/)
+- ✅ Grace Leung’s captioned video recommends reusable instructions and skills, a common brief, planning before building, a fresh browser check, new chats for unrelated tasks, and small teams unless work splits independently. This bears on step instructions, review, context guidance and model selection. Existing rules cover the main workflow; creator quota and speed claims do not justify changing runner defaults. [Source](https://www.youtube.com/watch?v=7biuovOF5b8)
+- ✅ The watched Codex guide now directs new Responses API integrations to its current Python example and archives the standalone patch script. This applies to custom API integrations; the CLI runner needs no patch-application change. The broader guide rewrite was already assessed on December 24. [Source](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide)
+- ✅ The fresh agent-evals article and repository advocate checking actual side effects, repeated cases and negative controls. docs/REPLAY.md already describes repeats and planted/clean cases; no LangGraph dependency or new evaluation framework is needed on this evidence. [Source](https://x.com/sermakarevich/status/2136348398689403284) [Source](https://github.com/sermakarevich/agent-evals)
+- ✅ Addy Osmani’s outcome-and-success-measure advice fits existing goal-driven work and end-to-end verification. Theo’s reposted audit prompts repeat advice assessed December 25; no blanket parallelism, suite repetition or automatic merging is adopted. [Source](https://x.com/addyosmani/status/2136566249249468429) [Source](https://x.com/Deepusleepy/status/2136575319859769349)
+- ℹ Claims about silent scientific-data changes, suspensions, model rankings and t3os performance remain reports or anecdotes, not verified general failures of the installed CLIs. The AAIF language-design article is a prediction, not a released workflow requirement. No provider or runner setting is changed. [Source](https://x.com/somi_ai/status/2136583359199682990) [Source](https://x.com/theo/status/2136532744041607632) [Source](https://x.com/AgenticAIFdn/status/2136661302231597297)
+- ℹ All 17 Sources addresses and all 30 watched addresses were fetched. The Codex guide changed advice; agents.md changed only a repository counter from 4944 to 4948. Artificial Analysis chart scores were unavailable in fetched text, so no ranking is inferred. No in-period cookbook commit or Fowler article was found. [Source](https://agents.md) [Source](https://artificialanalysis.ai/agents/coding-agents)
+- ℹ All 14 YouTube channels were listed, with 12 HTTP 503 feeds recovered through yt-dlp. Two videos were listed. Grace Leung’s captions were read; Jas Wong’s checkout-security and shopping vlog was excluded by title and description. No chosen video lacked captions. [Source](https://www.youtube.com/watch?v=7biuovOF5b8) [Source](https://www.youtube.com/watch?v=yvINwcBUF4A)
+- ℹ Supplemental Google documentation was read through the web tool after direct curl returned HTTP 403; the initial /docs/automations address failed and was replaced by /docs/commands/automation/. The supplemental t3os.dev fetch returned HTTP 403 and was not read. All mandatory source tables were covered. [Source](https://antigravity.google/docs/commands/automation/) [Source](https://antigravity.google/docs/permissions/) [Source](https://t3os.dev)
+
+X coverage: 2026-12-25T04:30:41Z to 2026-12-26T04:30:41Z (UTC), exactly 24 hours rather than the whole review period; 228 posts collected and read, 12 retained as assessment context.
+
+---
 
 ### 2026-12-25
 
@@ -3870,46 +3928,3 @@ still "coming soon"). One X list digest (Oct 26) was read. The Claude blog posts
   2026-10-24 review. OpenClaw v2026.10.7 fixes Claude CLI context; "how i work with agents in 2026" by badlogicgames; models
   adding unrequested "phases" to specs.
 - ℹ Watched pages: all 19 unchanged.
-
-### 2026-10-25
-
-Oct 24 – Oct 25. Quiet period. Not read: Copilot v1.0.104-3 (no notes), the Codex changelog page past its first
-100,000 characters, the OpenAI developer blog (no dates shown), Artificial Analysis (the harness comparison there is
-still "coming soon"). One X list digest (Oct 25) was read.
-
-**Claude Code (no release after v2.1.310):**
-
-| Date | Version | News                                                       | Source                                                         |
-|------|---------|------------------------------------------------------------|----------------------------------------------------------------|
-| —    | —       | No new release; no new post on the blog or the news page   | [Releases](https://github.com/anthropics/claude-code/releases) |
-
-**GitHub Copilot CLI (Oct 24, v1.0.104-3 pre):**
-
-| Date   | Version    | News                             | Source                                                     |
-|--------|------------|----------------------------------|------------------------------------------------------------|
-| Oct 24 | v1.0.104-3 | Pre-release, "Fixes and changes" | [Releases](https://github.com/github/copilot-cli/releases) |
-
-**OpenAI Codex CLI (no release after v0.164.0):**
-
-| Date | Version | News                                                              | Source                                               |
-|------|---------|-------------------------------------------------------------------|------------------------------------------------------|
-| —    | —       | No new stable release; only v0.165.0-alpha.1 (Oct 23, no notes)   | [Releases](https://github.com/openai/codex/releases) |
-
-**OpenCode (no release after v2.1.4):**
-
-| Date | Version | News                      | Source                                     |
-|------|---------|---------------------------|--------------------------------------------|
-| —    | —       | No new release or entry   | [Changelog](https://opencode.ai/changelog) |
-
-**Relevance for Aide:**
-
-- ✅ The Claude Code hooks guide changed its advice on several PreToolUse hooks that rewrite the same tool input: it used
-  to say the last one to finish wins, and now says Claude Code does not merge the rewrites or guarantee which one the tool
-  runs with (`https://code.claude.com/docs/en/hooks-guide`). No Aide document states the old rule, and no Aide hook rewrites
-  tool input, so nothing needs changing.
-- ℹ X list (Oct 25): a post says all Agents SDK use drains the 5-hour limit faster than Claude Code does directly
-  ([post](https://x.com/theo/status/2114166439813017873)). Aide's runner calls `claude -p` and not the Agents SDK, so it is
-  not affected.
-- ℹ X list (Oct 25): Agent Skills, Open Responses, OpenEnv and OpenSandbox have joined the Agentic AI Foundation (already
-  covered by the 2026-10-23 review); Google's Harness² framework for tuning an agent's harness; T3 Code remote work.
-- ℹ Watched pages: `agents.md` changed only in a repository star count.
