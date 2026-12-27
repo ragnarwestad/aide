@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-27](#2026-12-27)
   - [2026-12-26](#2026-12-26)
   - [2026-12-25](#2026-12-25)
   - [2026-12-24](#2026-12-24)
@@ -67,7 +68,6 @@
   - [2026-10-29](#2026-10-29)
   - [2026-10-28](#2026-10-28)
   - [2026-10-27](#2026-10-27)
-  - [2026-10-26](#2026-10-26)
 
 ---
 
@@ -188,6 +188,66 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-27
+
+Review period: December 26–27, 2026. Existing features surfaced by new posts or videos are identified as such.
+
+**Claude Code (December 26–27):**
+
+| Date      | Version               | News                                                                                                        | Source                                                       |
+| --------- | --------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Dec 26–27 | —                     | Info: No new stable CLI release or dated in-period vendor article found.                                    | [Source](https://github.com/anthropics/claude-code/releases) |
+| Dec 26    | Video / Projects      | Action: Distinguish a cloud project coordinating separate sessions from subagents inside one CLI session.   | [Source](https://www.youtube.com/shorts/CFDid-L4ZOE)         |
+| Dec 26    | Video / existing apps | Action: Document installed artifact apps separately from CLI skills, with explicit per-app permissions.     | [Source](https://www.youtube.com/watch?v=Wpu8ANU-iAY)        |
+| Dec 27    | Video / retrospective | Info: Simon Willison describes November 2025 as the everyday coding-agent turning point; no new capability. | [Source](https://www.youtube.com/shorts/DMhL3UD7x5I)         |
+
+**GitHub Copilot CLI (December 26–27):**
+
+| Date   | Version            | News                                                      | Source                                                   |
+| ------ | ------------------ | --------------------------------------------------------- | -------------------------------------------------------- |
+| Dec 26 | 1.0.130-12 preview | Info: Pre-release only; changes are assessed when stable. | [Source](https://github.com/github/copilot-cli/releases) |
+
+**OpenAI Codex CLI (December 26–27):**
+
+| Date      | Version             | News                                                  | Source                                             |
+| --------- | ------------------- | ----------------------------------------------------- | -------------------------------------------------- |
+| Dec 26–27 | 0.181.0 alpha.23–25 | Info: Pre-releases only; no new stable release found. | [Source](https://github.com/openai/codex/releases) |
+
+**OpenCode (December 26–27):**
+
+| Date   | Version                 | News                                                      | Source                                                   |
+| ------ | ----------------------- | --------------------------------------------------------- | -------------------------------------------------------- |
+| Dec 26 | native 0.1.0-preview.10 | Info: Pre-release only; changes are assessed when stable. | [Source](https://github.com/anomalyco/opencode/releases) |
+
+**Antigravity (December 26–27):**
+
+| Date            | Version           | News                                                                                                              | Source                                          |
+| --------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Dec 26 surfaced | X / existing Apps | Action: Document that Apps deployment uses Remote Agents, including CLI remote mode, rather than a local session. | [Source](https://antigravity.google/docs/apps/) |
+
+**All four (December 26–27):**
+
+| Date   | Version              | News                                                                                                                                           | Source                                                        |
+| ------ | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Dec 26 | X / design decisions | Useful: Report choices left open by the task and alternatives; the implementation step already records decisions and risks.                    | [Source](https://x.com/trq212/status/2136923689232855137)     |
+| Dec 26 | X / larger tasks     | Useful: Give measurable outcomes, verify the running app, and challenge conclusions with fresh evidence; existing rules cover the core advice. | [Source](https://x.com/addyosmani/status/2136723307953262903) |
+
+**Relevance for aide:**
+
+- ⭐ Add a short Projects note to docs/AGENT_APPS.md under the Claude desktop app, with a link from the Claude section of docs/AI_SUPPORT_MATRIX.md. Lydia Hallie’s captioned video shows one conversation coordinating other sessions. The official Projects guide confirms that threads perform the work. Keep this separate from in-session CLI subagents and the board’s own queue. [Source](https://www.youtube.com/shorts/CFDid-L4ZOE) [Source](https://code.claude.com/docs/en/claude-projects)
+- ⭐ Add a compact installed-artifact-app note to the Claude section of docs/AI_SUPPORT_MATRIX.md and link the official permissions reference from .claude/skills/ai-tools-reference/SKILL.md. Ben AI’s captioned video surfaces an existing Desktop feature, not a new CLI release. Apps can reuse connectors, but computer access requires permission; approval applies to one app version, with an exception for externally loaded code. [Source](https://www.youtube.com/watch?v=Wpu8ANU-iAY) [Source](https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app) [Source](https://claude.com/resources/articles/install-as-app)
+- ⭐ Add an Antigravity Apps capability note to docs/AI_SUPPORT_MATRIX.md and link its setup from .claude/skills/ai-tools-reference/SKILL.md. Official X posts surface existing Remote Agents deployment, also reached through agy --remote-agent. Local sessions are excluded; eligible personal Pro/Ultra accounts can use Starter Tier. Keep this separate from the board’s Deploy. [Source](https://x.com/antigravity/status/2136872647807922298) [Source](https://antigravity.google/docs/apps/)
+- ✅ Thariq’s design-choice prompt and Addy Osmani’s larger-task article support explicit outcomes, reproducible checks and visible assumptions. The implementation step already writes Decisions and risks; analysis records alternatives, testing covers regressions and unchanged-output rewrites, and setup-review covers stale rules. No new mandatory decision file, blanket Stop test loop or provider switch follows from this advice. [Source](https://x.com/trq212/status/2136923689232855137) [Source](https://x.com/addyosmani/status/2136723307953262903) [Source](https://code.claude.com/docs/en/best-practices)
+- ℹ Simon Willison’s captioned short is a historical assessment of coding-agent adoption, not a new release or a proposed change. [Source](https://www.youtube.com/shorts/DMhL3UD7x5I)
+- ℹ Fresh X reports about silent changes, multi-agent agreement, dramatic speedups and model rankings remain anecdotes or unverified comparisons. ArchiveExplorer’s full article was read, but its pricing, benchmark and universal cross-tool hook claims are not adopted as verified configuration guidance. No installer or runner change is justified by these reports alone. [Source](https://x.com/yuhasbeentaken/status/2136828210113286222) [Source](https://x.com/ArchiveExplorer/status/2136789935189348631) [Source](https://x.com/somi_ai/status/2137023212718616938)
+- ℹ All 17 Sources addresses were fetched and reviewed for the period; all 30 watched addresses were unchanged. No in-period cookbook commit or Fowler article was found. Artificial Analysis exposes methodology but no chart scores in fetched text; no ranking was inferred. The date at the top of Anthropic News is not an article publication date. [Source](https://artificialanalysis.ai/agents/coding-agents) [Source](https://github.com/anthropics/claude-cookbooks/commits/main/)
+- ℹ All 14 YouTube channels were listed; nine HTTP 503 feeds recovered through yt-dlp. Six videos were listed, four selected and three caption files read. Ray Amjad’s How Anthropic Works Today Is How You’ll Code in 2027 is unassessed: yt-dlp required sign-in to confirm the client was not a bot. Jas Wong’s holiday vlog and Claude’s robot short were excluded by title and description. [Source](https://www.youtube.com/watch?v=XUOJmBQdM5E)
+- ℹ No mandatory source or watched page was unavailable. One supplemental help URL returned a web-tool Internal Error; the current install-an-artifact-as-an-app help page was then found and read. The report records the failed address and answer. [Source](https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app)
+
+X coverage: 2026-12-26T04:30:56Z to 2026-12-27T04:30:56Z (UTC), exactly 24 hours rather than the whole review period; 223 posts collected and read, 14 retained as assessment context.
+
+---
 
 ### 2026-12-26
 
@@ -3865,66 +3925,3 @@ and a second run compares the page with itself), so they are not assessed.
 - ℹ Codex and Copilot got GPT-6.1 Terra (Oct 26). Anthropic filed an S-1 (Oct 26); Claude Duet, Cowork and nonprofit posts
   are not about coding agents.
 - ℹ Watched pages: `agents.md` and the Claude Code hooks guide changed, diffs lost (see above); the rest unchanged.
-
-### 2026-10-26
-
-Oct 25 – Oct 26. Not read: Copilot v1.0.104-3 and Codex v0.165.0-alpha.1 (no notes), the Codex changelog page past its
-first 100,000 characters, the OpenAI developer blog (no dates shown), Artificial Analysis (the harness comparison there is
-still "coming soon"). One X list digest (Oct 26) was read. The Claude blog posts of Oct 15–22 were not read in the
-2026-10-23 review; the four on coding agents are read here.
-
-**Claude Code (no release after v2.1.310):**
-
-| Date   | Version | News                                                                                                 | Source                                                                          |
-|--------|---------|------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| —      | —       | No new release                                                                                       | [Releases](https://github.com/anthropics/claude-code/releases)                  |
-| Oct 22 | —       | "Building agents: When to fold subagents into your main agent loop"                                  | [Blog](https://claude.com/resources/articles)                                   |
-| Oct 16 | —       | "How the Claude Code team does code review"                                                          | [Blog](https://claude.dev/blog/solving-code-review-at-anthropic/)               |
-| Oct 19 | —       | "Redesigning source control at Anthropic" (Scion, a version control system for always-online agents) | [Engineering](https://www.anthropic.com/engineering/redesigning-source-control) |
-
-**GitHub Copilot CLI (no release after v1.0.104-3 pre):**
-
-| Date | Version | News                                           | Source                                                     |
-|------|---------|------------------------------------------------|------------------------------------------------------------|
-| —    | —       | No new release; no new changelog entry or post | [Releases](https://github.com/github/copilot-cli/releases) |
-
-**OpenAI Codex CLI (no release after v0.164.0):**
-
-| Date | Version | News                                                               | Source                                               |
-|------|---------|--------------------------------------------------------------------|------------------------------------------------------|
-| —    | —       | No new stable release; no entry on the changelog page after Oct 23 | [Releases](https://github.com/openai/codex/releases) |
-
-**OpenCode (no release after v2.1.4):**
-
-| Date | Version | News                    | Source                                     |
-|------|---------|-------------------------|--------------------------------------------|
-| —    | —       | No new release or entry | [Changelog](https://opencode.ai/changelog) |
-
-**Relevance for Aide:**
-
-- ⭐ Article on code review, Claude Code team (Oct 16): "Claude verifies its own work first by running tests, builds, and linters",
-  "a fresh-context subagent reviews the diff", separate verifier agents "vote on each finding", human review scaled to a
-  risk tier set by the change and not the author, review rounds capped (after three, ask the author to rethink), every
-  incident or revert turned into an eval case for the reviewer. Touches the review in Implement (`docs/AGENTS_AND_LOOPS.md`,
-  `core/scripts/lib/run-spec/turn/review.sh`), which is one session and one fix turn. Advises differently: the article
-  uses verifier agents per finding and re-scores the reviewer on past incidents; Aide's review has neither.
-  [Article](https://claude.dev/blog/solving-code-review-at-anthropic/)
-- ⭐ Article on subagents (Oct 22): "Prefer a single agent loop", keep subagents for context bloat, parallel work with fresh
-  context or tool-selection trouble, "split work by context, not by org chart", and fold subagents in one at a time against
-  an eval set. Touches the three parallel plan reviewers in Analyze, which run on every spec whatever its complexity
-  (`docs/AGENTS_AND_LOOPS.md`, `core/skills/aide-analyze/references/plan-review.md`); the article would have that choice
-  tested against evals (`docs/REPLAY.md`). [Article](https://claude.com/resources/articles)
-- ✅ "Redesigning source control at Anthropic" (Oct 19): treat agents as always-online clients, minimise checkouts, keep shared
-  branch state small; Anthropic says Scion suits only enormous monorepos. Aide's per-step worktrees are the opposite choice and
-  fine at its size. [Article](https://www.anthropic.com/engineering/redesigning-source-control)
-- ✅ X list (Oct 26): a post argues one can check deterministically whether a PR can be auto-merged (only reorganises code,
-  does not change the module graph, does not make test coverage worse); a possible gate before landing a step's branch.
-  [Post](https://x.com/mattpocockuk/status/2114311664069718370)
-- ✅ X list (Oct 26): a software factory built on GitHub Actions in Matt Pocock's course, the same idea as the queue and runner
-  ([post](https://x.com/mattpocockuk/status/2114432666103931215)); Theo reports Gemini inventing line numbers and arguments when
-  used as a reviewer, which argues for a check that each `file:line` a finding cites exists
-  ([post](https://x.com/theo/status/2114483219538296946)).
-- ℹ The Brotli remote code execution claim (Oct 24 announcement) was repeated in the Oct 26 digest; nothing new beyond the
-  2026-10-24 review. OpenClaw v2026.10.7 fixes Claude CLI context; "how i work with agents in 2026" by badlogicgames; models
-  adding unrequested "phases" to specs.
-- ℹ Watched pages: all 19 unchanged.
