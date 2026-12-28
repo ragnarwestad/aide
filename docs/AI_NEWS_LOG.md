@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-28](#2026-12-28)
   - [2026-12-27](#2026-12-27)
   - [2026-12-26](#2026-12-26)
   - [2026-12-25](#2026-12-25)
@@ -67,7 +68,6 @@
   - [2026-10-30](#2026-10-30)
   - [2026-10-29](#2026-10-29)
   - [2026-10-28](#2026-10-28)
-  - [2026-10-27](#2026-10-27)
 
 ---
 
@@ -188,6 +188,64 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-28
+
+Review period: December 27–28, 2026. Existing features surfaced by new posts or videos are identified as such.
+
+**Claude Code (December 27–28):**
+
+| Date      | Version                  | News                                                                                                          | Source                                                       |
+| --------- | ------------------------ | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Dec 27–28 | —                        | Info: No new stable CLI release or in-period vendor article found.                                            | [Source](https://github.com/anthropics/claude-code/releases) |
+| Dec 27    | Video / skill evaluation | Action: Compare actual task outputs, include a no-skill baseline and reserve held-out tasks.                  | [Source](https://www.youtube.com/watch?v=eNxW99ua70Y)        |
+| Dec 27    | Video / prompt caching   | Useful: A model switch rebuilds the conversation cache; choose models with that cost in mind.                 | [Source](https://www.youtube.com/shorts/wK8AgLMzmyc)         |
+| Dec 27    | Video / cleanup app      | Info: A third-party app advertises usage analysis and deletion; its broad usage-saving claims are unverified. | [Source](https://www.youtube.com/shorts/Z4vtjHV-WoU)         |
+
+**GitHub Copilot CLI (December 27–28):**
+
+| Date      | Version | News                                                | Source                                                   |
+| --------- | ------- | --------------------------------------------------- | -------------------------------------------------------- |
+| Dec 27–28 | —       | Info: No release or in-period vendor article found. | [Source](https://github.com/github/copilot-cli/releases) |
+
+**OpenAI Codex CLI (December 27–28):**
+
+| Date   | Version             | News                                                       | Source                                             |
+| ------ | ------------------- | ---------------------------------------------------------- | -------------------------------------------------- |
+| Dec 27 | 0.181.0-alpha.24–32 | Info: Pre-releases only; changes are assessed when stable. | [Source](https://github.com/openai/codex/releases) |
+
+**OpenCode (December 27–28):**
+
+| Date      | Version | News                                                                                      | Source                                                   |
+| --------- | ------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Dec 27–28 | —       | Info: No release found; undated changelog items cannot establish a new in-period release. | [Source](https://github.com/anomalyco/opencode/releases) |
+
+**Antigravity (December 27–28):**
+
+| Date            | Version             | News                                                                                                        | Source                                                         |
+| --------------- | ------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Dec 28 surfaced | X / existing Mobile | Action: Document cloud runs versus paired local hosts, and mobile app regional exclusions including Norway. | [Source](https://x.com/antigravity/status/2137356588222460088) |
+
+**All four (December 27–28):**
+
+| Date   | Version                 | News                                                                                                            | Source                                                        |
+| ------ | ----------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Dec 27 | Video / shell and files | Info: Existing shell/file orchestration pattern; no evidence that native agent controls can be removed.         | [Source](https://www.youtube.com/shorts/jz0tnXM9a0I)          |
+| Dec 27 | X / regression checks   | Useful: Move repeatable checks into tests, types or lint and prove they fail without the fix; already required. | [Source](https://x.com/addyosmani/status/2137071457217786299) |
+
+**Relevance for aide:**
+
+- ⭐ Extend the evaluation guidance in docs/REPLAY.md and the relevant evaluation scripts with a no-skill baseline and held-out tasks. Simon Scrapes surfaces Darwin; its repository confirms both ideas. Existing replay compares versions, but does not describe these controls. The video describes an older three-judge process; current Darwin 3.1 uses two judges. Do not adopt its performance claims or install it automatically. [Source](https://www.youtube.com/watch?v=eNxW99ua70Y) [Source](https://github.com/alchaincyf/darwin-skill/blob/master/README_EN.md)
+- ⭐ Add an Antigravity Mobile note to docs/AI_SUPPORT_MATRIX.md and link the official setup from .claude/skills/ai-tools-reference/SKILL.md. The official X walkthrough surfaces existing functionality. Remote Agents run in a cloud sandbox; Remote Control uses an online local host. Native mobile apps exclude the EEA, including Norway, the UK and Switzerland; desktop, web and CLI remain supported there. [Source](https://x.com/antigravity/status/2137356588222460088) [Source](https://antigravity.google/docs/mobile/overview/) [Source](https://antigravity.google/docs/remote-control/)
+- ✅ Convex’s captioned tips surface an existing prompt-cache cost: changing the model rebuilds the conversation cache. Add a short cost caveat and official link to the Claude reference. Keep the qualification that effort changes depend on model and provider; no blanket ban on model switching follows. [Source](https://www.youtube.com/shorts/wK8AgLMzmyc) [Source](https://code.claude.com/docs/en/prompt-caching)
+- ✅ Addy Osmani’s shift-left advice agrees with the current regression-test rule, including proving the check fails without the fix. Portable instructions and visual mockups also agree with existing shared skills and documentation guidance. No new rule or runner change follows from these posts. [Source](https://x.com/addyosmani/status/2137071457217786299) [Source](https://x.com/sermakarevich/status/2137071799804608515) [Source](https://x.com/Voxyz_ai/status/2137299987923169366) [Source](https://code.claude.com/docs/en/best-practices)
+- ℹ Philipp Schmid’s captioned short describes shell calls and files for logs, plans and memory. Aide already uses scripts and files; the short does not establish that native subagent lifecycle controls or permissions are unnecessary. [Source](https://www.youtube.com/shorts/jz0tnXM9a0I)
+- ℹ Ben AI’s captioned cleanup-app short is a third-party demonstration, not a new CLI feature. Its complete usage visibility and claim that unused chats or skills consume usage were not independently established. Official artifact-app permissions do not validate those claims. The destructive-file incident on X is also an unverified report; no cleanup app, hook or dependency is installed. [Source](https://www.youtube.com/shorts/Z4vtjHV-WoU) [Source](https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app) [Source](https://x.com/yuhasbeentaken/status/2137175553031405642)
+- ℹ All 17 Sources addresses were fetched. No in-period cookbook commit or Fowler article was found. Artificial Analysis exposes methodology, not chart values; no ranking was inferred. Anthropic News’s page date is not an article publication date. Of 30 watched addresses, 28 were unchanged; the hooks guide changed wording only and agents.md changed a repository popularity count, with no advice change. [Source](https://github.com/anthropics/claude-cookbooks/commits/main/) [Source](https://artificialanalysis.ai/agents/coding-agents) [Source](https://code.claude.com/docs/en/hooks-guide) [Source](https://agents.md)
+- ℹ All 14 YouTube channels were listed, yielding 11 videos. Five were selected and four caption files were read. Who Reviews Hundreds of Pull Requests a Day? is unassessed: YouTube required sign-in to confirm the client was not a bot. Other videos were excluded by title/description or had already been assessed in the preceding review. [Source](https://www.youtube.com/shorts/EBOcP1_LBjQ)
+- ℹ Fresh MyAI X collection was complete: 2026-12-27T04:30:31+00:00 to 2026-12-28T04:30:31+00:00; 217 posts collected, 5 retained. All collected post text and supplied article/quote data were read. This is a 24-hour interval, not a claim of coverage before it. Other posts were low-relevance, repeated, promotional or unverified. [Source](https://x.com/i/lists/1992629307080929379)
+
+---
 
 ### 2026-12-27
 
@@ -3866,62 +3924,3 @@ best-practices page (the part of its diff that was seen is typographic quotes on
   across linked repos.
 - ℹ Watched pages: `agents.md`, the Claude Code prompting best-practices page and the Agent Skills best-practices page
   changed, diffs lost (see above); the rest unchanged.
-
-### 2026-10-27
-
-Oct 26 – Oct 27. Not read: Copilot v1.0.104-1 to -4 and Codex v0.165.0 and v0.166.0 alphas (no notes), the Codex
-changelog page past its first 100,000 characters, the OpenAI developer blog (no dates shown), Artificial Analysis (the
-harness comparison there is still "coming soon"). The X list digest of Oct 27 could not be read: the list is
-unreachable because the machine's Chrome is not connected to the Claude account. Of the watched pages, `agents.md` and
-the Claude Code hooks guide also changed, but their diffs were lost (the watch script's output was cut off before them
-and a second run compares the page with itself), so they are not assessed.
-
-**Claude Code (v2.1.311):**
-
-| Date   | Version  | News                                                                                                                                                                                                                                                                                                                                                                                                     | Source                                                                      |
-|--------|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| Oct 26 | v2.1.311 | `--hold-idle-file` and `--max-hold-min` for `self-hosted-runner`; sessions that hit "Usage credits required for 1M context" past 200K tokens now compact and continue; `SubagentStop` hooks fired about twice a minute instead of once, fixed; subagents can use MCP tools from servers that connect after they start; `ultrathink` runs at xhigh effort; `DISABLE_COMPACT` can only turn compaction off | [Releases](https://github.com/anthropics/claude-code/releases/tag/v2.1.311) |
-| Oct 22 | —        | "Donating Agent Skills to the Agentic AI Foundation"                                                                                                                                                                                                                                                                                                                                                     | [News](https://www.anthropic.com/news)                                      |
-
-**GitHub Copilot CLI (v1.0.104):**
-
-| Date   | Version  | News                                                                                                                                                                                                            | Source                                                     |
-|--------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------|
-| Oct 27 | v1.0.104 | Managed "fusion" model starts sessions on Auto; Autopilot sessions wait for attached background tasks past the timeout (`-p --autopilot` still honours it); Assisted Permissions work without experimental mode | [Releases](https://github.com/github/copilot-cli/releases) |
-| Oct 26 | —        | "GitHub Copilot assisted permissions generally available"; "GPT-6.1 Terra in GitHub Copilot"                                                                                                                    | [Changelog](https://github.blog/changelog/label/copilot/)  |
-
-**OpenAI Codex CLI (no stable release after v0.164.0):**
-
-| Date   | Version          | News                                                                                             | Source                                                |
-|--------|------------------|--------------------------------------------------------------------------------------------------|-------------------------------------------------------|
-| Oct 27 | v0.166.0-alpha.1 | Alphas only, no notes                                                                            | [Releases](https://github.com/openai/codex/releases)  |
-| Oct 26 | —                | "GPT-6.1 Terra in Work and Codex": a fast model with strong image understanding and computer use | [Changelog](https://learn.chatgpt.com/docs/changelog) |
-
-**OpenCode (no release after v2.1.4):**
-
-| Date | Version | News                    | Source                                     |
-|------|---------|-------------------------|--------------------------------------------|
-| —    | —       | No new release or entry | [Changelog](https://opencode.ai/changelog) |
-
-**Relevance for aide:**
-
-- ⭐ The Claude Code best-practices page was largely rewritten (watched page). It now says "your first plain prompt in a
-  fresh session already does the right thing", that new terminal and VS Code sessions "start in auto mode", that a rule
-  that cannot bend belongs in a hook or deny rule while a line that keeps being missed means "the file needs to be
-  shorter", and its "What you can stop doing" table drops: managing the context window aggressively, ALL CAPS emphasis,
-  "use subagents to protect your context window", "delegate to a subagent for a better answer" (a fresh reviewer still
-  helps), "loop until done" lines in prompts, and describing architecture and file layout in CLAUDE.md ("Claude reads the
-  repo itself"). Touches Aide's CLAUDE.md and `.claude/rules/development.md` (a layout section and a documentation table
-  Claude can find itself), the shared rules in `core/rules/`, the plan reviewers and the review in `docs/AGENTS_AND_LOOPS.md`,
-  and the permission mode the runner starts sessions in. Advises differently: less description of what the repo shows,
-  deterministic checks (hooks) in place of emphatic prose. [Page](https://code.claude.com/docs/en/best-practices)
-- ✅ Claude Code v2.1.311: the `SubagentStop` fix and subagents reaching late-connecting MCP servers matter for the runner's
-  and the review's subagents; the compaction change keeps long steps going past 200K tokens.
-  [Release](https://github.com/anthropics/claude-code/releases/tag/v2.1.311)
-- ✅ Anthropic donates Agent Skills to the Agentic AI Foundation (Oct 22): the skills format Aide's `core/skills/` follows now
-  has a neutral home. [News](https://www.anthropic.com/news)
-- ✅ Copilot CLI v1.0.104 and the changelog: Assisted Permissions generally available and no longer experimental.
-  [Changelog](https://github.blog/changelog/label/copilot/)
-- ℹ Codex and Copilot got GPT-6.1 Terra (Oct 26). Anthropic filed an S-1 (Oct 26); Claude Duet, Cowork and nonprofit posts
-  are not about coding agents.
-- ℹ Watched pages: `agents.md` and the Claude Code hooks guide changed, diffs lost (see above); the rest unchanged.
