@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-29](#2026-12-29)
   - [2026-12-28](#2026-12-28)
   - [2026-12-27](#2026-12-27)
   - [2026-12-26](#2026-12-26)
@@ -67,7 +68,6 @@
   - [2026-10-31](#2026-10-31)
   - [2026-10-30](#2026-10-30)
   - [2026-10-29](#2026-10-29)
-  - [2026-10-28](#2026-10-28)
 
 ---
 
@@ -188,6 +188,59 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-29
+
+Review period: December 28–29, 2026. Existing behavior surfaced by new posts or videos is identified as such.
+
+**Claude Code (December 28–29):**
+
+| Date            | Version                  | News                                                                                                                      | Source                                                       |
+| --------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Dec 28–29       | —                        | Info: No new stable CLI release or dated vendor article found in the period.                                              | [Source](https://github.com/anthropics/claude-code/releases) |
+| Dec 28 surfaced | Existing telemetry       | Action: Document telemetry controls and provider defaults; the Desktop fraud test never ran in terminal Claude Code.      | [Source](https://code.claude.com/docs/en/data-usage)         |
+| Dec 28          | Video / always-on agents | Useful: Distinguish hosted runs from local folders; prefer explicit wake-up events. Linked vendor article is from Nov 13. | [Source](https://www.youtube.com/watch?v=5ulv7Ca1y5M)        |
+| Dec 28          | Video / 3D Builds        | Info: Physical prototypes expose missing fit constraints; anecdotes do not establish a coding-agent improvement.          | [Source](https://www.youtube.com/watch?v=R7zhBuCHYCg)        |
+
+**GitHub Copilot CLI (December 28–29):**
+
+| Date      | Version                     | News                                                  | Source                                                   |
+| --------- | --------------------------- | ----------------------------------------------------- | -------------------------------------------------------- |
+| Dec 28–29 | 1.0.130-13–15 (pre-release) | Info: Preview fixes only; assess changes when stable. | [Source](https://github.com/github/copilot-cli/releases) |
+
+**OpenAI Codex CLI (December 28–29):**
+
+| Date   | Version             | News                                                 | Source                                             |
+| ------ | ------------------- | ---------------------------------------------------- | -------------------------------------------------- |
+| Dec 28 | 0.181.0-alpha.33–34 | Info: Pre-releases only; assess changes when stable. | [Source](https://github.com/openai/codex/releases) |
+
+**OpenCode (December 28–29):**
+
+| Date      | Version | News                                                                                    | Source                                                   |
+| --------- | ------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Dec 28–29 | —       | Info: No release found; undated changelog text does not establish an in-period release. | [Source](https://github.com/anomalyco/opencode/releases) |
+
+**All four (December 28–29):**
+
+| Date   | Version                 | News                                                                                                             | Source                                                    |
+| ------ | ----------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Dec 29 | Video / judge evidence  | Action: A judge accepted a fabricated email despite failed tool results; add evidence-grounded evaluation cases. | [Source](https://www.youtube.com/shorts/CT_DhVgO4Y4)      |
+| Dec 28 | Video / review checks   | Useful: Mine recurring review comments for executable checks; measure them before adoption.                      | [Source](https://www.youtube.com/shorts/sarJmP5fFbw)      |
+| Dec 28 | Video / semantic review | Info: Factory walkthrough demo repeats earlier coverage; no new measured result or required change.              | [Source](https://www.youtube.com/shorts/EBOcP1_LBjQ)      |
+| Dec 28 | X / task constraints    | Useful: Test problems with non-obvious hard limits; this supports existing test and verification rules.          | [Source](https://x.com/rakyll/status/2137658621312020721) |
+| Dec 28 | X / routing baseline    | Useful: Compare routing with random routing and weigh task success against cost; no new routing requirement.     | [Source](https://x.com/AIE/status/2137639726710485192)    |
+
+**Relevance for aide:**
+
+- ⭐ Add provider-specific telemetry guidance to .claude/skills/ai-tools-reference/SKILL.md and a short privacy pointer in docs/AI_SUPPORT_MATRIX.md. Official docs distinguish metrics, error reporting and feedback; DISABLE_TELEMETRY or CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC can affect Remote Control. Recognized third-party providers default metrics/error reporting off; changing a base URL is not evidence of every privacy control. The separate Desktop fraud test never ran in terminal Claude Code. Existing behavior surfaced by fresh X posts. [Source](https://x.com/yuhasbeentaken/status/2137584785757265987) [Source](https://code.claude.com/docs/en/data-usage) [Source](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)
+- ⭐ Video — The Agent Made Up an Email. The Judge Approved It.: strengthen evidence requirements in core/scripts/lib/run-spec/turn/review-prompts.sh and add a planted fabricated-success case to scripts/review_eval, documented in docs/REPLAY.md. A successful task creation does not prove an email was scheduled. This is a new excerpt of the previously reviewed talk, not a new CLI feature. [Source](https://www.youtube.com/shorts/CT_DhVgO4Y4)
+- ✅ Video — Turn Your Last 1,000 Review Comments Into 20 Checks: recurring feedback can become CI checks. Aide already requires regression tests and code-health checks; assess a small reviewed set of recurring failures in docs/REPLAY.md and the relevant validation tests rather than installing generated rules unreviewed. [Source](https://www.youtube.com/shorts/sarJmP5fFbw)
+- ✅ Video — Anthropic Just Revealed How to Make Claude Work 24/7: explicit events, durable progress and cloud/local separation bear on scheduling guidance. Add an official-link note in the Claude reference distinguishing hosted schedules from session-bound /loop; no automatic migration of the board. The vendor article is dated Nov 13 and was already reviewed; the video is new. Its claimed token efficiencies are not verified. [Source](https://www.youtube.com/watch?v=5ulv7Ca1y5M) [Source](https://claude.com/resources/articles/building-always-on-agents)
+- ✅ Fresh X advice on hard-limit test cases and routing baselines supports existing verification and replay practices; no immediate change. [Source](https://x.com/rakyll/status/2137658621312020721) [Source](https://x.com/AIE/status/2137639726710485192)
+- ℹ X suggestions about three universal skills, post-compaction regressions and a thinner agent stack remain personal advice or unverified claims; no model ranking, MCP migration or replacement of Aide rules follows. [Source](https://x.com/poteto/status/2137630422595231887) [Source](https://x.com/dbreunig/status/2137436342305108326) [Source](https://x.com/LearnWithBrij/status/2137435899562426690)
+- ℹ Watched pages: 29 unchanged; agents.md changed only its example-project count (4951 to 4954), with no recommendation change. [Source](https://agents.md)
+- Coverage gap: Ray Amjad feed returned HTTP 503; yt-dlp then required sign-in to confirm the client is not a bot. No videos from that channel were assessed. [Source](https://www.youtube.com/channel/UCLA7cJBnqr0nLF2bQBD9uUg)
+- Source fallback: Claude Cookbooks commits page returned HTTP 429. The GitHub commits API was read successfully and returned no commits since Dec 28; the repository page was also read. [Source](https://github.com/anthropics/claude-cookbooks/commits/main/) [Source](https://api.github.com/repos/anthropics/claude-cookbooks/commits?since=2026-12-28T00:00:00Z&per_page=100)
 
 ### 2026-12-28
 
@@ -3859,68 +3912,3 @@ read. Of the watched pages, `agents.md` changed (a star count only) and the Copi
   financial advisors, are not about coding agents; the Oct 27 post on Claude Code costs on Google Cloud was in the last
   review. X list: @theo on automated gates and an Artificial Analysis ranking, @simonw on Opus 5.5.
 - ℹ Watched pages: `agents.md` (star count), Copilot cloud-agent best practices (rename); the rest unchanged or new.
-
-### 2026-10-28
-
-Oct 27 – Oct 28. Not read: Codex v0.165.0-alpha and v0.166.0-alpha builds (no notes), the Codex changelog page past its
-first 100,000 characters, the OpenAI developer blog (no dates shown), Artificial Analysis (the harness comparison there is
-still "coming soon"), the GitHub Copilot blog (newest post shown is Oct 20), the Copilot changelog entry "GitHub Copilot
-supports server-to-server authentication" (no text). The X list digest of Oct 28 was read. Of the watched pages, three
-changed that the run cannot assess, because the watch script's output was cut off before their diffs and a second run
-compares a page with itself: `agents.md`, the Claude Code prompting best-practices page, and the Agent Skills
-best-practices page (the part of its diff that was seen is typographic quotes only).
-
-**Claude Code (v2.1.312):**
-
-| Date   | Version  | News                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Source                                                                      |
-|--------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| Oct 27 | v2.1.312 | Prompt and agent hooks run at most 24 at a time per session, subagents included (a `timeout` under 1 second counts as 1); per-directory and `paths:` skills found after a Bash `cd` into a git repository; a command with an invalid name no longer stops all commands loading (could leave `claude -p` with no output); a subagent's `autoCompactWindow` now lowers `CLAUDE_CODE_AUTO_COMPACT_WINDOW`; Write no longer overwrites a very large CLAUDE.md or rules file it only read the start of | [Releases](https://github.com/anthropics/claude-code/releases/tag/v2.1.312) |
-| Oct 27 | —        | "Manage costs and demonstrate ROI for Claude Code on Google Cloud"                                                                                                                                                                                                                                                                                                                                                                                                                                | [News](https://claude.com/blog/)                                            |
-
-**GitHub Copilot CLI (v1.0.105):**
-
-| Date   | Version  | News                                                                            | Source                                                     |
-|--------|----------|---------------------------------------------------------------------------------|------------------------------------------------------------|
-| Oct 28 | v1.0.105 | Fixed picking Copilot Fusion High or Max in `/model` from long-context sessions | [Releases](https://github.com/github/copilot-cli/releases) |
-
-**OpenAI Codex CLI (v0.165.0):**
-
-| Date   | Version  | News                                                                                                                                                                                                                                                                                                                                                                                    | Source                                               |
-|--------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------|
-| Oct 27 | v0.165.0 | Built-in Google Cloud Vertex AI provider (`model_provider = "gcp"`); GPT-6.1 Terra in the model catalogs; reasoning effort can change mid-conversation by default; memory v2 on by default for fresh profiles, with import of other agents' memories; queued agent messages no longer restart work after an interrupt or a switch to Plan mode; a marketplace URL validation gap closed | [Releases](https://github.com/openai/codex/releases) |
-
-**OpenCode (v2.2.0):**
-
-| Date   | Version | News                                                                                                                                                                                                                                                                                                                                 | Source                                                                |
-|--------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
-| Oct 27 | v2.2.0  | Breaking: `@opencode/ai` root exports the Promise API (Effect API moved to `@opencode/ai/effect`), the OpenCode GitHub Action is no longer published, TUI plugins need OpenTUI 0.7. Plugins can manage keyed session instructions without touching the system prompt; configurable prompt-cache TTLs; desktop plugins (experimental) | [Releases](https://github.com/anomalyco/opencode/releases/tag/v2.2.0) |
-
-**Relevance for aide:**
-
-- ⚠️ OpenCode v2.2.0 has three breaking changes. None touches what Aide installs (skills and `AGENTS.md`; Aide does not use
-  the GitHub Action, `@opencode/ai` or TUI plugins, which a search of the repository confirms), but the supported-version
-  row and the OpenCode section of the matrix should be checked against 2.2.0.
-  [Release](https://github.com/anomalyco/opencode/releases/tag/v2.2.0)
-- ⚠️ Claude Code v2.1.312 caps prompt and agent hooks at 24 at a time per session, subagents included. Aide's hooks
-  (`scripts/guard-push`) are command hooks, so the cap should not reach them; worth verifying that no runner step starts
-  many prompt or agent hooks. [Release](https://github.com/anthropics/claude-code/releases/tag/v2.1.312)
-- ⚠️ X list, @theo (Oct 28), quoting a Claude Code engineer: `--dangerously-skip-permissions` still blocks things like
-  `rm -rf ~`, and the 27 Oct release adds an env var `CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS=1` to disable that
-  guard. The v2.1.312 release notes do not mention it (checked on the release page), so the claim is unconfirmed. Aide's
-  runner starts implement steps with `bypassPermissions` (`dashboard/src/serve/serve-helpers/config.ts`) and does not set
-  that variable. [Post](https://x.com/theo/status/2114978312426791384)
-- ✅ Claude Code v2.1.312: `paths:` skills found after a `cd` into a repository subfolder, and a command with an invalid
-  name no longer leaves `claude -p` with no output, both bear on headless runs and skills.
-  [Release](https://github.com/anthropics/claude-code/releases/tag/v2.1.312)
-- ✅ Codex v0.165.0: reasoning effort changeable mid-conversation, memory v2 on by default for fresh profiles, and a Vertex
-  AI provider; none changes how Aide installs. [Release](https://github.com/openai/codex/releases)
-- ✅ X list, @mattpocockuk (Oct 28): agents do best on fully verifiable tasks and wrongly claim "done" on partly verifiable
-  ones; this matches Aide's acceptance criteria and test-first steps.
-  [Post](https://x.com/mattpocockuk/status/2115035446627459461)
-- ✅ X list, @AgenticAIFdn (Oct 28): promotes Agent Skills as the way to share a team's process; Aide ships its skills in that
-  format. [Post](https://x.com/AgenticAIFdn/status/2115111507398664645)
-- ℹ Copilot CLI v1.0.105 is a bug fix. Anthropic posts on a drug-development effort, a GSA partnership and an S-1, and
-  Claude posts on financial advisors and nonprofits, are not about coding agents. X list, @coderabbitai: security review
-  across linked repos.
-- ℹ Watched pages: `agents.md`, the Claude Code prompting best-practices page and the Agent Skills best-practices page
-  changed, diffs lost (see above); the rest unchanged.
