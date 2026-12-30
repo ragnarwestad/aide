@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2026-12-30](#2026-12-30)
   - [2026-12-29](#2026-12-29)
   - [2026-12-28](#2026-12-28)
   - [2026-12-27](#2026-12-27)
@@ -67,7 +68,6 @@
   - [2026-11-01](#2026-11-01)
   - [2026-10-31](#2026-10-31)
   - [2026-10-30](#2026-10-30)
-  - [2026-10-29](#2026-10-29)
 
 ---
 
@@ -188,6 +188,72 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2026-12-30
+
+Review period: December 29–30, 2026. Existing behavior and repeated video coverage are identified below.
+
+**Claude Code (December 29–30):**
+
+| Date            | Version                  | News                                                                                                                                  | Source                                                         |
+| --------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Dec 29–30       | —                        | Info: No new CLI release or in-period vendor article found.                                                                           | [Releases](https://github.com/anthropics/claude-code/releases) |
+| Dec 29 surfaced | Desktop / existing       | Useful: Official support confirms the ended Desktop fraud test excluded terminal Claude Code; telemetry follow-up was already logged. | [Support](https://support.claude.com/en/articles/19289096)     |
+| Dec 29          | Video / always-on agents | Useful: Hosted schedules, event triggers and Projects differ from a session-bound loop; repeats earlier guidance.                     | [Video](https://www.youtube.com/shorts/zq0rqK1pkSM)            |
+
+**GitHub Copilot CLI (December 29–30):**
+
+| Date      | Version                     | News                                                                                   | Source                                                     |
+| --------- | --------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Dec 29–30 | 1.0.130-15–18 (pre-release) | Info: Preview compaction, extension, usage-limit and Fusion fixes; assess when stable. | [Releases](https://github.com/github/copilot-cli/releases) |
+
+**OpenAI Codex CLI (December 29–30):**
+
+| Date            | Version                 | News                                                                                                                                                      | Source                                                                                |
+| --------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Dec 29–30       | —                       | Info: No CLI release since Dec 29.                                                                                                                        | [Releases](https://github.com/openai/codex/releases)                                  |
+| Dec 29          | Article / spatial audio | Useful: Generate separate sound layers, listen and revise, then connect them to scene events; no configuration change.                                    | [Article](https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better) |
+| Dec 30 observed | Watched prompting guide | Useful: Added an executable wrong-event example, offline/live run commands and maintenance instructions; reinforces checking behavior beyond tool syntax. | [Guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide)  |
+
+**OpenCode (December 29–30):**
+
+| Date   | Version | News                                                                                                                                                               | Source                                                               |
+| ------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| Dec 29 | 2.7.0   | Action: Standalone webfetch removed in favor of Code Mode fetch; opencode_api controls API routes. Review runner permissions and document migration.               | [Release](https://github.com/anomalyco/opencode/releases/tag/v2.7.0) |
+| Dec 29 | 2.7.0   | Useful: Subagents await background jobs; persistent jobs and compaction retain work. Several experimental flags are now always on; skill loading precedes plugins. | [Release](https://github.com/anomalyco/opencode/releases/tag/v2.7.0) |
+
+**All four (December 29–30):**
+
+| Date   | Version                | News                                                                                                                                                     | Source                                                         |
+| ------ | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Dec 29 | X / verification       | Action: Warp describes behavior-focused tests, fast checks, QA and property testing; extend guidance using existing property tests and TLA+ as examples. | [Article](https://x.com/BHolmesDev/status/2138010573598032078) |
+| Dec 30 | Video / citations      | Action: Judge whether a cited source supports the particular claim, rather than accepting the presence of a link.                                        | [Video](https://www.youtube.com/shorts/-_28WKcY1Gk)            |
+| Dec 29 | Video / migrations     | Useful: Enforce forbidden migration patterns with static checks and protect public API checks from casual edits.                                         | [Video](https://www.youtube.com/shorts/2xO9EckDzKE)            |
+| Dec 29 | Video / judge evidence | Action, repeated: A judge accepted a nonexistent email action despite failed tool results; already recorded on Dec 29.                                   | [Video](https://www.youtube.com/shorts/CT_DhVgO4Y4)            |
+| Dec 29 | Video / credentials    | Useful: Keep secrets outside chats and repositories, bound API spend, and separate agent identities; account advice is not a universal rule.             | [Video](https://www.youtube.com/shorts/8F0sFW2YOCs)            |
+
+**Antigravity (fresh X) (December 29–30):**
+
+| Date   | Version       | News                                                                                                                        | Source                                                         |
+| ------ | ------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Dec 29 | Web / Desktop | Info: Official thread announces previews, remote forks, MCP Apps and plugin sync; no terminal installer change established. | [Thread](https://x.com/antigravity/status/2138005673271075090) |
+
+**Relevance for aide:**
+
+- ⭐ OpenCode 2.7.0: update the OpenCode headless-use section in docs/AI_SUPPORT_MATRIX.md and the scoped OpenCode notes in .claude/skills/ai-tools-reference/SKILL.md. Verify core/scripts/lib/run-spec/setup/safety-flags.sh and the merge repair configuration against Code Mode fetch and opencode_api, including inherited custom-agent rules; do not assume shell denies cover API mutations. The release says plan denies opencode_api by default, so this is a verification requirement, not a demonstrated bypass. [Release](https://github.com/anomalyco/opencode/releases/tag/v2.7.0)
+- ✅ OpenCode 2.7.0 also waits for subagent jobs, retains jobs across compaction, supports persistent processes and removes several experimental opt-outs. Review lifecycle expectations with the permission migration; no installer change is established. [Release](https://github.com/anomalyco/opencode/releases/tag/v2.7.0)
+- ⭐ Warp verification article: core/skills/tdd-coach/SKILL.md and core/rules/testing.md could explain when invariant-based generated tests help. Aide already has fast-check in dashboard/test/queue/spec-transitions/spec-phase-bash-agrees.test.ts and a TLA+ merge-lock model; extend those practices selectively, rather than adopting a new framework everywhere. The article also supports existing rules against markup tests and unnecessary full-suite runs. [Article](https://x.com/BHolmesDev/status/2138010573598032078)
+- ⭐ Video — Does That Citation Actually Support the Claim?: add a mismatched-citation case to review evaluation and keep the evidence requirement explicit in review instructions. The captions describe checking claim support and reproducibility; no model speed or price ranking is inferred from unseen slides. [Video](https://www.youtube.com/shorts/-_28WKcY1Gk)
+- ✅ Video — How to Stop an Agent From Taking Migration Shortcuts: static forbidden-pattern checks and protected public-API checks reinforce existing code-health rules. Consider documenting a concrete migration example in the TDD skill. [Video](https://www.youtube.com/shorts/2xO9EckDzKE)
+- ⭐ Video — The Agent Made Up an Email. The Judge Approved It.: carry forward the Dec 29 follow-up for core/scripts/lib/run-spec/turn/review-prompts.sh, scripts/review_eval and docs/REPLAY.md. A failed record creation and a successful task creation do not prove an email was sent or scheduled. Repeated coverage, not a new incident. [Video](https://www.youtube.com/shorts/CT_DhVgO4Y4)
+- ✅ Video — 10/10 security habits I would start today as a business owner: secrets, spend limits and separate agent identities bear on unattended-run guidance. Review the runner documentation for a short pointer; do not generalize the banking or Google Sign-In advice. [Video](https://www.youtube.com/shorts/8F0sFW2YOCs)
+- ✅ Video — 4 ways to build Claude agents that work 24/7: distinguish hosted tasks and Projects from terminal /loop in the reference. Repeats the Dec 29 session follow-up; the official always-on architecture article is older, not an in-period release. [Video](https://www.youtube.com/shorts/zq0rqK1pkSM) [Official architecture](https://claude.com/resources/articles/building-always-on-agents)
+- ✅ The changed Codex prompting guide supplies executable negative cases, offline-first commands and explicit paid live runs; this supports existing regression-test and replay requirements. No CLI or SDK integration change follows for Aide. [Guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide)
+- ✅ The Dec 29 spatial-audio article illustrates small independent assets, listening to outputs and iterating against the scene. Useful workflow guidance; no change to Aide configuration is needed. [Article](https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better)
+- ℹ Fresh X: the official Desktop support page confirms the terminal exclusion; its telemetry follow-up is already in the Dec 29 review. Antigravity plugin documentation was read through the web tool after curl returned HTTP 403; this corroborates plugin packaging and cross-surface behavior, without establishing a terminal installation change. [Desktop support](https://support.claude.com/en/articles/19289096) [Plugins](https://antigravity.google/docs/plugins/)
+- ℹ X claims about model review scores, compulsory human-review removal and temporary usage resets do not establish a release or justify changing model selection or review requirements. Advice to trim instructions and compare fresh runs supports existing replay practice; no new rule is adopted.
+- ℹ Watched pages: 28 unchanged, 2 changed. agents.md only changed an example-project count (4954 to 4968); no advice changed. Both whole diff files were read. [agents.md](https://agents.md)
+- Coverage gap: Drew Breunig’s Dec 29 compaction article returned HTTP 403 through curl and was inaccessible through the web tool. Its claimed compaction change is unassessed; no workaround or configuration change is inferred. [Article](https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html)
 
 ### 2026-12-29
 
@@ -3848,67 +3914,3 @@ Haiku 5.5 and Sonnet 5.5 pages gained a migration pointer and the Haiku page a s
   newest turn. Aide starts each step as a new session.
 - ℹ Claude posts on Oct 28 (Enterprise, legal artifacts) were in the last review; the Claude blog, resources and Anthropic
   news pages show nothing newer than Oct 28 besides an empty "October 30, 2026" heading.
-
-### 2026-10-29
-
-Oct 28 – Oct 29. Not read: Codex v0.165.0-alpha.1.2 and v0.166.0-alpha.1 to -alpha.6 builds (no notes), the Codex
-changelog page past its first 100,000 characters, the OpenAI developer blog (no dates shown), Artificial Analysis (the
-harness comparison there is still "coming soon"), the GitHub Copilot blog (newest post shown is Oct 20), the Copilot
-changelog entries of Oct 28 other than the two opened (the listing shows titles only). The X list digest of Oct 29 was
-read. Of the watched pages, `agents.md` changed (a star count only) and the Copilot cloud-agent best-practices page changed
-(the product renamed "Copilot in the cloud"; the advice is the same); the Claude prompting pages for each model
-(`prompting-claude-*`) are new to the watch and stored, nothing to compare yet.
-
-**Claude Code (v2.1.312, no newer release):**
-
-| Date   | Version | News                                                                                                             | Source                           |
-|--------|---------|------------------------------------------------------------------------------------------------------------------|----------------------------------|
-| Oct 28 | —       | "Smart reports, surveys, and pooled group budgets for Claude Enterprise"; "Introducing artifacts for legal work" | [News](https://claude.com/blog/) |
-
-**GitHub Copilot CLI (v1.0.105):**
-
-| Date   | Version | News                                                                                                                                                                                                                                             | Source                                                                                                    |
-|--------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|
-| Oct 28 | —       | GitHub-verified MCP servers ("connectors", public preview, 26 at launch): in the CLI, `/mcp` then the Connectors tab; Business and Enterprise need an admin to enable the `Editor preview features` policy and to allow them in an MCP allowlist | [Changelog](https://github.blog/changelog/2026-10-28-connect-your-tools-to-copilot-without-all-the-setup) |
-| Oct 28 | —       | Copilot app: Projects (public preview) coordinates agents across repositories; computer use (public preview); Copilot Fusion routes models; Agentic Workflows generally available; Automations; the SDK becomes Microsoft Copilot SDK            | [Changelog](https://github.blog/changelog/label/copilot/)                                                 |
-
-**OpenAI Codex CLI (v0.165.0, no newer release):**
-
-| Date   | Version        | News                        | Source                                               |
-|--------|----------------|-----------------------------|------------------------------------------------------|
-| Oct 29 | v0.166.0-alpha | Alpha builds only, no notes | [Releases](https://github.com/openai/codex/releases) |
-
-**OpenCode (v2.2.1):**
-
-| Date   | Version | News                                                                                                                                                                                                                                                                                                             | Source                                                     |
-|--------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------|
-| Oct 29 | v2.2.1  | `/goal <objective>` keeps a session going until a reviewer confirms it is met; scheduled prompts (`/schedule`, experimental); opt-in `image_generate` tool; Responses API for OpenRouter, DigitalOcean and Venice. Breaking, `@opencode/ai` only: four image providers removed, five legacy entry points removed | [Releases](https://github.com/anomalyco/opencode/releases) |
-| Oct 28 | v1.19.5 | Failed TUI worker requests return an error instead of leaving the caller waiting                                                                                                                                                                                                                                 | [Releases](https://github.com/anomalyco/opencode/releases) |
-
-**Relevance for aide:**
-
-- ⭐ X list, @bcherny (Oct 28): Claude Code's team found no regression behind reports of fast token burn; most cases were
-  one or two heavy sessions, and subagents inherit the effort level by default. Aide passes `--effort` per step
-  (`core/scripts/lib/run-spec/setup/invocation.sh:368`, `dashboard/src/serve/serve-helpers/runner-argv.ts:233`), so every
-  subagent a step spawns runs at that step's effort. [Post](https://x.com/bcherny/status/2115592371224346734)
-- ⚠️ OpenCode v2.2.1 removes providers and entry points in `@opencode/ai` only; the CLI, desktop and HTTP API are
-  unaffected, and Aide installs only skills and `AGENTS.md`. The supported-version row is stamped below.
-  [Release](https://github.com/anomalyco/opencode/releases)
-- ✅ Copilot connectors: GitHub-verified MCP servers reachable from `/mcp` in the CLI. Aide installs no MCP servers for
-  Copilot, so nothing changes. [Changelog](https://github.blog/changelog/2026-10-28-connect-your-tools-to-copilot-without-all-the-setup)
-- ✅ Copilot agent-skills page: personal skills are made available in cloud sandbox sessions by putting them in
-  `.copilot/skills` in a dotfiles repository (not for GitHub Actions-based sessions). Aide installs to `~/.agents/skills`,
-  which does not reach a cloud session.
-  [Page](https://docs.github.com/en/copilot/concepts/customizations/agent-skills)
-- ✅ OpenCode v2.2.1 `/goal`: runs until a reviewer confirms the objective, the same idea as Aide's acceptance criteria
-  checked by a separate step. [Release](https://github.com/anomalyco/opencode/releases)
-- ✅ X list, @wolfe_jam (Oct 28): of 187 public skills, 8 say when they are done and 12 say what they touch; a skill that
-  says "never commit, tag or push" held an agent back in a small test. Aide's skills bound the agent the same way.
-  [Post](https://x.com/wolfe_jam/status/2115525135960551858)
-- ✅ X list, @AgenticAIFdn (Oct 28): summary of GitHub Universe (Copilot Projects, Copilot Memory, automations); the
-  changelog entries opened show no change to instruction files or skill paths.
-  [Post](https://x.com/AgenticAIFdn/status/2115632349740450084)
-- ℹ Anthropic posts on AI for Science, drug development and GSA, and Claude posts on Enterprise, legal artifacts and
-  financial advisors, are not about coding agents; the Oct 27 post on Claude Code costs on Google Cloud was in the last
-  review. X list: @theo on automated gates and an Artificial Analysis ranking, @simonw on Opus 5.5.
-- ℹ Watched pages: `agents.md` (star count), Copilot cloud-agent best practices (rename); the rest unchanged or new.
