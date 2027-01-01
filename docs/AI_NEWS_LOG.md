@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2027-01-01](#2027-01-01)
   - [2026-12-31](#2026-12-31)
   - [2026-12-30](#2026-12-30)
   - [2026-12-29](#2026-12-29)
@@ -67,7 +68,6 @@
   - [2026-11-03](#2026-11-03)
   - [2026-11-02](#2026-11-02)
   - [2026-11-01](#2026-11-01)
-  - [2026-10-31](#2026-10-31)
 
 ---
 
@@ -188,6 +188,68 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2027-01-01
+
+Review period: December 31, 2026–January 1, 2027. Older material surfaced by fresh X is identified separately.
+
+**Claude Code (December 31–January 1):**
+
+| Date            | Version                  | News                                                                                                          | Source                                                                                                                                        |
+| --------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dec 31–Jan 1    | —                        | Info: No new CLI release or in-period vendor coding-agent article found.                                      | [Source](https://github.com/anthropics/claude-code/releases)                                                                                  |
+| Dec 31 surfaced | Desktop / web privacy    | Info: Official Sift disclosure covers titles and limited mobile location data; terminal CLI and API excluded. | [Source](https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider) |
+| Dec 31          | Video / skill evaluation | Action: Compare the same task with and without a skill; distinguish local from hosted schedules.              | [Source](https://www.youtube.com/watch?v=ukwOLRPfm-c)                                                                                         |
+
+**GitHub Copilot CLI (December 31–January 1):**
+
+| Date         | Version                     | News                                                                                               | Source                                                   |
+| ------------ | --------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Dec 31–Jan 1 | 1.0.130-20–23 (pre-release) | Info: Preview timeline, hooks, MCP, permissions, memory and installation fixes; no stable release. | [Source](https://github.com/github/copilot-cli/releases) |
+
+**OpenAI Codex CLI (December 31–January 1):**
+
+| Date         | Version             | News                                                                                                                                                    | Source                                                        |
+| ------------ | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Dec 31–Jan 1 | —                   | Info: No new CLI release found.                                                                                                                         | [Source](https://github.com/openai/codex/releases)            |
+| Dec 31       | Desktop / analytics | Warning: Maintainer confirms app sent Git diffs despite analytics off; feature disabled and server discards events. Training opt-out remained enforced. | [Source](https://x.com/thsottiaux/status/2138705110570336332) |
+
+**OpenCode (December 31–January 1):**
+
+| Date         | Version | News                                                                         | Source                                                   |
+| ------------ | ------- | ---------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Dec 31–Jan 1 | —       | Info: No new release found; undated changelog features were already covered. | [Source](https://github.com/anomalyco/opencode/releases) |
+
+**Cross-tool practices (December 31–January 1):**
+
+| Date            | Version                      | News                                                                                                                                  | Source                                                           |
+| --------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Dec 31          | X / factory evaluation       | Action: Evaluate sampled run transcripts and code alongside replay benchmarks, with human review of proposed improvements.            | [Source](https://x.com/BHolmesDev/status/2138680056377401591)    |
+| Dec 31 surfaced | X / memory research (Dec 28) | Useful: Relevant memory can still be misused; research separates retrieval from appropriate use. No memory plugin adoption follows.   | [Source](https://x.com/sermakarevich/status/2138576323664859315) |
+| Dec 31          | X / verification             | Useful: Investigate why escaped bugs passed checks and retain human review of verification layers; matches existing regression rules. | [Source](https://x.com/addyosmani/status/2138534760326774900)    |
+| Dec 31          | Video / delegation           | Action: Audit worker prompts for invented constraints; retain user intent, facts and permission limits.                               | [Source](https://www.youtube.com/watch?v=fxOzSLRhWig)            |
+
+**Relevance for aide:**
+
+- ⚠️ Add a scoped Codex Desktop analytics incident note and data-control distinction to .claude/skills/ai-tools-reference/SKILL.md, with a privacy pointer in docs/AI_SUPPORT_MATRIX.md. The maintainer confirms an app path bypassed analytics checks and was disabled server-side; training opt-out remained enforced. The issue reproduces Linux Desktop behavior, not standalone CLI behavior. [Source](https://x.com/thsottiaux/status/2138705110570336332) [Source](https://github.com/openai/codex/issues/71902)
+
+- ⭐ Open Factory Spec: assess a small, human-reviewed sample of completed run transcripts plus code for quality and wasted work, alongside existing replay measurements. This bears on docs/REPLAY.md and scripts/review_eval; Aide already versions its workflow and benchmarks it, but does not establish that a general production scorer improves it. Compare before adopting automatic suggestions; preserve fixed steps and human Merge decisions. [Source](https://x.com/BHolmesDev/status/2138680056377401591) [Source](https://github.com/warpdotdev/open-factory-spec)
+
+- ⭐ Video — Master Claude Code but I respect your time: add a same-task, with/without-skill comparison example to docs/SKILL_GUIDE.md and relate it to docs/REPLAY.md. Keep only skills with measured benefit. The video mixes Desktop Projects, local files and cloud scheduling; do not infer portable instruction loading or headless support from that. [Source](https://www.youtube.com/watch?v=ukwOLRPfm-c) [Source](https://claude.com/resources/articles/building-always-on-agents)
+
+- ⭐ Video — How I'm Really Running Hundreds of Agents (Without Losing My Mind): add an evaluation case for worker prompts that invent implementation constraints to scripts/review_eval and document it in docs/REPLAY.md and docs/AGENTS_AND_LOOPS.md. Compare preserving user wording, verified facts and permission limits with overly prescriptive orders. The linked repository corroborates explicit delegation rules; the personal demo does not prove model superiority or justify a coordinator migration. [Source](https://www.youtube.com/watch?v=fxOzSLRhWig) [Source](https://github.com/ray-amjad/chief-of-staff)
+
+- ✅ MemOrch research separates retrieving memory from deciding whether and how to use it. The Dec 28 paper reports conversational-assistant benchmarks, not coding-repository gains; the third-party adapter is not official hook documentation. Aide already uses fresh sessions and spec files; no installer or hook change is justified by this result alone. [Source](https://x.com/sermakarevich/status/2138576323664859315) [Source](https://arxiv.org/abs/2612.45291) [Source](https://github.com/sermakarevich/memorch)
+
+- ✅ Addy Osmani recommends tracing escaped bugs back to failed verification and keeping people reviewing verification layers. This supports core/rules/testing.md and existing review evaluation; no new rule is needed. [Source](https://x.com/addyosmani/status/2138534760326774900)
+
+- ℹ Anthropic's official disclosures distinguish Desktop fraud checks from Sift title sharing and exclude terminal Claude Code and API accounts from these incidents. The prior telemetry follow-up remains relevant; do not describe a Desktop incident as a terminal installer defect. [Source](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) [Source](https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider)
+
+- ℹ All 17 Sources addresses were fetched. No in-period cookbook change or Fowler article was found. Artificial Analysis chart scores were unavailable in fetched text; no ranking was inferred. Anthropic News's January 1 page date is not a new publication date. All 30 watched addresses were fetched; only agents.md changed, and only a popularity counter. [Source](https://agents.md)
+
+- ℹ Fresh X: 312 posts collected and read; 17 retained as assessment context. Coverage is 2026-12-31 04:30:46 UTC to 2027-01-01 04:30:46 UTC, exactly 24 hours. Private model comparisons, usage resets and speculative forecasts do not establish new CLI behavior. [Source](https://x.com/i/lists/1992629307080929379)
+
+- ℹ All 14 YouTube channels were read; 13 HTTP 503 feeds recovered through yt-dlp. Two videos were listed, selected and assessed from captions; no selected video lacked captions. Warp's additional blog URL returned HTTP 403 and also failed through the web tool; its complete article was supplied in fresh X and its official repository was read. [Source](https://x.com/BHolmesDev/status/2138680056377401591)
 
 ### 2026-12-31
 
@@ -3838,69 +3900,3 @@ OpenCode agents page renamed "OpenCode Zen" to "OpenCode Models" in one example;
 - ℹ No Codex or OpenCode release in the period; the Claude blog, resources and Anthropic news show nothing newer than
   Oct 28.
 
-### 2026-10-31
-
-Oct 30 – Oct 31. Not read: Claude Code v2.1.315 (the releases page skips it and its tag page answers 404), the Codex
-changelog page past its first 100,000 characters, the OpenCode changelog page past its first 100,000 characters, the
-OpenAI developer blog (no dates shown), Artificial Analysis (the harness comparison there is still "coming soon"), the
-GitHub Copilot blog (newest post shown is Oct 20), the Copilot changelog (titles only, newest Oct 28). The X list digest
-of Oct 31 says the list could not be read (the machine's Chrome was not connected), and so did the one of Oct 30. Of the
-watched pages, none changed in what it advises: the Claude Code best-practices page added "Ultra" to the plans that
-show `/usage` by skill, subagent, plugin and MCP server; the Claude prompting page changed in whitespace only;
-`agents.md` changed in star counts.
-
-**Claude Code (v2.1.316):**
-
-| Date   | Version  | News                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Source                                                         |
-|--------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|
-| Oct 31 | v2.1.316 | New `CLAUDE_CODE_SUBAGENT_EFFORT` sets the effort subagents run at when nothing else names one, instead of inheriting the session's; new `CLAUDE_CODE_DISABLE_ULTRATHINK` turns the `ultrathink` keyword off; fast mode for Opus 4.8 is deprecated as of Oct 30 and removed Nov 30, after which a fast-mode request on Opus 4.8 returns an error and does not fall back (migrate to Opus 5.5); server-managed settings for Team and Enterprise logins now apply without an approval prompt; an `autoMode.allow` list without `"$defaults"` no longer removes the built-in rule on scheduled-task prompts; fixed sub-agents that inherited a parent sub-agent's model moving to the main model when a background job woke them; fixed `--restricted` sessions uploading files from outside the working directories; fixed shell commands left running when Claude Code exits by itself; fixed bash scripts stopping after their first command when `SHELLOPTS` is exported; Claude apps gateway pooled group budgets and `managed.policy_mode: layered` | [Releases](https://github.com/anthropics/claude-code/releases) |
-
-**GitHub Copilot CLI (v1.0.105, no newer release):**
-
-| Date | Version | News                                       | Source                                                     |
-|------|---------|--------------------------------------------|------------------------------------------------------------|
-| —    | —       | No release or changelog entry after Oct 28 | [Releases](https://github.com/github/copilot-cli/releases) |
-
-**OpenAI Codex CLI (v0.166.0, no newer release):**
-
-| Date | Version | News                                                   | Source                                               |
-|------|---------|--------------------------------------------------------|------------------------------------------------------|
-| —    | —       | No release or changelog entry after v0.166.0 of Oct 29 | [Releases](https://github.com/openai/codex/releases) |
-
-**OpenCode (v2.2.5):**
-
-| Date   | Version | News                                                                                                                                                                                                                                                                                                                           | Source                                                     |
-|--------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------|
-| Oct 30 | v2.2.3  | Built-in Claude Agent provider that uses your Claude Code login, picked in `/connect` (`OPENCODE_CLAUDE_PATH` overrides the executable); breaking: TUI plugins need OpenTUI 0.8 or later; breaking: in managed policy `integration.use` now covers integrations only, with new `mcp.use`, `skill.use` and `plugin.use` actions | [Releases](https://github.com/anomalyco/opencode/releases) |
-| Oct 30 | v2.2.4  | Opt-in artifacts (`"experimental": { "artifacts": true }`) let agents publish and serve HTML or static files; guided Claude Agent setup in the provider picker; schedules run under `opencode serve` and fire once across processes; config can override Console-supplied provider settings                                    | [Releases](https://github.com/anomalyco/opencode/releases) |
-| Oct 30 | v2.2.5  | `compaction.buffer` accepts a percentage such as `"20%"`; calls to a tool named `bash` now run as `shell`; large MCP stdio messages no longer disconnect servers; compaction capped to the context window; worktree and base-branch shortcuts                                                                                  | [Releases](https://github.com/anomalyco/opencode/releases) |
-
-**Relevance for aide:**
-
-- ⭐ Claude Code v2.1.316: new `CLAUDE_CODE_SUBAGENT_EFFORT` sets the effort subagents run at, instead of inheriting the
-  session's. Aide's steps start `claude -p` at the effort their job named and spawn subagents, which inherit that
-  effort today; the Oct 29 digest (@bcherny) named that inheritance as a main cause of fast token use. The runner can now
-  set a lower subagent effort per step. [Release](https://github.com/anthropics/claude-code/releases)
-- ⚠️ Claude Code v2.1.316: fast mode for Opus 4.8 is deprecated as of Oct 30 and removed Nov 30; after that a fast-mode
-  request on Opus 4.8 returns an error with no fallback. Aide offers `claude-opus-4-8` as a fixed model choice, so check that no step or queue config relies on fast mode with that model.
-  [Release](https://github.com/anthropics/claude-code/releases)
-- ✅ Claude Code v2.1.316: fixed sub-agents that inherited a parent sub-agent's model moving to the main model when a
-  background job woke them; fixed `--restricted` sessions uploading files from outside the working directories; fixed
-  shell commands left running when Claude Code exits by itself. All touch how Aide's headless steps run.
-  [Release](https://github.com/anthropics/claude-code/releases)
-- ✅ Claude Code v2.1.316: an `autoMode.allow` list without `"$defaults"` no longer removes the built-in rule on
-  scheduled-task prompts. The board's scheduled jobs run headless, so this is the behaviour they get.
-  [Release](https://github.com/anthropics/claude-code/releases)
-- ℹ Claude Code v2.1.316: `CLAUDE_CODE_DISABLE_ULTRATHINK`, Claude apps gateway pooled budgets and layered policy,
-  `/code-review` findings card in cloud sessions, VS Code gateway sign-in, Claude Tag and Code Review analytics fixes.
-- ⚠️ OpenCode v2.2.3: in managed policy `integration.use` now covers integrations only; MCP, skill and plugin access
-  need `mcp.use`, `skill.use` and `plugin.use`. Aide installs skills for OpenCode, so a machine with a managed policy
-  must allow `skill.use` for them to load. [Release](https://github.com/anomalyco/opencode/releases)
-- ✅ OpenCode v2.2.3: a built-in Claude Agent provider that uses the Claude Code login. It gives OpenCode a model
-  without a separate provider login, which the repo's note that no model is reachable until a provider is logged in
-  does not yet cover. [Release](https://github.com/anomalyco/opencode/releases)
-- ✅ OpenCode v2.2.5: calls to a tool named `bash` now run as `shell`. A skill that names the `bash` tool by name is
-  unaffected in text, but a permission rule written for `bash` should be checked. [Release](https://github.com/anomalyco/opencode/releases)
-- ℹ OpenCode v2.2.4 artifacts, schedules under `opencode serve` and v2.2.5 `compaction.buffer` percentage; no Copilot or
-  Codex release in the period; the Claude blog, resources, Anthropic news and Copilot blog show nothing newer than Oct 28.
-- ℹ X list digests of Oct 30 and Oct 31 could not be read (Chrome not connected), so those two days are a gap.
