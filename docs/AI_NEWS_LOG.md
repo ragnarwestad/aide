@@ -8,6 +8,7 @@
   - [YouTube channels](#youtube-channels)
 - [Notation](#notation)
 - [News log](#news-log)
+  - [2027-01-02](#2027-01-02)
   - [2027-01-01](#2027-01-01)
   - [2026-12-31](#2026-12-31)
   - [2026-12-30](#2026-12-30)
@@ -67,7 +68,6 @@
   - [2026-11-04](#2026-11-04)
   - [2026-11-03](#2026-11-03)
   - [2026-11-02](#2026-11-02)
-  - [2026-11-01](#2026-11-01)
 
 ---
 
@@ -188,6 +188,69 @@ Relevance markers in each review's `Relevance for aide` section:
 ---
 
 ## News log
+
+### 2027-01-02
+
+Review period: January 1–2, 2027. Older material surfaced by fresh X is identified by its original date.
+
+**Claude Code (January 1–2):**
+
+| Date           | Version                 | News                                                                                                                                | Source                                                                   |
+| -------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Jan 1–2        | —                       | Info: No new CLI release or in-period vendor coding-agent article found.                                                            | [Source](https://github.com/anthropics/claude-code/releases)             |
+| Jan 1 surfaced | Research (Jan 29, 2026) | Action: Add an optional comprehension exercise for learning unfamiliar code; a small trial is not evidence of universal skill loss. | [Source](https://www.anthropic.com/research/AI-assistance-coding-skills) |
+
+**GitHub Copilot CLI (January 1–2):**
+
+| Date    | Version                     | News                                                                                                                     | Source                                                   |
+| ------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| Jan 1–2 | 1.0.130-23–26 (pre-release) | Info: Model switching, history after compaction, PowerShell plan writes and install/permission fixes; no stable release. | [Source](https://github.com/github/copilot-cli/releases) |
+
+**OpenAI Codex CLI (January 1–2):**
+
+| Date    | Version | News                                                                                    | Source                                             |
+| ------- | ------- | --------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Jan 1–2 | —       | Info: No new CLI release found; X claims of unexpected model routing remain unverified. | [Source](https://github.com/openai/codex/releases) |
+
+**OpenCode (January 1–2):**
+
+| Date  | Version                        | News                                                                                                                      | Source                                                                                |
+| ----- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Jan 1 | 0.1.0-preview.12 (pre-release) | Info: Native Rust client sign-in, TUI, experimental device pairing, telemetry and API sync; bundled server remains 2.7.0. | [Source](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.12) |
+
+**Cross-tool practices (January 1–2):**
+
+| Date           | Version                   | News                                                                                                                | Source                                                |
+| -------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Jan 1 surfaced | Research (Dec 31, 2026)   | Action: Test whether accepted but flawed examples bias later review; do not extrapolate swarm results to the board. | [Source](https://arxiv.org/abs/2612.49975)            |
+| Jan 1          | Video / parallel work     | Action: Measure repeated clarification requests across concurrent jobs before changing instructions.                | [Source](https://www.youtube.com/shorts/kjpMxTT3ec0)  |
+| Jan 2          | Video / hooks             | Info: Recap of lifecycle hooks; official Claude Code docs confirm events, not universal cross-tool parity.          | [Source](https://www.youtube.com/shorts/Ke8eJ1CjAiI)  |
+| Jan 1          | Video / latency           | Info: Speculation about faster inference; no measured change to installed tools.                                    | [Source](https://www.youtube.com/shorts/gVnMNEBkpj8)  |
+| Jan 1          | Video / maintenance       | Info: Predictions about maintenance and expertise; no new product mechanism.                                        | [Source](https://www.youtube.com/shorts/sXJKZxtydco)  |
+| Jan 1          | Video / SaaS alternatives | Info: Skill/MCP app roundup; hosting and connector caveats do not establish an installer requirement.               | [Source](https://www.youtube.com/watch?v=72oyrCeEgv4) |
+| Jan 1 surfaced | Freehand (Dec 1, 2026)    | Useful: Previously covered research supports measured prompt comparisons, not removing permission boundaries.       | [Source](https://github.com/microsoft/FreeHand)       |
+
+**Relevance for aide:**
+
+- ⭐ Add an accepted-but-flawed-example case to scripts/review_eval and document the comparison in docs/REPLAY.md. The Dec 31 swarm preprint surfaced in fresh X; its abstract links cheating to shared accepted work. Test transfer to Aide before adopting monitors or changing approvals. [Source](https://x.com/omarsar0/status/2139002712696254915) [Source](https://arxiv.org/abs/2612.49975)
+
+- ⭐ Add an optional explain-back or independent debugging exercise for unfamiliar code to the session guidance in docs/AGENTS_AND_LOOPS.md. Anthropic’s Jan 29, 2026 study surfaced in fresh X; 52 developers learned Trio, with lower immediate quiz scores in the assisted group. It does not establish permanent skill loss or a general effect of Claude Code. [Source](https://x.com/thesupermannx/status/2138914095218991442) [Source](https://www.anthropic.com/research/AI-assistance-coding-skills)
+
+- ⭐ Video — Five Coding Agents, Twenty Questions Each: add a sampled-run evaluation of repeated clarification requests to docs/REPLAY.md and use it to assess core/rules/communication.md. Aide already separates concurrent specs and keeps people at both ends; the video motivates measuring the combined decision burden, not an arbitrary agent cap or fewer required approvals. [Source](https://www.youtube.com/shorts/kjpMxTT3ec0)
+
+- ✅ Fresh X resurfaced Freehand and advice to verify output before scaling. Freehand was already reviewed in December; keep existing measured prompt comparisons and independent runner checks. No new harness migration follows. [Source](https://x.com/HowToPrompt__/status/2139027718474002745) [Source](https://github.com/microsoft/FreeHand) [Source](https://x.com/akshay_pachaar/status/2138890151233499517)
+
+- ℹ The hook video recaps existing lifecycle events; Claude Code documentation confirms them. The latency video is speculative, Jas Wong’s video is predictions, and Simon Scrapes’s SaaS roundup supplies no demonstrated need for an Aide change. All five selected captions were read. [Source](https://www.youtube.com/shorts/Ke8eJ1CjAiI) [Source](https://code.claude.com/docs/en/hooks-guide) [Source](https://www.youtube.com/shorts/gVnMNEBkpj8) [Source](https://www.youtube.com/shorts/sXJKZxtydco) [Source](https://www.youtube.com/watch?v=72oyrCeEgv4)
+
+- ℹ X claims about Codex model routing, personal performance comparisons and shared-process trade-offs lack verified new CLI behavior. Sift discussion repeats the already logged disclosure, which explicitly excludes terminal Claude Code. No new matrix/reference change is established. [Source](https://x.com/AdamHoltererer/status/2139129814518816979) [Source](https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider)
+
+- ℹ All 17 Sources addresses were fetched. No in-period cookbook commit or Fowler article was found. Artificial Analysis charts expose no numeric results in fetched text. Anthropic News’s January 2 listing date does not change the linked model announcement’s December 21 publication date. [Source](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) [Source](https://artificialanalysis.ai/agents/coding-agents)
+
+- ℹ All 30 watched addresses were fetched; agents.md changed only a popularity counter, from 4971 to 4976. No recommendation changed. [Source](https://agents.md)
+
+- ℹ Fresh X: 324 posts collected and read; 15 retained as assessment context. Exact coverage: 2027-01-01 04:30:57 UTC to 2027-01-02 04:30:57 UTC (24 hours); this does not cover time outside that interval. [Source](https://x.com/i/lists/1992629307080929379)
+
+- ℹ All 14 YouTube channels were read and eight videos listed. Four feeds returned HTTP 503 and recovered through yt-dlp. Five videos were selected and all five captions read; no chosen video is unassessed and no channel remained unavailable. [Source](https://www.youtube.com/shorts/kjpMxTT3ec0)
 
 ### 2027-01-01
 
@@ -3844,59 +3907,4 @@ Oct 28). Of the watched pages, none changed in what it advises: `agents.md` chan
   computer-use agents, @karpathy on Opus 5.5 at medium effort, @alex_prompter on an unconfirmed watermark claim.
 - ℹ The Claude blog, resources and Anthropic news show nothing newer than Oct 28; the Copilot blog and changelog nothing
   newer than Oct 28 and Oct 20; no OpenCode release after Oct 30.
-
-### 2026-11-01
-
-Oct 31 – Nov 1. Not read: Claude Code v2.1.315 (the releases page skips it), the Codex changelog page past its first
-100,000 characters, the OpenCode changelog page past its first 100,000 characters, the OpenAI developer blog (no dates
-shown), Artificial Analysis (the harness comparison there is still "coming soon"), the GitHub Copilot blog (newest post
-shown is Oct 20), the Copilot changelog (titles only, newest Oct 28). The X list digest of Oct 31 says the list could
-not be read (the machine's Chrome was not connected). Of the watched pages, none changed in what it advises: the
-OpenCode agents page renamed "OpenCode Zen" to "OpenCode Models" in one example; `agents.md` changed in star counts.
-
-**Claude Code (v2.1.316, no newer release):**
-
-| Date | Version | News                                | Source                                                         |
-|------|---------|-------------------------------------|----------------------------------------------------------------|
-| —    | —       | No release after v2.1.316 of Oct 31 | [Releases](https://github.com/anthropics/claude-code/releases) |
-
-**GitHub Copilot CLI (v1.0.105 stable; v1.0.106-1 and v1.0.106-2 pre-releases):**
-
-| Date   | Version                  | News                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Source                                                     |
-|--------|--------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------|
-| Oct 31 | v1.0.106-1 (pre-release) | apply_patch keeps the original line endings in files that mix LF and CRLF; `COPILOT_PROVIDER_GHES_HOST` accepts a full https URL; `web_fetch` decodes pages by their declared character encoding; blocked MCP server warnings name the registry failure reason; when an organization disables a Claude fallback model the original refusal is returned; rewind keeps turns where agents edited large files; citation sources are kept with the tool result after a resume | [Releases](https://github.com/github/copilot-cli/releases) |
-| Nov 1  | v1.0.106-2 (pre-release) | `/skills` add, remove and reload stay in sync with the session's skills, and refresh failures are reported at once; saving MCP server changes keeps a symlinked `mcp-config.json`; an HTTP MCP server that never answers holds startup for its timeout once, not three times; `/resume` brings an already-running background session to the front                                                                                                                         | [Releases](https://github.com/github/copilot-cli/releases) |
-
-**OpenAI Codex CLI (v0.166.0, no newer release):**
-
-| Date | Version | News                                                   | Source                                               |
-|------|---------|--------------------------------------------------------|------------------------------------------------------|
-| —    | —       | No release or changelog entry after v0.166.0 of Oct 29 | [Releases](https://github.com/openai/codex/releases) |
-
-**OpenCode (v2.2.5, no newer release):**
-
-| Date | Version | News                              | Source                                                     |
-|------|---------|-----------------------------------|------------------------------------------------------------|
-| —    | —       | No release after v2.2.5 of Oct 30 | [Releases](https://github.com/anomalyco/opencode/releases) |
-
-**Relevance for aide:**
-
-- ⭐ X list, @theo, Oct 31: "OpenCode announced on Oct 30 that a Claude subscription now works in OpenCode" (the digest's
-  wording). This matches OpenCode v2.2.3's built-in Claude Agent provider from the Oct 31 review. Aide's OpenCode
-  install warns "No provider is logged in" and the support matrix says no provider is configured until one is logged
-  in, so both need to say that the Claude Agent provider, picked in `/connect`, is a way to get a model.
-  [Post](https://x.com/theo/status/2116428268224299277)
-- ✅ X list, @edwinarbus, Nov 1: a fix just landed so `ultracode` can be selected under any effort level in Claude Code.
-  Aide's skills and runner set an effort per step; no Claude Code release after v2.1.316 names the change yet.
-  [Post](https://x.com/edwinarbus/status/2116693099066135034)
-- ✅ X list, @Voxyz_ai, Oct 31: an agent told to cut CI time will skip the slow tests unless told not to change what the
-  tests check. Aide's runner runs the test command itself and hands red results back to implement steps.
-  [Post](https://x.com/Voxyz_ai/status/2116636332344889391)
-- ℹ Copilot CLI v1.0.106-1 and v1.0.106-2 are pre-releases; the stable release is still v1.0.105. The `/skills`
-  sync fix and the MCP config fixes are the ones that touch skills and MCP.
-  [Releases](https://github.com/github/copilot-cli/releases)
-- ℹ X list, Oct 31 and Nov 1: @swyx on low effort plus a critique loop, @Voxyz_ai on model-per-role splits and Herdr.
-  The Oct 31 digest could not be read (Chrome not connected), so that day is a gap.
-- ℹ No Codex or OpenCode release in the period; the Claude blog, resources and Anthropic news show nothing newer than
-  Oct 28.
 
